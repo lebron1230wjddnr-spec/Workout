@@ -596,7 +596,11 @@ function rname(r){if(r.rname)return r.rname;if(r.routine==='cb')return '가슴·
 const ANI={
 cat:{n:'고양이',c:'pet',vars:[{n:'치즈 태비',baby:['ot4'],adult:['oa2','oa1']}]},
 dog:{n:'강아지',c:'pet',vars:[{n:'황구',baby:['sh1'],adult:['sh2','sh3']}]}};
-const MEME={cat:null,dog:null};
+const MEME={cat:Array.from({length:27},(_,i)=>`img/meme/cat${i+1}.jpg`),dog:Array.from({length:10},(_,i)=>`img/meme/dog${i+1}.jpg`)};
+function memeAt(an,seed,stage){const L=MEME[an];if(!L||!L.length||stage<9)return null;const k=stage-9,n=L.length,cyc=Math.floor(k/n);
+  const R=rng(((seed>>>0)^0x9e3779b9)+cyc*7919);const p=L.map((_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(R()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+  if(cyc>0){const P=rng(((seed>>>0)^0x9e3779b9)+(cyc-1)*7919);const q=L.map((_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(P()*(i+1));[q[i],q[j]]=[q[j],q[i]]}if(p[0]===q[n-1]&&n>1)[p[0],p[1]]=[p[1],p[0]]}
+  return L[p[k%n]]}
 const PCATS=[['pet','반려동물'],['farm','농장'],['forest','숲'],['savanna','초원·사바나'],['sea','바다·극지'],['small','작은 친구들']];
 const nick=n=>{const w=n.split(' ').pop();const ch=w.charCodeAt(w.length-1);return (ch>=0xAC00&&ch<=0xD7A3&&(ch-0xAC00)%28)?w+'이':w};
 const catOf=k=>(ANI[k]&&ANI[k].c)||'pet';
@@ -609,7 +613,7 @@ let MEDIA={};let MEDIA_OVR=null;let AV=null;let medPend=null;let avPick=false;
 const mkey=(an,vi,st)=>`${an}-${+vi||0}-${+st||0}`;
 const okData=d=>typeof d==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(d);
 function petImg(an,vi,seed,stage,mood,extra){const mf=mood==='sleep'?' grayscale(.35) brightness(.82)':mood==='sad'?' saturate(.6) brightness(.92)':'';
-  const MS=(+stage>=9&&MEME[an])?{d:MEME[an]}:null;const M=MS||(MEDIA_OVR||MEDIA)[mkey(an,vi,stage)];if(MS||(M&&okData(M.d))){const f=(mf+(extra||'')).trim();return `<img class="pimg cust" src="${M.d}" alt="" style="width:100%;height:100%;transform:translateX(-50%);filter:${f||'none'}">`}
+  const mm=memeAt(an,seed,+stage);const MS=mm?{d:mm}:null;const M=MS||(MEDIA_OVR||MEDIA)[mkey(an,vi,stage)];if(MS||(M&&okData(M.d))){const f=(mf+(extra||'')).trim();return `<img class="pimg cust" src="${M.d}" alt="" style="width:100%;height:100%;transform:translateX(-50%);filter:${f||'none'}">`}
   const L=petLook(an,vi,seed,stage);
   return `<img class="pimg" src="${L.src}" alt="" style="width:${L.s*100}%;height:${L.s*100}%;transform:translateX(-50%) scaleX(${L.flip});filter:hue-rotate(${L.hue}deg) brightness(${L.bri})${mf}${extra||''}">`}
 const GSTAGES2=GSTAGES.map(([x,n])=>[Math.round(x*1.2),n]);const FULL=GSTAGES2[9][0];const STEP=300;
@@ -667,7 +671,7 @@ ${full&&petDetail?`<div class="lvup" style="background:#2f6b3f">${esc(c.name)}�
 ${petPick?pickHtml():''}
 <details ${petDetail?'open':''} id="petd"><summary>성장 단계 · 도감 ${dexDone}/${dexTotal}</summary>
 <div class="road">${Array.from({length:p.st+2},(_,i)=>i).slice(Math.max(0,p.st-8)).map(i=>`<div class="${i<=p.st?'on':''}">${i+1}. ${stgName(i)}<br>${stTh(i)}</div>`).join('')}<div>???<br>다음엔?</div></div>
-<p class="sst" style="margin:10px 0 0">성장 모습</p><p class="note" style="margin:2px 0">지금까지 온 단계와 바로 다음 단계 모습만 미리 볼 수 있어요. 10단계(다 자람)부터는 특별한 모습으로 고정돼요.</p>
+<p class="sst" style="margin:10px 0 0">성장 모습</p><p class="note" style="margin:2px 0">지금까지 온 단계와 바로 다음 단계 모습만 미리 볼 수 있어요. 10단계(다 자람)부터는 단계마다 랜덤 밈 모습으로 변신해요. 어떤 밈이 나올지는 키우는 친구마다 달라요.</p>
 <div class="medg">${Array.from({length:p.st+2},(_,i)=>i).map(i=>`<div class="${i<=p.st?'':'lock'}"><span class="mini-spr">${petImg(c.animal,c.variant,c.seed,i,'happy')}</span>${i+1}. ${stgName(i)}${i>p.st?' (다음)':''}</div>`).join('')}<div class="lock"><span class="mini-spr" style="display:flex;align-items:center;justify-content:center;font-size:26px">?</span>${p.st+3}단계부터<br>아직 비밀</div></div>
 <p class="note" style="margin:4px 0">운동 1회 = 20 + 세트×0.5 + 소모 kcal÷25 · 러닝 1km = 3 · 식단 기록한 날 = 6 · 연속 운동 하루마다 +2. 거의 매일 운동·식단을 기록하면 약 한 달에 '다 자람'(10단계)이 되고, 그 뒤로도 성장 300마다 한 단계씩(약 1주일) 끝없이 올라가요. 원할 때 도감에 등록하고 새 친구를 맞이할 수 있어요.</p>
 <div class="newr" style="margin:6px 0 0"><input id="petname" value="${esc(c.name)}" maxlength="10" aria-label="이름"><button type="button" id="petren">이름 짓기</button></div>
