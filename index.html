@@ -301,6 +301,10 @@ input.auto{color:var(--red);font-weight:700}.autot{color:var(--red)}
 .shapew{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start}.shape{width:120px;height:180px;color:var(--steel)}.shapet p{margin:0 0 6px;font-size:14px;line-height:1.5}
 .shapetb{margin-top:8px}.shapetb tr:first-child td{color:var(--mute);font-size:12px}.shapetb td:nth-child(2){text-align:right;white-space:nowrap}.shapetb small{color:var(--mute);font-size:11px;font-weight:400}
 .tdh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.tdh .kk{min-height:34px;padding:0 12px;font-size:13px}
+.myg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.myf{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 10px;min-height:54px;border-radius:10px}.myf small{color:var(--mute);font-size:12px}.myf.added{background:var(--ink);color:var(--bg)}.myf.ed{border-color:var(--red)}.myf .del{position:absolute;top:4px;right:8px;color:var(--red)}
+.myadd{display:grid;grid-template-columns:minmax(0,1fr) 80px 70px;gap:6px;margin-top:8px}.myadd button{min-height:40px}.myadd #my-ok{grid-column:1/3}
+.it{grid-template-columns:minmax(0,1fr) 76px 32px 32px;grid-template-areas:"n k s x" "a a a a"}.it>.star{grid-area:s}
+.star{min-width:32px;min-height:36px;padding:0;border:0;background:none;font-size:20px;color:var(--mute)}.star.on{color:#e0a800}.fsb{display:flex;align-items:center;gap:4px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -345,6 +349,7 @@ input.auto{color:var(--red);font-weight:700}.autot{color:var(--red)}
 </div>
 <p class="sst">어느 끼니에 넣을까요?</p>
 <div class="chips" id="d-meals"></div>
+<div class="ss dbox" id="my-box"></div>
 <div class="ss dbox" id="fs-box"></div>
 <div class="ss dbox" id="cc-box"></div>
 <button type="button" class="dhd" id="d-day-t" style="margin-top:4px"><b id="d-day-h">오늘 먹은 것</b><span id="d-day-s"></span></button>
@@ -719,11 +724,12 @@ function update(){
 }
 function recStats(rs){const o={kcal:0,vol:0,sets:0,km:0,sm:0,min:0,n:rs.length,days:new Set(rs.map(r=>r.date)).size};rs.forEach(r=>{o.kcal+=+r.kcal?.total||0;o.vol+=+r.vol||0;o.sets+=+r.sets||0;o.km+=+r.run?.km||0;o.sm+=+r.swim?.m||0;o.min+=Array.isArray(r.act)?r.act.reduce((a,x)=>a+(+x.min||0),0):(r.fin?.abs10||r.abs?10:0)});return o}
 const isSwimmer=()=>records.some(r=>r.swim&&+r.swim.m>0)||S.items.some(i=>i.ex==='swim')||ROUTINES.some(r=>r.items.some(i=>i.ex==='swim'));
-function heroRow(o,extra){const c=[...(extra||[]),[Math.round(o.vol).toLocaleString(),'볼륨 kg'],[o.sets,'세트'],[r1(o.km),'러닝 km']];if(isSwimmer()||o.sm)c.push([Math.round(o.sm).toLocaleString(),'수영 m']);if(o.min)c.push([Math.round(o.min).toLocaleString(),'활동 분']);
+function heroRow(o,extra){const c=[...(extra||[]),[Math.round(o.vol).toLocaleString(),'볼륨 kg'],[o.sets,'세트'],[r1(o.km),'러닝 km']];if(isSwimmer()||o.sm)c.push([Math.round(o.sm).toLocaleString(),'수영 m']);;
   return c.map(([v,l])=>`<div><b class="num">${v}</b><span class="lbl">${l}</span></div>`).join('')}
 function renderAll(){$('dt').value=S.date;renderChips();renderToday();update();renderRoutine()}
 const renderLift=()=>{renderToday()};const renderLib=()=>{renderRoutine()};
-$('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;if(r===S.rid){S.hide=!S.hide;renderChips();renderToday();update();if(!S.hide){const L=$('lift');if(L)L.scrollIntoView({behavior:'smooth',block:'start'})}return}
+$('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;if(r===S.rid&&S.recId&&S.hide&&!S.fromHist){S=Object.assign(fresh(r),{date:S.date});open={};renderAll();$('msg').textContent='';toast(`"${S.rname}" 새 기록을 시작해요 (같은 날 ${records.filter(x=>x.date===S.date&&x.routine===r).length+1}번째)`);const L=$('lift');if(L)L.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(r===S.rid){S.hide=!S.hide;renderChips();renderToday();update();if(!S.hide){const L=$('lift');if(L)L.scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(S.dirty&&S.items.length&&!S.recId&&calc(S).total>0&&!confirm('지금 입력한 오늘 기록을 지우고 다른 루틴을 불러올까요?'))return;
   S=Object.assign(fresh(r),{date:S.recId?today():S.date});open={};renderAll();$('msg').textContent=''});
 $('lift').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
@@ -1204,7 +1210,7 @@ function renderDiet(){
   $('d-avg').textContent=days.length?Math.round(days.reduce((a,m)=>a+m.items.reduce((x,y)=>x+(+y.kcal||0),0),0)/days.length).toLocaleString():'-';
   $('d-msg').textContent=!it.length?`${S.date} 식단이 아직 없어요.`:bal>300?`소모보다 ${bal.toLocaleString()}kcal 많이 먹었어요 (체중 증가 방향).`:bal<-500?`소모보다 ${(-bal).toLocaleString()}kcal 적어요. 근손실 막으려면 너무 큰 적자는 피해요.`:bal<0?`소모보다 ${(-bal).toLocaleString()}kcal 적어요 (감량 방향).`:'섭취와 소모가 비슷해요 (유지).';
   $('d-list').innerHTML=MEALS_N.map(([k,n])=>{const xs=it.map((x,i)=>[x,i]).filter(([x])=>x.meal===k);if(!xs.length)return '';const sum=Math.round(xs.reduce((a,[x])=>a+(+x.kcal||0),0));
-    return `<div class="ss"><div class="mealh"><p class="sst" style="margin:0">${n}</p><b class="num">${sum.toLocaleString()} kcal</b></div>`+xs.map(([x,i])=>`<div class="it"><span><b>${esc(x.name)}${x.src==='ai'?'<span class="src">추정</span>':x.src==='my'?'<span class="src">내 식사</span>':x.src==='recipe'?'<span class="src">내 식사</span>':''}</b><small>${esc(x.unit||'')}</small></span><span class="am"><span class="pl" style="font-size:12px;color:var(--mute);margin-right:6px">먹은 양</span>${fpick('it-'+i,x.amt??1)}</span><input inputmode="decimal" data-kc="${i}" value="${esc(Math.round(+x.kcal||0))}" aria-label="칼로리"><button type="button" class="x" data-rmf="${i}" aria-label="삭제">×</button></div>`).join('')+'</div>'}).join('')||'<div class="ss"><p class="note" style="margin:0">아직 없어요. 위에서 내 식사를 누르거나 칼로리를 바로 입력해 보세요.</p></div>';
+    return `<div class="ss"><div class="mealh"><p class="sst" style="margin:0">${n}</p><b class="num">${sum.toLocaleString()} kcal</b></div>`+xs.map(([x,i])=>`<div class="it"><span><b>${esc(x.name)}${x.src==='ai'?'<span class="src">추정</span>':x.src==='my'?'<span class="src">내 식사</span>':x.src==='recipe'?'<span class="src">내 식사</span>':''}</b><small>${esc(x.unit||'')}</small></span><span class="am"><span class="pl" style="font-size:12px;color:var(--mute);margin-right:6px">먹은 양</span>${fpick('it-'+i,x.amt??1)}</span><input inputmode="decimal" data-kc="${i}" value="${esc(Math.round(+x.kcal||0))}" aria-label="칼로리"><button type="button" class="star${isMyF(x.name)?' on':''}" data-mysave="${i}" aria-label="내 음식에 저장">${isMyF(x.name)?'★':'☆'}</button><button type="button" class="x" data-rmf="${i}" aria-label="삭제">×</button></div>`).join('')+'</div>'}).join('')||'<div class="ss"><p class="note" style="margin:0">아직 없어요. 위에서 ⭐ 내 음식을 누르거나 음식을 검색해 추가해 보세요.</p></div>';
 }
 let myEdit=false,myQ='';
 async function saveMyFoods(){try{if(db)await db.doc('config/foods').set({list:myFoods});else localStorage.setItem('wk-myfoods',JSON.stringify(myFoods))}catch(e){}}
@@ -1362,7 +1368,7 @@ $('rc').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)
   if(b.dataset.fold){RCF[b.dataset.fold]=!RCF[b.dataset.fold];renderRecipe();return}
   if(b.dataset.rq){$('rc-q').value=b.dataset.rq;renderRecipe();return}
   if(b.dataset.dish!==undefined){const f=$('rc-res')._food[+b.dataset.dish];RC.ings.push({name:f[0],k100:+f[2],ul:f[1],ug:100,unit:'u',amt:1,dish:1});$('rc-q').value='';renderRecipe();toast(`"${f[0]}" 담았어요`);return}
-  if(b.dataset.deat!==undefined){const f=$('rc-res')._food[+b.dataset.deat];addFood(f[0],f[1],f[2],f[3]==='내 식사'?'my':'db');toast(`${MEALN[curMeal]}에 "${f[0]}" ${f[2]}kcal 추가했어요`);return}
+  if(b.dataset.deat!==undefined){const f=$('rc-res')._food[+b.dataset.deat];addFood(f[0],f[1],f[2],f[3]==='내 음식'?'my':'db');toast(`${MEALN[curMeal]}에 "${f[0]}" ${f[2]}kcal 추가했어요`);return}
   if(b.dataset.ing!==undefined){const x=$('rc-res')._ing[+b.dataset.ing];toast(`"${x[0]}" 담았어요`);RC.ings.push({name:x[0],k100:x[1],ul:x[2],ug:x[3],unit:x[3]?'u':'g',amt:x[3]?1:100});$('rc-q').value='';renderRecipe();return}
   if(b.id==='rc-cadd'){const n=$('rc-q').value.trim(),k=parseFloat($('rc-ck').value);if(!(k>=0&&k<1000)){$('rc-ck').focus();m.textContent='100g당 칼로리를 숫자로 넣어 주세요.';return}RC.ings.push({name:n.slice(0,30),k100:k,ul:'',ug:0,unit:'g',amt:100});$('rc-q').value='';m.textContent='';renderRecipe();return}
   if(b.dataset.ir!==undefined){RC.ings.splice(+b.dataset.ir,1);renderRecipe();return}
@@ -1592,7 +1598,7 @@ function renderHc(){const el=$('hcbox');if(!el)return;HC.st=hcStatus();
 <button type="button" class="save" id="hc-go" style="margin-top:4px">삼성헬스(Health Connect) 연결하기</button><button type="button" class="lnk" id="hc-set">권한 창이 안 뜨면: Health Connect 설정 열기</button><button type="button" class="lnk" id="hc-diag">연결이 안 되면: 연결 점검</button>${HC.diag?hcDiagHtml(HC.diag):''}<p class="msg${HC.err?' err':''}">${esc(HC.msg)}</p>`;return}
   const L=hcRuns();const nw=L.filter(x=>+x.m>0&&(!hcHave(x)||hcOld(x)));let miss=0;try{miss=AndroidBridge.hcMissing?AndroidBridge.hcMissing():0}catch(e){}
   el.innerHTML=head+`<label class="ckl" style="margin:0 0 8px"><input type="checkbox" id="hc-auto" ${HC.auto?'checked':''}> 앱을 열 때 새 러닝 자동으로 가져오기</label>
-${miss?`<div class="hcwarn">상승 고도·속도·파워 같은 상세 값 권한 ${miss}개가 아직 꺼져 있어요. <button type="button" id="hc-go">상세 권한 허용하기</button></div>`:''}<div class="mini" style="margin:0"><button type="button" id="hc-read" class="pri" ${HC.busy?'disabled':''}>${HC.busy?'불러오는 중…':'최근 30일 러닝 불러오기'}</button>${hcHistBtn()}${nw.length?`<button type="button" id="hc-all">새 기록·상세 ${nw.length}개 모두 가져오기</button>`:''}<button type="button" id="hc-set">권한 설정</button><button type="button" id="hc-diag">연결 점검</button></div>${HC.diag?hcDiagHtml(HC.diag):''}
+${miss?`<div class="hcwarn">상승 고도·속도·파워 같은 상세 값 권한 ${miss}개가 아직 꺼져 있어요. <button type="button" id="hc-go">상세 권한 허용하기</button></div>`:''}<div class="mini" style="margin:0"><button type="button" id="hc-read" class="pri" ${HC.busy?'disabled':''}>${HC.busy?'불러오는 중…':'최근 30일 러닝 불러오기'}</button>${hcHistBtn()}${nw.length?`<button type="button" id="hc-all">새 기록·상세 ${nw.length}개 모두 가져오기</button>`:''}<button type="button" id="hc-set">권한 설정</button><button type="button" id="hc-diag">연결 점검</button><button type="button" id="hc-sh">삼성헬스 열기</button></div>${HC.diag?hcDiagHtml(HC.diag):''}
 <p class="msg${HC.err?' err':''}">${esc(HC.msg)}</p>
 ${HC.runs?(L.length?L.map((x,i)=>{const km=(+x.m||0)/1000;const sec=Math.round((x.end-x.start)/1000);const d=new Date(x.start);const have=hcHave(x)&&!hcOld(x);const upd=hcOld(x);
   return `<div class="hcr"><span><b>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${km?r1(km)+'km':'거리 없음'}${x.tm?' · 트레드밀':''}</b><small>${fT(sec)}${km?' · '+fT(sec/km)+'/km':''}${x.hr?' · 심박 '+Math.round(x.hr):''}${x.d&&x.d.elev!=null?' · ▲'+Math.round(x.d.elev)+'m':''}${x.steps&&sec>60?' · '+Math.round(x.steps/(sec/60))+'spm':''} · ${esc(hcOrigin(x.origin))}</small></span>${have?'<span class="hcok">가져옴 ✓</span>':km?`<button type="button" data-hci="${i}">${upd?'상세 채우기':'가져오기'}</button>`:`<button type="button" data-hckm="${i}">km 넣고 가져오기</button>`}</div>`}).join(''):'<p class="note">최근 30일 동안 Health Connect에 들어온 러닝이 없어요. 삼성헬스 → 설정 → Health Connect에서 공유가 켜져 있는지, 삼성헬스에서 동기화가 됐는지 확인해 주세요.</p>'):''}
@@ -1611,14 +1617,14 @@ function hcDiagHtml(d){if(d.busy)return '<div class="hcdiag"><p class="note" sty
     const OT=d.oth||{};const sh=o=>Object.entries(o||{}).filter(([k])=>/shealth/.test(k)).reduce((a,[,v])=>a+v,0);const any=o=>Object.values(o||{}).reduce((a,v)=>a+v,0);
     if(d.oth)L.push(`<li>최근 7일 다른 데이터: 걸음 수 ${any(OT.steps)}건(삼성헬스 ${sh(OT.steps)}) · 거리 ${any(OT.dist)}건(삼성헬스 ${sh(OT.dist)}) · 심박 ${any(OT.hr)}건(삼성헬스 ${sh(OT.hr)})</li>`);
     const shOk=sh(OT.steps)+sh(OT.dist)+sh(OT.hr)+sh(OT.cal)>0;
-    if(!d.n&&shOk)tips.push('삼성헬스가 걸음 수·심박은 Health Connect로 보내고 있지만 "운동(Exercise)" 기록은 안 보내고 있어요. ① Health Connect → 앱 권한 → 삼성 헬스 → "쓰기 허용됨"에서 활동 안의 "운동"을 켜 주세요. ② 러닝은 삼성헬스 → 운동 → 달리기로 시작해 기록해야 운동 기록으로 저장돼요(걸음 수만 있는 산책은 안 돼요). ③ 삼성헬스를 한 번 열면 동기화돼요.');
-    else if(!d.n&&d.oth)tips.push('삼성헬스가 Health Connect로 아무 데이터도 보내지 않고 있어요. 삼성헬스 → ⋮ → 설정 → Health Connect(데이터 연결)에서 동기화를 켜고, Health Connect → 앱 권한 → 삼성 헬스의 "쓰기 허용됨"을 모두 켜 주세요.');
+    if(!d.n&&shOk)tips.push('삼성헬스가 걸음 수·심박은 보내지만 "운동" 기록은 안 보내고 있어요. 삼성 공식 안내대로 ⓐ 반드시 삼성헬스 앱 안에서 ⋮ → 설정 → Health Connect → 앱 권한 → 삼성 헬스로 들어가 운동 권한을 켜고(Health Connect 앱에서 켜는 것과 다르게 처리될 수 있어요) ⓑ 삼성헬스 → 설정 → 삼성 클라우드와 동기화를 켜고 "지금 동기화"를 누른 뒤 ⓒ 삼성헬스를 한 번 열어 두세요. 그래도 안 되면 삼성헬스 쪽 알려진 문제일 수 있어요. 참고: ① Health Connect → 앱 권한 → 삼성 헬스 → "쓰기 허용됨"에서 활동 안의 "운동"을 켜 주세요. ② 러닝은 삼성헬스 → 운동 → 달리기로 시작해 기록해야 운동 기록으로 저장돼요(걸음 수만 있는 산책은 안 돼요). ③ 삼성헬스를 한 번 열면 동기화돼요.');
+    else if(!d.n&&d.oth)tips.push('삼성헬스가 Health Connect로 아무 데이터도 보내지 않고 있어요. 삼성헬스 앱 안의 ⋮ → 설정 → Health Connect에서 시작해야 연결이 켜져요(삼성 공식 안내). 삼성헬스 → ⋮ → 설정 → Health Connect(데이터 연결)에서 동기화를 켜고, Health Connect → 앱 권한 → 삼성 헬스의 "쓰기 허용됨"을 모두 켜 주세요.');
     if(!d.n&&!d.oth)tips.push('Health Connect에 운동이 하나도 없어요 → 삼성헬스가 데이터를 보내지 않고 있어요. 삼성헬스 → ⋮ → 설정 → Health Connect(또는 "데이터 연결") → 삼성헬스의 쓰기 권한(운동·거리·심박)을 켜고, 삼성헬스를 한 번 열어 동기화해 주세요.');
     else if(d.n&&!run)tips.push('운동은 있지만 "러닝"으로 저장된 게 없어요. 삼성헬스에서 운동 종류를 달리기(러닝)로 골라 측정해야 가져와요.');
     else if(d.n&&!Object.keys(O).some(k=>/shealth/.test(k)))tips.push('삼성헬스가 보낸 운동이 없어요. 삼성헬스 → 설정 → Health Connect에서 쓰기 권한을 확인해 주세요.')}
   if(d.err)L.push(`<li>오류: ${esc(d.err)}</li>`);
   if(!tips.length)tips.push('연결 상태가 좋아요. 러닝이 안 보이면 삼성헬스 앱을 한 번 열어 동기화한 뒤 다시 불러와 주세요.');
-  return `<div class="hcdiag"><p class="sst" style="margin:0 0 4px">연결 점검 결과</p><ul class="note" style="margin:0;padding-left:18px">${L.join('')}</ul><p class="hctip">${tips.map(esc).join('<br>')}</p><p class="note" style="margin:4px 0 0">Health Connect는 처음 연결한 날 기준 30일 전 기록부터 읽을 수 있어요${sdk>=35?' (30일 이전 기록 권한을 켜면 더 오래된 것도 읽어요)':''}.</p></div>`}
+  return `<div class="hcdiag"><p class="sst" style="margin:0 0 4px">연결 점검 결과</p><ul class="note" style="margin:0;padding-left:18px">${L.join('')}</ul><p class="hctip">${tips.map(esc).join('<br>')}</p><p class="note" style="margin:4px 0 0"><a href="https://developer.samsung.com/health/health-connect-faq.html" target="_blank" rel="noopener">삼성 공식 Health Connect 안내</a> · Health Connect는 처음 연결한 날 기준 30일 전 기록부터 읽을 수 있어요${sdk>=35?' (30일 이전 기록 권한을 켜면 더 오래된 것도 읽어요)':''}.</p></div>`}
 window.wkHcDiag=function(json){try{HC.diag=JSON.parse(json)||{}}catch(e){HC.diag={err:'점검 결과를 읽지 못했어요.'}}renderHc()};
 function hcRead(days){if(HC.busy)return;HC.busy=true;HC.days=days||30;if(!(days>30))HC.msg='';HC.err=false;renderHc();try{AndroidBridge.hcRead(days||30)}catch(e){HC.busy=false;HC.msg='불러오지 못했어요.';HC.err=true;renderHc()}}
 window.wkHcRuns=async function(json){HC.busy=false;try{HC.runs=JSON.parse(json)||[]}catch(e){HC.runs=[]}
@@ -1786,7 +1792,7 @@ function srch(list,q0,cat){const q=nz2(q0);if(!q)return {L:[],rel:[]};const relR
   const sc=f=>{const n=nz2(f[0]);if(n===q)return 0;if(n.startsWith(q))return .5;if(n.includes(q))return 1;if(cat&&nz2(f[3]||'')===q)return 1.5;const k=rel.findIndex(t=>t&&n.includes(t));return k<0?99:2+k/100};
   const L=list.map(f=>[f,sc(f)]).filter(x=>x[1]<99).sort((a,b)=>a[1]-b[1]).slice(0,24).map(x=>x[0]);
   return {L,rel:relRaw.filter(t=>list.some(f=>nz2(f[0]).includes(nz2(t)))).slice(0,12)}}
-const foodList=()=>[...myFoods.map(f=>[f.name,f.unit||'1회',Math.round(+f.kcal||0),'내 식사']),...myRecipes.map(r=>[r.name,'1인분',Math.round((+r.kcal||0)/(+r.serv||1)),'내 식사']),...FOODS];
+const foodList=()=>[...myFoods.map(f=>[f.name,f.unit||'1회',Math.round(+f.kcal||0),'내 음식']),...myRecipes.map(r=>[r.name,'1인분',Math.round((+r.kcal||0)/(+r.serv||1)),'내 음식']),...FOODS];
 const QUICK=['배달','치킨','마라','초밥','면','밥','분식','과일','채소','음료','간식','술'];
 function dhd(k,t){return `<button type="button" class="dhd" data-dui="${k}" aria-expanded="${DUI[k]}">${t}<span>${DUI[k]?'닫기 ✕':'열기 ▾'}</span></button>`}
 function renderFS(){const B=$('fs-box');if(!B)return;
@@ -1795,7 +1801,7 @@ function fsOut(){const el=$('fs-out');if(!el)return;const q=DUI.fq.trim();
   if(!q){el.innerHTML=`<div class="relc"><span class="rl">빠른 검색</span>${QUICK.map(t=>`<button type="button" class="chip" data-fsq="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;return}
   const R=srch(foodList(),q,true);el._L=R.L;
   el.innerHTML=(R.rel.length?`<div class="relc"><span class="rl">연관</span>${R.rel.map(t=>`<button type="button" class="chip" data-fsq="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:'')
-   +(R.L.length?R.L.slice(0,FSMORE?99:8).map((f,i)=>`<div class="fsr"><span><b>${esc(f[0])}</b><small>${esc(f[1])}${f[3]?' · '+esc(f[3]):''}</small></span><b class="num k">${esc(f[2])}<small> kcal</small></b><button type="button" class="pri" data-fsa="${i}">추가</button></div>`).join('')
+   +(R.L.length?R.L.slice(0,FSMORE?99:8).map((f,i)=>`<div class="fsr"><span><b>${esc(f[0])}</b><small>${esc(f[1])}${f[3]?' · '+esc(f[3]):''}</small></span><b class="num k">${esc(f[2])}<small> kcal</small></b><span class="fsb"><button type="button" class="star${isMyF(f[0])?' on':''}" data-fsstar="${i}" aria-label="내 음식에 저장">${isMyF(f[0])?'★':'☆'}</button><button type="button" class="pri" data-fsa="${i}">추가</button></span></div>`).join('')
      +(R.L.length>8&&!FSMORE?`<button type="button" class="lnk" data-fsmore="1">${R.L.length-8}개 더 보기</button>`:''):'<p class="note" style="margin:6px 0">찾는 음식이 없어요. 칼로리를 알면 아래에 넣어 추가하고, 모르면 칼로리 계산기에서 재료로 계산해요.</p>')
    +`<div class="fsr fsm"><span><b>"${esc(q)}"</b><small>칼로리 직접 넣기 (포장지 표기 등)</small></span><input id="fs-k" inputmode="decimal" placeholder="kcal" aria-label="칼로리"><button type="button" data-fsman="1">추가</button></div>`}
 function renderCC(){const B=$('cc-box');if(!B)return;
@@ -1826,7 +1832,8 @@ function dAdded(n,k){toast(`${MEALN[curMeal]}에 "${n}" ${k}kcal 추가했어요
     if(b.dataset.ccx!=null){const v=b.dataset.ccx==='m'?'m':+b.dataset.ccx;CCX=CCX===v?null:v;ccOut();setTimeout(()=>{const x=document.querySelector('#cc-out [data-cca], #cc-mk');if(x&&CCX!=null)x.focus()},30);return}
     if(b.dataset.ccmore){CCMORE=true;ccOut();return}
     if(b.dataset.fsmore){FSMORE=true;fsOut();return}
-    if(b.dataset.fsa!=null){const f=$('fs-out')._L[+b.dataset.fsa];if(!f)return;addFood(f[0],f[1],f[2],f[3]==='내 식사'?'my':'db');dAdded(f[0],f[2]);b.textContent='추가됨 ✓';setTimeout(()=>{b.textContent='추가'},1200);return}
+    if(b.dataset.fsstar!=null){const f=$('fs-out')._L[+b.dataset.fsstar];if(!f)return;toggleMyF(f[0],f[1],f[2]);fsOut();return}
+    if(b.dataset.fsa!=null){const f=$('fs-out')._L[+b.dataset.fsa];if(!f)return;addFood(f[0],f[1],f[2],f[3]==='내 음식'?'my':'db');dAdded(f[0],f[2]);b.textContent='추가됨 ✓';setTimeout(()=>{b.textContent='추가'},1200);return}
     if(b.dataset.fsman){const k=parseFloat(String($('fs-k').value).replace(',','.'));const n=DUI.fq.trim();if(!n)return;if(!(k>=0&&k<10000)){$('fs-k').focus();toast('칼로리를 숫자로 넣어 주세요');return}addFood(n,'',Math.round(k),'manual');dAdded(n,Math.round(k));$('fs-k').value='';return}
     if(b.dataset.ccadd!=null){const i=+b.dataset.ccadd;const x=$('cc-out')._L[i];const a=parseFloat(String(B.querySelector(`[data-cca="${i}"]`).value).replace(',','.'));const u=B.querySelector(`[data-ccu="${i}"]`).value;
       if(!(a>0&&a<5000)){toast('먹은 양을 넣어 주세요');return}if(u==='u'&&a>30){toast('개수가 너무 많아요. g으로 넣으려면 단위를 g으로 바꿔 주세요');return}const k=ccK(x,a,u);const lb=u==='u'?(a===1?x[2]:`${r1(a)} × ${x[2]}`):`${r1(a)}g`;
@@ -1969,7 +1976,7 @@ function makeShareImg(d){const {rs,out}=shareRows(d);if(!rs.length)return null;c
     x.fillStyle='#1b1d22';x.font=F(34,1);o.la.forEach((t,j)=>x.fillText(t,P0+16,y+52+j*44));x.font=F(32);x.fillStyle='#374151';o.lb.forEach((t,j)=>x.fillText(t,P0+cA+16,y+52+j*44));
     x.textAlign='right';x.font=F(34,1);x.fillStyle='#1b1d22';x.fillText(String(o.c??''),W-P0-16,y+52);x.textAlign='left';y+=o.hh;x.fillStyle='#e5e7eb';x.fillRect(P0,y-2,W-P0*2,2)});
   y+=40;x.fillStyle='#f2f3f5';const bh=150;x.beginPath();x.roundRect?x.roundRect(P0,y,W-P0*2,bh,24):x.rect(P0,y,W-P0*2,bh);x.fill();
-  const cells=[[Math.round(st.kcal).toLocaleString(),'총 소모 kcal'],[st.sets||0,'세트'],[Math.round(st.vol).toLocaleString(),'볼륨 kg'],st.km?[r1(st.km),'러닝 km']:[Math.round(st.min),'활동 분']];const cw=(W-P0*2)/cells.length;
+  const cells=[[Math.round(st.kcal).toLocaleString(),'총 소모 kcal'],[st.sets||0,'세트'],[Math.round(st.vol).toLocaleString(),'볼륨 kg'],...(st.km?[[r1(st.km),'러닝 km']]:[])];const cw=(W-P0*2)/cells.length;
   cells.forEach(([v,l],j)=>{x.textAlign='center';x.fillStyle='#1b1d22';x.font=F(50,1);x.fillText(String(v),P0+cw*j+cw/2,y+72);x.fillStyle='#6b7280';x.font=F(28);x.fillText(l,P0+cw*j+cw/2,y+118)});x.textAlign='left';y+=bh+30;
   if(meal){x.fillStyle='#2f6b3f';x.font=F(34,1);x.fillText(`🍚 식단 ${meal.toLocaleString()} kcal`,P0,y+30);y+=70}
   x.fillStyle='#9ca3af';x.font=F(26);x.textAlign='right';x.fillText('운동 기록 앱',W-P0,H-36);x.textAlign='left';return c}
@@ -1980,7 +1987,27 @@ async function shareTodayImg(d,msgEl){d=d||S.date||today();const c=makeShareImg(
     if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();if(msgEl)msgEl.textContent='이미지를 저장했어요. 카톡에서 사진으로 보내 주세요.';else toast('이미지를 저장했어요. 카톡에서 사진으로 보내 주세요')}catch(e){if(e&&e.name==='AbortError')return;toast('공유하지 못했어요')}}
 
-function route(){const h=location.hash.replace('#','')||'log';const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderFS();renderCC()}if(v==='history')setHV(HV)}
+/* ===== ⭐ 내 음식 ===== */
+const isMyF=n=>myFoods.some(f=>f.name===n);
+function toggleMyF(name,unit,kcal){if(isMyF(name)){myFoods=myFoods.filter(f=>f.name!==name);toast(`"${name}"을(를) 내 음식에서 뺐어요`)}else{myFoods=[{name:String(name).slice(0,40),unit:String(unit||'').slice(0,20),kcal:Math.round(+kcal||0)},...myFoods].slice(0,200);toast(`⭐ "${name}" 내 음식에 저장했어요`)}saveMyFoods();renderMy();try{renderDiet()}catch(e){}}
+let MYED=false,MYADD=false;
+function renderMy(){const B=$('my-box');if(!B)return;if(DUI.my==null)DUI.my=true;
+  const L=myFoods;B.innerHTML=dhd('my',`⭐ 내 음식 ${L.length?'('+L.length+')':''}`)+(DUI.my?(L.length?`<div class="myg2">${L.map((f,i)=>`<button type="button" class="myf${MYED?' ed':''}" data-myf="${i}"><b>${esc(f.name)}</b><small>${f.unit?esc(f.unit)+' · ':''}${esc(f.kcal)} kcal</small>${MYED?'<span class="del">✕</span>':''}</button>`).join('')}</div>`:'<p class="note" style="margin:0 0 6px">자주 먹는 음식을 저장해 두면 눌러서 바로 추가돼요. 검색 결과나 먹은 목록의 ☆을 누르거나 아래에서 직접 등록해요.</p>')
+   +(MYADD?`<div class="myadd"><input id="my-n" placeholder="음식 이름" aria-label="음식 이름"><input id="my-u" placeholder="양 (선택)" aria-label="양"><input id="my-k" inputmode="decimal" placeholder="kcal" aria-label="칼로리"><button type="button" class="pri" id="my-ok">저장</button><button type="button" id="my-x">취소</button></div>`:'')
+   +`<div class="mini" style="margin-top:6px">${MYADD?'':'<button type="button" id="my-new">+ 직접 등록</button>'}${L.length?`<button type="button" id="my-ed">${MYED?'편집 끝':'편집'}</button>`:''}</div>`:'')}
+$('my-box').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.dui){DUI.my=!DUI.my;saveDui();renderMy();return}
+  if(b.id==='my-ed'){MYED=!MYED;renderMy();return}
+  if(b.id==='my-new'){MYADD=true;renderMy();setTimeout(()=>{const x=$('my-n');if(x)x.focus()},30);return}
+  if(b.id==='my-x'){MYADD=false;renderMy();return}
+  if(b.id==='my-ok'){const n=$('my-n').value.trim(),u=$('my-u').value.trim(),k=parseFloat(String($('my-k').value).replace(',','.'));if(!n){$('my-n').focus();return}if(!(k>=0&&k<10000)){$('my-k').focus();toast('칼로리를 숫자로 넣어 주세요');return}
+    myFoods=[{name:n.slice(0,40),unit:u.slice(0,20),kcal:Math.round(k)},...myFoods.filter(f=>f.name!==n)].slice(0,200);saveMyFoods();MYADD=false;renderMy();toast(`⭐ "${n}" 저장했어요`);return}
+  if(b.dataset.myf!=null){const f=myFoods[+b.dataset.myf];if(!f)return;if(MYED){if(!confirm(`"${f.name}"을(를) 내 음식에서 지울까요?`))return;myFoods.splice(+b.dataset.myf,1);saveMyFoods();renderMy();try{renderDiet()}catch(e){}return}
+    addFood(f.name,f.unit,f.kcal,'my');dAdded(f.name,f.kcal);b.classList.add('added');setTimeout(()=>b.classList.remove('added'),800)}});
+$('d-list').addEventListener('click',ev=>{const b=ev.target.closest('[data-mysave]');if(!b)return;ev.stopPropagation();const x=dItems()[+b.dataset.mysave];if(!x)return;const base=x.base||Math.round((+x.kcal||0)/(x.amt||1));toggleMyF(x.name,x.unit,base)});
+$('hcbox').addEventListener('click',ev=>{const b=ev.target.closest('#hc-sh');if(!b)return;try{if(AndroidBridge.openApp&&AndroidBridge.openApp('com.sec.android.app.shealth'))return}catch(e){}toast('삼성헬스를 열 수 없어요')});
+
+function route(){const h=location.hash.replace('#','')||'log';const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
 
 try{const d=JSON.parse(localStorage.getItem('wk-draft3')||'null');if(d&&d.v===2&&d.date===today()&&Array.isArray(d.items))S=Object.assign(blankS(),d,{items:regroup(linkG(d.items.filter(i=>i&&LX[i.ex]).map(i=>isSet(LX[i.ex])?{ex:i.ex,g:+i.g||1,sets:Array.isArray(i.sets)?i.sets:[]}:{ex:i.ex,g:+i.g||1,c:Object.assign(cDef(LX[i.ex],null),i.c||{})})))})}catch(e){}
@@ -2068,7 +2095,7 @@ function renderProfile(){const R=$('pf-root');if(!R||!FB.on)return;const myAv=av
   const now=new Date(today());const wk=records.filter(r=>{const d=(now-new Date(r.date))/864e5;return d<7&&d>=0});
   R.innerHTML=`<div class="rec" style="text-align:center">${avatarHtml(myAv,'avhero')}<div style="margin-top:6px"><b style="font-size:22px">${esc(FB.me.nick)}</b></div>
 <div class="frbar" style="justify-content:center"><button type="button" id="fr-nick">닉네임 바꾸기</button><button type="button" id="fr-av">${avPick?'프로필 고르기 닫기':'프로필 사진 고르기'}</button></div>${avPick?avPickHtml():''}</div>
-<div class="rec"><b>내 기록 요약</b><div class="kv" style="margin-top:6px"><span>함께 키우는 친구</span><b style="font-family:inherit;font-size:15px">${esc(c.name)} · ${esc(ANI[c.animal].n)} · ${esc(stgName(p.st))}</b>
+<div class="rec"><b>내 기록 요약</b><div class="kv" style="margin-top:6px"><span>EGO</span><b style="font-family:inherit;font-size:15px">${esc(c.name)} · ${esc(ANI[c.animal].n)} · ${esc(stgName(p.st))}</b>
 <span>총 운동 기록</span><b>${p.total}회</b><span>연속 운동</span><b>${p.streak}일</b><span>이번 주</span><b>${wk.length}회 · ${wk.reduce((a,r)=>a+(r.kcal?.total||0),0).toLocaleString()} kcal</b><span>도감</span><b>${PETD.dex.length}마리</b></div></div>
 <div class="rec"><b>계정</b><p class="note" style="margin:4px 0">${esc(FB.auth.currentUser?.email||'')}<br>친구 코드 <b>${esc(FB.me.code)}</b></p><div class="mini"><button type="button" id="fr-out">로그아웃</button><button type="button" id="fr-delacc" style="color:var(--red)">계정 삭제</button></div><p class="note">계정을 삭제하면 서버에 저장된 내 기록과 친구 연결이 모두 지워져요.</p></div>`}
 async function fbAddFriend(code){code=code.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code))throw '6자리 코드를 확인해 주세요.';if(code===FB.me.code)throw '내 코드예요. 친구의 코드를 입력해 주세요.';
