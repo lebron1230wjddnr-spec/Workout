@@ -594,53 +594,22 @@ function loadLocal(){try{return JSON.parse(localStorage.getItem('wk-records')||'
 function rname(r){if(r.rname)return r.rname;if(r.routine==='cb')return '가슴·등';if(r.routine==='run')return '러닝';if(r.routine==='swim')return '수영';const x=ROUTINES.find(q=>q.id===r.routine);return x?x.name:'운동'}
 
 const ANI={
-cat:{n:'고양이',c:'pet',vars:[{n:'치즈 태비',baby:['ot4'],adult:['oa2','oa1']},{n:'고등어 태비',baby:['gk1'],adult:['gt1','gt2']},{n:'턱시도',baby:['tk2'],adult:['tx1','tx4']},{n:'삼색이',baby:['ck1'],adult:['ca3','ca2']},{n:'올블랙',baby:['bk1'],adult:['bk4']},{n:'흰 고양이',baby:['wk2'],adult:['wc1','wc2']}]},
-dog:{n:'강아지',c:'pet',vars:[{n:'황구',baby:['sh1'],adult:['sh2','sh3']},{n:'백구',baby:['wp1'],adult:['sh5']},{n:'흑구',baby:['bl3'],adult:['bl4']},{n:'바둑이',baby:['bo4'],adult:['bo4','bo3']}]},
-bear:{n:'곰',c:'forest',vars:[{n:'불곰',baby:['br1'],adult:['br5','br4']},{n:'북극곰',baby:['pb6'],adult:['pb4','pb3']},{n:'판다',baby:['pd4'],adult:['pd2']},{n:'흑곰',baby:['br3'],adult:['br6']}]},
-rabbit:{n:'토끼',c:'small',vars:[{n:'흰 토끼',baby:['wb2'],adult:['wb1']},{n:'갈색 토끼',baby:['rb5'],adult:['rb3']},{n:'회색 토끼',baby:['rg1'],adult:['rg5','rg2']},{n:'얼룩 토끼',baby:['du2'],adult:['du1','wr5']}]},
-fox:{n:'여우',c:'forest',vars:[{n:'붉은여우',baby:['fx2'],adult:['fx1','fx5','fx4']}]},
-raccoon:{n:'너구리',c:'forest',vars:[{n:'라쿤',baby:['rc2'],adult:['rc3','rc5']}]},
-deer:{n:'사슴',c:'forest',vars:[{n:'꽃사슴',baby:['de2'],adult:['de3','de4']}]},
-wolf:{n:'늑대',c:'forest',vars:[{n:'회색늑대',baby:['wo3'],adult:['wo3']},{n:'흰늑대',baby:['wo1'],adult:['wo2','wo1']}]},
-squirrel:{n:'다람쥐',c:'forest',vars:[{n:'청설모',baby:['sq1'],adult:['sq2']}]},
-hedgehog:{n:'고슴도치',c:'forest',vars:[{n:'고슴도치',baby:['hh1'],adult:['hh3','hh2']}]},
-owl:{n:'올빼미',c:'forest',vars:[{n:'금눈쇠올빼미',baby:['ow2'],adult:['ow1']},{n:'가면올빼미',baby:['ow3'],adult:['ow3']}]},
-redpanda:{n:'레서판다',c:'forest',vars:[{n:'레서판다',baby:['rp2'],adult:['rp3','rp2']}]},
-koala:{n:'코알라',c:'forest',vars:[{n:'코알라',baby:['ko1'],adult:['ko2','ko3']}]},
-lion:{n:'사자',c:'savanna',vars:[{n:'황금사자',baby:['li3'],adult:['li3']},{n:'흰사자',baby:['li4'],adult:['li4']}]},
-tiger:{n:'호랑이',c:'savanna',vars:[{n:'벵골호랑이',baby:['ti5'],adult:['ti1','ti2','ti3']},{n:'백호',baby:['ti4'],adult:['ti4']}]},
-elephant:{n:'코끼리',c:'savanna',vars:[{n:'코끼리',baby:['el4'],adult:['el3']}]},
-giraffe:{n:'기린',c:'savanna',vars:[{n:'기린',baby:['gi3'],adult:['gi1','gi2','gi4']}]},
-kangaroo:{n:'캥거루',c:'savanna',vars:[{n:'캥거루',baby:['kg2'],adult:['kg1']}]},
-meerkat:{n:'미어캣',c:'savanna',vars:[{n:'미어캣',baby:['mk2'],adult:['mk1','mk3']}]},
-capybara:{n:'카피바라',c:'savanna',vars:[{n:'카피바라',baby:['cp3'],adult:['cp1','cp2']}]},
-horse:{n:'말',c:'farm',vars:[{n:'갈색말',baby:['ho3'],adult:['ho3']},{n:'백마',baby:['ho1'],adult:['ho4','ho1']}]},
-sheep:{n:'양',c:'farm',vars:[{n:'양',baby:['la1','la3'],adult:['la2','la4']}]},
-goat:{n:'염소',c:'farm',vars:[{n:'흰염소',baby:['go3'],adult:['go3']}]},
-pig:{n:'돼지',c:'farm',vars:[{n:'아기돼지',baby:['pg4'],adult:['pg2','pg4']}]},
-alpaca:{n:'알파카',c:'farm',vars:[{n:'흰 알파카',baby:['al3'],adult:['al2']},{n:'얼룩 알파카',baby:['al1'],adult:['al1']}]},
-duck:{n:'오리',c:'farm',vars:[{n:'청둥오리',baby:['dk4'],adult:['dk1','dk2']}]},
-chick:{n:'병아리',c:'farm',vars:[{n:'병아리',baby:['ch1'],adult:['ch2']}]},
-penguin:{n:'펭귄',c:'sea',vars:[{n:'젠투펭귄',baby:['pe4'],adult:['pe3','pe1','pe2']}]},
-seal:{n:'물범',c:'sea',vars:[{n:'점박이물범',baby:['se4'],adult:['se1','se2','se3']}]},
-otter:{n:'수달',c:'sea',vars:[{n:'수달',baby:['ot9'],adult:['ot7']}]},
-hamster:{n:'햄스터',c:'small',vars:[{n:'햄스터',baby:['hm1'],adult:['hm3','hm1']}]},
-guineapig:{n:'기니피그',c:'small',vars:[{n:'기니피그',baby:['gp3'],adult:['gp2','gp3']}]},
-parrot:{n:'앵무새',c:'small',vars:[{n:'금강앵무',baby:['pa3'],adult:['pa1','pa3']},{n:'초록앵무',baby:['pa2'],adult:['pa2']}]},
-tortoise:{n:'거북이',c:'small',vars:[{n:'육지거북',baby:['tt3'],adult:['tt1','tt2']}]}};
+cat:{n:'고양이',c:'pet',vars:[{n:'치즈 태비',baby:['ot4'],adult:['oa2','oa1']}]},
+dog:{n:'강아지',c:'pet',vars:[{n:'황구',baby:['sh1'],adult:['sh2','sh3']}]}};
+const MEME={cat:null,dog:null};
 const PCATS=[['pet','반려동물'],['farm','농장'],['forest','숲'],['savanna','초원·사바나'],['sea','바다·극지'],['small','작은 친구들']];
 const nick=n=>{const w=n.split(' ').pop();const ch=w.charCodeAt(w.length-1);return (ch>=0xAC00&&ch<=0xD7A3&&(ch-0xAC00)%28)?w+'이':w};
 const catOf=k=>(ANI[k]&&ANI[k].c)||'pet';
 const GSTAGES=[[0,'갓 태어남'],[30,'눈 뜬 아기'],[80,'젖먹이'],[150,'아장아장'],[240,'꼬마'],[350,'장난꾸러기'],[480,'청소년'],[620,'청년'],[770,'어른'],[1000,'다 자람']];
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const SCL=[.5,.56,.62,.7,.78,.72,.8,.88,.94,1];
-function petLook(an,vi,seed,stage){const A=ANI[an]||ANI.bear;const V=A.vars[vi]||A.vars[0];const R=rng((seed>>>0)+vi*977+1);const adult=stage>=5;const list=adult?V.adult:V.baby;const key=list[Math.floor(R()*list.length)%list.length];
+function petLook(an,vi,seed,stage){const A=ANI[an]||ANI.cat;const V=A.vars[vi]||A.vars[0];const R=rng((seed>>>0)+vi*977+1);const adult=stage>=5;const list=adult?V.adult:V.baby;const key=list[Math.floor(R()*list.length)%list.length];
   return {src:`img/pet/${key}.png`,flip:R()<.5?-1:1,hue:Math.round((R()-.5)*14),bri:(0.95+R()*0.1).toFixed(2),s:SCL[Math.max(0,Math.min(9,stage))]}}
 let MEDIA={};let MEDIA_OVR=null;let AV=null;let medPend=null;let avPick=false;
 const mkey=(an,vi,st)=>`${an}-${+vi||0}-${+st||0}`;
 const okData=d=>typeof d==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(d);
 function petImg(an,vi,seed,stage,mood,extra){const mf=mood==='sleep'?' grayscale(.35) brightness(.82)':mood==='sad'?' saturate(.6) brightness(.92)':'';
-  const M=(MEDIA_OVR||MEDIA)[mkey(an,vi,stage)];if(M&&okData(M.d)){const f=(mf+(extra||'')).trim();return `<img class="pimg cust" src="${M.d}" alt="" style="width:100%;height:100%;transform:translateX(-50%);filter:${f||'none'}">`}
+  const MS=(+stage>=9&&MEME[an])?{d:MEME[an]}:null;const M=MS||(MEDIA_OVR||MEDIA)[mkey(an,vi,stage)];if(MS||(M&&okData(M.d))){const f=(mf+(extra||'')).trim();return `<img class="pimg cust" src="${M.d}" alt="" style="width:100%;height:100%;transform:translateX(-50%);filter:${f||'none'}">`}
   const L=petLook(an,vi,seed,stage);
   return `<img class="pimg" src="${L.src}" alt="" style="width:${L.s*100}%;height:${L.s*100}%;transform:translateX(-50%) scaleX(${L.flip});filter:hue-rotate(${L.hue}deg) brightness(${L.bri})${mf}${extra||''}">`}
 const GSTAGES2=GSTAGES.map(([x,n])=>[Math.round(x*1.2),n]);const FULL=GSTAGES2[9][0];const STEP=300;
@@ -657,7 +626,7 @@ function totalXP(){let xp=0;const recs=records.filter(r=>r&&r.date);
   const ds=new Set(recs.map(r=>r.date));let st=0;const d=new Date(today());if(!ds.has(today()))d.setDate(d.getDate()-1);while(ds.has(dkey(d))){st++;d.setDate(d.getDate()-1)}
   xp+=st>1?(st-1)*2:0;const last=[...ds].sort().pop();const gap=last?Math.round((new Date(today())-new Date(last))/864e5):99;
   return {xp:Math.round(xp),streak:st,total:recs.length,gap}}
-function ensurePet(){if(!PETD.cur)PETD.cur={animal:'bear',variant:0,seed:newSeed(),name:'득근이',startXP:0,startDate:today()}}
+function ensurePet(){if(!PETD.cur)PETD.cur={animal:'cat',variant:0,seed:newSeed(),name:'득근이',startXP:0,startDate:today()}}
 function petState(){ensurePet();const T=totalXP();const c=PETD.cur;const xp=Math.max(0,T.xp-(+c.startXP||0));const st=stageOf(xp);
   const mood=T.gap<=0?'hype':T.gap<=1?'happy':T.gap<=3?'bored':T.gap<=6?'sad':'sleep';return {...T,pxp:xp,st,mood}}
 const doneCount=an=>PETD.dex.filter(d=>d.animal===an).length;
@@ -677,7 +646,7 @@ async function delMedia(key){delete MEDIA[key];renderPet();try{if(db)await db.co
 function loadMediaLocal(){try{const m=JSON.parse(localStorage.getItem('wk-media')||'{}');MEDIA={};for(const k in m)if(m[k]&&okData(m[k].d))MEDIA[k]={d:m[k].d,t:m[k].t}}catch(e){}}
 function avatarRef(){if(AV&&ANI[AV.an])return AV;const c=PETD.cur;return c?{an:c.animal,vi:c.variant,seed:c.seed,st:petState().st}:null}
 function avatarHtml(av,cls){if(!av)return '';if(av.d&&okData(av.d))return `<span class="mini-spr ${cls||''}"><img class="pimg cust" src="${av.d}" alt="" style="width:100%;height:100%;transform:translateX(-50%)"></span>`;if(ANI[av.an])return `<span class="mini-spr ${cls||''}">${petImg(av.an,+av.vi||0,(+av.seed)>>>0,Math.max(0,Math.min(9999,+av.st||0)),'happy')}</span>`;return ''}
-function avatarPayload(){const r=avatarRef();if(!r)return null;const M=MEDIA[mkey(r.an,r.vi,r.st)];const o={an:r.an,vi:+r.vi||0,seed:(+r.seed)>>>0,st:+r.st||0,auto:!AV};if(M&&okData(M.d)&&M.d.length<850000){o.d=M.d;o.t=M.t}return o}
+function avatarPayload(){const r=avatarRef();if(!r)return null;const o={an:r.an,vi:+r.vi||0,seed:(+r.seed)>>>0,st:+r.st||0,auto:!AV};return o}
 let avSent='';function fbPushAvatar(){if(!FB.on)return;const a=avatarPayload();const sig=a?(a.an+a.vi+a.seed+a.st+(a.d?a.d.length+a.d.slice(-40):'')):'';if(sig===avSent)return;avSent=sig;FB.fs.doc('users/'+FB.uid).set({avatar:a||null},{merge:true}).catch(()=>{avSent=''})}
 function saveAvatar(){(async()=>{try{if(db)await db.doc('config/avatar').set({av:AV||null});else localStorage.setItem('wk-avatar',JSON.stringify(AV))}catch(e){}})();fbPushAvatar()}
 function savePet(){(async()=>{try{if(db)await db.doc('config/pet').set(PETD);else localStorage.setItem('wk-pet2',JSON.stringify(PETD))}catch(e){}})()}
@@ -698,14 +667,14 @@ ${full&&petDetail?`<div class="lvup" style="background:#2f6b3f">${esc(c.name)}�
 ${petPick?pickHtml():''}
 <details ${petDetail?'open':''} id="petd"><summary>성장 단계 · 도감 ${dexDone}/${dexTotal}</summary>
 <div class="road">${Array.from({length:p.st+2},(_,i)=>i).slice(Math.max(0,p.st-8)).map(i=>`<div class="${i<=p.st?'on':''}">${i+1}. ${stgName(i)}<br>${stTh(i)}</div>`).join('')}<div>???<br>다음엔?</div></div>
-<p class="sst" style="margin:10px 0 0">단계별 사진 바꾸기</p><p class="note" style="margin:2px 0">지금까지 온 단계와 바로 다음 단계에 원하는 동물 밈 사진을 넣을 수 있어요. 그다음 단계는 도달해야 열려요. 내 계정에만 저장되고, 나와 친구만 봐요.</p>
-<div class="medg">${Array.from({length:p.st+2},(_,i)=>i).map(i=>{const k=mkey(c.animal,c.variant,i);const M=MEDIA[k];return `<div class="${i<=p.st?'':'lock'}"><span class="mini-spr">${petImg(c.animal,c.variant,c.seed,i,'happy')}</span>${i+1}. ${stgName(i)}${i>p.st?' (다음)':''}<button type="button" data-med="${i}">${M?'바꾸기':'사진 넣기'}</button>${M?`<button type="button" data-medrm="${i}">기본으로</button>`:''}</div>`}).join('')}<div class="lock"><span class="mini-spr" style="display:flex;align-items:center;justify-content:center;font-size:26px">?</span>${p.st+3}단계부터<br>아직 비밀</div></div><p class="msg" id="medmsg" style="margin:0"></p>
-<p class="note" style="margin:4px 0">운동 1회 = 20 + 세트×0.5 + 소모 kcal÷25 · 러닝 1km = 3 · 식단 기록한 날 = 6 · 연속 운동 하루마다 +2. 거의 매일 운동·식단을 기록하면 약 한 달에 '다 자람'(10단계)이 되고, 그 뒤로도 성장 300마다 한 단계씩(약 1주일) 끝없이 올라가요. 원할 때 도감에 등록하면 같은 동물의 다음 색이 열려요. 같은 색이라도 개체마다 사진·방향·털빛이 조금씩 달라요.</p>
+<p class="sst" style="margin:10px 0 0">성장 모습</p><p class="note" style="margin:2px 0">지금까지 온 단계와 바로 다음 단계 모습만 미리 볼 수 있어요. 10단계(다 자람)부터는 특별한 모습으로 고정돼요.</p>
+<div class="medg">${Array.from({length:p.st+2},(_,i)=>i).map(i=>`<div class="${i<=p.st?'':'lock'}"><span class="mini-spr">${petImg(c.animal,c.variant,c.seed,i,'happy')}</span>${i+1}. ${stgName(i)}${i>p.st?' (다음)':''}</div>`).join('')}<div class="lock"><span class="mini-spr" style="display:flex;align-items:center;justify-content:center;font-size:26px">?</span>${p.st+3}단계부터<br>아직 비밀</div></div>
+<p class="note" style="margin:4px 0">운동 1회 = 20 + 세트×0.5 + 소모 kcal÷25 · 러닝 1km = 3 · 식단 기록한 날 = 6 · 연속 운동 하루마다 +2. 거의 매일 운동·식단을 기록하면 약 한 달에 '다 자람'(10단계)이 되고, 그 뒤로도 성장 300마다 한 단계씩(약 1주일) 끝없이 올라가요. 원할 때 도감에 등록하고 새 친구를 맞이할 수 있어요.</p>
 <div class="newr" style="margin:6px 0 0"><input id="petname" value="${esc(c.name)}" maxlength="10" aria-label="이름"><button type="button" id="petren">이름 짓기</button></div>
 ${p.pxp<GSTAGES2[2][0]?`<div class="mini"><button type="button" id="petswap">${petPick?'고르기 닫기':'다른 동물로 바꾸기 (젖먹이 전까지)'}</button></div>`:''}
 <details class="dexd" id="dexd" style="margin-top:10px" ${dexOpen?'open':''}><summary>도감 보기 (${dexDone}/${dexTotal})</summary>${dexOpen?dexHtml():''}</details></details>`}
-function pickHtml(){const ks=Object.keys(ANI).filter(k=>catOf(k)===pickCat);return `<div class="pick"><p class="sst" style="margin:0 0 6px">함께 키울 동물을 골라요 · 색은 키운 만큼 열려요</p><div class="chips pcats">${PCATS.map(([c,n])=>`<button type="button" data-pcat="${c}" class="${c===pickCat?'on':''}">${n}</button>`).join('')}</div><div class="anis">${ks.map(k=>{const A=ANI[k];const u=unlockedVars(k);return A.vars.slice(0,u).map((v,i)=>`<button type="button" data-adopt="${k},${i}"><span class="mini-spr">${petImg(k,i,7+i,9,'happy')}</span><span>${A.n}<br><small>${v.n}</small></span></button>`).join('')}).join('')}</div></div>`}
-function dexHtml(){return PCATS.map(([c,cn])=>{const ks=Object.keys(ANI).filter(k=>catOf(k)===c);const tot=ks.reduce((a,k)=>a+ANI[k].vars.length,0);const got=new Set(PETD.dex.filter(d=>catOf(d.animal)===c).map(d=>d.animal+':'+d.variant)).size;return `<h4 class="dexcat">${cn} <small>${got}/${tot}</small></h4><div class="dexg">`+ks.map(k=>{const A=ANI[k];return A.vars.map((v,i)=>{const done=PETD.dex.filter(d=>d.animal===k&&d.variant===i);const open=i<unlockedVars(k);const lb=A.n===v.n||v.n.includes(A.n)?v.n:A.n+' · '+v.n;
+function pickHtml(){const ks=Object.keys(ANI).filter(k=>catOf(k)===pickCat);return `<div class="pick"><p class="sst" style="margin:0 0 6px">함께 키울 동물을 골라요 · 색은 키운 만큼 열려요</p>${PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).length<2?'<div hidden>':'<div class="chips pcats">'}${PCATS.map(([c,n])=>`<button type="button" data-pcat="${c}" class="${c===pickCat?'on':''}">${n}</button>`).join('')}</div><div class="anis">${ks.map(k=>{const A=ANI[k];const u=unlockedVars(k);return A.vars.slice(0,u).map((v,i)=>`<button type="button" data-adopt="${k},${i}"><span class="mini-spr">${petImg(k,i,7+i,9,'happy')}</span><span>${A.n}<br><small>${v.n}</small></span></button>`).join('')}).join('')}</div></div>`}
+function dexHtml(){return PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).map(([c,cn])=>{const ks=Object.keys(ANI).filter(k=>catOf(k)===c);const tot=ks.reduce((a,k)=>a+ANI[k].vars.length,0);const got=new Set(PETD.dex.filter(d=>catOf(d.animal)===c).map(d=>d.animal+':'+d.variant)).size;return `<h4 class="dexcat">${cn} <small>${got}/${tot}</small></h4><div class="dexg">`+ks.map(k=>{const A=ANI[k];return A.vars.map((v,i)=>{const done=PETD.dex.filter(d=>d.animal===k&&d.variant===i);const open=i<unlockedVars(k);const lb=A.n===v.n||v.n.includes(A.n)?v.n:A.n+' · '+v.n;
   return done.length?`<div class="dx on" title="${esc(lb)}"><span class="mini-spr">${petImg(k,i,done[done.length-1].seed,+done[done.length-1].st||9,'happy')}</span><span>${esc(lb)}${done.length>1?' ×'+done.length:''}<br><small>${esc(done[done.length-1].name)} · ${esc(done[done.length-1].days)}일 · ${(+done[done.length-1].st||9)+1}단계</small></span></div>`
    :`<div class="dx ${open?'op':''}"><span class="mini-spr">${petImg(k,i,1,9,'normal',open?' brightness(0) opacity(.3)':' brightness(0) opacity(.75)')}</span><span>${open?esc(lb)+'<br><small>열림</small>':(i?esc(A.n)+' ???':'???')+'<br><small>잠김</small>'}</span></div>`}).join('')}).join('')+'</div>'}).join('')}
 $('pet').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
@@ -721,7 +690,7 @@ $('pet').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(b.dataset.pcat){pickCat=b.dataset.pcat;renderPet();return}
   if(b.dataset.adopt){const[k,i]=b.dataset.adopt.split(',');const c=PETD.cur;const fresh=c.name==='새 친구';PETD.cur={...c,animal:k,variant:+i,seed:newSeed(),name:fresh?nick(ANI[k].vars[+i].n):c.name};petPick=false;renderPet();savePet();return}});
 $('pet').addEventListener('toggle',ev=>{if(ev.target.id==='petd')petDetail=ev.target.open;if(ev.target.id==='dexd'&&ev.target.open!==dexOpen){dexOpen=ev.target.open;renderPet()}},true);
-function cleanPet(d){const c=d.cur||{};const an=ANI[c.animal]?c.animal:'bear';return {cur:{animal:an,variant:Math.max(0,Math.min(ANI[an].vars.length-1,+c.variant||0)),seed:(+c.seed)>>>0,name:String(c.name||'득근이').slice(0,10),startXP:+c.startXP||0,startDate:/^\d{4}-\d{2}-\d{2}$/.test(c.startDate)?c.startDate:today()},dex:Array.isArray(d.dex)?d.dex.filter(x=>x&&ANI[x.animal]).map(x=>({animal:x.animal,variant:+x.variant||0,seed:(+x.seed)>>>0,name:String(x.name||'').slice(0,10),done:String(x.done||''),days:+x.days||0,st:Math.max(9,+x.st||9)})):[]}}
+function cleanPet(d){const c=d.cur||{};const an=ANI[c.animal]?c.animal:'cat';return {cur:{animal:an,variant:Math.max(0,Math.min(ANI[an].vars.length-1,+c.variant||0)),seed:(+c.seed)>>>0,name:String(c.name||'득근이').slice(0,10),startXP:+c.startXP||0,startDate:/^\d{4}-\d{2}-\d{2}$/.test(c.startDate)?c.startDate:today()},dex:Array.isArray(d.dex)?d.dex.filter(x=>x&&ANI[x.animal]).map(x=>({animal:x.animal,variant:+x.variant||0,seed:(+x.seed)>>>0,name:String(x.name||'').slice(0,10),done:String(x.done||''),days:+x.days||0,st:Math.max(9,+x.st||9)})):[]}}
 function renderHistory(){
   renderPet();
   const now=new Date(today());const wk=records.filter(r=>{const d=(now-new Date(r.date))/864e5;return d<7&&d>=0});
@@ -955,7 +924,7 @@ function petMini(pt){if(!pt||!ANI[pt.animal])return '';return `<span class="mini
 function avPickHtml(){const c=PETD.cur;const p=petState();const opts=[];for(let i=0;i<=p.st;i++)opts.push({an:c.animal,vi:c.variant,seed:c.seed,st:i,lb:(i+1)+'. '+stgName(i)});
   PETD.dex.forEach(d=>{if(ANI[d.animal]){const st=+d.st||9;opts.push({an:d.animal,vi:d.variant,seed:d.seed,st,lb:(d.name||ANI[d.animal].n)+' (도감)'})}});
   FB.avOpts=opts;const cur=AV?mkey(AV.an,AV.vi,AV.st)+AV.seed:'';
-  return `<p class="note" style="margin:8px 0 0">친구에게 보일 프로필을 골라요. 지금까지 도달한 단계와 도감 동물 중에서 고를 수 있어요. 단계에 넣은 사진도 그대로 쓰여요.</p><div class="avg"><button type="button" data-avi="-1" class="${AV?'':'on'}"><span class="mini-spr">${petImg(c.animal,c.variant,c.seed,p.st,'happy')}</span>자동<br>(지금 모습)</button>${opts.map((o,i)=>`<button type="button" data-avi="${i}" class="${cur===mkey(o.an,o.vi,o.st)+o.seed?'on':''}"><span class="mini-spr">${petImg(o.an,o.vi,o.seed,o.st,'happy')}</span>${esc(o.lb)}</button>`).join('')}</div>`}
+  return `<p class="note" style="margin:8px 0 0">친구에게 보일 프로필을 골라요. 지금까지 도달한 단계와 도감 동물 중에서 고를 수 있어요.</p><div class="avg"><button type="button" data-avi="-1" class="${AV?'':'on'}"><span class="mini-spr">${petImg(c.animal,c.variant,c.seed,p.st,'happy')}</span>자동<br>(지금 모습)</button>${opts.map((o,i)=>`<button type="button" data-avi="${i}" class="${cur===mkey(o.an,o.vi,o.st)+o.seed?'on':''}"><span class="mini-spr">${petImg(o.an,o.vi,o.seed,o.st,'happy')}</span>${esc(o.lb)}</button>`).join('')}</div>`}
 function friendCard(f){const fav=f.avatar&&(f.avatar.d||ANI[f.avatar.an])?avatarHtml(f.avatar):'';if(f.ok===false)return `<div class="frc" style="cursor:default"><span class="mini-spr" style="display:flex;align-items:center;justify-content:center;font-size:30px">⏳</span><span><b>${esc(f.nick||'친구')}</b><br><small>상대가 아직 내 코드를 추가하지 않았어요.<br>내 친구 코드를 카톡으로 보내 주세요.</small><br><button type="button" class="lnk" data-frdel="${esc(f.id)}" style="padding:0;min-height:28px">목록에서 지우기</button></span></div>`;const pt=f.pet;return `<button type="button" class="frc" data-fr="${esc(f.id)}">${fav||(pt?petMini(pt):'<span class="mini-spr"></span>')}<span><b>${esc(f.nick||'친구')}</b><br>${pt?`<small>${esc(pt.name||'')} · ${esc(ANI[pt.animal]?.n||'')} · ${esc(stgName(Math.max(0,+pt.st||0)))}</small><br>`:''}${f.last?`<small>최근 ${esc(f.last.date)} ${esc(f.last.rname||'')} · ${esc(f.last.kcal)} kcal</small><br>`:'<small>아직 기록이 없어요</small><br>'}${f.week?`<small>이번 주 ${esc(f.week.n)}회 · ${esc((+f.week.kcal||0).toLocaleString())} kcal${+f.week.km?' · '+esc(f.week.km)+'km':''}${+f.streak>1?' · 🔥'+esc(f.streak)+'일':''}</small>`:''}</span></button>`}
 async function fbLoadFriends(){const s=await FB.fs.collection('users/'+FB.uid+'/friends').get();const ids=s.docs.map(d=>({...d.data(),id:d.id}));
   FB.friends=await Promise.all(ids.map(async f=>{try{const u=await FB.fs.doc('users/'+f.id).get();return u.exists?{...f,...u.data(),id:f.id,ok:true}:{...f,id:f.id,ok:true}}catch(e){return {...f,id:f.id,ok:false}}}));return FB.friends}
@@ -1013,7 +982,7 @@ $('fr-root').addEventListener('click',async ev=>{const b=ev.target.closest('butt
     if(mealTimer&&MEALS[S.date])m[S.date]=MEALS[S.date];MEALS=m;renderPet();if(!$('v-diet').hidden)renderDiet()},()=>{});
   db.collection('media').onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.k&&okData(v.d))m[v.k]={d:v.d,t:v.t==='gif'?'gif':'img'}});MEDIA=m;renderPet();if(FB.on&&!$('v-friends').hidden&&!FB.view)renderFriends()},()=>{});
   db.doc('config/avatar').onSnapshot(snap=>{const d=snap.exists?snap.data():null;AV=d&&d.av&&ANI[d.av.an]?{an:d.av.an,vi:+d.av.vi||0,seed:(+d.av.seed)>>>0,st:+d.av.st||0}:null;fbPushAvatar()},()=>{});
-  db.doc('config/pet').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&d.cur){PETD=cleanPet(d);renderPet()}else if(!d){ensurePet();savePet();renderPet()}else if(d&&d.name){PETD={cur:{animal:ANI[d.animal]?d.animal:'bear',variant:0,seed:newSeed(),name:String(d.name).slice(0,10),startXP:0,startDate:(records.map(r=>r.date).sort()[0])||today()},dex:[]};renderPet();savePet()}},()=>{});
+  db.doc('config/pet').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&d.cur){PETD=cleanPet(d);renderPet()}else if(!d){ensurePet();savePet();renderPet()}else if(d&&d.name){PETD={cur:{animal:ANI[d.animal]?d.animal:'cat',variant:0,seed:newSeed(),name:String(d.name).slice(0,10),startXP:0,startDate:(records.map(r=>r.date).sort()[0])||today()},dex:[]};renderPet();savePet()}},()=>{});
   db.doc('config/equip').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&Array.isArray(d.locs)&&d.locs.length){const locs=d.locs.filter(l=>l&&l.id).map(l=>({id:String(l.id),name:String(l.name||'장소').slice(0,12),have:Array.isArray(l.have)?l.have.filter(k=>EQN.some(x=>x[0]===k)):[]}));if(locs.length){EQS={cur:locs.some(l=>l.id===d.cur)?String(d.cur):locs[0].id,locs};renderLift();renderLib();update()}}},()=>{});
   db.doc('config/recipes').onSnapshot(snap=>{const d=snap.exists?snap.data():null;myRecipes=Array.isArray(d?.list)?d.list.filter(r=>r&&r.name&&Array.isArray(r.ings)).map(r=>({id:String(r.id||''),name:String(r.name),serv:+r.serv||1,kcal:+r.kcal||0,ings:r.ings.filter(g=>g&&g.name).map(g=>({name:String(g.name),k100:+g.k100||0,ul:String(g.ul||''),ug:+g.ug||0,unit:g.unit==='u'?'u':'g',amt:+g.amt||0}))})):[];if(!$('v-diet').hidden){renderDiet();renderRecipe()}},()=>{});
   db.doc('config/foods').onSnapshot(snap=>{const d=snap.exists?snap.data():null;myFoods=Array.isArray(d?.list)?d.list.filter(f=>f&&f.name).map(f=>({name:String(f.name),unit:String(f.unit||''),kcal:+f.kcal||0})):[];if(!$('v-diet').hidden)renderDiet()},()=>{});
