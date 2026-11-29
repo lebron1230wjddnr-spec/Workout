@@ -241,7 +241,10 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 .mym .del{position:absolute;right:4px;top:4px;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;color:var(--red);font-size:14px;display:flex;align-items:center;justify-content:center}
 .mym.added{border-color:#2f6b3f;background:light-dark(#eef7f0,#16261a)}
 #d-meals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#d-meals .chip{padding:0 4px}
-#d-tabs[data-n="3"]{grid-template-columns:repeat(3,1fr)}
+.relc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.relc:empty{display:none}.relc .chip{min-height:32px;font-size:13px;padding:0 10px}.relc .rl{font-size:12px;color:var(--mute);align-self:center}
+.rgh{font-size:12px;color:var(--mute);margin:10px 0 2px;font-weight:700}
+.frw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;border-top:1px solid var(--line)}.frw .fr{border-top:0}
+.deat{min-height:34px;font-size:12px;padding:0 10px;color:#2f6b3f;border-color:#2f6b3f;white-space:nowrap}
 .stp{gap:2px}.stp button{width:32px!important}.stp input{min-width:44px;font-size:16px;padding:0 1px!important}
 .stp span.u{font-size:10.5px;line-height:1.1;min-width:0!important;width:auto!important;text-align:left;letter-spacing:-.02em;white-space:nowrap}
 
@@ -300,26 +303,26 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 <p class="sst" style="margin-top:4px" id="d-day-h">오늘 먹은 것</p>
 <div id="d-list"></div>
 <div class="ss" id="rc">
-<p class="sst" style="font-size:14px;color:var(--ink);font-weight:700">🧮 칼로리 계산기</p>
-<div class="seg2" id="d-tabs"><button type="button" data-dt="s" class="on">음식 검색</button><button type="button" data-dt="r">재료로 계산</button><button type="button" data-dt="a" hidden>Claude 추정</button></div>
-<div id="dt-s"><p class="note" style="margin:0 0 6px">음식 이름으로 찾아요. 누르면 바로 추가돼요 (1인분 추정치, 칼로리는 고칠 수 있어요).</p>
-<input id="d-q" placeholder="김치찌개, 닭가슴살, 라떼…" aria-label="음식 검색" style="width:100%">
-<div id="d-res"></div></div>
-<div id="dt-r" hidden><p class="note" style="margin-top:4px">재료와 양을 넣으면 냄비 전체 칼로리와 1인분 칼로리를 계산해요. "내 식사로 저장"하면 위 "내 식사"에 나와서 다음부터 한 번에 넣을 수 있어요.</p>
-<div class="bf" style="margin-top:8px"><label>요리 이름<input id="rc-name" placeholder="우리집 김치찌개"></label><label>몇 인분 분량?<span id="rc-servbox"></span></label></div>
-<input id="rc-q" placeholder="재료 검색: 돼지 목살, 두부, 김치…" aria-label="재료 검색" style="width:100%;margin-top:10px">
+<p class="sst" style="font-size:15px;color:var(--ink);font-weight:700">🧮 칼로리 계산기</p>
+<div class="seg2" id="d-tabs" hidden><button type="button" data-dt="r" class="on">검색·계산</button><button type="button" data-dt="a">Claude 추정</button></div>
+<div id="dt-r">
+<p class="note" style="margin:0 0 6px">음식이나 재료를 검색해서 담으면 칼로리를 합쳐 계산해요. 음식 옆 <b>＋끼니</b>는 계산 없이 바로 추가해요.</p>
+<input id="rc-q" placeholder="닭, 김치찌개, 두부, 라떼…" aria-label="음식·재료 검색" style="width:100%" autocomplete="off">
+<div id="rc-rel" class="relc"></div>
 <div id="rc-res"></div>
+<p class="sst" id="rc-rows-h" style="margin-top:12px">담은 것</p>
 <div id="rc-rows"></div>
 <div id="rc-sum" class="rcsum"></div>
-<div class="mini"><button type="button" id="rc-save" class="pri">내 식사로 저장</button><button type="button" id="rc-eat">지금 먹은 양만 추가</button><span id="rc-amtbox"></span><button type="button" id="rc-new">새로 만들기</button></div>
+<div class="bf" style="margin-top:8px"><label>이름 (저장할 때)<input id="rc-name" placeholder="우리집 김치찌개, 점심 도시락…"></label><label>몇 인분 분량?<span id="rc-servbox"></span></label></div>
+<div class="mini"><button type="button" id="rc-save" class="pri">내 식사로 저장</button><button type="button" id="rc-eat">먹은 양 추가</button><span id="rc-amtbox"></span><button type="button" id="rc-new">비우기</button></div>
 <p class="note" id="rc-msg"></p>
-<div id="rc-mine"></div></div>
+<div id="rc-mine"></div>
+</div>
 <div id="dt-a" hidden><div id="ai-box" hidden><p class="note" style="margin:0 0 6px">집밥처럼 칼로리를 모를 때 먹은 걸 적으면 추정해서 추가해요.</p>
 <textarea id="ai-q" rows="2" placeholder="엄마가 끓인 김치찌개 1그릇, 밥 반 공기, 계란말이 2조각"></textarea>
 <div class="mini"><button type="button" id="ai-go">칼로리 추정</button><label class="fileb" id="ai-photo-l" hidden>사진으로 추정<input type="file" id="ai-photo" accept="image/*" hidden></label></div>
 <p class="note" id="ai-msg"></p></div></div>
 </div>
-
 <datalist id="fracs"><option value="1/4"><option value="1/3"><option value="1/2"><option value="2/3"><option value="3/4"><option value="1"><option value="1 1/4"><option value="1 1/3"><option value="1 1/2"><option value="2"><option value="1/5"><option value="1/6"><option value="1/8"><option value="2 1/2"><option value="3"></datalist>
 </section>
 
@@ -978,9 +981,6 @@ function renderDiet(){
   const days=Object.values(MEALS).filter(m=>m.items?.length&&m.date<=today()).sort((a,b)=>a.date<b.date?1:-1).slice(0,7);
   $('d-avg').textContent=days.length?Math.round(days.reduce((a,m)=>a+m.items.reduce((x,y)=>x+(+y.kcal||0),0),0)/days.length).toLocaleString():'-';
   $('d-msg').textContent=!it.length?`${S.date} 식단이 아직 없어요.`:bal>300?`소모보다 ${bal.toLocaleString()}kcal 많이 먹었어요 (체중 증가 방향).`:bal<-500?`소모보다 ${(-bal).toLocaleString()}kcal 적어요. 근손실 막으려면 너무 큰 적자는 피해요.`:bal<0?`소모보다 ${(-bal).toLocaleString()}kcal 적어요 (감량 방향).`:'섭취와 소모가 비슷해요 (유지).';
-  const q=$('d-q').value;const res=searchFoods(q);
-  $('d-res').innerHTML=q.trim()?(res.length?res.map((f,i)=>`<button type="button" class="fr" data-food="${i}"><span><b style="font-size:14px">${esc(f[0])}</b><small>${esc(f[1])}${f[3]==='내 음식'||f[3]==='내 요리'?' · '+f[3]:''}</small></span><span class="k">${esc(f[2])} kcal</span></button>`).join(''):`<p class="note">목록에 없어요. "재료로 계산"으로 계산하거나 위에서 칼로리를 바로 입력해 보세요.</p>`):'';
-  $('d-res')._res=res;
   $('d-list').innerHTML=MEALS_N.map(([k,n])=>{const xs=it.map((x,i)=>[x,i]).filter(([x])=>x.meal===k);if(!xs.length)return '';const sum=Math.round(xs.reduce((a,[x])=>a+(+x.kcal||0),0));
     return `<div class="ss"><div class="mealh"><p class="sst" style="margin:0">${n}</p><b class="num">${sum.toLocaleString()} kcal</b></div>`+xs.map(([x,i])=>`<div class="it"><span><b>${esc(x.name)}${x.src==='ai'?'<span class="src">추정</span>':x.src==='my'?'<span class="src">내 식사</span>':x.src==='recipe'?'<span class="src">내 식사</span>':''}</b><small>${esc(x.unit||'')}</small></span><span class="am"><span class="pl" style="font-size:12px;color:var(--mute);margin-right:6px">먹은 양</span>${fpick('it-'+i,x.amt??1)}</span><input inputmode="decimal" data-kc="${i}" value="${esc(Math.round(+x.kcal||0))}" aria-label="칼로리"><button type="button" class="x" data-rmf="${i}" aria-label="삭제">×</button></div>`).join('')+'</div>'}).join('')||'<div class="ss"><p class="note" style="margin:0">아직 없어요. 위에서 내 식사를 누르거나 칼로리를 바로 입력해 보세요.</p></div>';
 }
@@ -1001,11 +1001,9 @@ $('d-my').addEventListener('click',async ev=>{const d=ev.target.closest('[data-m
   if(b.dataset.my&&!myEdit){const[t,i]=b.dataset.my.split(',');const m=myMeals().find(x=>x.t===t&&x.i===+i);if(!m)return;addFood(m.name,m.unit,m.kcal,t==='r'?'recipe':'my');
     const nb=document.querySelector(`#d-my [data-my="${t},${i}"]`);if(nb){nb.classList.add('added');setTimeout(()=>nb.classList.remove('added'),900)}
     toast(`${MEALN[curMeal]}에 "${m.name}" ${m.kcal}kcal 추가했어요`)}});
-$('d-tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-dt]');if(!b)return;document.querySelectorAll('#d-tabs [data-dt]').forEach(x=>x.classList.toggle('on',x===b));['s','r','a'].forEach(k=>$('dt-'+k).hidden=k!==b.dataset.dt);if(b.dataset.dt==='r')renderRecipe()});
+$('d-tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-dt]');if(!b)return;document.querySelectorAll('#d-tabs [data-dt]').forEach(x=>x.classList.toggle('on',x===b));['r','a'].forEach(k=>$('dt-'+k).hidden=k!==b.dataset.dt);if(b.dataset.dt==='r')renderRecipe()});
 function addFood(name,unit,base,src){const a=[...dItems(),{meal:curMeal,name:String(name).slice(0,40),unit:String(unit||'').slice(0,20),base:+base||0,amt:1,kcal:Math.round(+base||0),src}];setItems(a)}
 $('d-meals').addEventListener('click',ev=>{const b=ev.target.closest('[data-meal]');if(!b)return;curMeal=b.dataset.meal;renderDiet()});
-$('d-q').addEventListener('input',()=>renderDiet());
-$('d-res').addEventListener('click',ev=>{const b=ev.target.closest('[data-food]');if(!b)return;const f=$('d-res')._res[+b.dataset.food];addFood(f[0],f[1],f[2],f[3]==='내 음식'?'my':f[3]==='내 요리'?'recipe':'db');$('d-q').value='';renderDiet();toast(`${MEALN[curMeal]}에 "${f[0]}" ${f[2]}kcal 추가했어요`)});
 $('d-list').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=dItems().map(x=>({...x}));
   if(b.dataset.amt){const[i,dv]=b.dataset.amt.split(',');const x=a[i];const base=x.base||(+x.kcal/(x.amt||1));x.amt=Math.max(0.5,r1((x.amt||1)+(+dv)));x.base=base;x.kcal=Math.round(base*x.amt);setItems(a)}
   if(b.dataset.rmf){a.splice(+b.dataset.rmf,1);setItems(a)}});
@@ -1027,6 +1025,86 @@ async function aiRun(text,img){const m=$('ai-msg');if(!sample)return;m.textConte
 $('ai-go').addEventListener('click',()=>{const t=$('ai-q').value.trim();if(!t){$('ai-msg').textContent='먹은 음식을 적어 주세요.';return}aiRun(t)});
 $('ai-photo').addEventListener('change',ev=>{const f=ev.target.files?.[0];if(f)aiRun($('ai-q').value.trim(),f);ev.target.value=''});
 const INGS=[["쌀(생쌀)", 363, "컵(160g)", 160], ["지은 밥", 150, "공기(210g)", 210], ["현미(생쌀)", 350, "컵(160g)", 160], ["밀가루", 360, "큰술(8g)", 8], ["부침가루", 360, "큰술(8g)", 8], ["빵가루", 380, "큰술(5g)", 5], ["국수(건면)", 350, "1인분(100g)", 100], ["라면 면(사리)", 450, "1개(110g)", 110], ["스파게티 면(건)", 360, "1인분(100g)", 100], ["당면(건)", 350, "1줌(50g)", 50], ["떡볶이 떡", 230, "1인분(150g)", 150], ["떡국 떡", 230, "1인분(150g)", 150], ["식빵", 270, "1장(37g)", 37], ["감자", 70, "1개(150g)", 150], ["고구마", 130, "1개(150g)", 150], ["옥수수", 140, "1개(150g)", 150], ["오트밀", 380, "컵(40g)", 40], ["돼지 삼겹살", 330, "", 0], ["돼지 목살", 210, "", 0], ["돼지 앞다리살", 180, "", 0], ["돼지 안심", 110, "", 0], ["돼지 다짐육", 230, "", 0], ["소고기 등심", 220, "", 0], ["소고기 국거리(양지)", 170, "", 0], ["소고기 불고기용", 190, "", 0], ["소고기 다짐육", 220, "", 0], ["닭가슴살", 110, "1덩이(120g)", 120], ["닭다리살", 160, "", 0], ["닭고기(통닭, 껍질 포함)", 190, "", 0], ["오리고기", 300, "", 0], ["햄", 220, "1장(15g)", 15], ["통조림 햄(스팸류)", 300, "1캔(200g)", 200], ["베이컨", 400, "1장(15g)", 15], ["소시지", 280, "1개(20g)", 20], ["고등어", 180, "", 0], ["연어", 200, "", 0], ["오징어", 90, "1마리(250g)", 250], ["새우", 90, "1마리(15g)", 15], ["참치캔(기름 뺀 것)", 150, "1캔(100g)", 100], ["멸치(건)", 300, "1줌(15g)", 15], ["어묵", 140, "1장(30g)", 30], ["바지락", 70, "", 0], ["게맛살", 100, "1개(15g)", 15], ["달걀", 150, "1개(50g)", 50], ["두부", 85, "1모(300g)", 300], ["순두부", 50, "1봉(350g)", 350], ["우유", 65, "1컵(200ml)", 200], ["생크림", 340, "큰술(15g)", 15], ["모짜렐라 치즈", 300, "1줌(30g)", 30], ["슬라이스 치즈", 330, "1장(18g)", 18], ["버터", 750, "큰술(13g)", 13], ["양파", 35, "1개(200g)", 200], ["대파", 30, "1대(100g)", 100], ["마늘", 130, "1쪽(5g)", 5], ["배추김치", 25, "1컵(150g)", 150], ["배추", 15, "", 0], ["무", 20, "", 0], ["당근", 35, "1개(200g)", 200], ["애호박", 20, "1개(300g)", 300], ["버섯", 25, "1줌(50g)", 50], ["양배추", 25, "", 0], ["시금치", 25, "", 0], ["콩나물", 30, "1봉(300g)", 300], ["숙주", 15, "", 0], ["브로콜리", 30, "", 0], ["오이", 15, "1개(200g)", 200], ["토마토", 20, "1개(200g)", 200], ["고추", 30, "1개(10g)", 10], ["깻잎", 40, "10장(20g)", 20], ["상추", 15, "", 0], ["파프리카", 30, "1개(150g)", 150], ["식용유", 900, "큰술(13g)", 13], ["올리브유", 900, "큰술(13g)", 13], ["참기름", 900, "큰술(13g)", 13], ["설탕", 390, "큰술(12g)", 12], ["고추장", 210, "큰술(18g)", 18], ["된장", 180, "큰술(18g)", 18], ["간장", 60, "큰술(15g)", 15], ["굴소스", 110, "큰술(18g)", 18], ["고춧가루", 300, "큰술(7g)", 7], ["마요네즈", 700, "큰술(14g)", 14], ["케첩", 120, "큰술(17g)", 17], ["올리고당·물엿", 300, "큰술(20g)", 20], ["꿀", 300, "큰술(20g)", 20], ["카레 분말", 470, "1인분(25g)", 25], ["짜장 분말", 450, "1인분(25g)", 25], ["라면 스프", 300, "1개(10g)", 10], ["소금", 0, "작은술(5g)", 5], ["땅콩", 570, "1줌(30g)", 30], ["아몬드", 580, "1줌(30g)", 30]];
+/* ===== 음식·재료 데이터 추가 (1인분·100g당 추정치) ===== */
+[
+["찹쌀(생쌀)",370,"컵(160g)",160],["귀리(생)",380,"컵(90g)",90],["보리(생)",350,"컵(160g)",160],["현미밥(지은)",150,"공기(210g)",210],["잡곡밥(지은)",155,"공기(210g)",210],["누룽지",380,"1줌(30g)",30],
+["메밀면(건)",340,"1인분(100g)",100],["쌀국수 면(건)",360,"1인분(80g)",80],["우동 면(생)",140,"1개(200g)",200],["냉면 면(생)",270,"1인분(160g)",160],["칼국수 면(생)",260,"1인분(150g)",150],["쫄면 면(생)",280,"1인분(150g)",150],["중화면(생)",280,"1인분(160g)",160],["소면(건)",350,"1인분(90g)",90],["두부면",80,"1팩(100g)",100],["곤약면",10,"1팩(150g)",150],
+["만두피",260,"1장(8g)",8],["또띠아",300,"1장(40g)",40],["모닝빵",300,"1개(25g)",25],["베이글",260,"1개(100g)",100],["통밀식빵",250,"1장(35g)",35],["크래커",450,"1개(5g)",5],["콘플레이크",380,"1컵(30g)",30],["그래놀라",450,"1컵(50g)",50],["떡(가래떡)",230,"1줄(100g)",100],["감자 전분",340,"1큰술(9g)",9],["튀김가루",360,"1큰술(8g)",8],
+["단호박",66,"1/4통(250g)",250],["밤",160,"1개(15g)",15],["토란",60,"1개(40g)",40],["마",65,"1/2개(150g)",150],
+["닭안심",110,"1개(30g)",30],["닭날개",220,"1개(40g)",40],["닭봉",200,"1개(45g)",45],["닭가슴살(훈제·시판)",120,"1팩(100g)",100],["닭가슴살 소시지",130,"1개(70g)",70],["닭껍질",450,"",0],["닭발",220,"1개(30g)",30],["닭 모래집(근위)",95,"",0],
+["돼지 등심(돈까스용)",160,"1장(120g)",120],["돼지 갈비",250,"1대(150g)",150],["항정살",290,"",0],["대패 삼겹살",330,"",0],["돼지 사태(수육용)",170,"",0],["돼지 껍데기",230,"",0],["족발(살코기)",250,"",0],
+["소 안심",160,"",0],["소 갈비살",300,"",0],["차돌박이",380,"",0],["우삼겹",350,"",0],["소 사태",140,"",0],["소 우둔(홍두깨)",130,"",0],["소 간",135,"",0],["양고기",230,"",0],["육포",300,"1봉(30g)",30],
+["갈치",140,"1토막(80g)",80],["꽁치",165,"1마리(100g)",100],["삼치",120,"1토막(100g)",100],["명태(동태)",80,"1토막(100g)",100],["대구",75,"1토막(100g)",100],["가자미",90,"1마리(150g)",150],["장어(민물)",230,"",0],["광어(회)",100,"1인분(150g)",150],["참치(회, 붉은살)",120,"1인분(150g)",150],["훈제연어",180,"1팩(80g)",80],
+["굴",75,"1컵(100g)",100],["홍합",70,"",0],["전복",80,"1개(60g)",60],["꽃게",85,"1마리(200g)",200],["문어(삶은)",75,"",0],["낙지",60,"1마리(150g)",150],["주꾸미",50,"1마리(40g)",40],["칵테일 새우",85,"1줌(50g)",50],["미역(불린)",15,"1줌(50g)",50],["다시마(건)",150,"1장(5g)",5],["김(마른)",360,"1장(2g)",2],["황태채",350,"1줌(20g)",20],
+["메추리알",165,"1개(10g)",10],["달걀 흰자",50,"1개분(33g)",33],["두유",55,"1팩(190g)",190],["그릭요거트(플레인)",100,"1컵(100g)",100],["플레인 요거트",60,"1컵(100g)",100],["체다 치즈",400,"1장(20g)",20],["크림치즈",340,"1큰술(15g)",15],["파마산 치즈",420,"1큰술(5g)",5],["리코타 치즈",170,"1큰술(20g)",20],
+["연두부",50,"1팩(250g)",250],["유부",380,"1장(10g)",10],["대두(건)",400,"1컵(150g)",150],["병아리콩(삶은)",165,"1컵(160g)",160],["낫토",200,"1팩(45g)",45],["콩비지",90,"",0],
+["가지",20,"1개(150g)",150],["콜리플라워",25,"",0],["아스파라거스",20,"1개(20g)",20],["셀러리",15,"1대(40g)",40],["피망",20,"1개(100g)",100],["청양고추",30,"1개(10g)",10],["쪽파",30,"1줌(50g)",50],["부추",30,"1줌(50g)",50],["미나리",20,"1줌(50g)",50],["연근",70,"",0],["우엉",70,"",0],["고사리(삶은)",20,"1줌(50g)",50],["시래기(삶은)",25,"1줌(50g)",50],["양상추",15,"1/4통(150g)",150],["로메인",15,"1장(20g)",20],["케일",35,"1장(15g)",15],["비트",45,"1개(150g)",150],["아보카도",190,"1개 과육(150g)",150],["옥수수콘(통조림)",85,"1큰술(15g)",15],["완두콩",90,"1큰술(10g)",10],["마늘종",50,"1줌(50g)",50],["생강",45,"1톨(10g)",10],
+["표고버섯",25,"1개(20g)",20],["새송이버섯",30,"1개(80g)",80],["팽이버섯",35,"1봉(150g)",150],["느타리버섯",25,"1줌(50g)",50],["양송이버섯",20,"1개(15g)",15],
+["깍두기",35,"1접시(50g)",50],["총각김치",35,"1접시(50g)",50],["열무김치",20,"1접시(50g)",50],["파김치",55,"1접시(50g)",50],["백김치",20,"1접시(50g)",50],["단무지",25,"3조각(30g)",30],["오이피클",30,"3조각(30g)",30],
+["사과",55,"1개(250g)",250],["바나나",90,"1개 과육(120g)",120],["레몬",30,"1개(100g)",100],["블루베리",50,"1줌(50g)",50],["딸기",30,"1개(15g)",15],["건포도",300,"1큰술(10g)",10],["대추(말린)",290,"1개(4g)",4],
+["쌈장",200,"1큰술(18g)",18],["초고추장",200,"1큰술(18g)",18],["데리야끼 소스",150,"1큰술(18g)",18],["돈까스 소스",120,"1큰술(15g)",15],["스리라차 소스",100,"1큰술(15g)",15],["머스타드",100,"1큰술(15g)",15],["허니 머스타드",300,"1큰술(15g)",15],["참깨 드레싱",400,"1큰술(15g)",15],["오리엔탈 드레싱",150,"1큰술(15g)",15],["발사믹 식초",100,"1큰술(15g)",15],["식초",25,"1큰술(15g)",15],["맛술(미림)",240,"1큰술(15g)",15],["멸치액젓",35,"1큰술(15g)",15],["새우젓",50,"1작은술(5g)",5],["매실청",250,"1큰술(20g)",20],["들기름",900,"1큰술(13g)",13],["마가린",720,"1큰술(13g)",13],["잼",260,"1큰술(20g)",20],["누텔라",540,"1큰술(20g)",20],["연유",320,"1큰술(20g)",20],["치킨스톡(분말)",250,"1작은술(4g)",4],
+["호두",650,"1줌(20g)",20],["캐슈넛",570,"1줌(20g)",20],["피스타치오",570,"1줌(20g)",20],["해바라기씨",580,"1큰술(10g)",10],["참깨",580,"1큰술(8g)",8],["들깨가루",500,"1큰술(7g)",7],["땅콩버터",590,"1큰술(16g)",16],
+["비엔나 소시지",300,"1개(10g)",10],["프랑크 소시지",280,"1개(45g)",45],["냉동 만두",220,"1개(30g)",30],["떡갈비(시판)",230,"1개(70g)",70],["치킨너겟(냉동)",270,"1개(17g)",17],["유부초밥 유부(조미)",250,"1장(15g)",15],
+["다크 초콜릿",550,"1조각(10g)",10],["프로틴 파우더",380,"1스쿱(30g)",30],["콜라",45,"1캔(250g)",250],["오렌지주스",45,"1컵(200g)",200],["아이스크림(바닐라)",200,"1스쿱(70g)",70]
+].forEach(x=>{if(!INGS.some(y=>y[0]===x[0]))INGS.push(x)});
+[
+["반반치킨","1/2마리",1000,"고기"],["순살치킨","1인분(250g)",700,"고기"],["간장치킨","1/2마리",950,"고기"],["닭강정","1인분(200g)",560,"고기"],["닭꼬치","1개",200,"고기"],["버팔로윙","5개",450,"고기"],["닭다리 구이","1개",230,"고기"],["백숙","1인분",600,"국찌개"],["닭볶음탕","1인분",450,"고기"],["닭죽","1그릇",350,"밥"],["닭가슴살 소시지","1개(70g)",100,"고기"],["닭가슴살 볶음밥(시판)","1팩",350,"밥"],
+["돼지갈비","1인분(200g)",600,"고기"],["수육","1인분(200g)",600,"고기"],["항정살 구이","1인분(150g)",450,"고기"],["김치찜","1인분",450,"국찌개"],["돼지국밥","1그릇",650,"국찌개"],["순대볶음","1인분",600,"분식"],["두루치기","1인분",450,"고기"],["대패삼겹살 구이","1인분(150g)",500,"고기"],
+["소갈비","1인분(200g)",700,"고기"],["차돌박이 구이","1인분(150g)",550,"고기"],["육회","1인분(150g)",270,"고기"],["곰탕","1그릇",450,"국찌개"],["스테이크","200g",550,"고기"],["규동","1그릇",700,"밥"],["소고기국밥","1그릇",550,"국찌개"],["LA갈비","1인분(200g)",650,"고기"],
+["주먹밥","1개",220,"밥"],["참치마요덮밥","1그릇",700,"밥"],["연어덮밥","1그릇",650,"밥"],["새우볶음밥","1그릇",650,"밥"],["잡채밥","1그릇",750,"밥"],["마파두부덮밥","1그릇",650,"밥"],["리조또","1인분",550,"밥"],["포케","1그릇",550,"샐러드"],["불고기덮밥","1그릇",700,"밥"],["낙지덮밥","1그릇",600,"밥"],
+["비빔국수","1그릇",500,"면"],["콩국수","1그릇",600,"면"],["짜파게티","1개",610,"면"],["불닭볶음면","1개",530,"면"],["라멘","1그릇",650,"면"],["마라탕","1인분",700,"면"],["팟타이","1인분",650,"면"],["메밀소바","1인분",400,"면"],["알리오올리오","1인분",600,"면"],["볶음우동","1인분",600,"면"],
+["동태찌개","1인분",300,"국찌개"],["청국장","1인분",250,"국찌개"],["콩나물국","1그릇",70,"국찌개"],["북엇국","1그릇",150,"국찌개"],["어묵탕","1인분",300,"국찌개"],["닭개장","1그릇",450,"국찌개"],["추어탕","1그릇",400,"국찌개"],
+["연어회","1인분(150g)",300,"반찬"],["광어회","1인분(150g)",150,"반찬"],["생선까스","1인분",600,"고기"],["오징어볶음","1인분",400,"반찬"],["해물파전","1장",800,"분식"],["새우튀김","3개",300,"분식"],["갈치구이","1토막",150,"반찬"],
+["잡채","1인분(100g)",190,"반찬"],["시금치나물","1접시(70g)",50,"반찬"],["콩나물무침","1접시(70g)",40,"반찬"],["깍두기","1접시(50g)",15,"반찬"],["계란찜","1그릇",150,"반찬"],["두부조림","1인분",150,"반찬"],["김치전","1장",400,"분식"],["감자전","1장",300,"분식"],["장조림","1접시(50g)",100,"반찬"],["메추리알 장조림","5개",100,"반찬"],
+["붕어빵","1개",140,"간식"],["호떡","1개",230,"간식"],["군고구마","1개",200,"간식"],["와플","1개",300,"빵"],["크로플","1개",300,"빵"],["마카롱","1개",100,"간식"],["쿠키","1개",100,"간식"],["젤리","1봉(50g)",170,"간식"],["팥빙수","1그릇",600,"간식"],["떡꼬치","1개",250,"분식"],
+["치즈버거","1개",300,"빵"],["치킨버거","1개",500,"빵"],["새우버거","1개",450,"빵"],["타코","1개",200,"빵"],["부리또","1개",700,"빵"],["핫윙","4조각",350,"고기"],["치즈스틱","1개",120,"분식"],
+["카푸치노","1잔(톨)",120,"음료"],["카라멜마끼아또","1잔(톨)",200,"음료"],["녹차라떼","1잔(톨)",250,"음료"],["초코라떼","1잔(톨)",300,"음료"],["아이스티","1잔",100,"음료"],["버블티","1잔",350,"음료"],["스무디","1잔",250,"음료"],["콜드브루","1잔",10,"음료"],["하이볼","1잔",150,"음료"],["위스키","1잔(30ml)",70,"음료"],["식혜","1캔(238ml)",130,"음료"],
+["그릭요거트 + 그래놀라","1컵",300,"간식"],["연어 샐러드","1그릇",350,"샐러드"],["리코타 샐러드","1그릇",300,"샐러드"],["계란 흰자","3개",50,"반찬"],["닭가슴살 도시락(시판)","1개",400,"밥"]
+].forEach(x=>{if(!FOODS.some(y=>y[0]===x[0]))FOODS.push(x)});
+/* 연관 검색어: 앞 단어로 찾으면 뒤 단어들도 같이 찾아요 */
+const REL={
+'닭':['치킨','삼계탕','백숙','닭갈비','찜닭','닭볶음탕','닭가슴살','닭다리','닭강정','닭꼬치','닭죽','너겟','윙','닭안심','닭개장'],
+'치킨':['닭','너겟','윙','닭강정'],
+'돼지':['삼겹살','목살','항정살','제육','돈까스','족발','보쌈','수육','감자탕','순대','탕수육','돼지갈비','두루치기','햄','베이컨','소시지','국밥'],
+'소':['소고기','불고기','갈비','등심','안심','차돌','육회','설렁탕','곰탕','갈비탕','육개장','무국','스테이크','우삼겹','장조림','규동'],
+'소고기':['불고기','갈비','등심','안심','차돌','육회','스테이크','우삼겹','장조림','곰탕','설렁탕'],
+'고기':['닭','돼지','소고기','삼겹살','목살','갈비','불고기','오리','양고기','스테이크'],
+'면':['라면','짜장면','짬뽕','냉면','칼국수','국수','우동','쫄면','파스타','쌀국수','소바','라멘','라볶이','마라탕','팟타이','짜파게티'],
+'국수':['잔치국수','비빔국수','콩국수','칼국수','쌀국수','소면'],
+'밥':['쌀밥','현미밥','잡곡밥','볶음밥','비빔밥','덮밥','김밥','초밥','죽','오므라이스','카레','햇반','주먹밥','국밥','리조또'],
+'국':['찌개','탕','미역국','무국','콩나물국','북엇국','국밥'],'찌개':['김치찌개','된장찌개','순두부찌개','부대찌개','동태찌개','청국장'],'탕':['삼계탕','갈비탕','감자탕','설렁탕','곰탕','추어탕','마라탕','어묵탕'],
+'생선':['고등어','연어','갈치','꽁치','삼치','명태','동태','대구','가자미','광어','참치','장어'],
+'해산물':['새우','오징어','조개','바지락','굴','홍합','전복','게','꽃게','문어','낙지','주꾸미','어묵','맛살'],
+'회':['광어','연어회','참치','회덮밥','초밥','육회'],
+'계란':['달걀','계란말이','계란후라이','삶은 계란','계란찜','메추리알','흰자','오므라이스'],'달걀':['계란','메추리알','흰자'],
+'두부':['순두부','연두부','두부조림','두부면','마파두부','유부','콩'],'콩':['두부','두유','대두','병아리콩','낫토','콩국수','콩나물','완두콩'],
+'우유':['라떼','치즈','요거트','두유','생크림','연유'],'치즈':['모짜렐라','체다','크림치즈','파마산','리코타','치즈스틱','피자','치즈버거'],
+'빵':['토스트','식빵','베이글','크루아상','샌드위치','버거','피자','도넛','케이크','와플','크로플','단팥빵','모닝빵','또띠아'],
+'과일':['사과','바나나','귤','오렌지','딸기','포도','수박','배','키위','블루베리','토마토','아보카도','레몬'],
+'채소':['배추','양배추','상추','양상추','시금치','브로콜리','오이','당근','양파','파프리카','버섯','가지','호박','샐러드'],'야채':['채소','샐러드','양배추','브로콜리','당근','양파','버섯'],
+'버섯':['표고','새송이','팽이','느타리','양송이'],
+'감자':['감자튀김','감자조림','감자전','감자탕','고구마'],'고구마':['군고구마','감자','단호박'],
+'김치':['김치찌개','김치볶음밥','김치전','김치찜','깍두기','총각김치','열무김치','파김치','백김치'],
+'떡':['떡볶이','떡국','라볶이','떡꼬치','가래떡','떡갈비'],
+'커피':['아메리카노','라떼','카푸치노','마끼아또','콜드브루','바닐라라떼'],'라떼':['카페라떼','바닐라라떼','녹차라떼','초코라떼'],
+'술':['맥주','소주','막걸리','와인','하이볼','위스키'],
+'단백질':['닭가슴살','프로틴','단백질바','계란','흰자','그릭요거트','두부','참치'],'프로틴':['프로틴 쉐이크','프로틴 파우더','단백질바','닭가슴살'],
+'분식':['떡볶이','순대','튀김','김밥','라면','어묵','라볶이','만두','핫도그'],
+'중식':['짜장','짬뽕','탕수육','마라탕','볶음밥','군만두','마파두부','잡채밥'],'일식':['초밥','우동','돈까스','라멘','규동','소바','회'],'양식':['파스타','피자','스테이크','리조또','버거','샐러드'],
+'패스트푸드':['버거','감자튀김','치킨','피자','너겟','핫윙','치즈스틱'],'햄버거':['버거','치즈버거','치킨버거','새우버거'],'버거':['치즈버거','치킨버거','새우버거','불고기버거'],
+'샐러드':['포케','그린 샐러드','닭가슴살 샐러드','연어 샐러드','드레싱'],'소스':['드레싱','케첩','마요네즈','머스타드','간장','고추장','데리야끼'],
+'간식':['과자','초콜릿','아이스크림','쿠키','젤리','마카롱','붕어빵','호떡','견과','단백질바'],'디저트':['케이크','마카롱','쿠키','아이스크림','빙수','와플','크로플','도넛'],
+'견과':['아몬드','호두','땅콩','캐슈넛','피스타치오','해바라기씨'],'기름':['식용유','올리브유','참기름','들기름','버터','마가린'],
+'오징어':['오징어볶음','주꾸미','낙지','문어'],'새우':['새우튀김','새우버거','새우볶음밥','칵테일 새우','새우젓'],'연어':['연어회','연어덮밥','훈제연어','연어 샐러드'],'참치':['참치캔','참치김밥','참치마요'],
+'만두':['군만두','찐만두','냉동 만두','만두피'],'튀김':['새우튀김','치킨','돈까스','감자튀김','튀김가루']};
+function relTerms(q){const out=[];for(const k in REL){if(k===q||(q.length>=2&&k.includes(q))||(k.length>=2&&q.includes(k))||(k.length===1&&q===k))out.push(k,...REL[k])}return [...new Set(out)].filter(t=>t!==q)}
+function calcSearch(q0){const nz=s=>String(s).replace(/\s+/g,'');const q=nz(q0);if(!q)return {food:[],ing:[],rel:[]};const rel=relTerms(q).map(nz);
+  const sc=n=>{n=nz(n);if(n.startsWith(q))return 0;if(n.includes(q))return 1;const k=rel.findIndex(t=>n.includes(t));return k<0?99:2+k/100};
+  const F=[...myRecipes.map(r=>[r.name,'1인분',Math.round(r.kcal/(r.serv||1)),'내 식사']),...myFoods.map(f=>[f.name,f.unit||'1회',f.kcal,'내 식사']),...FOODS];
+  const pick=(A,n,m)=>{const L=A.map(f=>[f,sc(f[0])]).filter(x=>x[1]<99).sort((a,b)=>a[1]-b[1]);const rl=L.filter(x=>x[1]>=2);const g={};rl.forEach(x=>{(g[x[1]]=g[x[1]]||[]).push(x)});const ks=Object.keys(g).sort((a,b)=>a-b);const rr=[];for(let i=0;rr.length<m&&i<6;i++)ks.forEach(k=>{if(rr.length<m&&g[k][i])rr.push(g[k][i])});return [...L.filter(x=>x[1]<2).slice(0,n),...rr].map(x=>x[0])};
+  const food=pick(F,9,8),ing=pick(INGS,8,4);const all=[...F,...INGS].map(f=>nz(f[0]));
+  return {food,ing,rel:relTerms(q).filter(t=>all.some(n=>n.includes(nz(t)))).slice(0,12)}}
+
 const FR=[[1/8,'1/8'],[1/6,'1/6'],[1/5,'1/5'],[1/4,'1/4'],[1/3,'1/3'],[2/5,'2/5'],[1/2,'1/2'],[3/5,'3/5'],[2/3,'2/3'],[3/4,'3/4'],[4/5,'4/5']];
 const FF=[[0,'0'],[1/8,'1/8'],[1/6,'1/6'],[1/5,'1/5'],[1/4,'1/4'],[1/3,'1/3'],[2/5,'2/5'],[1/2,'1/2'],[3/5,'3/5'],[2/3,'2/3'],[3/4,'3/4'],[4/5,'4/5']];
 function fpick(key,n){n=+n||0;let w=Math.floor(n+1e-9);let f=n-w;let fi=0,best=9;FF.forEach(([v],i)=>{if(Math.abs(v-f)<best){best=Math.abs(v-f);fi=i}});if(best>0.5-1e-9){w++;fi=0}
@@ -1040,30 +1118,36 @@ const rcTotal=()=>RC.ings.reduce((a,g)=>a+ingK(g),0);
 function renderRecipe(){
   renderMyMeals();
   if(!$('rc-servbox').firstChild)rcBoxes();
-  const q=$('rc-q').value.trim().replace(/\s+/g,'');
-  const res=q?INGS.filter(x=>x[0].replace(/\s+/g,'').includes(q)).slice(0,12):[];$('rc-res')._res=res;
-  $('rc-res').innerHTML=q?(res.map((x,i)=>`<button type="button" class="fr" data-ing="${i}"><span><b style="font-size:14px">${esc(x[0])}</b><small>100g당${x[2]?' · '+esc(x[2]):''}</small></span><span class="k">${x[1]} kcal</span></button>`).join('')
-    +`<div class="ir" style="grid-template-columns:minmax(0,1fr) 92px auto"><span class="note" style="margin:0">목록에 없으면 포장지의 100g당 칼로리로 추가</span><input id="rc-ck" inputmode="decimal" placeholder="kcal/100g"><button type="button" id="rc-cadd" style="min-height:36px">"${esc($('rc-q').value.trim())}" 추가</button></div>`):'';
-  $('rc-rows').innerHTML=RC.ings.map((g,i)=>`<div class="ir"><span>${esc(g.name)}<small style="display:block;color:var(--mute);font-size:12px">100g당 ${esc(g.k100)}kcal${g.ug?' · '+esc(g.ul.split('(')[0])+'='+esc(g.ug)+'g':''}</small></span><input inputmode="decimal" data-ia="${i}" value="${esc(g.amt)}" aria-label="양"><select data-iu="${i}" aria-label="단위"><option value="g"${g.unit!=='u'?' selected':''}>g</option>${g.ug?`<option value="u"${g.unit==='u'?' selected':''}>${esc(g.ul.split('(')[0])}</option>`:''}</select><span class="k" id="ik-${i}">${ingK(g)}</span><button type="button" class="x" data-ir="${i}" aria-label="재료 빼기">×</button></div>`).join('');
+  const qv=$('rc-q').value.trim();const R=calcSearch(qv);$('rc-res')._food=R.food;$('rc-res')._ing=R.ing;
+  $('rc-rel').innerHTML=qv&&R.rel.length?'<span class="rl">연관</span>'+R.rel.map(t=>`<button type="button" class="chip" data-rq="${esc(t)}">${esc(t)}</button>`).join(''):'';
+  $('rc-res').innerHTML=qv?((R.food.length?'<p class="rgh">음식 · 1인분</p>'+R.food.map((f,i)=>`<div class="frw"><button type="button" class="fr" data-dish="${i}"><span><b style="font-size:14px">${esc(f[0])}</b><small>${esc(f[1])}${f[3]==='내 식사'?' · 내 식사':''} · 눌러서 계산기에 담기</small></span><span class="k">${esc(f[2])} kcal</span></button><button type="button" class="deat" data-deat="${i}">＋끼니</button></div>`).join(''):'')
+    +(R.ing.length?'<p class="rgh">재료 · 100g당</p>'+R.ing.map((x,i)=>`<button type="button" class="fr" data-ing="${i}"><span><b style="font-size:14px">${esc(x[0])}</b><small>100g당${x[2]?' · '+esc(x[2]):''}</small></span><span class="k">${x[1]} kcal</span></button>`).join(''):'')
+    +(!R.food.length&&!R.ing.length?'<p class="note">찾는 게 없어요. 포장지의 100g당 칼로리로 직접 담을 수 있어요.</p>':'')
+    +`<div class="ir" style="grid-template-columns:minmax(0,1fr) 92px auto"><span class="note" style="margin:0">목록에 없으면 100g당 칼로리로 담기</span><input id="rc-ck" inputmode="decimal" placeholder="kcal/100g"><button type="button" id="rc-cadd" style="min-height:36px">"${esc(qv)}" 담기</button></div>`):'';
+  $('rc-rows-h').hidden=!RC.ings.length;
+  $('rc-rows').innerHTML=RC.ings.map((g,i)=>`<div class="ir"><span>${esc(g.name)}<small style="display:block;color:var(--mute);font-size:12px">${g.dish?esc(g.ul)+' = '+esc(g.k100)+'kcal':`100g당 ${esc(g.k100)}kcal${g.ug?' · '+esc(g.ul.split('(')[0])+'='+esc(g.ug)+'g':''}`}</small></span><input inputmode="decimal" data-ia="${i}" value="${esc(g.amt)}" aria-label="양"><select data-iu="${i}" aria-label="단위">${g.dish?'':`<option value="g"${g.unit!=='u'?' selected':''}>g</option>`}${g.ug?`<option value="u"${g.unit==='u'?' selected':''}>${esc(g.dish?'인분':g.ul.split('(')[0])}</option>`:''}</select><span class="k" id="ik-${i}">${ingK(g)}</span><button type="button" class="x" data-ir="${i}" aria-label="재료 빼기">×</button></div>`).join('');
   rcSum();
-  $('rc-mine').innerHTML=myRecipes.length?`<p class="sst" style="margin-top:14px">내 요리</p>`+myRecipes.map((r,i)=>`<div class="ir" style="grid-template-columns:minmax(0,1fr) auto auto"><span><b style="font-size:14px">${esc(r.name)}</b><small style="display:block;color:var(--mute);font-size:12px">1인분 ${Math.round(r.kcal/(r.serv||1))}kcal · ${esc(r.serv)}인분 기준 · 재료 ${r.ings.length}개</small></span><button type="button" data-rl="${i}" style="min-height:36px">불러오기</button><button type="button" data-rd="${i}" style="min-height:36px;color:var(--red)">삭제</button></div>`).join(''):'';
+  $('rc-mine').innerHTML=myRecipes.length?`<p class="sst" style="margin-top:14px">저장한 계산 (불러와서 고치기)</p>`+myRecipes.map((r,i)=>`<div class="ir" style="grid-template-columns:minmax(0,1fr) auto auto"><span><b style="font-size:14px">${esc(r.name)}</b><small style="display:block;color:var(--mute);font-size:12px">1인분 ${Math.round(r.kcal/(r.serv||1))}kcal · ${esc(r.serv)}인분 기준 · 재료 ${r.ings.length}개</small></span><button type="button" data-rl="${i}" style="min-height:36px">불러오기</button><button type="button" data-rd="${i}" style="min-height:36px;color:var(--red)">삭제</button></div>`).join(''):'';
 }
-function rcSum(){const t=rcTotal();const sv=parseAmt(RC.serv)||1;$('rc-sum').innerHTML=RC.ings.length?`<span>전체 <b>${t.toLocaleString()}</b> kcal</span><span>1인분 <b>${Math.round(t/sv).toLocaleString()}</b> kcal</span>`:'<span class="note" style="margin:0">재료를 검색해서 넣어 주세요.</span>'}
+function rcSum(){const t=rcTotal();const sv=parseAmt(RC.serv)||1;$('rc-sum').innerHTML=RC.ings.length?`<span>전체 <b>${t.toLocaleString()}</b> kcal</span><span>1인분 <b>${Math.round(t/sv).toLocaleString()}</b> kcal</span>`:'<span class="note" style="margin:0">위에서 음식이나 재료를 검색해 담아 주세요.</span>'}
 async function saveRecipes(note){try{if(db)await db.doc('config/recipes').set({list:myRecipes});else localStorage.setItem('wk-recipes',JSON.stringify(myRecipes));if(note)$('rc-msg').textContent=note}catch(e){$('rc-msg').textContent='저장하지 못했어요. 다시 시도해 주세요.'}}
-$('rc-q').addEventListener('input',renderRecipe);
+$('rc-q').addEventListener('input',()=>{const el=$('rc-q');const p=el.selectionStart;renderRecipe();if(document.activeElement!==el){el.focus();el.setSelectionRange(p,p)}});
 $('rc-name').addEventListener('input',e=>{RC.name=e.target.value});
 function rcBoxes(){$('rc-servbox').innerHTML=fpick('serv',parseAmt(RC.serv)||1);if(!$('rc-amtbox').firstChild)$('rc-amtbox').innerHTML=fpick('eat',1)}
 $('rc-servbox').addEventListener('change',()=>{const v=fpVal($('rc-servbox').firstChild);if(!(v>0)){rcBoxes();return}RC.serv=String(v);rcSum()});
 $('rc').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const m=$('rc-msg');
-  if(b.dataset.ing!==undefined){const x=$('rc-res')._res[+b.dataset.ing];RC.ings.push({name:x[0],k100:x[1],ul:x[2],ug:x[3],unit:x[3]?'u':'g',amt:x[3]?1:100});$('rc-q').value='';renderRecipe();return}
+  if(b.dataset.rq){$('rc-q').value=b.dataset.rq;renderRecipe();return}
+  if(b.dataset.dish!==undefined){const f=$('rc-res')._food[+b.dataset.dish];RC.ings.push({name:f[0],k100:+f[2],ul:f[1],ug:100,unit:'u',amt:1,dish:1});$('rc-q').value='';renderRecipe();toast(`"${f[0]}" 담았어요`);return}
+  if(b.dataset.deat!==undefined){const f=$('rc-res')._food[+b.dataset.deat];addFood(f[0],f[1],f[2],f[3]==='내 식사'?'my':'db');toast(`${MEALN[curMeal]}에 "${f[0]}" ${f[2]}kcal 추가했어요`);return}
+  if(b.dataset.ing!==undefined){const x=$('rc-res')._ing[+b.dataset.ing];toast(`"${x[0]}" 담았어요`);RC.ings.push({name:x[0],k100:x[1],ul:x[2],ug:x[3],unit:x[3]?'u':'g',amt:x[3]?1:100});$('rc-q').value='';renderRecipe();return}
   if(b.id==='rc-cadd'){const n=$('rc-q').value.trim(),k=parseFloat($('rc-ck').value);if(!(k>=0&&k<1000)){$('rc-ck').focus();m.textContent='100g당 칼로리를 숫자로 넣어 주세요.';return}RC.ings.push({name:n.slice(0,30),k100:k,ul:'',ug:0,unit:'g',amt:100});$('rc-q').value='';m.textContent='';renderRecipe();return}
   if(b.dataset.ir!==undefined){RC.ings.splice(+b.dataset.ir,1);renderRecipe();return}
   if(b.id==='rc-new'){RC={id:null,name:'',serv:'1',ings:[]};$('rc-name').value='';$('rc-amtbox').innerHTML='';rcBoxes();m.textContent='';renderRecipe();return}
-  if(b.id==='rc-save'){const n=$('rc-name').value.trim();const sv=parseAmt(RC.serv);if(!n){m.textContent='요리 이름을 입력해 주세요.';$('rc-name').focus();return}if(!RC.ings.length){m.textContent='재료를 넣어 주세요.';return}if(!(sv>0&&sv<=50)){m.textContent='몇 인분인지 숫자로 넣어 주세요.';return}
-    const rec={id:RC.id||('c'+Date.now().toString(36)),name:n.slice(0,30),serv:sv,ings:RC.ings.map(g=>({name:g.name,k100:+g.k100,ul:g.ul||'',ug:+g.ug||0,unit:g.unit,amt:parseAmt(g.amt)||0})),kcal:rcTotal()};
+  if(b.id==='rc-save'){const n=$('rc-name').value.trim();const sv=parseAmt(RC.serv);if(!n){m.textContent='요리 이름을 입력해 주세요.';$('rc-name').focus();return}if(!RC.ings.length){m.textContent='음식이나 재료를 담아 주세요.';return}if(!(sv>0&&sv<=50)){m.textContent='몇 인분인지 숫자로 넣어 주세요.';return}
+    const rec={id:RC.id||('c'+Date.now().toString(36)),name:n.slice(0,30),serv:sv,ings:RC.ings.map(g=>({name:g.name,k100:+g.k100,ul:g.ul||'',ug:+g.ug||0,unit:g.unit,amt:parseAmt(g.amt)||0,dish:g.dish?1:0})),kcal:rcTotal()};
     RC.id=rec.id;myRecipes=[rec,...myRecipes.filter(r=>r.id!==rec.id)].slice(0,100);renderRecipe();saveRecipes(`"${rec.name}" 저장했어요 · 1인분 ${Math.round(rec.kcal/sv)}kcal. 위 "내 식사"에서 바로 넣을 수 있어요.`);return}
-  if(b.id==='rc-eat'){const sv=parseAmt(RC.serv)||1;const a=fpVal($('rc-amtbox').firstChild);if(!RC.ings.length){m.textContent='재료를 넣어 주세요.';return}if(!(a>0&&a<=20)){m.textContent='먹은 양을 골라 주세요 (0인분은 안 돼요).';return}
-    const per=rcTotal()/sv;const n=$('rc-name').value.trim()||'직접 만든 요리';const items=[...dItems(),{meal:curMeal,name:n.slice(0,40),unit:'1인분 '+Math.round(per)+'kcal',base:per,amt:a,kcal:Math.round(per*a),src:'recipe'}];setItems(items);m.textContent=`${MEALS_N.find(x=>x[0]===curMeal)[1]}에 ${fmtAmt(a)}인분(${Math.round(per*a)}kcal) 추가했어요.`;return}
+  if(b.id==='rc-eat'){const sv=parseAmt(RC.serv)||1;const a=fpVal($('rc-amtbox').firstChild);if(!RC.ings.length){m.textContent='음식이나 재료를 담아 주세요.';return}if(!(a>0&&a<=20)){m.textContent='먹은 양을 골라 주세요 (0인분은 안 돼요).';return}
+    const per=rcTotal()/sv;const n=$('rc-name').value.trim()||(RC.ings.length===1?RC.ings[0].name:RC.ings.slice(0,2).map(g=>g.name).join('+')+(RC.ings.length>2?' 외':''));const items=[...dItems(),{meal:curMeal,name:n.slice(0,40),unit:'1인분 '+Math.round(per)+'kcal',base:per,amt:a,kcal:Math.round(per*a),src:'recipe'}];setItems(items);m.textContent=`${MEALS_N.find(x=>x[0]===curMeal)[1]}에 ${fmtAmt(a)}인분(${Math.round(per*a)}kcal) 추가했어요.`;return}
   if(b.dataset.rl!==undefined){const r=myRecipes[+b.dataset.rl];RC={id:r.id,name:r.name,serv:String(r.serv),ings:r.ings.map(g=>({...g,amt:String(g.amt)}))};$('rc-name').value=r.name;rcBoxes();m.textContent=`"${r.name}" 불러왔어요. 고친 뒤 다시 저장하면 바뀌어요.`;renderRecipe();return}
   if(b.dataset.rd!==undefined){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='정말 삭제?';return}const r=myRecipes.splice(+b.dataset.rd,1)[0];if(RC.id===r.id)RC.id=null;renderRecipe();saveRecipes(`"${r.name}" 삭제했어요.`)}});
 $('rc').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.ia!==undefined){RC.ings[+t.dataset.ia].amt=t.value;const el=$('ik-'+t.dataset.ia);if(el)el.textContent=ingK({...RC.ings[+t.dataset.ia],amt:parseAmt(t.value)||0});rcSum()}});
@@ -1224,7 +1308,7 @@ addEventListener('hashchange',route);
 try{const d=JSON.parse(localStorage.getItem('wk-draft3')||'null');if(d&&d.v===2&&d.date===today()&&Array.isArray(d.items))S=Object.assign(blankS(),d,{items:regroup(linkG(d.items.filter(i=>i&&LX[i.ex]).map(i=>isSet(LX[i.ex])?{ex:i.ex,g:+i.g||1,sets:Array.isArray(i.sets)?i.sets:[]}:{ex:i.ex,g:+i.g||1,c:Object.assign(cDef(LX[i.ex],null),i.c||{})})))})}catch(e){}
 renderAll();route();renderHistory();renderHeader();
 
-(async()=>{try{sample=window.claude&&claude.use?await claude.use('sample'):null;if(sample){$('ai-box').hidden=false;document.querySelector('[data-dt="a"]').hidden=false;$('d-tabs').dataset.n='3';try{const l=await sample.limits();if(l&&l.images)$('ai-photo-l').hidden=false}catch(e){}}}catch(e){}})();
+(async()=>{try{sample=window.claude&&claude.use?await claude.use('sample'):null;if(sample){$('ai-box').hidden=false;$('d-tabs').hidden=false;try{const l=await sample.limits();if(l&&l.images)$('ai-photo-l').hidden=false}catch(e){}}}catch(e){}})();
 /* ===== 계정 · 친구 (Firebase, 앱 전용) ===== */
 const fbEnc=v=>Array.isArray(v)?v.map(x=>Array.isArray(x)?{__a:fbEnc(x)}:fbEnc(x)):(v&&typeof v==='object')?Object.fromEntries(Object.entries(v).filter(([k,x])=>x!==undefined).map(([k,x])=>[k,fbEnc(x)])):v;
 const fbDec=v=>Array.isArray(v)?v.map(fbDec):(v&&typeof v==='object')?(Object.keys(v).length===1&&Array.isArray(v.__a)?fbDec(v.__a):Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fbDec(x)]))):v;
