@@ -272,6 +272,9 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 .stp{gap:2px}.stp button{width:32px!important}.stp input{min-width:44px;font-size:16px;padding:0 1px!important}
 .stp span.u{font-size:10.5px;line-height:1.1;min-width:0!important;width:auto!important;text-align:left;letter-spacing:-.02em;white-space:nowrap}
 .msin{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:4px;align-items:center}.msin input{width:100%;text-align:center;padding:0 4px}.msin em{font-style:normal;font-size:13px;color:var(--mute)}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#ffffff;--card:#ffffff;--soft:#f4f4f1;--ink:#16181b;--mute:#5d6168;--line:#e2e0da;--body:#dcd9d2;--red:#d1222b;--red2:#f2a7a9;--steel:#24455e;--steelbg:#e5edf3}
+:root[data-theme=dark]{--bg:#111315;--card:#1b1e21;--soft:#16191c;--ink:#ecebe6;--mute:#9a9ea5;--line:#2c3035;--body:#33373c;--red:#ff5257;--red2:#8a3a3d;--steel:#8fb4d1;--steelbg:#1c2a35}
+.cd.on{background:#fff1f1}:root[data-theme=dark] .cd.on{background:#2a1718}.mym.added{background:#eef7f0}}
 
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
