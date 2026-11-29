@@ -333,6 +333,10 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 .myqr{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.myqr span{flex:1}.myqf{display:grid;grid-template-columns:1fr 96px auto;gap:6px;margin-top:8px}
 #rn-in{width:100%;box-sizing:border-box;margin:12px 0 4px;font-size:17px;min-height:48px}
 #rndlg{align-items:flex-start;padding-top:18vh}
+.hdtools{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 8px;font-size:13px;color:var(--mute)}.hdtools span{white-space:nowrap;flex:1}.hdtools .lnk{min-height:32px;padding:0;width:auto!important;flex:none;margin:0}
+.hday{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--card);overflow:hidden}.hdh{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:none;border:0;border-radius:0;text-align:left;color:var(--ink);min-height:56px}
+.hdt{min-width:0;flex:1}.hdt b{font-size:17px}.hdt small{color:var(--mute);font-size:13px}.hdn{display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hdk{white-space:nowrap;color:var(--red);font-size:14px}.hdk b{font-size:18px}.hdk i{font-style:normal;color:var(--mute);margin-left:4px}
+.hdb{padding:0 8px 2px}.hdb .rec{margin-bottom:8px}.hday.on .hdh{border-bottom:1px solid var(--line);margin-bottom:8px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -1164,8 +1168,17 @@ function renderHistory(){
   renderPet();renderHeader();wkStatus();if(HV==='cal')renderCal();
   renderSum();try{update()}catch(e){}try{renderHc()}catch(e){}
   if(!records.length){$('list').innerHTML='<div class="empty">아직 저장된 기록이 없어요.<br>오늘 기록 탭에서 첫 운동을 저장해 보세요.</div>';return}
-  $('list').innerHTML=records.map(r=>recHtml(r,true)).join('');
+  renderDays();
 }
+let HOPEN=null;
+const dowK=d=>{const t=new Date(d+'T00:00:00');return isNaN(t)?'':'('+'일월화수목금토'[t.getDay()]+')'};
+function renderDays(){const L=$('list');if(!L)return;const g=[];const ix={};
+  for(const r of records){const d=r.date||'';if(ix[d]==null){ix[d]=g.length;g.push({d,rs:[]})}g[ix[d]].rs.push(r)}
+  if(!HOPEN)HOPEN=new Set(g.length?[g[0].d]:[]);
+  const all=g.length&&g.every(x=>HOPEN.has(x.d));
+  L.innerHTML=`<div class="hdtools"><span>${g.length}일 · ${records.length}회</span><button type="button" class="lnk" data-hall="${all?0:1}">${all?'모두 접기 ▴':'모두 펼치기 ▾'}</button></div>`+g.map(x=>{const on=HOPEN.has(x.d);const k=x.rs.reduce((a,r)=>a+(+r.kcal?.total||0),0);
+    return `<div class="hday${on?' on':''}"><button type="button" class="hdh" data-hday="${esc(x.d)}" aria-expanded="${on}"><span class="hdt"><b class="num">${esc(x.d)}</b> <small>${dowK(x.d)}${x.rs.length>1?' · '+x.rs.length+'회':''}</small><small class="hdn">${esc(x.rs.map(rname).join(' · '))}</small></span><span class="hdk"><b class="num">${Math.round(k).toLocaleString()}</b> kcal <i>${on?'▴':'▾'}</i></span></button>${on?`<div class="hdb">${x.rs.map(r=>recHtml(r,true)).join('')}</div>`:''}</div>`}).join('')}
+
 function recHtml(r,own){
     const rows=(Array.isArray(r.ex)?r.ex:[]).map(e=>`<tr><td>${esc(e.n)}<br><small style="color:var(--mute)">${(Array.isArray(e.sets)?e.sets:[]).map(s=>esc(s[0])+'×'+esc(s[1])).join(', ')}${LX[e.id]?.x2?' · 한 손 kg':''}</small></td><td>${esc(e.kcal)} kcal</td></tr>`).join('')
       +(r.fin&&typeof r.fin==='object'?SETFIN.filter(id=>Array.isArray(r.fin[id])).map(id=>`<tr><td>${LX[id].n}<br><small style="color:var(--mute)">${r.fin[id].map(s=>esc(s[0])+'×'+esc(s[1])).join(', ')}</small></td><td>${esc(r.kcal?.fin?.[id]??'')} kcal</td></tr>`).join('')+(r.fin.abs10?`<tr><td>Abdominal Circuit 10분</td><td>${esc(r.kcal?.fin?.abs10??46)} kcal</td></tr>`:'')
@@ -1178,6 +1191,8 @@ function recHtml(r,own){
 ${own?`<div class="mini"><button type="button" data-edit="${esc(rid(r))}">불러와서 수정</button><button type="button" data-rm="${esc(rid(r))}">삭제</button></div>`:''}</details></div>`}
 
 const listClick=async ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.hday!=null){const d=b.dataset.hday;if(!HOPEN)HOPEN=new Set();if(HOPEN.has(d))HOPEN.delete(d);else HOPEN.add(d);renderDays();return}
+  if(b.dataset.hall!=null){if(b.dataset.hall==='1')HOPEN=new Set(records.map(r=>r.date||''));else HOPEN=new Set();renderDays();return}
   if(b.dataset.edit){const r=records.find(x=>rid(x)===b.dataset.edit);if(!r)return;S=recToState(r);open={};renderAll();$('msg').textContent='';go('log');return}
   if(b.dataset.rm){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='정말 삭제할까요?';b.style.color='var(--red)';return}
     const d=b.dataset.rm;try{if(db)await db.collection('workouts').doc(d).delete();else{const all=loadLocal();delete all[d];localStorage.setItem('wk-records',JSON.stringify(all));records=Object.entries(all).map(([k,r])=>({...r,id:r.id||k})).sort(recSort);renderHistory()}if(S.recId===d){S.recId=null}}catch(e){b.textContent='삭제 실패'}}
