@@ -226,7 +226,7 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 .rkr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 4px;border-top:1px solid var(--line)}
 .rkr.me{background:var(--steelbg);border-radius:10px}.rk{text-align:center;font-size:20px}.rkn small{color:var(--mute);font-size:12px}.rks{font-size:22px;color:var(--red)}.rks small{font-size:12px;color:var(--mute)}
 .sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-.shbox{background:var(--card);color:var(--ink);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
+.shbox{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
 .shbox.dlg{border-radius:18px;margin:0 16px auto;align-self:center;max-width:360px;padding:20px}
 .shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.shh b{font-size:18px}.shh button{width:44px;padding:0;border:0;font-size:18px}
 .thm{display:grid;gap:6px}.thm button{text-align:left}.thm button.on{border:2px solid var(--ink);font-weight:700}
@@ -264,6 +264,7 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 .splr{display:grid;grid-template-columns:48px minmax(0,1fr) 72px;gap:8px;align-items:center;font-size:13px;padding:2px 0}.splr b{text-align:right;font-family:"Barlow Condensed",sans-serif;font-size:16px}.sb{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.sb i{display:block;height:100%;background:var(--steel);border-radius:5px}
 .hcwarn{background:var(--steelbg);color:var(--steel);border-radius:10px;padding:8px 10px;font-size:13px;margin:0 0 8px}.hcwarn button{min-height:34px;font-size:13px;margin-top:6px}
 .hcok{color:#2f6b3f;font-size:13px;font-weight:700}.hcsteps{padding-left:18px;margin:0 0 6px}.hcsteps li{margin:3px 0}
+.hcset{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .relc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.relc:empty{display:none}.relc .chip{min-height:32px;font-size:13px;padding:0 10px}.relc .rl{font-size:12px;color:var(--mute);align-self:center}
 .rgh{font-size:12px;color:var(--mute);margin:10px 0 2px;font-weight:700}
 .frw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;border-top:1px solid var(--line)}.frw .fr{border-top:0}
@@ -391,7 +392,6 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 <section id="v-history" hidden>
 <div class="seg2 three" id="sumtab"><button type="button" data-sp="w" class="on">이번 주</button><button type="button" data-sp="m">이번 달</button><button type="button" data-sp="y">올해</button></div>
 <div class="hero" id="sumhero" aria-live="polite"></div>
-<div class="ss" id="hcbox"></div>
 <p class="sst" style="margin-top:4px">기록 모아 보기</p>
 <div class="seg2" id="hv"><button type="button" data-hv="list" class="on">목록</button><button type="button" data-hv="cal">캘린더</button></div>
 <div id="list"></div><div id="cal" hidden></div>
@@ -403,7 +403,7 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 <div id="sheet" class="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="shh"><b id="sh-t">설정</b><button type="button" id="sh-x" aria-label="닫기">✕</button></div>
 <p class="sst">화면 테마</p><div class="thm"><button type="button" data-th="light">☀️ 라이트 (기본)</button><button type="button" data-th="dark">🌙 다크 모드</button><button type="button" data-th="system">📱 시스템 설정 따르기</button></div>
 <p class="note">시스템 설정 따르기를 고르면 휴대폰의 다크 모드 설정에 맞춰 바뀌어요.</p>
-<p class="sst" style="margin-top:16px">삼성헬스 연동</p><p class="note" style="margin:0">누적기록 탭 → "삼성헬스 러닝 가져오기"에서 연결해요.</p>
+<div id="hcbox" class="hcset"></div>
 <p class="sst" style="margin-top:16px">앱 정보</p><p class="note" id="sh-ver" style="margin:0"></p><p class="note" style="margin:4px 0 0"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
 <div id="exitdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ex-t"><b id="ex-t" style="font-size:18px">앱을 종료하시겠습니까?</b><p class="note">뒤로가기를 3번 눌렀어요.</p><div class="dlgb"><button type="button" id="exit-no">아니오</button><button type="button" id="exit-yes" class="pri">예</button></div></div></div>
 <div id="askdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ask-t"><b id="ask-t" style="font-size:18px"></b><p class="note" id="ask-d"></p><div class="dlgb"><button type="button" id="ask-no">아니오</button><button type="button" id="ask-yes" class="pri" style="background:var(--red);border-color:var(--red);color:#fff">예</button></div></div></div>
@@ -964,15 +964,18 @@ function petTap(){const now=Date.now();const c=PETD.cur;const td=today();tapTime
     if(hd.n<1){const r=Math.random();if(r<0.03){addBonus(c,10);hd.n++;if(isM()){petBubble='(가슴에 불이 붙었다!) 오늘은 누구에게도 지지 않는다!';showFx('🔥 +10','gold');toast('🔥 가슴에 불이 붙었다! 성장 +10')}else{showFx('💛 +10','gold');toast('✨ 황금 하트! 성장 +10')}}else if(r<0.3){addBonus(c,2);hd.n++;if(isM()){const t=pick(MUP);petBubble=t+' '+petBubble;showFx(t+' +2','heart')}else showFx('♥ +2','heart')}}
     c.hd=hd}
   savePetSoon();renderPet();const st=$('petpoke');if(st)st.classList.add(c.su>now?'shake':'jump');clearTimeout(petTimer);petTimer=setTimeout(()=>{petBubble='';renderPet()},Math.min(7000,2200+petBubble.length*70))}
+const TITLE_M=['떠돌이 견습생','수련 중인 무사','불굴의 투사','의리의 협객','미연공','천하장사','영웅호걸','무적의 대장군','전설의 패왕','천하무쌍'];
+const TITLE_F=['수줍은 새싹','빛나는 꽃봉오리','봄날의 햇살','사랑스러운 요정','반짝이는 별','우아한 백조','꽃의 공주','달빛 여신','전설의 여왕','영원한 빛'];
+function petTitle(st){const L=P.sex==='f'?TITLE_F:TITLE_M;st=Math.max(0,+st||0);return st<L.length?L[st]:L[L.length-1]+' '+'★'.repeat(Math.min(5,st-L.length+1))}
 function renderPet(){try{petIdleCheck()}catch(e){}const el=$('pet');if(!el)return;fbPushSummary();const p=petState();const c=PETD.cur;const A=ANI[c.animal],V=A.vars[c.variant]||A.vars[0];
   const full=p.st>=9;const nx=stTh(p.st+1),cu=stTh(p.st);const pc=Math.max(0,Math.min(100,(p.pxp-cu)/(nx-cu)*100));
   let up=false;if(petBefore&&petBefore.seed===c.seed&&p.st>petBefore.st){up=true;petBefore=null}
-  const moodTxt={hype:'신남',happy:'기분 좋음',bored:'심심함',sad:'시무룩',sleep:'잠듦',stress:P.sex!=='f'?'실망함 😤':'스트레스 💢'}[p.mood];
+  const _t0=0;const moodTxt={hype:'신남',happy:'기분 좋음',bored:'심심함',sad:'시무룩',sleep:'잠듦',stress:P.sex!=='f'?'실망함 😤':'스트레스 💢'}[p.mood];
   const days=Math.max(1,Math.round((new Date(today())-new Date(c.startDate||today()))/864e5)+1);
   const dexTotal=Object.values(ANI).reduce((a,x)=>a+x.vars.length,0);const dexDone=new Set(PETD.dex.map(d=>d.animal+':'+d.variant)).size;
   el.className='pet'+(p.mood==='sleep'?' sleep':'')+(p.mood==='stress'?' stress':'');
   el.innerHTML=`${petBubble?`<div class="bubble">${esc(petBubble)}</div>`:''}<button type="button" class="stage${PETD.bg?' hasbg':''}" id="petpoke" aria-label="${esc(c.name)} 쓰다듬기" style="${PETD.bg?'background:'+esc(PETD.bg):''}">${spr(c.animal,c.variant,c.seed,p.st,p.mood)}${petFx?`<i class="pfx ${petFx.c}">${esc(petFx.t)}</i>`:''}</button>
-<div><div class="nm"><b>${esc(c.name)}</b><button type="button" class="nmed" id="nmtog">${nameEdit?'닫기':'이름 바꾸기'}</button><button type="button" class="nmed" id="bgtog">${bgEdit?'닫기':'배경색'}</button><span class="sg">${esc(V.n)} · ${stgName(p.st)} · ${moodTxt}</span></div>
+<div><div class="nm"><b>${esc(c.name)}</b><button type="button" class="nmed" id="nmtog">${nameEdit?'닫기':'이름 바꾸기'}</button><button type="button" class="nmed" id="bgtog">${bgEdit?'닫기':'배경색'}</button><span class="sg">${esc(petTitle(p.st))} · ${stgName(p.st)} · ${moodTxt}</span></div>
 ${bgEdit?`<div class="pal" role="group" aria-label="배경색">${PBG.map(([c,n])=>`<button type="button" class="sw${(PETD.bg||'')===c?' on':''}" data-bg="${c}" title="${n}" aria-label="${n}" style="background:${c||'transparent'}">${c?'':'✕'}</button>`).join('')}<label class="sw cus" title="직접 고르기" aria-label="직접 고르기">🎨<input type="color" id="bgpick" value="${esc(PETD.bg||'#dcefff')}"></label></div>`:''}
 ${nameEdit?`<div class="newr" style="margin:6px 0"><input id="petname2" value="${esc(c.name)}" maxlength="10" aria-label="새 이름"><button type="button" id="petren2">저장</button></div>`:''}<div class="xpbar" aria-label="성장도"><i style="width:${pc}%"></i></div><div class="xpt">성장 ${p.pxp.toLocaleString()} / ${nx.toLocaleString()} · ${stgName(p.st+1)}까지 ${(nx-p.pxp).toLocaleString()}</div>
 ${petMini2(p)}<p class="st">${days}일째 · ${p.total?`운동 ${p.total}회${p.streak>1?` · 연속 ${p.streak}일째`:p.gap===0?' · 오늘 운동 완료':p.gap<99?` · 마지막 운동 ${p.gap}일 전`:''}`:'운동 기록을 저장하면 자라기 시작해요'}</p></div>
@@ -1366,7 +1369,7 @@ function applyTheme(){const t=themePref();let sys=false;try{sys=matchMedia('(pre
   document.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===t))}
 window.wkSysTheme=d=>{window.__sysDark=!!d;applyTheme()};
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
-function openSheet(){$('sheet').hidden=false;applyTheme();$('sh-ver').textContent='버전 '+((window.AndroidBridge&&AndroidBridge.version&&AndroidBridge.version())||'웹')}
+function openSheet(){$('sheet').hidden=false;applyTheme();try{renderHc()}catch(e){};$('sh-ver').textContent='버전 '+((window.AndroidBridge&&AndroidBridge.version&&AndroidBridge.version())||'웹')}
 function closeSheet(){$('sheet').hidden=true}
 $('gear').addEventListener('click',openSheet);$('sh-x').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',ev=>{if(ev.target.id==='sheet'){closeSheet();return}const b=ev.target.closest('[data-th]');if(!b)return;try{localStorage.setItem('wk-theme',b.dataset.th)}catch(e){}applyTheme()});
@@ -1465,7 +1468,7 @@ function hcChart(pts,o){if(!Array.isArray(pts)||pts.length<3)return '';const W=3
   const bands=(o.bands||[]).map(([a,b,c])=>{const ya=Y(Math.max(y0,Math.min(y1,a))),yb=Y(Math.max(y0,Math.min(y1,b)));return `<rect x="0" y="${Math.min(ya,yb)}" width="${W}" height="${Math.abs(ya-yb)}" fill="${c}" opacity=".13"/>`}).join('');
   const d=pts.map((p,i)=>(i?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(ys[i]).toFixed(1)).join(' ');
   return `<div class="hcch"><div class="hcchh"><b>${o.t}</b><small>${o.inv?`가장 빠름 ${o.lab(y0)} · 가장 느림 ${o.lab(y1)}`:`최고 ${o.lab(y1)} · 최저 ${o.lab(y0)}`}</small></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${o.t} 그래프">${bands}<path d="${d}" fill="none" stroke="${o.c}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg><div class="hcax"><span>0:00</span><span>${fT(x1)||''}</span></div></div>`}
-function hcDetailHtml(r){const h=r.hc;const d=h&&h.d;if(!d)return h&&h.src!=='x'&&r.src==='hc'?'<p class="note">누적기록 탭 → 삼성헬스 러닝 불러오기를 누르면 고도·심박 그래프 같은 상세 값이 채워져요.</p>':'';const R=r.run||{};const kv=[];
+function hcDetailHtml(r){const h=r.hc;const d=h&&h.d;if(!d)return h&&h.src!=='x'&&r.src==='hc'?'<p class="note">설정(⚙) → 삼성헬스 러닝 가져오기에서 불러오면 고도·심박 그래프 같은 상세 값이 채워져요.</p>':'';const R=r.run||{};const kv=[];
   const add=(k,v)=>{if(v!==''&&v!=null&&v!==false)kv.push(`<span>${k}</span><b>${v}</b>`)};
   add('운동 시간',fT(R.sec)+(h.el&&h.el>R.sec+30?` <small>(경과 ${fT(h.el)})</small>`:''));add('거리',R.km+' km');
   add('평균 페이스',R.pace?fT(R.pace)+' /km':'');if(d.spdMax)add('최고 페이스',fT(1000/d.spdMax)+' /km');if(d.spdAvg)add('평균 속도',r1(d.spdAvg*3.6)+' km/h');
