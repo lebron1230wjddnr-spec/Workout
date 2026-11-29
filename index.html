@@ -223,7 +223,7 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 .cd.e{border:0;background:none}.cd .dn{font-size:13px;line-height:1.2}.cd small{font-size:11px;color:var(--red);line-height:1}
 .cd .dot{display:block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:2px}
 .cd.on{background:light-dark(#fff1f1,#2a1718);border-color:var(--red2)}.cd.td{outline:2px solid var(--ink);outline-offset:-2px}.cd.sel{background:var(--ink);color:var(--bg)}.cd.sel small{color:var(--bg)}
-.rkr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 4px;border-top:1px solid var(--line)}
+.rkr{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 4px;border-top:1px solid var(--line)}
 .rkr.me{background:var(--steelbg);border-radius:10px}.rk{text-align:center;font-size:20px}.rkn small{color:var(--mute);font-size:12px}.rks{font-size:22px;color:var(--red)}.rks small{font-size:12px;color:var(--mute)}
 .sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 .shbox{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
@@ -276,6 +276,14 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 :root[data-theme=dark]{--bg:#111315;--card:#1b1e21;--soft:#16191c;--ink:#ecebe6;--mute:#9a9ea5;--line:#2c3035;--body:#33373c;--red:#ff5257;--red2:#8a3a3d;--steel:#8fb4d1;--steelbg:#1c2a35}
 .cd.on{background:#fff1f1}:root[data-theme=dark] .cd.on{background:#2a1718}.mym.added{background:#eef7f0}}
 
+.bdg{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;margin-left:3px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-style:normal;font-weight:700;line-height:1}
+.rqr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.rqr small{color:var(--mute)}.rqb{display:flex;gap:6px}.rqb button{min-height:38px;padding:0 14px}
+.frgo{color:var(--red)!important;font-weight:600}.rkb{min-height:32px;padding:0 10px;font-size:12px;white-space:nowrap}
+.frsum{display:grid;grid-template-columns:1fr 1fr;gap:8px}.frsum div{display:flex;flex-direction:column}.frsum small{color:var(--mute);font-size:12px}.frsum b{font-size:22px}
+input.wpk{cursor:pointer;caret-color:transparent;text-decoration:underline dotted;text-underline-offset:3px}
+.wdin{display:flex;align-items:center;gap:6px}.wdin button{min-width:58px;font-weight:700}.wdin input{flex:1;min-width:0;text-align:center;font-size:24px;font-weight:700;height:48px}.wdin span{color:var(--mute)}
+.wgr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}.wgr button{min-height:40px;padding:0;font-variant-numeric:tabular-nums}.wgr button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hcdiag{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--steelbg)}.hcdiag li{margin:2px 0}.hctip{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--ink)}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -285,7 +293,7 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 <div class="app">
 <header class="top"><button type="button" class="hav" id="hav" aria-label="프로필 · 멘트 바꾸기"></button><button type="button" class="hbub" id="hbub" aria-live="polite"></button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></header>
 <div class="dtrow"><h1>운동 기록</h1><input type="date" id="dt" aria-label="날짜" style="width:auto"></div>
-<nav class="tabs"><a href="#log" id="t-log">운동</a><a href="#diet" id="t-diet">식단</a><a href="#history" id="t-history">누적기록</a><a href="#body" id="t-body">내 몸</a><a href="#friends" id="t-friends" hidden>친구</a><a href="#profile" id="t-profile" hidden>프로필</a></nav>
+<nav class="tabs"><a href="#log" id="t-log">운동</a><a href="#diet" id="t-diet">식단</a><a href="#history" id="t-history">누적기록</a><a href="#body" id="t-body">내 몸</a><a href="#friends" id="t-friends" hidden>친구<i class="bdg" id="fr-bdg" hidden></i></a><a href="#profile" id="t-profile" hidden>프로필</a></nav>
 
 <section id="v-log">
 <div class="seg2" role="tablist"><a href="#log" class="on" aria-current="page">오늘 기록</a><a href="#routine">루틴 설정</a></div>
@@ -406,9 +414,11 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 <div id="sheet" class="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="shh"><b id="sh-t">설정</b><button type="button" id="sh-x" aria-label="닫기">✕</button></div>
 <p class="sst">화면 테마</p><div class="thm"><button type="button" data-th="light">☀️ 라이트 (기본)</button><button type="button" data-th="dark">🌙 다크 모드</button><button type="button" data-th="system">📱 시스템 설정 따르기</button></div>
 <p class="note">시스템 설정 따르기를 고르면 휴대폰의 다크 모드 설정에 맞춰 바뀌어요.</p>
+<p class="sst" style="margin-top:16px">탭 설정</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-diet"> 식단 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 식단 탭이 사라져요. 저장된 식단은 지워지지 않고, 다시 켜면 그대로 보여요.</p>
 <div id="hcbox" class="hcset"></div>
 <p class="sst" style="margin-top:16px">앱 정보</p><p class="note" id="sh-ver" style="margin:0"></p><p class="note" style="margin:4px 0 0"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
 <div id="exitdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ex-t"><b id="ex-t" style="font-size:18px">앱을 종료하시겠습니까?</b><p class="note">뒤로가기를 3번 눌렀어요.</p><div class="dlgb"><button type="button" id="exit-no">아니오</button><button type="button" id="exit-yes" class="pri">예</button></div></div></div>
+<div id="wdlg" class="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="wd-t"><div class="shh"><b id="wd-t">무게</b><button type="button" id="wd-x" aria-label="닫기">✕</button></div><div id="wd-body"></div></div></div>
 <div id="askdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ask-t"><b id="ask-t" style="font-size:18px"></b><p class="note" id="ask-d"></p><div class="dlgb"><button type="button" id="ask-no">아니오</button><button type="button" id="ask-yes" class="pri" style="background:var(--red);border-color:var(--red);color:#fff">예</button></div></div></div>
 <script src="firebase.js"></script><script>window.FB_CONFIG={"apiKey": "AIzaSyBiyLOeg7qBtxfPfEV4IP_ptnq7IYgWEi8", "authDomain": "workout-2a9ad.firebaseapp.com", "projectId": "workout-2a9ad", "storageBucket": "workout-2a9ad.firebasestorage.app", "messagingSenderId": "257274566873", "appId": "1:257274566873:web:803d87cadb3eb29c9446c8"}</script>
 <script>
@@ -427,7 +437,7 @@ const PDEF=BLANK?{sex:'m',by:'',h:'',w:'',bf:'',wc:'',act:1.55}:{sex:'m',by:2001
 let P={...PDEF};
 const MN={cu:'가슴 상부',cm:'가슴 중·하부',fd:'어깨 전면',sd:'어깨 측면',rd:'어깨 후면',ut:'상부 승모근',lat:'광배근',mb:'등 중부',er:'척추기립근',bi:'이두',fa:'전완',tri:'삼두',abs:'복근',glu:'둔근',ham:'햄스트링',qd:'대퇴사두근',obl:'복사근'};
 const CORE=['cu','cm','lat','mb','er','fd','sd','rd','ut','bi','tri'];
-const CATS=[['chest','가슴'],['back','등'],['sh','어깨'],['arm','팔'],['leg','하체'],['core','코어'],['cardio','유산소'],['hobby','취미·자기관리']];
+const CATS=[['chest','가슴'],['back','등'],['sh','어깨'],['arm','팔'],['leg','하체'],['core','코어'],['cardio','유산소'],['ball','구기'],['hobby','취미·자기관리']];
 const L=(id,n,k,c,pose,st,dw,dr,m,tip,o={})=>({id,n,k,c,pose,st,dw,dr,m,tip,...o});
 const LIB=[
 L('bench','Barbell Bench Press','바벨 벤치 프레스','chest','bench',2.5,40,10,{cm:1,fd:.5,tri:.5},'바를 가슴 중앙까지 내리고, 팔꿈치는 몸통에서 45–75°.'),
@@ -466,7 +476,17 @@ L('ohext','Overhead Triceps Extension','오버헤드 트라이셉스 익스텐�
 L('skull','Skull Crusher','스컬 크러셔','arm','skull',2.5,20,12,{tri:1},'누워서 이마 쪽으로 내렸다 펴요.'),
 L('superman','Superman','슈퍼맨','core','',2.5,0,12,{er:1,glu:.5},'엎드려 팔·가슴·다리를 동시에 10–15cm 들고 2–3초 버텨요. 고개는 바닥을 봐요.',{bw:.1}),
 L('bwsquat','Bodyweight Squat','맨몸 스쿼트','leg','',2.5,0,15,{qd:1,glu:.75,ham:.25},'발을 어깨너비로 벌리고 의자에 앉듯 엉덩이를 뒤로 빼며 허벅지가 바닥과 평행할 때까지 내려가요. 무릎은 발끝 방향, 가슴은 세우고 발뒤꿈치로 밀어 올라와요.',{bw:.6}),
-L('cgbench','Close-Grip Bench Press','클로즈 그립 벤치 프레스','arm','bench',2.5,40,10,{tri:1,cm:.5,fd:.5},'어깨너비로 좁게 잡고 팔꿈치를 몸에 붙여요.')
+L('cgbench','Close-Grip Bench Press','클로즈 그립 벤치 프레스','arm','bench',2.5,40,10,{tri:1,cm:.5,fd:.5},'어깨너비로 좁게 잡고 팔꿈치를 몸에 붙여요.'),
+L('dbfly','Dumbbell Fly','덤벨 플라이','chest','fly',1,8,12,{cm:1,fd:.5},'벤치에 누워 팔꿈치를 살짝 굽힌 채 양옆으로 벌렸다가 가슴 위로 모아요. 펙덱 플라이의 덤벨 버전이에요.',{x2:1,ico:'🦋'}),
+L('idbfly','Incline Dumbbell Fly','인클라인 덤벨 플라이','chest','fly',1,6,12,{cu:1,fd:.5},'벤치 30° 정도에서 플라이를 해 윗가슴을 겨냥해요.',{x2:1,ico:'🦋'}),
+L('dbrfly','Dumbbell Reverse Fly','덤벨 리버스 플라이','sh','rearfly',1,4,15,{rd:1,mb:.5},'상체를 숙이고 팔을 양옆으로 벌려 어깨 뒤쪽을 조여요. 리버스 펙덱의 덤벨 버전이에요.',{x2:1,ico:'🪽'}),
+L('dbshrug','Dumbbell Shrug','덤벨 슈러그','sh','shrug',1,16,12,{ut:1,fa:.5},'양손에 덤벨을 들고 어깨를 귀 쪽으로 올렸다 내려요.',{x2:1}),
+L('arnold','Arnold Press','아놀드 프레스','sh','ohp',1,10,10,{fd:1,sd:.5,tri:.5},'손바닥이 나를 향한 채 시작해, 밀어 올리며 바깥으로 돌려요.',{x2:1}),
+L('conc','Concentration Curl','컨센트레이션 컬','arm','curl',1,8,12,{bi:1},'앉아서 팔꿈치를 허벅지 안쪽에 대고 한쪽씩 들어 올려요.',{x2:1,alt:1}),
+L('kick','Dumbbell Kickback','덤벨 킥백','arm','pushdown',1,5,12,{tri:1},'상체를 숙이고 팔꿈치를 몸통에 붙인 채 뒤로 쭉 펴요.',{x2:1}),
+L('dblunge','Dumbbell Lunge','덤벨 런지','leg','',1,8,12,{qd:1,glu:1,ham:.5},'양손에 덤벨을 들고 한 발 앞으로 내딛어 무릎을 90°까지 굽혀요. 횟수는 한쪽 기준.',{x2:1}),
+L('dbrdl','Dumbbell Romanian Deadlift','덤벨 루마니안 데드리프트','leg','hinge',1,14,10,{ham:1,glu:1,er:.5},'무릎을 살짝 굽힌 채 엉덩이를 뒤로 빼며 덤벨을 정강이까지 내려요.',{x2:1}),
+L('goblet','Goblet Squat','고블릿 스쿼트','leg','',1,12,12,{qd:1,glu:.75,ham:.25},'덤벨 1개를 가슴 앞에 세워 들고 스쿼트해요.',{one:1})
 ];
 const ABS={id:'abs10',n:'Abdominal Circuit',k:'복근 서킷',c:'core',t:'time',met:3.8,dm:10,m:{abs:1,obl:1},mt:{abs:.6,obl:.4},ico:'🔥',yt:'https://youtu.be/Ys3kc4vYmyI',tip:'Extended Crunches → Hip Raise → Bicycle Crunches → T-Rotation → Tabletop Crunches → Leg Raise → Twist Crunches → Seated Rotation → V In & Out → Plank Knee Up (각 40초 운동 / 20초 휴식). 다리를 드는 동작은 허리를 바닥에 붙인 채.'};
 const TA=(id,n,k,c,met,dm,m,ico,tip,o={})=>({id,n,k,c,t:'time',met,dm,m,ico,tip,...o});
@@ -488,7 +508,23 @@ TA('pyoga','Power Yoga','파워 요가','hobby',4.0,60,{abs:.75,glu:.5,fd:.5},'�
 TA('stretch','Stretching','스트레칭·폼롤러','hobby',2.3,15,{},'🤸','운동 전엔 가볍게 움직이며, 운동 후엔 한 부위당 20–30초씩 늘려요.'),
 TA('zumba','Zumba','줌바·댄스 피트니스','hobby',6.5,50,{qd:.5,glu:.5,abs:.5},'💃','그룹 수업 기준이에요.'),
 TA('climb','Bouldering','클라이밍 (볼더링)','hobby',5.8,90,{lat:1,fa:1,bi:.5},'🧗','쉬는 시간이 길면 실제 소모는 더 적어요.',{est:1}),
-TA('boxing','Boxing','복싱·킥복싱','hobby',5.5,60,{fd:.5,tri:.5,abs:.5},'🥊','샌드백·미트 기준이에요. 스파링은 강도가 더 높아요.',{est:1})];
+TA('boxing','Boxing','복싱·킥복싱','hobby',5.5,60,{fd:.5,tri:.5,abs:.5},'🥊','샌드백·미트 기준이에요. 스파링은 강도가 더 높아요.',{est:1}),
+TA('soccer','Soccer','축구','ball',7.0,90,{qd:1,ham:.75,glu:.5},'⚽','친선·동네 경기 기준이에요(MET 7.0). 시합처럼 계속 뛰면 9.5까지 올라가요.'),
+TA('futsal','Futsal','풋살','ball',7.8,60,{qd:1,ham:.75,glu:.5},'🥅','좁은 코트라 방향 전환이 많아요. 쉬는 시간은 빼고 넣어요.'),
+TA('bball','Basketball','농구 (경기)','ball',8.0,60,{qd:1,glu:.75,ham:.5},'🏀','풀코트·하프코트 경기 기준이에요. 슈팅 연습만 하면 5.0이에요.'),
+TA('tennis','Tennis (Singles)','테니스 (단식)','ball',8.0,60,{qd:.5,glu:.5,fd:.5,sd:.5,fa:.5,obl:.5},'🎾','단식 기준이에요. 가볍게 랠리만 하면 6.8 정도예요.'),
+TA('tennis2','Tennis (Doubles)','테니스 (복식)','ball',6.0,60,{qd:.5,fd:.5,sd:.5,fa:.5},'🎾','복식은 뛰는 거리가 짧아 단식보다 덜 소모돼요.'),
+TA('badm','Badminton','배드민턴','ball',5.5,60,{qd:.5,glu:.5,fd:.5,sd:.5,fa:.5},'🏸','동호회·친선 기준이에요. 시합처럼 치면 7.0이에요.'),
+TA('ttennis','Table Tennis','탁구','ball',4.0,60,{fa:.5,fd:.25,qd:.25},'🏓','랠리·게임 기준이에요.'),
+TA('vball','Volleyball','배구','ball',4.0,60,{qd:.5,glu:.5,fd:.5},'🏐','일반 경기 기준이에요. 시합은 6.0, 비치발리볼은 8.0이에요.'),
+TA('squash','Squash','스쿼시','ball',7.3,45,{qd:.75,glu:.5,fd:.5,fa:.5},'🟢','일반 게임 기준이에요. 시합처럼 치면 12.0까지 올라가요.'),
+TA('hball','Handball','핸드볼','ball',8.0,60,{qd:.75,glu:.5,fd:.5,sd:.5},'🤾','팀 경기 기준이에요.',{est:1}),
+TA('baseball','Baseball / Softball','야구·소프트볼','ball',5.0,120,{obl:.5,abs:.5,fd:.5},'⚾','경기 기준이에요. 벤치에 있는 시간이 길면 실제 소모는 더 적어요.'),
+TA('jokgu','Jokgu (Foot Volleyball)','족구','ball',5.0,60,{qd:.75,glu:.5,ham:.5},'🦶','공식 MET 값이 없어 배구·축구 사이로 추정했어요.',{est:1}),
+TA('golf','Golf (Walking)','골프 (걸어서)','ball',4.3,240,{obl:.5,abs:.5,glu:.25},'⛳','클럽을 들고 걸으며 18홀 기준이에요. 카트를 타면 3.5예요.'),
+TA('golfr','Golf Driving Range','골프 연습장','ball',3.0,60,{obl:.5,abs:.25},'🏌️','스크린·연습장 스윙 연습 기준이에요.',{est:1}),
+TA('bowling','Bowling','볼링','ball',3.0,60,{fa:.5,qd:.25},'🎳','볼링장 기준이에요.'),
+TA('billiard','Billiards','당구','ball',2.5,90,{},'🎱','서서 치는 시간을 넣어요.')];
 const LX=Object.fromEntries([...LIB,ABS,...ACTS].map(e=>[e.id,e]));
 const ALLX=[...LIB,ABS,...ACTS];
 const DEFAULT=[];
@@ -540,7 +576,7 @@ let S=blankS();let records=[];let db=null;let open={};
 const thumb2=e=>EK[e.id]?`<img class="th" src="img/ex/${EK[e.id]}-t.png" alt="" loading="lazy">`:`<span class="th emo" aria-hidden="true">${e.ico||'🏋️'}</span>`;
 function effW(e,w){w=parseFloat(w)||0;return e.bw?BW*e.bw+w:e.x2?w*2:w}
 const EQN=[['barbell','바벨·랙'],['dumbbell','덤벨'],['bench','벤치(각도 조절)'],['cable','케이블 머신'],['latpulldown','랫풀다운 머신'],['pecdeck','펙덱 머신'],['chestpress','체스트 프레스 머신'],['pullupbar','철봉'],['dipbar','딥스 바'],['romanchair','로만 체어'],['tbar','T바 로우'],['preacher','프리처 벤치']];
-const EQX={bench:['barbell','bench'],dbbench:['dumbbell','bench'],incl:['dumbbell','bench'],inclbb:['barbell','bench'],mpress:['chestpress'],pec:['pecdeck'],cfly:['cable'],cflylh:['cable'],pushup:[],dip:['dipbar'],pull:['pullupbar'],chin:['pullupbar'],latpd:['latpulldown'],srow:['cable'],row:['dumbbell','bench'],bbrow:['barbell'],tbar:['tbar'],dl:['barbell'],backext:['romanchair'],superman:[],ohp:['barbell'],dbsp:['dumbbell'],lraise:['dumbbell'],clraise:['cable'],fraise:['dumbbell'],rpec:['pecdeck'],fpull:['cable'],shrug:['barbell'],bbcurl:['barbell'],dbcurl:['dumbbell'],hammer:['dumbbell'],preacher:['preacher'],pushdown:['cable'],ohext:['dumbbell'],skull:['barbell','bench'],cgbench:['barbell','bench'],abs10:[]};
+const EQX={bench:['barbell','bench'],dbbench:['dumbbell','bench'],incl:['dumbbell','bench'],inclbb:['barbell','bench'],mpress:['chestpress'],pec:['pecdeck'],cfly:['cable'],cflylh:['cable'],pushup:[],dip:['dipbar'],pull:['pullupbar'],chin:['pullupbar'],latpd:['latpulldown'],srow:['cable'],row:['dumbbell','bench'],bbrow:['barbell'],tbar:['tbar'],dl:['barbell'],backext:['romanchair'],superman:[],ohp:['barbell'],dbsp:['dumbbell'],lraise:['dumbbell'],clraise:['cable'],fraise:['dumbbell'],rpec:['pecdeck'],fpull:['cable'],shrug:['barbell'],bbcurl:['barbell'],dbcurl:['dumbbell'],hammer:['dumbbell'],preacher:['preacher'],pushdown:['cable'],ohext:['dumbbell'],dbfly:['dumbbell','bench'],idbfly:['dumbbell','bench'],dbrfly:['dumbbell'],dbshrug:['dumbbell'],arnold:['dumbbell'],conc:['dumbbell'],kick:['dumbbell'],dblunge:['dumbbell'],dbrdl:['dumbbell'],goblet:['dumbbell'],skull:['barbell','bench'],cgbench:['barbell','bench'],abs10:[]};
 const eqName=k=>(EQN.find(x=>x[0]===k)||[0,k])[1];
 let EQS={cur:'gym',locs:[{id:'gym',name:'헬스장',have:EQN.map(x=>x[0])},{id:'home',name:'집',have:[]}]};let eqEdit=false;let onlyCan=true;
 const curLoc=()=>EQS.locs.find(l=>l.id===EQS.cur)||EQS.locs[0];
@@ -594,8 +630,8 @@ function calc(st){const out={it:[],vol:0,sets:0,lift:0,run:0,swim:0,act:0,km:0,s
     if(isSet(e)){out.vol+=c.vol;out.sets+=c.sets;out.lift+=c.kcal}else if(e.t==='run'){out.run+=c.kcal;out.km+=c.km}else if(e.t==='swim'){out.swim+=c.kcal;out.sm+=c.sm}else{out.act+=c.kcal;out.min+=c.min}
     for(const m in c.mus)out.mus[m]=(out.mus[m]||0)+c.mus[m]});
   out.total=out.lift+out.run+out.swim+out.act;return out}
-function unitOf(e){return e.bw?'추가 kg':e.x2?'덤벨 한 손 무게 kg':e.id==='ohext'?'덤벨 1개 무게 kg':'kg'}
-function stepper(i,j,f,val,step,unit,pre){pre=pre||'';return `<div class="stp"><button type="button" aria-label="감소" data-${pre}a="${i},${j},${f},-${step}">−</button><input inputmode="${f?'numeric':'decimal'}" data-${pre}i="${i},${j},${f}" value="${esc(val)}" aria-label="${f?'횟수':'무게'}"><button type="button" aria-label="증가" data-${pre}a="${i},${j},${f},${step}">+</button><span class="u">${unit.replace('/','<br>/')}</span></div>`}
+function unitOf(e){return e.bw?'추가 kg':e.x2?'덤벨 한 손 무게 kg':e.id==='ohext'||e.one?'덤벨 1개 무게 kg':'kg'}
+function stepper(i,j,f,val,step,unit,pre){pre=pre||'';return `<div class="stp"><button type="button" aria-label="감소" data-${pre}a="${i},${j},${f},-${step}">−</button><input inputmode="${f?'numeric':'none'}" ${f?'':`readonly class="wpk" data-wp="${pre||'t'},${i},${j}"`} data-${pre}i="${i},${j},${f}" value="${esc(val)}" aria-label="${f?'횟수':'무게 (누르면 무게 고르기)'}"><button type="button" aria-label="증가" data-${pre}a="${i},${j},${f},${step}">+</button><span class="u">${unit.replace('/','<br>/')}</span></div>`}
 function dSum(e,d){if(!e)return '';if(isSet(e)){const a=Array.isArray(d)?d:[];if(!a.length)return '0세트';const w=a[0][0];return `${a.length}세트 · ${e.bw?(+w?'+'+w+'kg':'맨몸'):w+'kg'+(e.x2?'/손':'')} × ${a[0][1]}회${a.some(s=>s[0]!==a[0][0]||s[1]!==a[0][1])?' 외':''}`}
   const o=d||{};if(e.t==='run')return rtName(o.type)+(o.km?' · '+o.km+'km':'');if(e.t==='swim')return stName(o.type)+(o.m?' · '+o.m+'m':'')+' · '+(o.pool||25)+'m 레인';return (o.min!=null?o.min:e.dm)+'분'}
 
@@ -607,7 +643,7 @@ function msIn(i,k,v,pm,ps){const t=pT(v);const m=v&&t?Math.floor(t/60):'',sc=v&&
   return `<span class="msin"><input data-cm="${i},${k},m" inputmode="numeric" value="${m}" placeholder="${pm}" aria-label="분" maxlength="3"><em>분</em><input data-cm="${i},${k},s" inputmode="numeric" value="${sc===''?'':String(sc).padStart(2,'0')}" placeholder="${ps}" aria-label="초" maxlength="2"><em>초</em></span>`}
 function todayItem(it,i){const e=LX[it.ex];const c=it.c;
   const head=`<div class="exh"><button type="button" class="exn" data-info="${i}"><span class="i">i</span>${isSet(e)?'':`<span aria-hidden="true">${e.ico}</span>`}${esc(e.n)}</button><span class="kc num" id="k-${i}"></span></div><p class="exk">${esc(e.k)}${isSet(e)?' · '+unitOf(e):e.t==='time'?` · MET ${e.met}${e.est?' (추정)':''}`:''}</p>`+(open[it.ex]?infoBox(e):'');
-  if(isSet(e))return `<div class="ex">${head}${e.x2?`<p class="perhand">무게는 <b>한 손 덤벨</b> 기준이에요${e.id==='row'?' (한쪽씩)':''} · 볼륨·칼로리는 ${e.id==='row'?'양쪽':'양손'} 합산</p>`:''}`
+  if(isSet(e))return `<div class="ex">${head}${e.x2?`<p class="perhand">무게는 <b>한 손 덤벨</b> 기준이에요${e.id==='row'||e.alt?' (한쪽씩)':''} · 볼륨·칼로리는 ${e.id==='row'||e.alt?'양쪽':'양손'} 합산</p>`:''}`
     +it.sets.map((s,j)=>`<div class="set"><span class="sl num">${j+1}</span>${stepper(i,j,0,s[0],e.st,e.x2?'kg/손':'kg')}${stepper(i,j,1,s[1],1,'회')}</div>`).join('')
     +`<div class="mini"><button type="button" data-add="${i}">+ 세트</button><button type="button" data-del="${i}" ${it.sets.length?'':'disabled'}>− 세트</button>${it.sets.length?'':'<span class="note" style="margin:0;align-self:center">오늘은 건너뛰어요</span>'}</div></div>`;
   if(e.t==='run')return `<div class="ex">${head}${runForm(c,i)}<div class="runf"><label>거리 (km)<input data-c="${i},km" inputmode="decimal" value="${esc(c.km)}" placeholder="5"></label><label>시간${msIn(i,"time",c.time,"27","30")}</label>
@@ -1407,7 +1443,7 @@ async function loadRank(){const el=$('rank-list');if(!el||!FB.on)return;document
     rows=fs.filter(f=>f.ok!==false&&f.pet).map(f=>({id:f.id,nick:f.nick,score:+f.rank?.score||((+f.pet.dex||0)*10+(+f.pet.st||0)+1),st:(+f.pet.st||0)+1,dex:+f.pet.dex||0,xp:+f.rank?.xp||0}))}
   rows=rows.filter(r=>r.id!==FB.uid);rows.push(me);rows.sort((a,b)=>((+b.score||0)-(+a.score||0))||((+b.xp||0)-(+a.xp||0)));
   const myI=rows.findIndex(r=>r.me);
-  el.innerHTML=(note?`<p class="note">${note}</p>`:'')+`<p class="note" style="margin:0 0 6px">내 순위 <b>${myI+1}위</b> / ${rows.length}명</p>`+rows.slice(0,50).map((r,i)=>`<div class="rkr${r.me?' me':''}"><span class="rk num">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="rkn"><b>${esc(r.nick||'친구')}</b>${r.me?' <small>(나)</small>':''}<br><small>지금 ${esc(r.st)}단계${+r.dex?` · 도감 ${esc(r.dex)}마리`:''}</small></span><b class="num rks">${esc(r.score)}<small> 단계</small></b></div>`).join('')
+  el.innerHTML=(note?`<p class="note">${note}</p>`:'')+`<p class="note" style="margin:0 0 6px">내 순위 <b>${myI+1}위</b> / ${rows.length}명</p>`+rows.slice(0,50).map((r,i)=>`<div class="rkr${r.me?' me':''}"><span class="rk num">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="rkn"><b>${esc(r.nick||'친구')}</b>${r.me?' <small>(나)</small>':''}<br><small>지금 ${esc(r.st)}단계${+r.dex?` · 도감 ${esc(r.dex)}마리`:''}</small></span><b class="num rks">${esc(r.score)}<small> 단계</small></b>${r.me?'':(FB.friends||[]).some(f=>f.id===r.id&&f.ok!==false)?`<button type="button" class="rkb" data-fr="${esc(r.id)}">보기</button>`:`<button type="button" class="rkb" data-rqs="${esc(r.id)}" data-rqn="${esc(r.nick||'친구')}">친구 요청</button>`}</div>`).join('')
    +(myI>=50?`<div class="rkr me"><span class="rk num">${myI+1}</span><span class="rkn"><b>${esc(me.nick)}</b> <small>(나)</small></span><b class="num rks">${me.score}</b></div>`:'')
    +'<p class="note">총 단계 = 다 키워 도감에 넣은 친구들의 단계 + 지금 키우는 친구의 단계. 같으면 성장치가 높은 순이에요.</p>'}
 function rankHtml(){return `<div class="rec" id="rank"><div class="rech"><b>🏆 단계 랭킹</b><div class="seg2 sm" style="margin:0"><button type="button" data-rk="all" class="${RK==='all'?'on':''}">전체</button><button type="button" data-rk="fr" class="${RK==='fr'?'on':''}">친구</button></div></div><div id="rank-list" style="margin-top:8px"><p class="note">불러오는 중…</p></div></div>`}
@@ -1418,7 +1454,8 @@ async function fbDeleteAccount(pw){const u=FB.auth.currentUser;if(!u)throw '로�
   try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pw))}catch(e){FB.deleting=false;throw e}
   const base='users/'+u.uid+'/';
   try{const fs=await FB.fs.collection(base+'friends').get();for(const d of fs.docs){try{await FB.fs.doc('users/'+d.id+'/friends/'+u.uid).delete()}catch(e){}}}catch(e){}
-  for(const col of ['workouts','meals','config','media','friends']){for(let k=0;k<30;k++){const s=await FB.fs.collection(base+col).limit(300).get();if(s.empty)break;const b=FB.fs.batch();s.docs.forEach(d=>b.delete(d.ref));await b.commit()}}
+  try{const ss=await FB.fs.collection(base+'sent').get();for(const d of ss.docs){try{await FB.fs.doc('users/'+d.id+'/requests/'+u.uid).delete()}catch(e){}}}catch(e){}
+  for(const col of ['workouts','meals','config','media','friends','requests','sent']){for(let k=0;k<30;k++){const s=await FB.fs.collection(base+col).limit(300).get();if(s.empty)break;const b=FB.fs.batch();s.docs.forEach(d=>b.delete(d.ref));await b.commit()}}
   try{if(FB.me&&FB.me.code)await FB.fs.doc('codes/'+FB.me.code).delete()}catch(e){}
   try{await FB.fs.doc('rank/'+u.uid).delete()}catch(e){}
   await FB.fs.doc('users/'+u.uid).delete();
@@ -1429,6 +1466,7 @@ async function fbDeleteAccount(pw){const u=FB.auth.currentUser;if(!u)throw '로�
 window.wkBack=function(){
   if(!$('exitdlg').hidden){exitNo();return true}
   if(!$('askdlg').hidden){$('askdlg').hidden=true;return true}
+  if(!$('wdlg').hidden){$('wdlg').hidden=true;return true}
   if(!$('sheet').hidden){closeSheet();return true}
   const h=location.hash.replace('#','')||'log';
   if(h==='routine'){if(RED.mode){RED.mode=false;renderRoutine();return true}if(RED.id){RED.id=null;renderRoutine();return true}go('log');return true}
@@ -1500,14 +1538,32 @@ function renderHc(){const el=$('hcbox');if(!el)return;HC.st=hcStatus();
   if(HC.st==='unsupported'){el.innerHTML=head+'<p class="note" style="margin:0">안드로이드 14 이상 휴대폰에서 쓸 수 있어요. (휴대폰 설정 → 휴대전화 정보 → 소프트웨어 정보에서 안드로이드 버전을 확인해요)</p>';return}
   if(HC.st==='denied'){el.innerHTML=head+`<p class="note" style="margin:0 0 8px">삼성헬스로 측정한 러닝(거리·시간·페이스·심박·케이던스)을 이 앱 기록으로 가져와요. 휴대폰에 들어 있는 Health Connect를 거쳐 연결돼요.</p>
 <ol class="note hcsteps"><li><b>삼성헬스</b> 앱 → 오른쪽 위 ⋮ → <b>설정</b> → <b>Health Connect</b> → 앱 권한에서 삼성헬스의 운동 데이터 공유를 켜요.</li><li>아래 <b>연결하기</b>를 눌러 운동·거리·심박수·걸음 수·칼로리 읽기를 허용해요.</li></ol>
-<button type="button" class="save" id="hc-go" style="margin-top:4px">삼성헬스(Health Connect) 연결하기</button><button type="button" class="lnk" id="hc-set">권한 창이 안 뜨면: Health Connect 설정 열기</button><p class="msg${HC.err?' err':''}">${esc(HC.msg)}</p>`;return}
+<button type="button" class="save" id="hc-go" style="margin-top:4px">삼성헬스(Health Connect) 연결하기</button><button type="button" class="lnk" id="hc-set">권한 창이 안 뜨면: Health Connect 설정 열기</button><button type="button" class="lnk" id="hc-diag">연결이 안 되면: 연결 점검</button>${HC.diag?hcDiagHtml(HC.diag):''}<p class="msg${HC.err?' err':''}">${esc(HC.msg)}</p>`;return}
   const L=hcRuns();const nw=L.filter(x=>+x.m>0&&(!hcHave(x)||hcOld(x)));let miss=0;try{miss=AndroidBridge.hcMissing?AndroidBridge.hcMissing():0}catch(e){}
   el.innerHTML=head+`<label class="ckl" style="margin:0 0 8px"><input type="checkbox" id="hc-auto" ${HC.auto?'checked':''}> 앱을 열 때 새 러닝 자동으로 가져오기</label>
-${miss?`<div class="hcwarn">상승 고도·속도·파워 같은 상세 값 권한 ${miss}개가 아직 꺼져 있어요. <button type="button" id="hc-go">상세 권한 허용하기</button></div>`:''}<div class="mini" style="margin:0"><button type="button" id="hc-read" class="pri" ${HC.busy?'disabled':''}>${HC.busy?'불러오는 중…':'최근 30일 러닝 불러오기'}</button>${nw.length?`<button type="button" id="hc-all">새 기록·상세 ${nw.length}개 모두 가져오기</button>`:''}<button type="button" id="hc-set">권한 설정</button></div>
+${miss?`<div class="hcwarn">상승 고도·속도·파워 같은 상세 값 권한 ${miss}개가 아직 꺼져 있어요. <button type="button" id="hc-go">상세 권한 허용하기</button></div>`:''}<div class="mini" style="margin:0"><button type="button" id="hc-read" class="pri" ${HC.busy?'disabled':''}>${HC.busy?'불러오는 중…':'최근 30일 러닝 불러오기'}</button>${nw.length?`<button type="button" id="hc-all">새 기록·상세 ${nw.length}개 모두 가져오기</button>`:''}<button type="button" id="hc-set">권한 설정</button><button type="button" id="hc-diag">연결 점검</button></div>${HC.diag?hcDiagHtml(HC.diag):''}
 <p class="msg${HC.err?' err':''}">${esc(HC.msg)}</p>
 ${HC.runs?(L.length?L.map((x,i)=>{const km=(+x.m||0)/1000;const sec=Math.round((x.end-x.start)/1000);const d=new Date(x.start);const have=hcHave(x)&&!hcOld(x);const upd=hcOld(x);
-  return `<div class="hcr"><span><b>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${km?r1(km)+'km':'거리 없음'}${x.tm?' · 트레드밀':''}</b><small>${fT(sec)}${km?' · '+fT(sec/km)+'/km':''}${x.hr?' · 심박 '+Math.round(x.hr):''}${x.d&&x.d.elev!=null?' · ▲'+Math.round(x.d.elev)+'m':''}${x.steps&&sec>60?' · '+Math.round(x.steps/(sec/60))+'spm':''} · ${esc(hcOrigin(x.origin))}</small></span>${have?'<span class="hcok">가져옴 ✓</span>':km?`<button type="button" data-hci="${i}">${upd?'상세 채우기':'가져오기'}</button>`:'<span class="note" style="margin:0">거리 없음</span>'}</div>`}).join(''):'<p class="note">최근 30일 동안 Health Connect에 들어온 러닝이 없어요. 삼성헬스 → 설정 → Health Connect에서 공유가 켜져 있는지, 삼성헬스에서 동기화가 됐는지 확인해 주세요.</p>'):''}
+  return `<div class="hcr"><span><b>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${km?r1(km)+'km':'거리 없음'}${x.tm?' · 트레드밀':''}</b><small>${fT(sec)}${km?' · '+fT(sec/km)+'/km':''}${x.hr?' · 심박 '+Math.round(x.hr):''}${x.d&&x.d.elev!=null?' · ▲'+Math.round(x.d.elev)+'m':''}${x.steps&&sec>60?' · '+Math.round(x.steps/(sec/60))+'spm':''} · ${esc(hcOrigin(x.origin))}</small></span>${have?'<span class="hcok">가져옴 ✓</span>':km?`<button type="button" data-hci="${i}">${upd?'상세 채우기':'가져오기'}</button>`:`<button type="button" data-hckm="${i}">km 넣고 가져오기</button>`}</div>`}).join(''):'<p class="note">최근 30일 동안 Health Connect에 들어온 러닝이 없어요. 삼성헬스 → 설정 → Health Connect에서 공유가 켜져 있는지, 삼성헬스에서 동기화가 됐는지 확인해 주세요.</p>'):''}
 <p class="note" style="margin:6px 0 0">칼로리는 이 앱 방식(체중×거리)으로 계산하고, 삼성헬스 값은 상세에 따로 보여요. 시간은 일시정지를 뺀 운동 시간이에요(값이 있을 때).</p>`}
+const HCT={33:'러닝',34:'트레드밀',53:'걷기',21:'등산',4:'자전거',5:'실내 자전거',49:'수영(풀)',48:'수영(바다)',45:'근력운동',55:'웨이트',58:'기타 운동',57:'요가',27:'필라테스',60:'일립티컬',61:'로잉머신',20:'인터벌',1:'배드민턴',3:'농구',41:'축구',51:'테니스',50:'탁구',16:'골프',52:'배구',2:'야구',44:'계단',8:'맨몸운동',10:'댄스',7:'복싱'};
+const HCP={READ_EXERCISE:'운동',READ_DISTANCE:'거리',READ_HEART_RATE:'심박수',READ_STEPS:'걸음 수',READ_TOTAL_CALORIES_BURNED:'총 칼로리',READ_ELEVATION_GAINED:'상승 고도',READ_SPEED:'속도',READ_POWER:'파워',READ_ACTIVE_CALORIES_BURNED:'활동 칼로리',READ_VO2_MAX:'VO2max',READ_HEALTH_DATA_HISTORY:'30일 이전 기록'};
+const AVER={34:'14',35:'15',36:'16',37:'17'};
+function hcDiagHtml(d){if(d.busy)return '<div class="hcdiag"><p class="note" style="margin:0">점검하는 중…</p></div>';if(d.err&&d.sdk==null)return `<div class="hcdiag"><p class="msg err" style="margin:0">${esc(d.err)}</p></div>`;
+  const L=[];const tips=[];const sdk=+d.sdk||0;
+  L.push(`<li>휴대폰: ${esc(d.model||'')} · 안드로이드 ${esc(AVER[sdk]||(sdk<34?'13 이하':String(sdk)))} ${sdk>=34?'✅':'❌'}</li>`);if(sdk<34)tips.push('안드로이드 14 이상에서만 연결돼요. 휴대폰 소프트웨어 업데이트가 있으면 해 주세요.');
+  L.push(`<li>삼성헬스 앱 ${d.shealth?'설치됨 ✅':'없음 ❌'}</li>`);if(!d.shealth)tips.push('삼성헬스 앱이 없어요. 갤럭시 스토어에서 설치해 주세요.');
+  const P=d.perms||{};const ks=Object.keys(P);if(ks.length){const off=ks.filter(k=>!P[k]);L.push(`<li>읽기 권한: ${ks.map(k=>`${esc(HCP[k]||k)} ${P[k]?'✅':'❌'}`).join(' · ')}</li>`);if(!P.READ_EXERCISE||!P.READ_DISTANCE)tips.push('운동·거리 권한이 꺼져 있어요. 위 "권한 설정"에서 켜 주세요.');else if(off.length)tips.push('상세 값(❌) 권한을 켜면 고도·심박 그래프 등도 가져와요.')}
+  if(d.n!=null){const T=d.types||{};const run=(+T[33]||0)+(+T[34]||0);L.push(`<li>최근 30일 Health Connect 운동: <b>${d.n}개</b>${d.n?' ('+Object.entries(T).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${esc(HCT[k]||'종류'+k)} ${v}`).join(', ')+')':''}</li>`);
+    const O=d.origins||{};if(d.n)L.push(`<li>보낸 앱: ${Object.entries(O).map(([k,v])=>`${esc(hcOrigin(k))} ${v}`).join(', ')}</li>`);
+    if(d.last)L.push(`<li>가장 최근 운동: ${esc(new Date(+d.last).toLocaleString('ko-KR'))}</li>`);
+    if(!d.n)tips.push('Health Connect에 운동이 하나도 없어요 → 삼성헬스가 데이터를 보내지 않고 있어요. 삼성헬스 → ⋮ → 설정 → Health Connect(또는 "데이터 연결") → 삼성헬스의 쓰기 권한(운동·거리·심박)을 켜고, 삼성헬스를 한 번 열어 동기화해 주세요.');
+    else if(!run)tips.push('운동은 있지만 "러닝"으로 저장된 게 없어요. 삼성헬스에서 운동 종류를 달리기(러닝)로 골라 측정해야 가져와요.');
+    else if(!Object.keys(O).some(k=>/shealth/.test(k)))tips.push('삼성헬스가 보낸 운동이 없어요. 삼성헬스 → 설정 → Health Connect에서 쓰기 권한을 확인해 주세요.')}
+  if(d.err)L.push(`<li>오류: ${esc(d.err)}</li>`);
+  if(!tips.length)tips.push('연결 상태가 좋아요. 러닝이 안 보이면 삼성헬스 앱을 한 번 열어 동기화한 뒤 다시 불러와 주세요.');
+  return `<div class="hcdiag"><p class="sst" style="margin:0 0 4px">연결 점검 결과</p><ul class="note" style="margin:0;padding-left:18px">${L.join('')}</ul><p class="hctip">${tips.map(esc).join('<br>')}</p><p class="note" style="margin:4px 0 0">Health Connect는 처음 연결한 날 기준 30일 전 기록부터 읽을 수 있어요${sdk>=35?' (30일 이전 기록 권한을 켜면 더 오래된 것도 읽어요)':''}.</p></div>`}
+window.wkHcDiag=function(json){try{HC.diag=JSON.parse(json)||{}}catch(e){HC.diag={err:'점검 결과를 읽지 못했어요.'}}renderHc()};
 function hcRead(days){if(HC.busy)return;HC.busy=true;HC.msg='';HC.err=false;renderHc();try{AndroidBridge.hcRead(days||30)}catch(e){HC.busy=false;HC.msg='불러오지 못했어요.';HC.err=true;renderHc()}}
 window.wkHcRuns=async function(json){HC.busy=false;try{HC.runs=JSON.parse(json)||[]}catch(e){HC.runs=[]}
   if(HC.autoRun){HC.autoRun=false;const n=await hcImport(hcRuns());if(n)toast(`삼성헬스 러닝 ${n}개를 가져왔어요 🏃`)}
@@ -1518,13 +1574,87 @@ $('hcbox').addEventListener('click',async ev=>{const b=ev.target.closest('button
   if(b.id==='hc-go'){HC.msg='';try{AndroidBridge.hcConnect()}catch(e){}return}
   if(b.id==='hc-set'){try{AndroidBridge.hcSettings()}catch(e){}return}
   if(b.id==='hc-read'){hcRead(30);return}
+  if(b.id==='hc-diag'){HC.diag={busy:1};renderHc();try{AndroidBridge.hcDiag()}catch(e){HC.diag={err:'이 버전에서는 점검을 할 수 없어요. 앱을 업데이트해 주세요.'};renderHc()}return}
+  if(b.dataset.hckm!=null){const x=hcRuns()[+b.dataset.hckm];if(!x)return;const v=parseFloat(String(prompt('이 러닝의 거리(km)를 넣어 주세요','')||'').replace(',','.'));if(!(v>0&&v<200))return;x.m=v*1000;b.disabled=true;const n=await hcImport([x]);HC.msg=n?'가져왔어요.':'이미 가져온 기록이에요.';HC.err=false;renderHc();return}
   if(b.id==='hc-all'){b.disabled=true;const n=await hcImport(hcRuns());HC.msg=n?`${n}개를 가져왔어요.`:'새로 가져올 기록이 없어요.';HC.err=false;renderHc();return}
   if(b.dataset.hci!=null){const x=hcRuns()[+b.dataset.hci];if(!x)return;b.disabled=true;const n=await hcImport([x]);HC.msg=n?'가져왔어요. 누적기록 → 기록의 "상세 보기"에서 고도·심박 그래프를 볼 수 있어요.':'이미 가져온 기록이에요.';HC.err=false;renderHc()}});
 $('hcbox').addEventListener('change',ev=>{if(ev.target.id==='hc-auto'){HC.auto=ev.target.checked;try{localStorage.setItem('wk-hc-auto',HC.auto?'1':'0')}catch(e){}}});
 function hcAuto(){if(HC.busy||!HC.auto||hcStatus()!=='ok')return;HC.autoRun=true;hcRead(7)}
 setTimeout(hcAuto,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(hcAuto,1500)});
 
-function route(){const h=location.hash.replace('#','')||'log';const v=['history','body','diet','routine'].includes(h)||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe()}if(v==='history')setHV(HV)}
+/* ===== 식단 탭 끄기 ===== */
+let NODIET=false;try{NODIET=localStorage.getItem('wk-nodiet')==='1'}catch(e){}
+function fixTabs(){const T=document.querySelector('.tabs');if(!T)return;const n=[...T.children].filter(a=>!a.hidden).length;T.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;T.classList.toggle('six',n>=6)}
+function applyDiet(boot){const t=$('t-diet');if(t)t.hidden=NODIET;const c=$('opt-diet');if(c)c.checked=!NODIET;fixTabs();if(!boot&&NODIET&&location.hash==='#diet')go('log')}
+document.addEventListener('change',ev=>{if(ev.target.id!=='opt-diet')return;NODIET=!ev.target.checked;try{localStorage.setItem('wk-nodiet',NODIET?'1':'0')}catch(e){}applyDiet();try{fbPushSummary()}catch(e){}toast(NODIET?'식단 탭을 껐어요':'식단 탭을 켰어요')});
+applyDiet(true);
+
+/* ===== 무게 고르기 창 ===== */
+const WD={};
+function wList(e){const eq=EQX[e.id]||[];const a=[];
+  if(e.x2||e.one||e.id==='ohext'||eq.includes('dumbbell')){for(let w=1;w<=30;w++)a.push(w);for(let w=32;w<=50;w+=2)a.push(w)}
+  else if(e.bw){for(let w=0;w<=40;w+=2.5)a.push(w)}
+  else if(eq.includes('cable')){for(let w=2.5;w<=80;w+=2.5)a.push(w)}
+  else if(eq.includes('barbell')){for(let w=20;w<=200;w+=5)a.push(w)}
+  else{for(let w=5;w<=200;w+=5)a.push(w)}
+  return a}
+function wSets(){if(WD.pre==='d'){const r=curRT();return r&&r.items[WD.i]?r.items[WD.i].d:null}return S.items[WD.i]?S.items[WD.i].sets:null}
+function wEx(){const it=WD.pre==='d'?(curRT()||{items:[]}).items[WD.i]:S.items[WD.i];return it?LX[it.ex]:null}
+function openW(pre,i,j){WD.pre=pre;WD.i=+i;WD.j=+j;const e=wEx();const ss=wSets();if(!e||!ss||!ss[WD.j])return;WD.v=String(ss[WD.j][0]??'');
+  const later=ss.length-1-WD.j;WD.all=later>0&&ss.slice(WD.j+1).every(x=>String(x[0])===String(ss[WD.j][0]));renderW();$('wdlg').hidden=false}
+function renderW(){const e=wEx();const ss=wSets();if(!e||!ss)return;const later=ss.length-1-WD.j;const cur=parseFloat(String(WD.v).replace(',','.'));const st=+e.st||1;
+  $('wd-t').textContent=`${e.k} · ${WD.j+1}세트 무게`;
+  $('wd-body').innerHTML=`<p class="note" style="margin:0 0 8px">${esc(unitOf(e))}${e.x2?(e.id==='row'||e.alt?' · 볼륨은 양쪽 합산':' · 볼륨은 양손 합산'):''}${e.bw?' · 0이면 맨몸':''}</p>
+<div class="wdin"><button type="button" data-wst="-${st}" aria-label="${st}kg 줄이기">−${st}</button><input id="wd-v" inputmode="decimal" value="${esc(WD.v)}" aria-label="무게 직접 입력"><button type="button" data-wst="${st}" aria-label="${st}kg 늘리기">+${st}</button><span>kg</span></div>
+<div class="wgr">${wList(e).map(w=>`<button type="button" data-wv="${w}" class="${cur===w?'on':''}">${w}</button>`).join('')}</div>
+${later>0?`<label class="ckl" style="margin:10px 0 0"><input type="checkbox" id="wd-all" ${WD.all?'checked':''}> 아래 ${later}세트도 같은 무게로</label>`:''}
+<button type="button" class="save" id="wd-ok" style="margin-top:10px">확인</button>`}
+function applyW(v){v=parseFloat(String(v).replace(',','.'));if(isNaN(v)||v<0||v>500){toast('무게를 확인해 주세요 (0–500kg)');return}v=r1(v);const ss=wSets();if(!ss)return;
+  ss[WD.j][0]=v;if(WD.all)for(let k=WD.j+1;k<ss.length;k++)ss[k][0]=v;$('wdlg').hidden=true;
+  if(WD.pre==='d'){saveRoutines();renderRoutine()}else{S.dirty=true;renderToday();update()}}
+document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('input.wpk');if(!t)return;ev.preventDefault();t.blur();const[p,i,j]=t.dataset.wp.split(',');openW(p==='t'?'':p,i,j)});
+$('wdlg').addEventListener('click',ev=>{if(ev.target.id==='wdlg'||ev.target.id==='wd-x'){$('wdlg').hidden=true;return}const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.wv!=null){applyW(b.dataset.wv);return}
+  if(b.dataset.wst){const c=parseFloat(String($('wd-v').value).replace(',','.'))||0;WD.v=String(Math.max(0,r1(c+parseFloat(b.dataset.wst))));const a=$('wd-all');if(a)WD.all=a.checked;renderW();return}
+  if(b.id==='wd-ok')applyW($('wd-v').value)});
+$('wdlg').addEventListener('input',ev=>{if(ev.target.id==='wd-v')WD.v=ev.target.value});
+$('wdlg').addEventListener('change',ev=>{if(ev.target.id==='wd-all')WD.all=ev.target.checked});
+$('wdlg').addEventListener('keydown',ev=>{if(ev.target.id==='wd-v'&&ev.key==='Enter')applyW(ev.target.value)});
+/* 횟수 칸은 누르면 전체 선택 → 바로 새 숫자 입력 */
+document.addEventListener('focusin',ev=>{const t=ev.target;if(t.tagName==='INPUT'&&t.closest('.stp')&&!t.readOnly)setTimeout(()=>{try{t.select()}catch(e){}},0)});
+
+/* ===== 친구 요청 (보내기 · 수락 · 거절) ===== */
+const isPerm=e=>e&&(e.code==='permission-denied'||/permission/i.test(String(e.message||e)));
+FB.reqs=[];FB.sent=[];
+function fbWatchReq(){try{let first=true;FB.fs.collection('users/'+FB.uid+'/requests').onSnapshot(s=>{const n0=FB.reqs.length;FB.reqs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
+  const bd=$('fr-bdg');if(bd){bd.hidden=!FB.reqs.length;bd.textContent=FB.reqs.length}
+  if(FB.reqs.length>n0&&(first||FB.reqs.length))toast(`친구 요청 ${FB.reqs.length}개가 와 있어요 👋`);first=false;
+  if(location.hash==='#friends'&&!FB.view){const R=$('fr-req');if(R)R.outerHTML=reqHtml();else renderFriends()}},()=>{})}catch(e){}}
+function reqHtml(){if(!FB.reqs.length)return '<div id="fr-req"></div>';
+  return `<div class="rec" id="fr-req"><b>받은 친구 요청 (${FB.reqs.length})</b>${FB.reqs.map(r=>`<div class="rqr"><span><b>${esc(r.nick||'친구')}</b><br><small>코드 ${esc(r.code||'')} · ${esc(String(r.at||'').slice(0,10))}</small></span><span class="rqb"><button type="button" class="pri" data-rqa="${esc(r.id)}">수락</button><button type="button" data-rqd="${esc(r.id)}">거절</button></span></div>`).join('')}<p class="note" style="margin:4px 0 0">수락하면 서로의 운동 기록·루틴·다마고치를 볼 수 있어요.</p></div>`}
+async function fbAccept(fid,nick){const at=new Date().toISOString();
+  try{await FB.fs.doc('users/'+fid+'/friends/'+FB.uid).set({nick:FB.me.nick,at})}catch(e){}
+  try{await FB.fs.doc('users/'+FB.uid+'/friends/'+fid).set({nick:nick||'친구',at})}catch(e){}
+  try{await FB.fs.doc('users/'+FB.uid+'/requests/'+fid).delete()}catch(e){}}
+async function fbDecline(fid){try{await FB.fs.doc('users/'+FB.uid+'/requests/'+fid).delete()}catch(e){}try{await FB.fs.doc('users/'+fid+'/friends/'+FB.uid).delete()}catch(e){}}
+/* 결과: sent(요청 보냄) · accepted(상대 요청이 있어서 바로 친구) · already · legacy(서버 규칙이 옛날 버전) */
+async function fbSendReq(fid,fnick){if(fid===FB.uid)throw '내 코드예요. 친구의 코드를 입력해 주세요.';const at=new Date().toISOString();
+  const mine=FB.fs.doc('users/'+FB.uid+'/friends/'+fid);let have=false;try{have=(await mine.get()).exists}catch(e){}
+  if(have){try{await FB.fs.doc('users/'+fid).get();return 'already'}catch(e){}}
+  let theirs=null;try{theirs=await FB.fs.doc('users/'+FB.uid+'/requests/'+fid).get()}catch(e){}
+  if(theirs&&theirs.exists){await fbAccept(fid,theirs.data().nick||fnick);return 'accepted'}
+  try{await FB.fs.doc('users/'+fid+'/requests/'+FB.uid).set({nick:FB.me.nick,code:FB.me.code,at})}
+  catch(e){if(!isPerm(e))throw e;if(!have)await mine.set({nick:fnick,at});return 'legacy'}
+  try{await FB.fs.doc('users/'+FB.uid+'/sent/'+fid).set({nick:fnick,at})}catch(e){}
+  return 'sent'}
+async function fbLoadSent(){let s;try{s=await FB.fs.collection('users/'+FB.uid+'/sent').get()}catch(e){FB.sent=[];return []}
+  const out=[];for(const d of s.docs){const fid=d.id;let fr=false;try{fr=(await FB.fs.doc('users/'+FB.uid+'/friends/'+fid).get()).exists}catch(e){}
+    let pend=true;if(!fr){try{pend=(await FB.fs.doc('users/'+fid+'/requests/'+FB.uid).get()).exists}catch(e){pend=true}}
+    if(fr||!pend){try{await d.ref.delete()}catch(e){}continue}out.push({id:fid,...d.data()})}
+  FB.sent=out;return out}
+function sentCard(f){return `<div class="frc" style="cursor:default"><span class="mini-spr" style="display:flex;align-items:center;justify-content:center;font-size:30px">📨</span><span><b>${esc(f.nick||'친구')}</b><br><small>친구 요청을 보냈어요. 상대가 수락하면 서로 기록이 보여요.</small><br><button type="button" class="lnk" data-rqc="${esc(f.id)}" style="padding:0;min-height:28px">요청 취소</button></span></div>`}
+
+function route(){const h=location.hash.replace('#','')||'log';const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
 
 try{const d=JSON.parse(localStorage.getItem('wk-draft3')||'null');if(d&&d.v===2&&d.date===today()&&Array.isArray(d.items))S=Object.assign(blankS(),d,{items:regroup(linkG(d.items.filter(i=>i&&LX[i.ex]).map(i=>isSet(LX[i.ex])?{ex:i.ex,g:+i.g||1,sets:Array.isArray(i.sets)?i.sets:[]}:{ex:i.ex,g:+i.g||1,c:Object.assign(cDef(LX[i.ex],null),i.c||{})})))})}catch(e){}
@@ -1574,14 +1704,14 @@ async function fbStart(){if(!window.firebase||!window.FB_CONFIG)return null;
   const user=await new Promise(res=>{const un=FB.auth.onAuthStateChanged(u=>{un();res(u)})});
   const u=user||await showLogin();
   FB.on=true;FB.uid=u.uid;await fbEnsureMe(u);
-  $('t-friends').hidden=false;$('t-profile').hidden=false;document.querySelector('.tabs').classList.add('six');const bk=$('bkbox');if(bk){bk.hidden=true;$('bk-msg').hidden=true}
+  $('t-friends').hidden=false;$('t-profile').hidden=false;fixTabs();fbWatchReq();const bk=$('bkbox');if(bk){bk.hidden=true;$('bk-msg').hidden=true}
   FB.auth.onAuthStateChanged(x=>{if(!x&&FB.on)location.reload()});
   const base='users/'+u.uid+'/';await fbMigrate(base);
   if(location.hash==='#friends'||location.hash==='#profile')route();
   return {doc:p=>wDoc(FB.fs.doc(base+p)),collection:c=>wQ(FB.fs.collection(base+c))}}
 let fbSumT=null;
 function fbPushSummary(){if(!FB.on||FB.deleting)return;clearTimeout(fbSumT);fbSumT=setTimeout(()=>{try{const p=petState();const c=PETD.cur;const last=records[0];const now=new Date(today());const wk=records.filter(r=>{const d=(now-new Date(r.date))/864e5;return d<7&&d>=0});
-  fbPushAvatar();FB.fs.doc('users/'+FB.uid).set({nick:FB.me.nick,code:FB.me.code,pet:{animal:c.animal,variant:c.variant,seed:c.seed,name:c.name,st:p.st,mood:p.mood,dex:PETD.dex.length},streak:p.streak,total:p.total,last:last?{date:last.date,rname:rname(last),kcal:last.kcal?.total||0}:null,rank:myRank(),week:{n:wk.length,kcal:wk.reduce((a,r)=>a+(r.kcal?.total||0),0),km:r1(wk.reduce((a,r)=>a+(r.run?.km||0),0))},updatedAt:new Date().toISOString()},{merge:true}).catch(()=>{});pushRank()}catch(e){}},2500)}
+  fbPushAvatar();FB.fs.doc('users/'+FB.uid).set({nick:FB.me.nick,code:FB.me.code,pet:{animal:c.animal,variant:c.variant,seed:c.seed,name:c.name,st:p.st,mood:p.mood,dex:PETD.dex.length},streak:p.streak,total:p.total,last:last?{date:last.date,rname:rname(last),kcal:last.kcal?.total||0}:null,rank:myRank(),week:{n:wk.length,kcal:wk.reduce((a,r)=>a+(r.kcal?.total||0),0),km:r1(wk.reduce((a,r)=>a+(r.run?.km||0),0))},nodiet:NODIET,updatedAt:new Date().toISOString()},{merge:true}).catch(()=>{});pushRank()}catch(e){}},2500)}
 function shareKakao(text,msgEl){if(window.AndroidBridge&&AndroidBridge.share){AndroidBridge.share(text);return}
   if(navigator.share){navigator.share({text}).catch(()=>{});return}
   try{navigator.clipboard.writeText(text);if(msgEl)msgEl.textContent='복사했어요. 카톡에 붙여넣어 주세요.'}catch(e){}}
@@ -1595,16 +1725,19 @@ function avPickHtml(){const c=PETD.cur;const p=petState();const opts=[];for(let 
   PETD.dex.forEach(d=>{if(ANI[d.animal]){const st=+d.st||9;opts.push({an:d.animal,vi:d.variant,seed:d.seed,st,lb:(d.name||ANI[d.animal].n)+' (도감)'})}});
   FB.avOpts=opts;const cur=AV?mkey(AV.an,AV.vi,AV.st)+AV.seed:'';
   return `<p class="note" style="margin:8px 0 0">친구에게 보일 프로필을 골라요. 지금까지 도달한 단계와 도감 동물 중에서 고를 수 있어요.</p><div class="avg"><button type="button" data-avi="-1" class="${AV?'':'on'}"><span class="mini-spr">${petImg(c.animal,c.variant,c.seed,p.st,'happy')}</span>자동<br>(지금 모습)</button>${opts.map((o,i)=>`<button type="button" data-avi="${i}" class="${cur===mkey(o.an,o.vi,o.st)+o.seed?'on':''}"><span class="mini-spr">${petImg(o.an,o.vi,o.seed,o.st,'happy')}</span>${esc(o.lb)}</button>`).join('')}</div>`}
-function friendCard(f){const fav=f.avatar&&(f.avatar.d||ANI[f.avatar.an])?avatarHtml(f.avatar):'';if(f.ok===false)return `<div class="frc" style="cursor:default"><span class="mini-spr" style="display:flex;align-items:center;justify-content:center;font-size:30px">⏳</span><span><b>${esc(f.nick||'친구')}</b><br><small>상대가 아직 내 코드를 추가하지 않았어요.<br>내 친구 코드를 카톡으로 보내 주세요.</small><br><button type="button" class="lnk" data-frdel="${esc(f.id)}" style="padding:0;min-height:28px">목록에서 지우기</button></span></div>`;const pt=f.pet;return `<button type="button" class="frc" data-fr="${esc(f.id)}">${fav||(pt?petMini(pt):'<span class="mini-spr"></span>')}<span><b>${esc(f.nick||'친구')}</b><br>${pt?`<small>${esc(pt.name||'')} · ${esc(ANI[pt.animal]?.n||'')} · ${esc(stgName(Math.max(0,+pt.st||0)))}</small><br>`:''}${f.last?`<small>최근 ${esc(f.last.date)} ${esc(f.last.rname||'')} · ${esc(f.last.kcal)} kcal</small><br>`:'<small>아직 기록이 없어요</small><br>'}${f.week?`<small>이번 주 ${esc(f.week.n)}회 · ${esc((+f.week.kcal||0).toLocaleString())} kcal${+f.week.km?' · '+esc(f.week.km)+'km':''}${+f.streak>1?' · 🔥'+esc(f.streak)+'일':''}</small>`:''}</span></button>`}
+function friendCard(f){const fav=f.avatar&&(f.avatar.d||ANI[f.avatar.an])?avatarHtml(f.avatar):'';if(f.ok===false)return `<div class="frc" style="cursor:default"><span class="mini-spr" style="display:flex;align-items:center;justify-content:center;font-size:30px">⏳</span><span><b>${esc(f.nick||'친구')}</b><br><small>상대가 아직 내 코드를 추가하지 않았어요.<br>내 친구 코드를 카톡으로 보내 주세요.</small><br><button type="button" class="lnk" data-frdel="${esc(f.id)}" style="padding:0;min-height:28px">목록에서 지우기</button></span></div>`;const pt=f.pet;return `<button type="button" class="frc" data-fr="${esc(f.id)}">${fav||(pt?petMini(pt):'<span class="mini-spr"></span>')}<span><b>${esc(f.nick||'친구')}</b><br>${pt?`<small>${esc(pt.name||'')} · ${esc(ANI[pt.animal]?.n||'')} · ${esc(stgName(Math.max(0,+pt.st||0)))}</small><br>`:''}${f.last?`<small>최근 ${esc(f.last.date)} ${esc(f.last.rname||'')} · ${esc(f.last.kcal)} kcal</small><br>`:'<small>아직 기록이 없어요</small><br>'}${f.week?`<small>이번 주 ${esc(f.week.n)}회 · ${esc((+f.week.kcal||0).toLocaleString())} kcal${+f.week.km?' · '+esc(f.week.km)+'km':''}${+f.streak>1?' · 🔥'+esc(f.streak)+'일':''}</small><br>`:''}<small class="frgo">기록 · 루틴 보기 ›</small></span></button>`}
 async function fbLoadFriends(){const s=await FB.fs.collection('users/'+FB.uid+'/friends').get();const ids=s.docs.map(d=>({...d.data(),id:d.id}));
   FB.friends=await Promise.all(ids.map(async f=>{try{const u=await FB.fs.doc('users/'+f.id).get();return u.exists?{...f,...u.data(),id:f.id,ok:true}:{...f,id:f.id,ok:true}}catch(e){return {...f,id:f.id,ok:false}}}));return FB.friends}
 function renderFriends(){const R=$('fr-root');if(!R||!FB.on)return;if(FB.view){renderFriend(FB.view);return}
   R.innerHTML=rankHtml()+`<div class="rec"><p class="note" style="margin:0">내 친구 코드</p><div class="frcode">${esc(FB.me.code)}</div>
 <div class="frbar"><button type="button" class="kk" id="fr-inv">카톡으로 초대하기</button><button type="button" class="kk" id="fr-today">오늘 기록 카톡 공유</button></div><p class="note" id="fr-mmsg" style="margin:0"></p></div>
-<div class="rec"><b>친구 추가</b><div class="frbar"><input id="fr-code" maxlength="6" placeholder="친구 코드 6자리" style="flex:1;text-transform:uppercase" autocapitalize="characters"><button type="button" id="fr-add" class="pri">추가</button></div><p class="msg" id="fr-amsg" style="margin:0"></p></div>
-<h3 class="sst" style="margin:14px 0 4px">친구 (<span id="fr-n">…</span>)</h3><div id="fr-list"><p class="note">불러오는 중…</p></div>
+<div class="rec"><b>친구 추가</b><p class="note" style="margin:2px 0 0">코드를 넣으면 친구 요청이 가요. 상대가 수락하면 친구가 돼요.</p><div class="frbar"><input id="fr-code" maxlength="6" placeholder="친구 코드 6자리" style="flex:1;text-transform:uppercase" autocapitalize="characters"><button type="button" id="fr-add" class="pri">요청 보내기</button></div><p class="msg" id="fr-amsg" style="margin:0">${esc(FB.amsg||'')}</p></div>
+${reqHtml()}<h3 class="sst" style="margin:14px 0 4px">친구 (<span id="fr-n">…</span>)</h3><div id="fr-list"><p class="note">불러오는 중…</p></div>
 `;
-  fbLoadFriends().then(fs=>{loadRank();const L=$('fr-list');if(!L)return;$('fr-n').textContent=fs.length;MEDIA_OVR={};L.innerHTML=fs.length?fs.sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))).map(friendCard).join(''):'<div class="empty">아직 친구가 없어요.<br>노란 버튼으로 내 코드를 카톡에 보내고,<br>친구 코드도 받아서 추가해 주세요.<br>내가 추가한 친구에게만 내 기록이 보여요.</div>';MEDIA_OVR=null}).catch(e=>{const L=$('fr-list');if(L)L.innerHTML='<p class="msg err">'+esc(fbErr(e))+'</p>'})}
+  Promise.all([fbLoadFriends(),fbLoadSent()]).then(([fs,sent])=>{FB.amsg='';loadRank();const L=$('fr-list');if(!L)return;$('fr-n').textContent=fs.filter(f=>f.ok!==false).length;MEDIA_OVR={};
+    fs.filter(f=>f.ok===false&&!sent.some(x=>x.id===f.id)).forEach(f=>{fbSendReq(f.id,f.nick).then(r=>{if(r==='sent')FB.sent.push({id:f.id,nick:f.nick})}).catch(()=>{})});
+    const ok=fs.filter(f=>f.ok!==false).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));const wait=[...sent,...fs.filter(f=>f.ok===false&&!sent.some(x=>x.id===f.id))];
+    L.innerHTML=(ok.length?ok.map(friendCard).join(''):'')+(wait.length?`<h3 class="sst" style="margin:12px 0 4px">수락 기다리는 중 (${wait.length})</h3>`+wait.map(sentCard).join(''):'')+(!ok.length&&!wait.length?'<div class="empty">아직 친구가 없어요.<br>노란 버튼으로 내 코드를 카톡에 보내거나,<br>친구 코드를 넣어 친구 요청을 보내 주세요.<br>친구가 된 사람에게만 내 기록이 보여요.</div>':'');MEDIA_OVR=null}).catch(e=>{const L=$('fr-list');if(L)L.innerHTML='<p class="msg err">'+esc(fbErr(e))+'</p>'})}
 function renderProfile(){const R=$('pf-root');if(!R||!FB.on)return;const myAv=avatarPayload();const p=petState();const c=PETD.cur;
   const now=new Date(today());const wk=records.filter(r=>{const d=(now-new Date(r.date))/864e5;return d<7&&d>=0});
   R.innerHTML=`<div class="rec" style="text-align:center">${avatarHtml(myAv,'avhero')}<div style="margin-top:6px"><b style="font-size:22px">${esc(FB.me.nick)}</b></div>
@@ -1613,17 +1746,22 @@ function renderProfile(){const R=$('pf-root');if(!R||!FB.on)return;const myAv=av
 <span>총 운동 기록</span><b>${p.total}회</b><span>연속 운동</span><b>${p.streak}일</b><span>이번 주</span><b>${wk.length}회 · ${wk.reduce((a,r)=>a+(r.kcal?.total||0),0).toLocaleString()} kcal</b><span>도감</span><b>${PETD.dex.length}마리</b></div></div>
 <div class="rec"><b>계정</b><p class="note" style="margin:4px 0">${esc(FB.auth.currentUser?.email||'')}<br>친구 코드 <b>${esc(FB.me.code)}</b></p><div class="mini"><button type="button" id="fr-out">로그아웃</button><button type="button" id="fr-delacc" style="color:var(--red)">계정 삭제</button></div><p class="note">계정을 삭제하면 서버에 저장된 내 기록과 친구 연결이 모두 지워져요.</p></div>`}
 async function fbAddFriend(code){code=code.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code))throw '6자리 코드를 확인해 주세요.';if(code===FB.me.code)throw '내 코드예요. 친구의 코드를 입력해 주세요.';
-  const c=await FB.fs.doc('codes/'+code).get();if(!c.exists)throw '없는 코드예요. 다시 확인해 주세요.';const fid=c.data().uid,fnick=c.data().nick||'친구';const at=new Date().toISOString();
-  const mine=FB.fs.doc('users/'+FB.uid+'/friends/'+fid);const ms=await mine.get();if(!ms.exists)await mine.set({nick:fnick,at});
-  return fnick}
-const FSUB=[['hist','히스토리'],['rout','루틴'],['diet','식단'],['pet','다마고치']];
+  const c=await FB.fs.doc('codes/'+code).get();if(!c.exists)throw '없는 코드예요. 다시 확인해 주세요.';const fid=c.data().uid,fnick=c.data().nick||'친구';
+  return {nick:fnick,r:await fbSendReq(fid,fnick)}}
+const ADDMSG={sent:n=>`${n}님에게 친구 요청을 보냈어요! 상대가 수락하면 서로 기록이 보여요.`,accepted:n=>`${n}님도 요청을 보냈었네요. 바로 친구가 됐어요 🎉`,already:n=>`${n}님과는 이미 친구예요.`,legacy:n=>`${n}님을 추가했어요. (서버 규칙이 옛날 버전이라 요청 대신 바로 추가했어요. 상대도 내 코드를 넣어야 서로 보여요.)`};
+function frSum(rs){const now=new Date(today());const dow=(now.getDay()+6)%7;const ws=new Date(now);ws.setDate(now.getDate()-dow);const wk=dkey(ws),mo=today().slice(0,7);
+  const ag=L=>({n:L.length,k:L.reduce((a,r)=>a+(r.kcal?.total||0),0),km:r1(L.reduce((a,r)=>a+(r.run?.km||0),0)),sets:L.reduce((a,r)=>a+(+r.sets||0),0)});
+  const W=ag(rs.filter(r=>r.date>=wk)),M=ag(rs.filter(r=>r.date.startsWith(mo)));
+  const row=(t,x)=>`<div><small>${t}</small><b class="num">${x.n}회</b><small>${x.k.toLocaleString()} kcal${x.sets?' · '+x.sets+'세트':''}${x.km?' · '+x.km+'km':''}</small></div>`;
+  return `<div class="rec frsum">${row('이번 주',W)}${row('이번 달',M)}</div>`}
+const FSUB=[['hist','운동 기록'],['rout','루틴'],['diet','식단'],['pet','다마고치']];
 async function renderFriend(fid){const R=$('fr-root');const f=FB.friends.find(x=>x.id===fid)||{id:fid,nick:'친구'};const pt=f.pet;
   MEDIA_OVR={};R.innerHTML=`<button type="button" class="lnk" id="fr-back" style="padding:0">← 친구 목록</button>
 <div class="rec" style="display:flex;gap:12px;align-items:center">${f.avatar&&(f.avatar.d||ANI[f.avatar.an])?avatarHtml(f.avatar,'avbig'):pt&&ANI[pt.animal]?spr(pt.animal,+pt.variant||0,(+pt.seed)>>>0,+pt.st||0,pt.mood||'happy'):''}<div><b style="font-size:20px">${esc(f.nick||'친구')}</b><br>${f.week?`<small>이번 주 ${esc(f.week.n)}회 · ${esc((+f.week.kcal||0).toLocaleString())} kcal</small><br>`:''}${f.total!=null?`<small>총 ${esc(f.total)}회 기록${+f.streak>1?' · 🔥'+esc(f.streak)+'일 연속':''}</small>`:''}</div></div>
-<div class="frsub">${FSUB.map(([k,n])=>`<button type="button" data-fsub="${k}" class="${FB.sub===k?'on':''}">${n}</button>`).join('')}</div><div id="fr-body"><p class="note">불러오는 중…</p></div>
+<div class="frsub">${FSUB.filter(([k])=>!(k==='diet'&&f.nodiet)).map(([k,n])=>`<button type="button" data-fsub="${k}" class="${FB.sub===k?'on':''}">${n}</button>`).join('')}</div><div id="fr-body"><p class="note">불러오는 중…</p></div>
 <p style="margin-top:20px"><button type="button" class="lnk" id="fr-rm" data-fid="${esc(fid)}">친구 끊기</button></p>`;
   MEDIA_OVR=null;const B=$('fr-body');const base='users/'+fid+'/';
-  try{if(FB.sub==='hist'){const s=await FB.fs.collection(base+'workouts').orderBy('date','desc').limit(30).get();const rs=s.docs.map(d=>fbDec(d.data())).filter(r=>r&&r.date);B.innerHTML=rs.length?rs.map(r=>recHtml(r,false)).join(''):'<div class="empty">아직 운동 기록이 없어요.</div>'}
+  try{if(FB.sub==='hist'){const s=await FB.fs.collection(base+'workouts').orderBy('date','desc').limit(40).get();const rs=s.docs.map(d=>fbDec(d.data())).filter(r=>r&&r.date);B.innerHTML=rs.length?frSum(rs)+rs.map(r=>recHtml(r,false)).join(''):'<div class="empty">아직 운동 기록이 없어요.</div>'}
     else if(FB.sub==='rout'){const d=await FB.fs.doc(base+'config/routines').get();const list=d.exists?(fbDec(d.data()).list||[]):[];FB.frRout=list;
       B.innerHTML=list.length?list.map((r,ri)=>{const gs={};(r.items||[]).forEach(i=>{(gs[i.g]=gs[i.g]||[]).push(i)});
         return `<div class="rec"><div class="rech"><b>${esc(r.name||'루틴')}</b><button type="button" data-fcopy="${ri}" style="min-height:34px;font-size:13px">내 루틴으로 가져오기</button></div>${Object.values(gs).map((g,gi)=>`<div style="margin:6px 0"><small style="color:var(--mute)">${gi+1}${g.length>1?' · 슈퍼세트':''}</small>${g.map(i=>`<div>${esc(LX[i.ex]?.k||LX[i.ex]?.n||i.ex)} <small style="color:var(--mute)">${LX[i.ex]?esc(dSum(LX[i.ex],i.d)):''}</small></div>`).join('')}</div>`).join('')}</div>`}).join(''):'<div class="empty">저장된 루틴이 없어요.</div>'}
@@ -1643,10 +1781,14 @@ async function frClick(ev){const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.fsub){FB.sub=b.dataset.fsub;renderFriend(FB.view);return}
   if(b.id==='fr-inv'){shareKakao(`운동 기록 앱에서 같이 기록 공유해요!\n내 친구 코드: ${FB.me.code}\n앱 → 친구 탭 → 친구 추가에 입력해 줘`,$('fr-mmsg'));return}
   if(b.id==='fr-today'){shareKakao(todayShareText(),$('fr-mmsg'));return}
-  if(b.id==='fr-add'){const m=$('fr-amsg');m.className='msg';m.textContent='추가하는 중…';b.disabled=true;try{const n=await fbAddFriend($('fr-code').value);m.textContent=n+'님을 추가했어요! 상대도 내 코드를 추가하면 서로 기록이 보여요.';$('fr-code').value='';setTimeout(renderFriends,600)}catch(e){m.className='msg err';m.textContent=fbErr(e)}finally{b.disabled=false}return}
+  if(b.id==='fr-add'){const m=$('fr-amsg');m.className='msg';m.textContent='추가하는 중…';b.disabled=true;try{const o=await fbAddFriend($('fr-code').value);FB.amsg=ADDMSG[o.r](o.nick);m.textContent=FB.amsg;toast(o.r==='accepted'?'친구가 됐어요 🎉':o.r==='sent'?'친구 요청을 보냈어요 📨':FB.amsg.slice(0,30));$('fr-code').value='';setTimeout(renderFriends,1500)}catch(e){m.className='msg err';m.textContent=fbErr(e)}finally{b.disabled=false}return}
   if(b.id==='fr-nick'){const n=(prompt('새 닉네임 (10자 이내)',FB.me.nick)||'').trim().slice(0,10);if(!n)return;FB.me.nick=n;try{await FB.fs.doc('users/'+FB.uid).set({nick:n},{merge:true})}catch(e){}renderProfile();return}
   if(b.id==='fr-out'){if(confirm('로그아웃할까요?'))FB.auth.signOut();return}
   if(b.id==='fr-rm'){const fid=b.dataset.fid;if(!confirm('친구를 끊을까요? 이제 이 친구는 내 기록을 볼 수 없어요.'))return;try{await FB.fs.doc('users/'+FB.uid+'/friends/'+fid).delete()}catch(e){}FB.view=null;renderFriends();return}
+  if(b.dataset.rqa){b.disabled=true;const r=FB.reqs.find(x=>x.id===b.dataset.rqa);await fbAccept(b.dataset.rqa,r&&r.nick);toast(`${(r&&r.nick)||'친구'}님과 친구가 됐어요 🎉`);renderFriends();return}
+  if(b.dataset.rqd){if(!confirm('친구 요청을 거절할까요?'))return;b.disabled=true;await fbDecline(b.dataset.rqd);renderFriends();return}
+  if(b.dataset.rqc){try{await FB.fs.doc('users/'+b.dataset.rqc+'/requests/'+FB.uid).delete()}catch(e){}try{await FB.fs.doc('users/'+FB.uid+'/sent/'+b.dataset.rqc).delete()}catch(e){}renderFriends();return}
+  if(b.dataset.rqs){b.disabled=true;try{const r=await fbSendReq(b.dataset.rqs,b.dataset.rqn||'친구');b.textContent=r==='legacy'?'서버 규칙 업데이트 필요':r==='already'?'이미 친구':r==='accepted'?'친구가 됐어요 ✓':'요청 보냄 ✓';if(r==='accepted')setTimeout(renderFriends,800)}catch(e){b.textContent=typeof e==='string'?e:'보내지 못했어요';b.disabled=false}return}
   if(b.dataset.frdel){try{await FB.fs.doc('users/'+FB.uid+'/friends/'+b.dataset.frdel).delete()}catch(e){}renderFriends();return}
   if(b.dataset.fcopy!=null){const r=FB.frRout&&FB.frRout[+b.dataset.fcopy];if(!r)return;const c=cleanRoutines([{id:'x',name:r.name,items:r.items||[]}])[0];if(!c.items.length){b.textContent='가져올 수 있는 운동이 없어요';return}
     const nm=uniqName((r.name||'루틴').slice(0,14)+' (친구)');ROUTINES.push({id:'r'+Date.now().toString(36),name:nm,items:c.items});saveRoutines(`친구 루틴 "${nm}"을 가져왔어요.`);renderAll();b.textContent='가져왔어요 ✓ (루틴 설정에서 확인)';b.disabled=true;return}}
