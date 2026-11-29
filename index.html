@@ -250,6 +250,8 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 .rcard,.chip[data-lpr]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .seg2.three{grid-template-columns:repeat(3,1fr)}
 .hero .row{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))!important}
+.hcr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.hcr b{display:block;font-size:14px}.hcr small{color:var(--mute);font-size:12px}.hcr button{min-height:36px;font-size:13px}
+.hcok{color:#2f6b3f;font-size:13px;font-weight:700}.hcsteps{padding-left:18px;margin:0 0 6px}.hcsteps li{margin:3px 0}
 .relc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.relc:empty{display:none}.relc .chip{min-height:32px;font-size:13px;padding:0 10px}.relc .rl{font-size:12px;color:var(--mute);align-self:center}
 .rgh{font-size:12px;color:var(--mute);margin:10px 0 2px;font-weight:700}
 .frw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;border-top:1px solid var(--line)}.frw .fr{border-top:0}
@@ -376,6 +378,7 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 <section id="v-history" hidden>
 <div class="seg2 three" id="sumtab"><button type="button" data-sp="w" class="on">이번 주</button><button type="button" data-sp="m">이번 달</button><button type="button" data-sp="y">올해</button></div>
 <div class="hero" id="sumhero" aria-live="polite"></div>
+<div class="ss" id="hcbox"></div>
 <p class="sst" style="margin-top:4px">기록 모아 보기</p>
 <div class="seg2" id="hv"><button type="button" data-hv="list" class="on">목록</button><button type="button" data-hv="cal">캘린더</button></div>
 <div id="list"></div><div id="cal" hidden></div>
@@ -387,6 +390,7 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 <div id="sheet" class="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="shh"><b id="sh-t">설정</b><button type="button" id="sh-x" aria-label="닫기">✕</button></div>
 <p class="sst">화면 테마</p><div class="thm"><button type="button" data-th="light">☀️ 라이트 (기본)</button><button type="button" data-th="dark">🌙 다크 모드</button><button type="button" data-th="system">📱 시스템 설정 따르기</button></div>
 <p class="note">시스템 설정 따르기를 고르면 휴대폰의 다크 모드 설정에 맞춰 바뀌어요.</p>
+<p class="sst" style="margin-top:16px">삼성헬스 연동</p><p class="note" style="margin:0">누적기록 탭 → "삼성헬스 러닝 가져오기"에서 연결해요.</p>
 <p class="sst" style="margin-top:16px">앱 정보</p><p class="note" id="sh-ver" style="margin:0"></p><p class="note" style="margin:4px 0 0"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
 <div id="exitdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ex-t"><b id="ex-t" style="font-size:18px">앱을 종료하시겠습니까?</b><p class="note">뒤로가기를 3번 눌렀어요.</p><div class="dlgb"><button type="button" id="exit-no">아니오</button><button type="button" id="exit-yes" class="pri">예</button></div></div></div>
 <div id="askdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ask-t"><b id="ask-t" style="font-size:18px"></b><p class="note" id="ask-d"></p><div class="dlgb"><button type="button" id="ask-no">아니오</button><button type="button" id="ask-yes" class="pri" style="background:var(--red);border-color:var(--red);color:#fff">예</button></div></div></div>
@@ -982,7 +986,7 @@ function renderSum(){const el=$('sumhero');if(!el)return;document.querySelectorA
 $('sumtab').addEventListener('click',ev=>{const b=ev.target.closest('[data-sp]');if(!b)return;SP=b.dataset.sp;renderSum()});
 function renderHistory(){
   renderPet();renderHeader();wkStatus();if(HV==='cal')renderCal();
-  renderSum();try{update()}catch(e){}
+  renderSum();try{update()}catch(e){}try{renderHc()}catch(e){}
   if(!records.length){$('list').innerHTML='<div class="empty">아직 저장된 기록이 없어요.<br>오늘 기록 탭에서 첫 운동을 저장해 보세요.</div>';return}
   $('list').innerHTML=records.map(r=>recHtml(r,true)).join('');
 }
@@ -1393,6 +1397,55 @@ $('exit-yes').addEventListener('click',()=>{$('exitdlg').hidden=true;if(window.A
 if(!window.AndroidBridge){let t=0;const arm=()=>{try{history.pushState({wkg:1},'',location.href)}catch(e){}};arm();
   addEventListener('popstate',()=>{arm();if(!$('exitdlg').hidden){exitNo();return}const now=Date.now();webBackN=now-t<2500?webBackN+1:1;t=now;if(webBackN>=3){webBackN=0;$('exitdlg').hidden=false;return}wkBack();if(webBackN===2)toast('한 번 더 누르면 앱 종료를 물어봐요')})}
 window.wkExitAsk=function(){$('exitdlg').hidden=false};
+/* ===== 삼성헬스 러닝 가져오기 (Health Connect) ===== */
+const HC={st:null,runs:null,busy:false,msg:'',err:false,auto:(()=>{try{return localStorage.getItem('wk-hc-auto')!=='0'}catch(e){return true}})(),autoDone:false};
+const HCO={'com.sec.android.app.shealth':'삼성헬스','com.google.android.apps.fitness':'구글 피트니스','com.garmin.android.apps.connectmobile':'가민','com.strava':'스트라바','com.nike.plusgps':'나이키 런 클럽','com.coros.coros':'코로스','com.suunto.android':'순토'};
+const hcOrigin=p=>HCO[p]||p||'다른 앱';
+const hcDoneIds=()=>{try{return new Set(JSON.parse(localStorage.getItem('wk-hc-done')||'[]'))}catch(e){return new Set()}};
+function hcMark(id){try{const s=hcDoneIds();s.add(id);localStorage.setItem('wk-hc-done',JSON.stringify([...s].slice(-500)))}catch(e){}}
+const hcId=x=>'hc-'+String(x.id||x.start).replace(/[^A-Za-z0-9_-]/g,'').slice(0,60);
+const hcHave=x=>records.some(r=>r.id===hcId(x))||hcDoneIds().has(hcId(x));
+function hcStatus(){try{return window.AndroidBridge&&AndroidBridge.hcStatus?AndroidBridge.hcStatus():'web'}catch(e){return 'web'}}
+function hcRec(x){const d=new Date(x.start);const km=r1((+x.m||0)/1000);const sec=Math.max(1,Math.round((x.end-x.start)/1000));const cad=x.steps&&sec>60?Math.round(x.steps/(sec/60)):null;const k=Math.round(BW*km);
+  return {id:hcId(x),date:dkey(d),routine:'',rname:'러닝 · '+hcOrigin(x.origin),v:2,ord:[['run',1]],ex:[],act:[],fin:null,
+    run:{type:x.tm?'treadmill':'road',km,sec,min:r1(sec/60),pace:km?Math.round(sec/km):0,hr:x.hr?Math.round(x.hr):null,cad:cad&&cad>=60&&cad<=260?cad:null},swim:null,
+    kcal:{lift:0,run:k,swim:0,act:0,total:k},vol:0,sets:0,min:0,mus:{qd:Math.min(12,km),ham:Math.min(12,km/2),glu:Math.min(12,km/2)},src:'hc',
+    hc:{origin:x.origin||'',kcal:x.kcal?Math.round(x.kcal):null,start:x.start,end:x.end,title:String(x.title||'').slice(0,40)},savedAt:new Date().toISOString()}}
+async function hcImport(list){let n=0;for(const x of list){if(!(+x.m>0)||hcHave(x))continue;const rec=hcRec(x);
+    try{if(db)await db.collection('workouts').doc(rec.id).set(rec);else{const all=loadLocal();all[rec.id]=rec;localStorage.setItem('wk-records',JSON.stringify(all));records=Object.values(all).map(r=>({...r,id:rid(r)})).sort(recSort)}
+      hcMark(rec.id);if(!records.some(r=>r.id===rec.id))records=[rec,...records].sort(recSort);n++}catch(e){}}
+  if(n){renderHistory();update()}return n}
+function hcRuns(){const L=(HC.runs||[]).filter(x=>x&&x.start).sort((a,b)=>b.start-a.start);const rich=x=>(+x.m>0?4:0)+(x.hr?2:0)+(x.steps?1:0)+(x.kcal?1:0);const out=[];L.forEach(x=>{const k=out.findIndex(y=>Math.min(y.end,x.end)-Math.max(y.start,x.start)>0.5*Math.min(x.end-x.start,y.end-y.start));if(k<0)out.push(x);else if(rich(x)>rich(out[k]))out[k]=x});return out}
+function renderHc(){const el=$('hcbox');if(!el)return;HC.st=hcStatus();
+  const head='<p class="sst" style="font-size:15px;color:var(--ink);font-weight:700">🏃 삼성헬스 러닝 가져오기</p>';
+  if(HC.st==='web'){el.innerHTML=head+'<p class="note" style="margin:0">안드로이드 앱에서만 쓸 수 있어요.</p>';return}
+  if(HC.st==='unsupported'){el.innerHTML=head+'<p class="note" style="margin:0">안드로이드 14 이상 휴대폰에서 쓸 수 있어요. (휴대폰 설정 → 휴대전화 정보 → 소프트웨어 정보에서 안드로이드 버전을 확인해요)</p>';return}
+  if(HC.st==='denied'){el.innerHTML=head+`<p class="note" style="margin:0 0 8px">삼성헬스로 측정한 러닝(거리·시간·페이스·심박·케이던스)을 이 앱 기록으로 가져와요. 휴대폰에 들어 있는 Health Connect를 거쳐 연결돼요.</p>
+<ol class="note hcsteps"><li><b>삼성헬스</b> 앱 → 오른쪽 위 ⋮ → <b>설정</b> → <b>Health Connect</b> → 앱 권한에서 삼성헬스의 운동 데이터 공유를 켜요.</li><li>아래 <b>연결하기</b>를 눌러 운동·거리·심박수·걸음 수·칼로리 읽기를 허용해요.</li></ol>
+<button type="button" class="save" id="hc-go" style="margin-top:4px">삼성헬스(Health Connect) 연결하기</button><button type="button" class="lnk" id="hc-set">권한 창이 안 뜨면: Health Connect 설정 열기</button><p class="msg${HC.err?' err':''}">${esc(HC.msg)}</p>`;return}
+  const L=hcRuns();const nw=L.filter(x=>+x.m>0&&!hcHave(x));
+  el.innerHTML=head+`<label class="ckl" style="margin:0 0 8px"><input type="checkbox" id="hc-auto" ${HC.auto?'checked':''}> 앱을 열 때 새 러닝 자동으로 가져오기</label>
+<div class="mini" style="margin:0"><button type="button" id="hc-read" class="pri" ${HC.busy?'disabled':''}>${HC.busy?'불러오는 중…':'최근 30일 러닝 불러오기'}</button>${nw.length?`<button type="button" id="hc-all">새 기록 ${nw.length}개 모두 가져오기</button>`:''}<button type="button" id="hc-set">권한 설정</button></div>
+<p class="msg${HC.err?' err':''}">${esc(HC.msg)}</p>
+${HC.runs?(L.length?L.map((x,i)=>{const km=(+x.m||0)/1000;const sec=Math.round((x.end-x.start)/1000);const d=new Date(x.start);const have=hcHave(x);
+  return `<div class="hcr"><span><b>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${km?r1(km)+'km':'거리 없음'}${x.tm?' · 트레드밀':''}</b><small>${fT(sec)}${km?' · '+fT(sec/km)+'/km':''}${x.hr?' · 심박 '+Math.round(x.hr):''}${x.steps&&sec>60?' · '+Math.round(x.steps/(sec/60))+'spm':''} · ${esc(hcOrigin(x.origin))}</small></span>${have?'<span class="hcok">가져옴 ✓</span>':km?`<button type="button" data-hci="${i}">가져오기</button>`:'<span class="note" style="margin:0">거리 없음</span>'}</div>`}).join(''):'<p class="note">최근 30일 동안 Health Connect에 들어온 러닝이 없어요. 삼성헬스 → 설정 → Health Connect에서 공유가 켜져 있는지, 삼성헬스에서 동기화가 됐는지 확인해 주세요.</p>'):''}
+<p class="note" style="margin:6px 0 0">칼로리는 이 앱 방식(체중×거리)으로 계산해요. 시간에는 일시정지가 포함될 수 있어요.</p>`}
+function hcRead(days){if(HC.busy)return;HC.busy=true;HC.msg='';HC.err=false;renderHc();try{AndroidBridge.hcRead(days||30)}catch(e){HC.busy=false;HC.msg='불러오지 못했어요.';HC.err=true;renderHc()}}
+window.wkHcRuns=async function(json){HC.busy=false;try{HC.runs=JSON.parse(json)||[]}catch(e){HC.runs=[]}
+  if(HC.autoRun){HC.autoRun=false;const n=await hcImport(hcRuns());if(n)toast(`삼성헬스 러닝 ${n}개를 가져왔어요 🏃`)}
+  else HC.msg=`러닝 ${hcRuns().length}개를 찾았어요.`;renderHc()};
+window.wkHcErr=function(m){HC.busy=false;HC.autoRun=false;HC.err=true;HC.msg='불러오지 못했어요. 권한을 확인해 주세요. '+(m||'');renderHc()};
+window.wkHcPerm=function(st){HC.err=st!=='ok';HC.msg=st==='ok'?'연결됐어요! 러닝 기록을 불러올게요.':st==='unsupported'?'이 휴대폰에서는 쓸 수 없어요.':'아직 권한이 없어요. 운동과 거리 읽기는 꼭 허용해 주세요. 권한 창이 안 뜨면 "Health Connect 설정 열기"를 눌러요.';renderHc();if(st==='ok')hcRead(30)};
+$('hcbox').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.id==='hc-go'){HC.msg='';try{AndroidBridge.hcConnect()}catch(e){}return}
+  if(b.id==='hc-set'){try{AndroidBridge.hcSettings()}catch(e){}return}
+  if(b.id==='hc-read'){hcRead(30);return}
+  if(b.id==='hc-all'){b.disabled=true;const n=await hcImport(hcRuns());HC.msg=n?`${n}개를 가져왔어요.`:'새로 가져올 기록이 없어요.';HC.err=false;renderHc();return}
+  if(b.dataset.hci!=null){const x=hcRuns()[+b.dataset.hci];if(!x)return;b.disabled=true;const n=await hcImport([x]);HC.msg=n?'가져왔어요. 누적기록과 다마고치 성장에 반영돼요.':'이미 가져온 기록이에요.';HC.err=false;renderHc()}});
+$('hcbox').addEventListener('change',ev=>{if(ev.target.id==='hc-auto'){HC.auto=ev.target.checked;try{localStorage.setItem('wk-hc-auto',HC.auto?'1':'0')}catch(e){}}});
+function hcAuto(){if(HC.busy||!HC.auto||hcStatus()!=='ok')return;HC.autoRun=true;hcRead(7)}
+setTimeout(hcAuto,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(hcAuto,1500)});
+
 function route(){const h=location.hash.replace('#','')||'log';const v=['history','body','diet','routine'].includes(h)||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
 
