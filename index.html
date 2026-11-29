@@ -247,6 +247,8 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 .rgh{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 0;min-height:36px;font-weight:700}
 .dlgb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dlgb button{min-height:48px;font-weight:700}
 .rcard,.chip[data-lpr]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.seg2.three{grid-template-columns:repeat(3,1fr)}
+.hero .row{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))!important}
 .relc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.relc:empty{display:none}.relc .chip{min-height:32px;font-size:13px;padding:0 10px}.relc .rl{font-size:12px;color:var(--mute);align-self:center}
 .rgh{font-size:12px;color:var(--mute);margin:10px 0 2px;font-weight:700}
 .frw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;border-top:1px solid var(--line)}.frw .fr{border-top:0}
@@ -263,7 +265,7 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 <div class="app">
 <header class="top"><button type="button" class="hav" id="hav" aria-label="프로필 · 멘트 바꾸기"></button><button type="button" class="hbub" id="hbub" aria-live="polite"></button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></header>
 <div class="dtrow"><h1>운동 기록</h1><input type="date" id="dt" aria-label="날짜" style="width:auto"></div>
-<nav class="tabs"><a href="#log" id="t-log">운동</a><a href="#diet" id="t-diet">식단</a><a href="#history" id="t-history">히스토리</a><a href="#body" id="t-body">내 몸</a><a href="#friends" id="t-friends" hidden>친구</a><a href="#profile" id="t-profile" hidden>프로필</a></nav>
+<nav class="tabs"><a href="#log" id="t-log">운동</a><a href="#diet" id="t-diet">식단</a><a href="#history" id="t-history">누적기록</a><a href="#body" id="t-body">내 몸</a><a href="#friends" id="t-friends" hidden>친구</a><a href="#profile" id="t-profile" hidden>프로필</a></nav>
 
 <section id="v-log">
 <div class="seg2" role="tablist"><a href="#log" class="on" aria-current="page">오늘 기록</a><a href="#routine">루틴 설정</a></div>
@@ -273,7 +275,7 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 <div class="lbl">오늘 소모 칼로리 (추정)</div>
 <div><span class="big num" id="h-kcal">0</span><span class="unit num">kcal</span></div>
 <div class="lbl" id="h-day"></div>
-<div class="row"><div><b class="num" id="h-vol">0</b><span class="lbl">볼륨 kg</span></div><div><b class="num" id="h-sets">0</b><span class="lbl">세트</span></div><div><b class="num" id="h-run">0</b><span class="lbl" id="h-runl">러닝 km</span></div></div>
+<div class="row" id="h-row"></div>
 </div>
 <p class="sst" id="rp-h" hidden>오늘 할 루틴 고르기</p>
 <div class="chips" id="chips"></div>
@@ -371,7 +373,9 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 </section>
 
 <section id="v-history" hidden>
-<div class="wk"><div><b class="num" id="w-n">0</b><span>최근 7일 운동</span></div><div><b class="num" id="w-k">0</b><span>최근 7일 kcal</span></div><div><b class="num" id="w-km">0</b><span>최근 7일 러닝 km</span></div></div>
+<div class="seg2 three" id="sumtab"><button type="button" data-sp="w" class="on">이번 주</button><button type="button" data-sp="m">이번 달</button><button type="button" data-sp="y">올해</button></div>
+<div class="hero" id="sumhero" aria-live="polite"></div>
+<p class="sst" style="margin-top:4px">기록 모아 보기</p>
 <div class="seg2" id="hv"><button type="button" data-hv="list" class="on">목록</button><button type="button" data-hv="cal">캘린더</button></div>
 <div id="list"></div><div id="cal" hidden></div>
 <p class="note" id="dbnote"></p>
@@ -602,9 +606,11 @@ function renderToday(){const L=$('lift');if(!L)return;
     +'<p class="note lockn">🔒 오늘 기록에서는 세트·횟수(무게·시간·거리)만 바꿀 수 있어요. 운동 종류와 순서는 루틴 설정에서만 바뀌고, 오늘 기록은 루틴에 영향을 주지 않아요.</p>'}
 function update(){
   const c=calc(S);
-  $('h-kcal').textContent=Math.round(c.total);
-  {const r=bmrCalc();$('h-day').textContent=(+P.w>0&&+P.h>0&&+P.by>0)?`기초대사·일상 포함 하루 총 ≈ ${(Math.round(r.use*1.2)+Math.round(c.total)).toLocaleString()} kcal`:'내 몸 탭에 키·체중을 넣으면 하루 총 소모도 보여줘요'}
-  $('h-vol').textContent=Math.round(c.vol).toLocaleString();$('h-sets').textContent=c.sets;$('h-run').textContent=c.min&&!c.km?Math.round(c.min):r1(c.km);$('h-runl').textContent=c.min&&!c.km?'활동 분':'러닝 km';
+  const sv=records.filter(r=>r.date===S.date&&rid(r)!==S.recId);const st=recStats(sv);const sk=st.kcal;
+  $('h-kcal').textContent=Math.round(sk+c.total).toLocaleString();
+  {const r=bmrCalc();const parts=[];if(sk&&c.total)parts.push(`저장된 기록 ${Math.round(sk).toLocaleString()} + 지금 입력 ${Math.round(c.total).toLocaleString()} kcal`);else if(sk)parts.push(`저장된 기록 ${sv.length}개`);
+   if(+P.w>0&&+P.h>0&&+P.by>0)parts.push(`기초대사·일상 포함 하루 총 ≈ ${(Math.round(r.use*1.2)+Math.round(sk+c.total)).toLocaleString()} kcal`);else parts.push('내 몸 탭에 키·체중을 넣으면 하루 총 소모도 보여줘요');$('h-day').textContent=parts.join(' · ')}
+  $('h-row').innerHTML=heroRow({vol:st.vol+c.vol,sets:st.sets+c.sets,km:st.km+c.km,sm:st.sm+c.sm,min:st.min+c.min});
   c.it.forEach((x,i)=>{const el=$('k-'+i);if(el)el.textContent=Math.round(x.kcal)+' kcal'});
   S.items.forEach((it,i)=>{const el=$('ci-'+i);if(!el)return;const e=LX[it.ex];el.innerHTML=e.t==='run'?runInfo(it.c):swimInfo(it.c)});
   const keys=[...CORE,...Object.keys(c.mus).filter(k=>!CORE.includes(k)&&c.mus[k])];
@@ -614,6 +620,10 @@ function update(){
   $('save').hidden=!S.items.length;
   try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}
 }
+function recStats(rs){const o={kcal:0,vol:0,sets:0,km:0,sm:0,min:0,n:rs.length,days:new Set(rs.map(r=>r.date)).size};rs.forEach(r=>{o.kcal+=+r.kcal?.total||0;o.vol+=+r.vol||0;o.sets+=+r.sets||0;o.km+=+r.run?.km||0;o.sm+=+r.swim?.m||0;o.min+=Array.isArray(r.act)?r.act.reduce((a,x)=>a+(+x.min||0),0):(r.fin?.abs10||r.abs?10:0)});return o}
+const isSwimmer=()=>records.some(r=>r.swim&&+r.swim.m>0)||S.items.some(i=>i.ex==='swim')||ROUTINES.some(r=>r.items.some(i=>i.ex==='swim'));
+function heroRow(o,extra){const c=[...(extra||[]),[Math.round(o.vol).toLocaleString(),'볼륨 kg'],[o.sets,'세트'],[r1(o.km),'러닝 km']];if(isSwimmer()||o.sm)c.push([Math.round(o.sm).toLocaleString(),'수영 m']);if(o.min)c.push([Math.round(o.min).toLocaleString(),'활동 분']);
+  return c.map(([v,l])=>`<div><b class="num">${v}</b><span class="lbl">${l}</span></div>`).join('')}
 function renderAll(){$('dt').value=S.date;renderChips();renderToday();update();renderRoutine()}
 const renderLift=()=>{renderToday()};const renderLib=()=>{renderRoutine()};
 $('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;if(r===S.rid&&!S.recId)return;
@@ -948,10 +958,21 @@ $('pet').addEventListener('input',ev=>{if(ev.target.id==='bgpick'){PETD.bg=ev.ta
 $('pet').addEventListener('change',ev=>{if(ev.target.id==='bgpick'){PETD.bg=ev.target.value;savePet();renderPet()}});
 $('pet').addEventListener('toggle',ev=>{if(ev.target.id==='petd')petDetail=ev.target.open;if(ev.target.id==='dexd'&&ev.target.open!==dexOpen){dexOpen=ev.target.open;renderPet()}},true);
 function cleanPet(d){const c=d.cur||{};const an=ANI[c.animal]?c.animal:'cat';return {bg:/^#[0-9a-fA-F]{6}$/.test(d.bg||'')?d.bg:'',cur:{animal:an,variant:Math.max(0,Math.min(ANI[an].vars.length-1,+c.variant||0)),seed:(+c.seed)>>>0,name:String(c.name||'득근이').slice(0,10),startXP:+c.startXP||0,startDate:/^\d{4}-\d{2}-\d{2}$/.test(c.startDate)?c.startDate:today()},dex:Array.isArray(d.dex)?d.dex.filter(x=>x&&ANI[x.animal]).map(x=>({animal:x.animal,variant:+x.variant||0,seed:(+x.seed)>>>0,name:String(x.name||'').slice(0,10),done:String(x.done||''),days:+x.days||0,st:Math.max(9,+x.st||9)})):[]}}
+let SP='w';
+function spRange(k){const d=new Date(today()+'T00:00:00');let a;if(k==='w'){a=new Date(d);a.setDate(d.getDate()-((d.getDay()+6)%7))}else if(k==='m')a=new Date(d.getFullYear(),d.getMonth(),1);else a=new Date(d.getFullYear(),0,1);
+  const e=k==='w'?new Date(a.getFullYear(),a.getMonth(),a.getDate()+6):k==='m'?new Date(d.getFullYear(),d.getMonth()+1,0):new Date(d.getFullYear(),11,31);return [dkey(a),dkey(e)]}
+function renderSum(){const el=$('sumhero');if(!el)return;document.querySelectorAll('#sumtab [data-sp]').forEach(b=>b.classList.toggle('on',b.dataset.sp===SP));
+  const[a,e]=spRange(SP);const rs=records.filter(r=>r&&r.date>=a&&r.date<=e);const o=recStats(rs);const nm={w:'이번 주',m:'이번 달',y:'올해'}[SP];
+  const passed=Math.max(1,Math.round((new Date(today())-new Date(a))/864e5)+1);const f=x=>x.slice(5).replace('-','/');
+  el.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="10"/><circle cx="50" cy="50" r="12" fill="#fff"/></svg>
+<div class="lbl">${nm} 소모 칼로리 합계 (${SP==='y'?a.slice(0,4)+'년':f(a)+'–'+f(e)})</div>
+<div><span class="big num">${Math.round(o.kcal).toLocaleString()}</span><span class="unit num">kcal</span></div>
+<div class="lbl">운동한 날 ${o.days}일 / ${passed}일${o.n>o.days?` · 기록 ${o.n}개`:''} · 하루 평균 ${Math.round(o.kcal/passed).toLocaleString()} kcal</div>
+<div class="row">${heroRow(o)}</div>`}
+$('sumtab').addEventListener('click',ev=>{const b=ev.target.closest('[data-sp]');if(!b)return;SP=b.dataset.sp;renderSum()});
 function renderHistory(){
   renderPet();renderHeader();wkStatus();if(HV==='cal')renderCal();
-  const now=new Date(today());const wk=records.filter(r=>{const d=(now-new Date(r.date))/864e5;return d<7&&d>=0});
-  $('w-n').textContent=wk.length;$('w-k').textContent=wk.reduce((a,r)=>a+(r.kcal?.total||0),0).toLocaleString();$('w-km').textContent=r1(wk.reduce((a,r)=>a+(r.run?.km||0),0));
+  renderSum();try{update()}catch(e){}
   if(!records.length){$('list').innerHTML='<div class="empty">아직 저장된 기록이 없어요.<br>오늘 기록 탭에서 첫 운동을 저장해 보세요.</div>';return}
   $('list').innerHTML=records.map(r=>recHtml(r,true)).join('');
 }
@@ -1508,7 +1529,7 @@ $('fr-root').addEventListener('click',frClick);$('pf-root').addEventListener('cl
     if(S.rid&&!S.dirty&&!S.recId&&ROUTINES.some(r=>r.id===S.rid))S=Object.assign(fresh(S.rid),{date:S.date});
     const ae=document.activeElement;const typing=ae&&ae.closest&&ae.closest('#rt-root')&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
     $('dt').value=S.date;renderChips();renderToday();update();if(!typing&&!RED.mode)renderRoutine()},()=>{});
-  db.collection('workouts').orderBy('date','desc').limit(200).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(t);$('dbnote').textContent=''}records=snap.docs.map(d=>{const v=d.data();return v?{...v,id:v.id||d.id}:null}).filter(Boolean).sort(recSort);renderHistory()},e=>{clearTimeout(t);$('dbnote').textContent='기록을 불러오지 못했어요.'});
+  db.collection('workouts').orderBy('date','desc').limit(1000).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(t);$('dbnote').textContent=''}records=snap.docs.map(d=>{const v=d.data();return v?{...v,id:v.id||d.id}:null}).filter(Boolean).sort(recSort);renderHistory()},e=>{clearTimeout(t);$('dbnote').textContent='기록을 불러오지 못했어요.'});
 })();
 }
 </script>
