@@ -2154,7 +2154,7 @@ function pxAttr(d){if(typeof d!=='string'||!d.startsWith('data:'))return `src="$
 (function(){const isTxt=t=>t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([readonly]),textarea');
   const kb=()=>{try{window.AndroidBridge&&AndroidBridge.showKb&&AndroidBridge.showKb()}catch(e){}};
   document.addEventListener('focusin',ev=>{if(isTxt(ev.target))kb()});
-  document.addEventListener('pointerup',ev=>{const t=ev.target;if(isTxt(t)&&t===document.activeElement)kb()})})();
+})();
 
 /* 카톡 친구 요청 링크 */
 const INV_BASE='https://lebron1230wjddnr-spec.github.io/Workout/f/';
@@ -2214,21 +2214,20 @@ function renderMyq(){const B=$('myq-box');if(!B)return;
   B.innerHTML=`<p class="sst" style="margin-top:0">💬 내 명대사</p><p class="note" style="margin:0 0 6px">직접 넣은 문장도 말풍선에 섞여 나와요.</p>${MYQ.map((q,i)=>`<div class="myqr"><span>${esc(q.t)}<small class="by">-${esc(q.by||'나')}-</small></span><button type="button" class="lnk" data-myqd="${i}">삭제</button></div>`).join('')}
 <div class="myqf"><input id="myq-t" maxlength="80" placeholder="문장" aria-label="명대사 문장"><input id="myq-b" maxlength="16" placeholder="말한 사람" aria-label="말한 사람"><button type="button" id="myq-add">추가</button></div><p class="msg" id="myq-msg"></p>`}
 
-/* ===== v3.19: 새 루틴 이름은 화면 가운데 창에서 입력 (다시 그려지는 영역 밖 · 누른 순간 바로 포커스) ===== */
-function openNewRt(){if($('rndlg'))return;const d=document.createElement('div');d.id='rndlg';d.className='invd';
+/* ===== v3.21: 새 루틴 이름 — 안드로이드 앱은 기본 입력창(키보드 확실), 웹은 가운데 입력창 ===== */
+function createRt(n){n=String(n||'').trim();if(!n)return '루틴 이름을 입력해 주세요.';if(ROUTINES.some(r=>r.name===n))return '같은 이름의 루틴이 이미 있어요.';
+  const id='r'+Date.now().toString(36);ROUTINES.push({id,name:n.slice(0,20),items:[]});RED.id=id;RED.newOpen=false;RED.mode=false;RED.open={};RED.lib=null;RED.cat='chest';
+  if(location.hash!=='#routine')go('routine');saveRoutines(`"${n}" 루틴을 만들었어요. 아래에서 운동을 추가해 보세요.`);renderAll();scrollTo(0,0);return ''}
+window.wkText=function(id,v){if(id!=='newrt'||v==null)return;const e=createRt(v);if(e){toast(e);setTimeout(()=>openNewRt(v),350)}};
+function openNewRt(pre){
+  if(window.AndroidBridge&&AndroidBridge.askText){try{if(document.activeElement)document.activeElement.blur()}catch(e){}AndroidBridge.askText('newrt','새 루틴 이름','예: 가슴·등, 하체, 필라테스 데이',String(pre||''),20,'만들기');return}
+  if($('rndlg'))return;const d=document.createElement('div');d.id='rndlg';d.className='invd';
   d.innerHTML=`<div class="invb" role="dialog" aria-modal="true" aria-labelledby="rn-h"><b id="rn-h">새 루틴 이름</b><input id="rn-in" type="text" maxlength="20" placeholder="예: 가슴·등, 하체, 필라테스 데이" autocomplete="off" enterkeyhint="done" aria-label="새 루틴 이름"><p class="msg" id="rn-msg"></p><div class="invbtn"><button type="button" class="pri" id="rn-ok">만들기</button><button type="button" id="rn-x">취소</button></div></div>`;
-  document.body.appendChild(d);const x=$('rn-in');try{x.focus()}catch(e){}
+  document.body.appendChild(d);const x=$('rn-in');if(pre)x.value=pre;try{x.focus()}catch(e){}
   const close=()=>{try{x.blur()}catch(e){}d.remove()};
-  const ok=()=>{const n=x.value.trim();const m=$('rn-msg');
-    if(!n){m.className='msg err';m.textContent='루틴 이름을 입력해 주세요.';x.focus();return}
-    if(ROUTINES.some(r=>r.name===n)){m.className='msg err';m.textContent='같은 이름의 루틴이 이미 있어요.';x.focus();return}
-    close();const id='r'+Date.now().toString(36);ROUTINES.push({id,name:n.slice(0,20),items:[]});RED.id=id;RED.newOpen=false;RED.mode=false;RED.open={};RED.lib=null;RED.cat='chest';
-    if(location.hash!=='#routine')go('routine');saveRoutines(`"${n}" 루틴을 만들었어요. 아래에서 운동을 추가해 보세요.`);renderAll();scrollTo(0,0)};
+  const ok=()=>{const m=$('rn-msg');const v=x.value;const n=v.trim();if(!n||ROUTINES.some(r=>r.name===n)){m.className='msg err';m.textContent=!n?'루틴 이름을 입력해 주세요.':'같은 이름의 루틴이 이미 있어요.';x.focus();return}close();createRt(v)};
   d.addEventListener('click',ev=>{if(ev.target===d){close();return}const b=ev.target.closest('button');if(!b)return;if(b.id==='rn-x'){close();return}if(b.id==='rn-ok')ok()});
   x.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();ok()}})}
-/* 안드로이드 웹뷰: 이미 선택된 입력칸을 다시 눌렀는데 키보드가 안 뜨는 경우 → 선택을 풀었다가 다시 선택 */
-document.addEventListener('pointerdown',ev=>{if(!window.AndroidBridge)return;const t=ev.target;
-  if(t&&t===document.activeElement&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([readonly]),textarea')){try{t.blur()}catch(e){}setTimeout(()=>{try{t.focus()}catch(e){}},0)}},true);
 
 function route(){const h=location.hash.replace('#','')||'log';const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
