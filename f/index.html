@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>운동 기록 · 친구 요청</title>
+<meta property="og:title" content="운동 기록 · 친구 요청">
+<meta property="og:description" content="링크를 누르면 앱에서 바로 수락·거절할 수 있어요">
+<meta property="og:image" content="https://lebron1230wjddnr-spec.github.io/Workout/icon-512.png">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:#f6f5f2;color:#16181d;display:flex;min-height:100vh;align-items:center;justify-content:center}
+main{background:#fff;border-radius:20px;padding:28px 22px;max-width:360px;width:calc(100% - 40px);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+img{width:72px;height:72px;border-radius:18px;image-rendering:pixelated}
+h1{font-size:20px;margin:14px 0 6px}p{color:#666;font-size:14px;margin:0 0 18px;line-height:1.5}
+a.b{display:block;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:8px;border:1px solid #ddd;color:#16181d}
+a.b.pri{background:#d7263d;border-color:#d7263d;color:#fff}
+small{display:block;margin-top:14px;color:#999;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<img src="../icon-192.png" alt="">
+<h1 id="h">친구 요청</h1>
+<p>수락하면 서로의 운동 기록·루틴·EGO를 볼 수 있어요.</p>
+<a class="b pri" id="app" href="#">앱에서 열고 수락·거절하기</a>
+<a class="b" id="web" href="../">웹에서 열기 (아이폰)</a>
+<a class="b" href="../download/">안드로이드 앱 설치</a>
+<small>앱이 자동으로 안 열리면 위 버튼을 눌러 주세요.</small>
+</main>
+<script>
+(function(){var q=location.search||'';var p=new URLSearchParams(q);var n=(p.get('n')||'친구').slice(0,20);
+document.getElementById('h').textContent=n+'님의 친구 요청';
+var web='https://lebron1230wjddnr-spec.github.io/Workout/'+q;
+var isA=/Android/i.test(navigator.userAgent);
+var intent='intent://fr'+q+'#Intent;scheme=jwworkout;package=kr.jw.workout;S.browser_fallback_url='+encodeURIComponent('https://lebron1230wjddnr-spec.github.io/Workout/download/')+';end';
+document.getElementById('web').href=web;
+document.getElementById('app').href=isA?intent:web;
+if(!isA)document.getElementById('app').textContent='웹에서 열고 수락·거절하기';
+if(isA&&p.get('t'))setTimeout(function(){location.href=intent},250);})();
+</script>
+</body>
+</html>

@@ -327,6 +327,10 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 .tgl{position:relative;height:auto;min-height:0;border:0;border-radius:0;padding:0;font-size:14px;justify-content:flex-start;text-align:left;box-sizing:border-box;width:100%;flex:1 1 100%;display:flex!important;flex-direction:row!important;align-items:center;flex-wrap:wrap;gap:4px 10px!important;margin:6px 0 8px;cursor:pointer;color:var(--ink)!important}.tgl input{position:absolute!important;left:0;top:0;opacity:0;width:1px!important;height:1px!important;margin:0;padding:0;border:0}.tgl i{position:relative;flex:none;width:46px;height:26px;border-radius:13px;background:var(--line);transition:background .15s}.tgl i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}.tgl input:checked+i{background:var(--red)}.tgl input:checked+i::after{transform:translateX(20px)}.tgl input:focus-visible+i{outline:2px solid var(--red);outline-offset:2px}.tgl b{font-size:14px;color:var(--ink)}.tgl .note{margin:0!important;flex:1 1 100%;padding-left:56px;font-size:12px;color:var(--mute)}
 .ill.one{display:block}.ill.one img{height:170px}.drn img{object-fit:contain;background:#fff}.drlist img{object-fit:contain;background:#fff}
 .frc{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .15s}.frc.lp{transform:scale(.97);opacity:.8}
+.catw::before{content:'';position:absolute;left:0;top:0;bottom:12px;width:44px;background:linear-gradient(to left,transparent,var(--card));pointer-events:none;z-index:1}.cless{position:absolute;left:2px;top:4px;font-size:22px;font-weight:700;color:var(--red);pointer-events:none;z-index:2;animation:nudgeL 1.4s ease-in-out infinite}.catw.start::before,.catw.start .cless{display:none}@keyframes nudgeL{50%{transform:translateX(-3px)}}
+.invd{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px}.invb{background:var(--card);color:var(--ink);border-radius:18px;padding:22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}.invb b{font-size:18px;display:block;margin-top:8px}.invbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.invbtn button{min-height:48px;font-size:16px;border-radius:12px}
+.srvb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.srvb span{flex:1;font-size:14px}.srvb input{flex:1;min-width:0}
+.myqr{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.myqr span{flex:1}.myqf{display:grid;grid-template-columns:1fr 96px auto;gap:6px;margin-top:8px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -466,7 +470,7 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 <p class="sst">화면 테마</p><div class="thm"><button type="button" data-th="light">☀️ 라이트 (기본)</button><button type="button" data-th="dark">🌙 다크 모드</button><button type="button" data-th="system">📱 시스템 설정 따르기</button></div>
 <p class="note">시스템 설정 따르기를 고르면 휴대폰의 다크 모드 설정에 맞춰 바뀌어요.</p>
 <p class="sst" style="margin-top:16px">탭 설정</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-diet"> 식단 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 식단 탭이 사라져요. 저장된 식단은 지워지지 않고, 다시 켜면 그대로 보여요.</p>
-<div id="hcbox" class="hcset"></div>
+<div id="hcbox" class="hcset"></div><div id="myq-box" class="hcset"></div>
 <p class="sst" style="margin-top:16px">앱 정보</p><p class="note" id="sh-ver" style="margin:0"></p><p class="note" style="margin:4px 0 0"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
 <div id="exitdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ex-t"><b id="ex-t" style="font-size:18px">앱을 종료하시겠습니까?</b><p class="note">뒤로가기를 3번 눌렀어요.</p><div class="dlgb"><button type="button" id="exit-no">아니오</button><button type="button" id="exit-yes" class="pri">예</button></div></div></div>
 <div id="wdlg" class="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="wd-t"><div class="shh"><b id="wd-t">무게</b><button type="button" id="wd-x" aria-label="닫기">✕</button></div><div id="wd-body"></div></div></div>
@@ -827,7 +831,7 @@ function modeRows(a){return a.map((it,i)=>{const e=LX[it.ex];return `<div class=
 let onlyCan2=true;
 function libHtml(r){if(libClosed(r))return '<div class="ss" id="rlib"><button type="button" class="dhd" id="rlib-t">＋ 운동 추가<span>열기 ▾</span></button></div>';const inR=new Set(r.items.map(i=>i.ex));const W=true;
   const all=ALLX.filter(e=>(RED.cat==='bw'?(e.c==='bw'||e.bw||e.id==='abs10'):e.c===RED.cat&&!BWONLY.includes(e.id))&&!inR.has(e.id));const list=all.filter(e=>EQS.on===false||canDo(e.id));const nNo=EQS.on===false?0:all.filter(e=>!canDo(e.id)).length;
-  return `<div class="ss" id="rlib"><button type="button" class="dhd" id="rlib-t">＋ 운동 추가<span>닫기 ✕</span></button><p class="note" style="margin:0 0 6px">추가한 운동은 목록에서 사라져요.</p>${W?eqBar():''}<div class="catw"><div class="cats" role="tablist">${CATS.map(([k,n])=>`<button type="button" data-cat="${k}" class="${RED.cat===k?'on':''}">${n}</button>`).join('')}</div><span class="cmore" aria-hidden="true">›</span></div>
+  return `<div class="ss" id="rlib"><button type="button" class="dhd" id="rlib-t">＋ 운동 추가<span>닫기 ✕</span></button><p class="note" style="margin:0 0 6px">추가한 운동은 목록에서 사라져요.</p>${W?eqBar():''}<div class="catw"><div class="cats" role="tablist">${CATS.map(([k,n])=>`<button type="button" data-cat="${k}" class="${RED.cat===k?'on':''}">${n}</button>`).join('')}</div><span class="cless" aria-hidden="true">‹</span><span class="cmore" aria-hidden="true">›</span></div>
 ${nNo?`<p class="note" style="margin:0 0 6px">📍 ${esc(curLoc().name)}에서 못 하는 운동 ${nNo}개는 숨겼어요.</p>`:''}
 ${list.map(e=>{const ms=EQS.on===false?[]:missing(e.id);const sub=isSet(e)?Object.keys(e.m).filter(k=>e.m[k]>=1).map(k=>MN[k]).join('·'):e.t==='time'?`기본 ${e.dm}분 · MET ${e.met}`:e.t==='run'?'거리·페이스·심박':'영법·거리·시간';
   return `<div class="card${ms.length?' no':''}"><div class="cw"><button type="button" class="cm" data-lib="${e.id}">${thumb2(e)}<span><b>${esc(e.n)}</b><small>${esc(e.k)} · ${esc(sub)}</small>${isSet(e)||(EQX[e.id]||[]).length?`<small class="eqn">${ms.length?'필요: '+ms.map(eqName).join('·'):(EQX[e.id]||[]).length?(isSet(e)?'기구: ':'장소: ')+EQX[e.id].map(eqName).join('·'):'맨몸 가능'}</small>`:''}</span></button><button type="button" class="qadd" data-addex="${e.id}" aria-label="${esc(e.k)} 추가">+</button></div>`
@@ -966,7 +970,7 @@ function loadLocal(){try{return JSON.parse(localStorage.getItem('wk-records')||'
 function rname(r){if(r.rname)return r.rname;if(r.routine==='cb')return '가슴·등';if(r.routine==='run')return '런닝';if(r.routine==='swim')return '수영';const x=ROUTINES.find(q=>q.id===r.routine);return x?x.name:'운동'}
 
 const ANI={
-cat:{n:'meme 친구',c:'pet',vars:[{n:'meme',baby:['ot4'],adult:['oa2','oa1']}]}};
+cat:{n:'EGO',c:'pet',vars:[{n:'EGO',baby:['ot4'],adult:['oa2','oa1']}]}};
 const MEME={cat:Array.from({length:27},(_,i)=>`img/meme/cat${i+1}.jpg`),dog:Array.from({length:10},(_,i)=>`img/meme/dog${i+1}.jpg`)};
 const MEME_ALL=[...MEME.cat,...MEME.dog];
 function memeAt(an,seed,stage){const L=ANI[an]?MEME_ALL:null;if(!L||!L.length||stage<1)return null;const k=stage-1,n=L.length,cyc=Math.floor(k/n);
@@ -1107,7 +1111,7 @@ function renderPet(){try{petIdleCheck()}catch(e){}const el=$('pet');if(!el)retur
 ${nameEdit?`<div class="newr" style="margin:6px 0"><input id="petname2" value="${esc(c.name)}" maxlength="10" aria-label="새 이름"><button type="button" id="petren2">저장</button></div>`:''}<div class="xpbar" aria-label="성장도"><i style="width:${pc}%"></i></div><div class="xpt">성장 ${p.pxp.toLocaleString()} / ${nx.toLocaleString()} · ${stgName(p.st+1)}까지 ${(nx-p.pxp).toLocaleString()}</div>
 ${petMini2(p)}<p class="st">${days}일째 · ${p.total?`운동 ${p.total}회${p.streak>1?` · 연속 ${p.streak}일째`:p.gap===0?' · 오늘 운동 완료':p.gap<99?` · 마지막 운동 ${p.gap}일 전`:''}`:'운동 기록을 저장하면 자라기 시작해요'}</p></div>
 ${up?`<div class="lvup">${esc(J(c.name,'이','가'))} ${stgName(p.st)}로 자랐어요!</div>`:''}
-${full&&petDetail?`<div class="lvup" style="background:#2f6b3f">${esc(J(c.name,'이','가'))} 다 자랐어요! 계속 키우면 끝없이 더 높은 단계로 올라가요. 원하면 지금 도감에 등록하고 새 친구를 맞이할 수도 있어요. <button type="button" id="dexreg" class="dexbtn">도감에 등록하고 새 친구 맞이하기</button></div>`:''}
+${full&&petDetail?`<div class="lvup" style="background:#2f6b3f">${esc(J(c.name,'이','가'))} 다 자랐어요! 계속 키우면 끝없이 더 높은 단계로 올라가요. 원하면 지금 도감에 등록하고 새 EGO를 맞이할 수도 있어요. <button type="button" id="dexreg" class="dexbtn">도감에 등록하고 새 EGO 맞이하기</button></div>`:''}
 ${petPick?pickHtml():''}`}
 function pickHtml(){const ks=Object.keys(ANI).filter(k=>catOf(k)===pickCat);return `<div class="pick"><p class="sst" style="margin:0 0 6px">새 알을 받아요 · 지금 친구는 성장 그대로 보관돼요</p>${PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).length<2?'<div hidden>':'<div class="chips pcats">'}${PCATS.map(([c,n])=>`<button type="button" data-pcat="${c}" class="${c===pickCat?'on':''}">${n}</button>`).join('')}</div><div class="anis">${ks.map(k=>{const A=ANI[k];const u=unlockedVars(k);return A.vars.slice(0,u).map((v,i)=>`<button type="button" data-adopt="${k},${i}"><span class="mini-spr">${petImg(k,i,7+i,9,'happy')}</span><span>${A.n}<br><small>${v.n}</small></span></button>`).join('')}).join('')}</div></div>`}
 function dexHtml(){return PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).map(([c,cn])=>{const ks=Object.keys(ANI).filter(k=>catOf(k)===c);const tot=ks.reduce((a,k)=>a+ANI[k].vars.length,0);const got=new Set(PETD.dex.filter(d=>catOf(d.animal)===c).map(d=>d.animal+':'+d.variant)).size;return `<h4 class="dexcat">${cn} <small>${got}/${tot}</small></h4><div class="dexg">`+ks.map(k=>{const A=ANI[k];return A.vars.map((v,i)=>{const done=PETD.dex.filter(d=>d.animal===k&&d.variant===i);const open=i<unlockedVars(k);const lb=A.n===v.n||v.n.includes(A.n)?v.n:A.n+' · '+v.n;
@@ -1124,7 +1128,7 @@ $('pet').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(b.id==='petren2'){const n=$('petname2').value.trim();if(!n)return;PETD.cur.name=n.slice(0,10);nameEdit=false;renderPet();savePet();return}
   if(b.id==='petswap'){petPick=!petPick;pickCat=catOf(PETD.cur.animal);renderPet();return}
   if(b.id==='dexreg'){const p=petState();const c=PETD.cur;const days=Math.max(1,Math.round((new Date(today())-new Date(c.startDate||today()))/864e5)+1);PETD.dex.push({animal:c.animal,variant:c.variant,seed:c.seed,name:c.name,done:today(),days,st:p.st});
-    PETD.cur={animal:c.animal,variant:Math.min(ANI[c.animal].vars.length-1,c.variant+1),seed:newSeed(),name:'새 친구',startXP:totalXP().xp,startDate:today()};petPick=true;pickCat=catOf(c.animal);petDetail=true;renderPet();savePet();return}
+    PETD.cur={animal:c.animal,variant:Math.min(ANI[c.animal].vars.length-1,c.variant+1),seed:newSeed(),name:'EGO',startXP:totalXP().xp,startDate:today()};petPick=true;pickCat=catOf(c.animal);petDetail=true;renderPet();savePet();return}
   if(b.dataset.pcat){pickCat=b.dataset.pcat;renderPet();return}
   if(b.dataset.adopt){const[k,i]=b.dataset.adopt.split(',');parkCur();PETD.cur={animal:k,variant:+i,seed:newSeed(),name:'득근이',startXP:totalXP().xp,startDate:today()};petPick=false;petDetail=true;renderPet();savePet();toast(`${J(PETD.cur.name,'과','와')} 새로 시작해요. 전에 키우던 친구는 "키운 동물"에 있어요`);return}
   if(b.dataset.revive!=null){const k=(PETD.kept||[])[+b.dataset.revive];if(!k||!ANI[k.animal])return;PETD.kept.splice(+b.dataset.revive,1);parkCur();PETD.cur={animal:k.animal,variant:k.variant,seed:k.seed,name:k.name||'득근이',startXP:totalXP().xp-k.xp,startDate:k.startDate||today()};renderPet();savePet();toast(`${J(PETD.cur.name,'이','가')} 다시 돌아왔어요!`);return}});
@@ -1458,7 +1462,7 @@ const MOT={
 
 let bubOff=0;
 function myNick(){return (window.FB&&FB.me&&FB.me.nick)||''}
-function motLine(done){const sex=P.sex==='f'?'f':'m';const L=MOT[sex][done?'done':'todo'];const slot=Math.floor(new Date().getHours()/3);let h=0;for(const ch of today()+(FB.uid||''))h=(h*31+ch.charCodeAt(0))>>>0;
+function motLine(done){const sex=P.sex==='f'?'f':'m';const L=MOT[sex][done?'done':'todo'].concat(MYQ.map(q=>q.t+' — '+(q.by||'나')));const slot=Math.floor(new Date().getHours()/3);let h=0;for(const ch of today()+(FB.uid||''))h=(h*31+ch.charCodeAt(0))>>>0;
   return tpl(L[(h+slot*5+bubOff)%L.length],myNick()||(sex==='f'?'오늘의 나':'전사'))}
 function renderHeader(){const h=$('hav');if(h){let a='';try{a=avatarHtml(avatarPayload(),'havi')}catch(e){}h.innerHTML=a||'<span class="havi0">🙂</span>'}
   const done=records.some(r=>r.date===today());const t=motLine(done);const b=$('hbub');if(!b)return;
@@ -1481,7 +1485,10 @@ window.wkSysTheme=d=>{window.__sysDark=!!d;applyTheme()};
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
 function openSheet(){$('sheet').hidden=false;applyTheme();try{renderHc()}catch(e){};$('sh-ver').textContent='버전 '+((window.AndroidBridge&&AndroidBridge.version&&AndroidBridge.version())||'웹')}
 function closeSheet(){$('sheet').hidden=true}
-$('gear').addEventListener('click',openSheet);$('sh-x').addEventListener('click',closeSheet);
+$('gear').addEventListener('click',openSheet);$('gear').addEventListener('click',renderMyq);
+$('myq-box').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.myqd!=null){MYQ.splice(+b.dataset.myqd,1);saveMyq();renderMyq();renderHeader();return}
+  if(b.id==='myq-add'){const t=$('myq-t').value.trim(),by=$('myq-b').value.trim();const m=$('myq-msg');if(!t){m.className='msg err';m.textContent='문장을 넣어 주세요.';$('myq-t').focus();return}MYQ.push({t:t.slice(0,80),by:by.slice(0,16)});MYQ=MYQ.slice(-50);saveMyq();renderMyq();renderHeader();toast('말풍선에 섞여 나와요 💬')}});$('sh-x').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',ev=>{if(ev.target.id==='sheet'){closeSheet();return}const b=ev.target.closest('[data-th]');if(!b)return;try{localStorage.setItem('wk-theme',b.dataset.th)}catch(e){}applyTheme()});
 applyTheme();
 
@@ -1510,15 +1517,16 @@ function myRank(){const p=petState();const dexSt=PETD.dex.reduce((a,d)=>a+Math.m
 async function loadRank(){const el=$('rank-list');if(!el||!FB.on)return;document.querySelectorAll('[data-rk]').forEach(b=>b.classList.toggle('on',b.dataset.rk===RK));
   const me={id:FB.uid,nick:FB.me.nick,...myRank(),me:true};let rows=[],note='';
   if(RK==='all'){try{const s=await FB.fs.collection('rank').orderBy('score','desc').limit(100).get();rows=s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){note='전체 랭킹은 서버 설정이 끝나면 열려요. 지금은 친구 랭킹을 보여 줘요.';RK='fr';document.querySelectorAll('[data-rk]').forEach(b=>b.classList.toggle('on',b.dataset.rk===RK))}}
+  if(RK==='srv'){if(!SRV){note='서버를 정하면 같은 서버 사람끼리 순위를 볼 수 있어요. 위의 서버 설정을 눌러 주세요.'}else{try{const s=await FB.fs.collection('rank').where('srv','==',SRV).limit(300).get();rows=s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){note='서버 랭킹을 불러오지 못했어요.'}}}
   if(RK==='fr'){let fs=FB.friends;if(!fs||!fs.length){try{fs=await fbLoadFriends()}catch(e){fs=[]}}
     rows=fs.filter(f=>f.ok!==false&&f.pet).map(f=>({id:f.id,nick:f.nick,score:+f.rank?.score||((+f.pet.dex||0)*10+(+f.pet.st||0)+1),st:(+f.pet.st||0)+1,dex:+f.pet.dex||0,xp:+f.rank?.xp||0}))}
   rows=rows.filter(r=>r.id!==FB.uid);rows.push(me);rows.sort((a,b)=>((+b.score||0)-(+a.score||0))||((+b.xp||0)-(+a.xp||0)));
   const myI=rows.findIndex(r=>r.me);
-  el.innerHTML=(note?`<p class="note">${note}</p>`:'')+`<p class="note" style="margin:0 0 6px">내 순위 <b>${myI+1}위</b> / ${rows.length}명</p>`+rows.slice(0,50).map((r,i)=>`<div class="rkr${r.me?' me':''}"><span class="rk num">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="rkn"><b>${esc(r.nick||'친구')}</b>${r.me?' <small>(나)</small>':''}<br><small>지금 ${esc(r.st)}단계${+r.dex?` · 도감 ${esc(r.dex)}마리`:''}</small></span><b class="num rks">${esc(r.score)}<small> 단계</small></b>${r.me?'':(FB.friends||[]).some(f=>f.id===r.id&&f.ok!==false)?`<button type="button" class="rkb" data-fr="${esc(r.id)}">보기</button>`:`<button type="button" class="rkb" data-rqs="${esc(r.id)}" data-rqn="${esc(r.nick||'친구')}">친구 요청</button>`}</div>`).join('')
+  el.innerHTML=(note?`<p class="note">${note}</p>`:'')+`<p class="note" style="margin:0 0 6px">내 순위 <b>${myI+1}위</b> / ${rows.length}명</p>`+rows.slice(0,50).map((r,i)=>`<div class="rkr${r.me?' me':''}"><span class="rk num">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="rkn"><b>${esc(r.nick||'친구')}</b>${r.me?' <small>(나)</small>':''}<br><small>지금 ${esc(r.st)}단계</small></span><b class="num rks">${esc(r.score)}<small> 단계</small></b>${r.me?'':(FB.friends||[]).some(f=>f.id===r.id&&f.ok!==false)?`<button type="button" class="rkb" data-fr="${esc(r.id)}">보기</button>`:`<button type="button" class="rkb" data-rqs="${esc(r.id)}" data-rqn="${esc(r.nick||'친구')}">친구 요청</button>`}</div>`).join('')
    +(myI>=50?`<div class="rkr me"><span class="rk num">${myI+1}</span><span class="rkn"><b>${esc(me.nick)}</b> <small>(나)</small></span><b class="num rks">${me.score}</b></div>`:'')
-   +'<p class="note">총 단계 = 다 키워 도감에 넣은 친구들의 단계 + 지금 키우는 친구의 단계. 같으면 성장치가 높은 순이에요.</p>'}
-function rankHtml(){return `<div class="rec" id="rank"><div class="rech"><b>🏆 단계 랭킹</b><div class="seg2 sm" style="margin:0"><button type="button" data-rk="all" class="${RK==='all'?'on':''}">전체</button><button type="button" data-rk="fr" class="${RK==='fr'?'on':''}">친구</button></div></div><div id="rank-list" style="margin-top:8px"><p class="note">불러오는 중…</p></div></div>`}
-function pushRank(){if(!FB.on||FB.deleting)return;try{const c=PETD.cur;FB.fs.doc('rank/'+FB.uid).set({nick:FB.me.nick,...myRank(),an:c.animal,updatedAt:new Date().toISOString()}).catch(()=>{})}catch(e){}}
+   +'<p class="note">총 단계 = 다 키운 EGO들의 단계 + 지금 키우는 EGO의 단계. 같으면 성장치가 높은 순이에요.</p>'}
+function rankHtml(){return `<div class="rec" id="rank"><div class="rech"><b>🏆 단계 랭킹</b><div class="seg2 sm" style="margin:0"><button type="button" data-rk="all" class="${RK==='all'?'on':''}">전체</button><button type="button" data-rk="srv" class="${RK==='srv'?'on':''}">서버</button><button type="button" data-rk="fr" class="${RK==='fr'?'on':''}">친구</button></div></div><div id="srv-bar" style="margin-top:8px">${srvBar()}</div><div id="rank-list" style="margin-top:8px"><p class="note">불러오는 중…</p></div></div>`}
+function pushRank(){if(!FB.on||FB.deleting)return;try{const c=PETD.cur;FB.fs.doc('rank/'+FB.uid).set({nick:FB.me.nick,...myRank(),an:c.animal,srv:SRV,updatedAt:new Date().toISOString()}).catch(()=>{})}catch(e){}}
 
 /* ===== 계정 삭제 (플레이스토어 정책) ===== */
 async function fbDeleteAccount(pw){const u=FB.auth.currentUser;if(!u)throw '로그인 정보가 없어요.';FB.deleting=true;
@@ -1706,7 +1714,7 @@ document.addEventListener('focusin',ev=>{const t=ev.target;if(t.tagName==='INPUT
 const isPerm=e=>e&&(e.code==='permission-denied'||/permission/i.test(String(e.message||e)));
 FB.reqs=[];FB.sent=[];
 function fbWatchReq(){try{let first=true;FB.fs.collection('users/'+FB.uid+'/requests').onSnapshot(s=>{const n0=FB.reqs.length;FB.reqs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
-  const bd=$('fr-bdg');if(bd){bd.hidden=!FB.reqs.length;bd.textContent=FB.reqs.length}
+  invAuto();const bd=$('fr-bdg');if(bd){bd.hidden=!FB.reqs.length;bd.textContent=FB.reqs.length}
   if(FB.reqs.length>n0&&(first||FB.reqs.length))toast(`친구 요청 ${FB.reqs.length}개가 와 있어요 👋`);first=false;
   if(location.hash==='#friends'&&!FB.view){const R=$('fr-req');if(R)R.outerHTML=reqHtml();else renderFriends()}},()=>{})}catch(e){}}
 function reqHtml(){if(!FB.reqs.length)return '<div id="fr-req"></div>';
@@ -2103,8 +2111,8 @@ $('rt-root').addEventListener('click',ev=>{const b=ev.target.closest('button');i
   if(b.id==='loc-t'){ev.stopImmediatePropagation();RED.locOpen=!RED.locOpen;renderRoutine();return}
   if(b.dataset.lpre!=null){ev.stopImmediatePropagation();const p=LPRE[+b.dataset.lpre];if(!p)return;const id='l'+Date.now().toString(36);EQS.locs.push({id,name:p[0].slice(0,12),have:p[1]?[...p[1]]:EQN.map(x=>x[0]).filter(k=>!FAC.includes(k))});EQS.cur=id;EQS.on=true;renderRoutine();saveEq();return}},true);
 $('rt-root').addEventListener('change',ev=>{if(ev.target.id!=='loc-on')return;EQS.on=ev.target.checked;renderRoutine();saveEq()});
-document.addEventListener('scroll',ev=>{const t=ev.target;if(t&&t.classList&&t.classList.contains('cats')){const w=t.parentElement;if(w)w.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4)}},true);
-function catScroll(){const c=document.querySelector('#rlib .cats');if(!c)return;const a=c.querySelector('.on');if(a)c.scrollLeft=Math.max(0,a.offsetLeft-c.clientWidth/2+a.clientWidth/2);c.parentElement.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4)}
+document.addEventListener('scroll',ev=>{const t=ev.target;if(t&&t.classList&&t.classList.contains('cats')){const w=t.parentElement;if(w){w.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4);w.classList.toggle('start',t.scrollLeft<=4)}}},true);
+function catScroll(){const c=document.querySelector('#rlib .cats');if(!c)return;const a=c.querySelector('.on');if(a)c.scrollLeft=Math.max(0,a.offsetLeft-c.clientWidth/2+a.clientWidth/2);c.parentElement.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);c.parentElement.classList.toggle('start',c.scrollLeft<=4)}
 /* 삼성헬스 연동: 켜기·끄기 · 접기 */
 HC.on=localStorage.getItem('wk-hc-on')!=='0';HC.open=false;
 function hcHead(){return `<button type="button" class="dhd" id="hc-t">🏃 삼성헬스 연동<span>${HC.on?'켜짐':'꺼짐'} · ${HC.open?'닫기 ✕':'열기 ▾'}</span></button>`}
@@ -2112,7 +2120,7 @@ function hcTog(){return `<label class="tgl"><input type="checkbox" id="hc-on" ${
 $('hcbox').addEventListener('click',ev=>{const b=ev.target.closest('#hc-t');if(!b)return;ev.stopImmediatePropagation();HC.open=!HC.open;renderHc()},true);
 $('hcbox').addEventListener('change',ev=>{if(ev.target.id!=='hc-on')return;HC.on=ev.target.checked;try{localStorage.setItem('wk-hc-on',HC.on?'1':'0')}catch(e){}renderHc();if(HC.on)hcAuto()});
 /* 말풍선: 말한 사람 함께 */
-function bubHtml(t){const i=t.lastIndexOf(' — ');if(i<0)return esc(t);return `${esc(t.slice(0,i))}<small class="by">— ${esc(t.slice(i+3))}</small>`}
+function bubHtml(t){const i=t.lastIndexOf(' — ');if(i<0)return esc(t);return `${esc(t.slice(0,i))}<small class="by">-${esc(t.slice(i+3))}-</small>`}
 
 const FR_LP={t:0,done:false,x:0,y:0};
 async function frUnfriend(fid){const f=(FB.friends||[]).find(x=>x.id===fid)||{};if(!confirm(`${f.nick||'친구'}님을 친구에서 삭제할까요?\n서로의 기록·루틴을 더 이상 볼 수 없어요.`))return;
@@ -2132,6 +2140,71 @@ const PXC=new Map();let PXN=0;
 function pxAttr(d){if(typeof d!=='string'||!d.startsWith('data:'))return `src="${d}"`;let o=PXC.get(d);
   if(!o){o={n:++PXN,u:null};PXC.set(d,o);loadImg(d).then(im=>{o.u=pxCanvas(im).toDataURL('image/png')}).catch(()=>{o.u=d}).then(()=>document.querySelectorAll('img[data-pxk="'+o.n+'"]').forEach(i=>{i.src=o.u}))}
   return `src="${o.u||PXBLANK}" data-pxk="${o.n}"`}
+/* ===== v3.18: 키보드 · 카톡 친구 요청 링크 · 랭킹 서버 · 내 명대사 ===== */
+/* 안드로이드 웹뷰: 입력칸에 포커스가 가면 키보드를 확실히 띄움 */
+(function(){const isTxt=t=>t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([readonly]),textarea');
+  const kb=()=>{try{window.AndroidBridge&&AndroidBridge.showKb&&AndroidBridge.showKb()}catch(e){}};
+  document.addEventListener('focusin',ev=>{if(isTxt(ev.target))kb()});
+  document.addEventListener('pointerup',ev=>{const t=ev.target;if(isTxt(t)&&t===document.activeElement)kb()})})();
+
+/* 카톡 친구 요청 링크 */
+const INV_BASE='https://lebron1230wjddnr-spec.github.io/Workout/f/';
+let INV=null;
+async function mkInvite(){const t=Math.random().toString(36).slice(2,10);const ref=FB.fs.doc('users/'+FB.uid+'/config/invites');let L=[];
+  try{const d=await ref.get();if(d.exists&&Array.isArray(d.data().t))L=d.data().t}catch(e){}
+  L=[t,...L.filter(x=>x!==t)].slice(0,30);await ref.set({t:L,at:new Date().toISOString()});return t}
+function invLink(t){return INV_BASE+'?u='+encodeURIComponent(FB.uid)+'&c='+encodeURIComponent(FB.me.code||'')+'&t='+encodeURIComponent(t)+'&n='+encodeURIComponent((FB.me.nick||'친구').slice(0,20))}
+function invParse(s){try{const u=new URL(s);const p=u.searchParams;const o={u:p.get('u')||'',c:p.get('c')||'',t:p.get('t')||'',n:(p.get('n')||'친구').slice(0,20)};return (o.u||o.c)&&o.t?o:null}catch(e){return null}}
+function invClear(){INV=null;try{localStorage.removeItem('wk-inv')}catch(e){}}
+function invCheck(){let o=null;
+  try{if(window.AndroidBridge&&AndroidBridge.deepLink){const s=AndroidBridge.deepLink()||'';if(s)o=invParse(s.replace(/^jwworkout:\/\/[^?]*/i,'https://x/'))}}catch(e){}
+  if(!o&&/[?&]t=/.test(location.search)){o=invParse(location.href);try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+  if(o){INV=o;try{localStorage.setItem('wk-inv',JSON.stringify(o))}catch(e){}}
+  if(!INV){try{INV=JSON.parse(localStorage.getItem('wk-inv')||'null')}catch(e){INV=null}}
+  if(INV&&FB.on&&FB.uid&&FB.me)invShow()}
+window.wkDeep=invCheck;
+async function invAccept(o){let fid=o.u,nick=o.n||'친구';
+  if(!fid&&o.c){const c=await FB.fs.doc('codes/'+o.c).get();if(!c.exists)throw '없는 코드예요. 상대에게 다시 보내 달라고 해 주세요.';fid=c.data().uid;nick=c.data().nick||nick}
+  if(fid===FB.uid)throw '내가 보낸 친구 요청이에요.';const at=new Date().toISOString();let direct=false;
+  try{await FB.fs.doc('users/'+fid+'/friends/'+FB.uid).set({nick:FB.me.nick,at,inv:o.t});direct=true}catch(e){}
+  try{await FB.fs.doc('users/'+FB.uid+'/friends/'+fid).set({nick,at})}catch(e){}
+  try{await FB.fs.doc('users/'+FB.uid+'/requests/'+fid).delete()}catch(e){}
+  if(direct)return 'ok';
+  try{await FB.fs.doc('users/'+fid+'/requests/'+FB.uid).set({nick:FB.me.nick,code:FB.me.code,at,inv:o.t})}catch(e){}
+  try{await FB.fs.doc('users/'+FB.uid+'/sent/'+fid).set({nick,at})}catch(e){}
+  return 'req'}
+function invShow(){const o=INV;if(!o||$('invdlg'))return;if(o.u&&o.u===FB.uid){invClear();return}
+  const d=document.createElement('div');d.id='invdlg';d.className='invd';
+  d.innerHTML=`<div class="invb" role="dialog" aria-modal="true" aria-labelledby="inv-h"><div style="font-size:40px;line-height:1">👋</div><b id="inv-h">${esc(o.n)}님의 친구 요청</b><p class="note" style="margin:6px 0 12px">수락하면 서로의 운동 기록·루틴·EGO를 볼 수 있어요.</p><div class="invbtn"><button type="button" class="pri" id="inv-ok">수락</button><button type="button" id="inv-no">거절</button></div><p class="msg" id="inv-msg"></p></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
+    if(b.id==='inv-no'){invClear();d.remove();toast('친구 요청을 거절했어요');return}
+    if(b.id==='inv-ok'){b.disabled=true;const m=$('inv-msg');m.className='msg';m.textContent='연결하는 중…';
+      try{const r=await invAccept(o);invClear();d.remove();toast(r==='ok'?`${o.n}님과 친구가 됐어요 🎉`:`수락했어요. ${o.n}님이 앱을 열면 바로 연결돼요`);
+        try{await fbLoadFriends()}catch(e){}if(location.hash==='#friends'){FB.view=null;renderFriends()}}
+      catch(e){b.disabled=false;m.className='msg err';m.textContent=typeof e==='string'?e:'연결하지 못했어요. 인터넷 연결을 확인해 주세요.'}}})}
+/* 내가 보낸 링크로 들어온 요청은 자동 수락 (서버 규칙이 예전 버전일 때) */
+let invBusy=false;
+async function invAuto(){const L=(FB.reqs||[]).filter(r=>r.inv);if(!L.length||invBusy)return;invBusy=true;
+  try{let T=[];try{const d=await FB.fs.doc('users/'+FB.uid+'/config/invites').get();T=d.exists&&Array.isArray(d.data().t)?d.data().t:[]}catch(e){}
+    for(const r of L)if(T.includes(r.inv)){await fbAccept(r.id,r.nick);toast(`${r.nick||'친구'}님과 친구가 됐어요 🎉`)}}finally{invBusy=false}}
+
+/* 랭킹 서버 */
+let SRV='';try{SRV=localStorage.getItem('wk-srv')||''}catch(e){}
+let srvEdit=false;
+const srvNorm=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,16);
+async function srvSave(v){SRV=srvNorm(v);try{localStorage.setItem('wk-srv',SRV)}catch(e){}
+  try{if(FB.on)await FB.fs.doc('users/'+FB.uid).set({srv:SRV},{merge:true});if(FB.me)FB.me.srv=SRV}catch(e){}pushRank()}
+function srvBar(){if(srvEdit)return `<div class="srvb"><input id="srv-in" value="${esc(SRV)}" maxlength="16" placeholder="예: 인제의대, 우리 헬스장" aria-label="서버 이름"><button type="button" id="srv-ok" class="pri">저장</button>${SRV?'<button type="button" id="srv-out">나가기</button>':''}</div><p class="note" style="margin:4px 0 0">같은 서버 이름을 넣은 사람끼리 순위를 겨뤄요.</p>`;
+  return `<div class="srvb"><span>🌐 내 서버 <b>${SRV?esc(SRV):'없음'}</b></span><button type="button" id="srv-e" class="chip sm">서버 설정</button></div>`}
+
+/* 내 명대사 */
+let MYQ=[];try{MYQ=JSON.parse(localStorage.getItem('wk-myq')||'[]').filter(q=>q&&q.t)}catch(e){MYQ=[]}
+async function saveMyq(){try{localStorage.setItem('wk-myq',JSON.stringify(MYQ))}catch(e){}try{if(db)await db.doc('config/quotes').set({q:MYQ})}catch(e){}}
+function renderMyq(){const B=$('myq-box');if(!B)return;
+  B.innerHTML=`<p class="sst" style="margin-top:0">💬 내 명대사</p><p class="note" style="margin:0 0 6px">직접 넣은 문장도 말풍선에 섞여 나와요.</p>${MYQ.map((q,i)=>`<div class="myqr"><span>${esc(q.t)}<small class="by">-${esc(q.by||'나')}-</small></span><button type="button" class="lnk" data-myqd="${i}">삭제</button></div>`).join('')}
+<div class="myqf"><input id="myq-t" maxlength="80" placeholder="문장" aria-label="명대사 문장"><input id="myq-b" maxlength="16" placeholder="말한 사람" aria-label="말한 사람"><button type="button" id="myq-add">추가</button></div><p class="msg" id="myq-msg"></p>`}
+
 function route(){const h=location.hash.replace('#','')||'log';const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
 
@@ -2182,7 +2255,7 @@ async function fbStart(){if(!window.firebase||!window.FB_CONFIG)return null;
   const user=await new Promise(res=>{const un=FB.auth.onAuthStateChanged(u=>{un();res(u)})});
   if(!user)hideSplash();const u=user||await showLogin();if(!user)showSplash('내 기록 불러오는 중…');
   FB.on=true;FB.uid=u.uid;await fbEnsureMe(u);
-  $('t-friends').hidden=false;$('t-profile').hidden=false;fixTabs();fbWatchReq();const bk=$('bkbox');if(bk){bk.hidden=true;$('bk-msg').hidden=true}
+  $('t-friends').hidden=false;$('t-profile').hidden=false;fixTabs();fbWatchReq();if(!SRV&&FB.me&&FB.me.srv){SRV=srvNorm(FB.me.srv);try{localStorage.setItem('wk-srv',SRV)}catch(e){}}setTimeout(invCheck,700);const bk=$('bkbox');if(bk){bk.hidden=true;$('bk-msg').hidden=true}
   FB.auth.onAuthStateChanged(x=>{if(!x&&FB.on)location.reload()});
   const base='users/'+u.uid+'/';await fbMigrate(base);
   if(location.hash==='#friends'||location.hash==='#profile')route();
@@ -2208,7 +2281,7 @@ async function fbLoadFriends(){const s=await FB.fs.collection('users/'+FB.uid+'/
   FB.friends=await Promise.all(ids.map(async f=>{try{const u=await FB.fs.doc('users/'+f.id).get();return u.exists?{...f,...u.data(),id:f.id,ok:true}:{...f,id:f.id,ok:true}}catch(e){return {...f,id:f.id,ok:false}}}));return FB.friends}
 function renderFriends(){const R=$('fr-root');if(!R||!FB.on)return;if(FB.view){renderFriend(FB.view);return}
   R.innerHTML=rankHtml()+`<div class="rec"><p class="note" style="margin:0">내 친구 코드</p><div class="frcode">${esc(FB.me.code)}</div>
-<div class="frbar"><button type="button" class="kk" id="fr-inv">카톡으로 초대하기</button><button type="button" class="kk" id="fr-today">오늘 기록 카톡 공유</button></div><p class="note" id="fr-mmsg" style="margin:0"></p></div>
+<div class="frbar"><button type="button" class="kk" id="fr-inv">카톡으로 친구 요청</button><button type="button" class="kk" id="fr-today">오늘 기록 카톡 공유</button></div><p class="note" id="fr-mmsg" style="margin:0"></p></div>
 <div class="rec"><b>친구 추가</b><p class="note" style="margin:2px 0 0">코드를 넣으면 친구 요청이 가요. 상대가 수락하면 친구가 돼요.</p><div class="frbar"><input id="fr-code" maxlength="6" placeholder="친구 코드 6자리" style="flex:1;text-transform:uppercase" autocapitalize="characters"><button type="button" id="fr-add" class="pri">요청 보내기</button></div><p class="msg" id="fr-amsg" style="margin:0">${esc(FB.amsg||'')}</p></div>
 ${reqHtml()}<h3 class="sst" style="margin:14px 0 4px">친구 (<span id="fr-n">…</span>)</h3><div id="fr-list"><p class="note">불러오는 중…</p></div>
 `;
@@ -2221,7 +2294,7 @@ function renderProfile(){const R=$('pf-root');if(!R||!FB.on)return;const myAv=av
   R.innerHTML=`<div class="rec" style="text-align:center">${avatarHtml(myAv,'avhero')}<div style="margin-top:6px"><b style="font-size:22px">${esc(FB.me.nick)}</b></div>
 <div class="frbar" style="justify-content:center"><button type="button" id="fr-nick">닉네임 바꾸기</button><button type="button" id="fr-av">${avPick?'프로필 고르기 닫기':'프로필 사진 고르기'}</button></div>${avPick?avPickHtml():''}</div>
 <div class="rec"><b>내 기록 요약</b><div class="kv" style="margin-top:6px"><span>EGO</span><b style="font-family:inherit;font-size:15px">${esc(c.name)} · ${esc(ANI[c.animal].n)} · ${esc(stgName(p.st))}</b>
-<span>총 운동 기록</span><b>${p.total}회</b><span>연속 운동</span><b>${p.streak}일</b><span>이번 주</span><b>${wk.length}회 · ${wk.reduce((a,r)=>a+(r.kcal?.total||0),0).toLocaleString()} kcal</b><span>도감</span><b>${PETD.dex.length}마리</b></div></div>
+<span>총 운동 기록</span><b>${p.total}회</b><span>연속 운동</span><b>${p.streak}일</b><span>이번 주</span><b>${wk.length}회 · ${wk.reduce((a,r)=>a+(r.kcal?.total||0),0).toLocaleString()} kcal</b></div></div>
 <div class="rec"><b>계정</b><p class="note" style="margin:4px 0">${esc(FB.auth.currentUser?.email||'')}<br>친구 코드 <b>${esc(FB.me.code)}</b></p><div class="mini"><button type="button" id="fr-out">로그아웃</button><button type="button" id="fr-delacc" style="color:var(--red)">계정 삭제</button></div><p class="note">계정을 삭제하면 서버에 저장된 내 기록과 친구 연결이 모두 지워져요.</p></div>`}
 async function fbAddFriend(code){code=code.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code))throw '6자리 코드를 확인해 주세요.';if(code===FB.me.code)throw '내 코드예요. 친구의 코드를 입력해 주세요.';
   const c=await FB.fs.doc('codes/'+code).get();if(!c.exists)throw '없는 코드예요. 다시 확인해 주세요.';const fid=c.data().uid,fnick=c.data().nick||'친구';
@@ -2246,10 +2319,12 @@ async function renderFriend(fid){const R=$('fr-root');const f=FB.friends.find(x=
     else if(FB.sub==='diet'){const s=await FB.fs.collection(base+'meals').orderBy('date','desc').limit(14).get();const ms=s.docs.map(d=>fbDec(d.data())).filter(m=>m&&m.items&&m.items.length);
       B.innerHTML=ms.length?ms.map(m=>`<div class="rec"><div class="rech"><span class="num" style="font-size:18px">${esc(m.date)}</span><b class="num" style="color:var(--red);font-size:20px">${esc(m.items.reduce((a,x)=>a+(+x.kcal||0),0).toLocaleString())} kcal</b></div>${['b','l','d','s'].filter(k=>m.items.some(x=>x.meal===k)).map(k=>`<div style="margin-top:4px"><small style="color:var(--mute)">${MEALN[k]}</small> ${m.items.filter(x=>x.meal===k).map(x=>`${esc(x.name)} <small style="color:var(--mute)">${esc(x.kcal)}kcal</small>`).join(' · ')}</div>`).join('')}</div>`).join(''):'<div class="empty">아직 식단 기록이 없어요.</div>'}
     else{const d=await FB.fs.doc(base+'config/pet').get();const P=d.exists?fbDec(d.data()):null;const c=P&&P.cur;let FM={};try{const ms=await FB.fs.collection(base+'media').get();ms.docs.forEach(x=>{const v=x.data();if(v&&v.k&&okData(v.d))FM[v.k]={d:v.d,t:v.t}})}catch(e){}MEDIA_OVR=FM;
-      B.innerHTML=c&&ANI[c.animal]?`<div class="rec" style="text-align:center">${spr(c.animal,+c.variant||0,(+c.seed)>>>0,+pt?.st||0,pt?.mood||'happy')}<div><b>${esc(c.name||'')}</b> · ${esc(ANI[c.animal].vars[+c.variant||0]?.n||'')} · ${esc(stgName(Math.max(0,+pt?.st||0)))}</div><small style="color:var(--mute)">${esc(c.startDate||'')}부터 키우는 중</small></div>
-<h4 class="dexcat">도감 <small>${(P.dex||[]).length}마리 완성</small></h4><div class="dexg">${(P.dex||[]).filter(x=>ANI[x.animal]).map(x=>`<div class="dx on"><span class="mini-spr">${petImg(x.animal,+x.variant||0,(+x.seed)>>>0,9,'happy')}</span><span>${esc(ANI[x.animal].vars[+x.variant||0]?.n||'')}<br><small>${esc(x.name||'')} · ${esc(x.days||'')}일</small></span></div>`).join('')||'<p class="note">아직 다 키운 동물이 없어요.</p>'}</div>`:'<div class="empty">아직 키우는 동물이 없어요.</div>';MEDIA_OVR=null}}
+      B.innerHTML=c&&ANI[c.animal]?`<div class="rec" style="text-align:center">${spr(c.animal,+c.variant||0,(+c.seed)>>>0,+pt?.st||0,pt?.mood||'happy')}<div><b>${esc(c.name||'')}</b> · ${esc(ANI[c.animal].vars[+c.variant||0]?.n||'')} · ${esc(stgName(Math.max(0,+pt?.st||0)))}</div><small style="color:var(--mute)">${esc(c.startDate||'')}부터 키우는 중</small></div>`:'<div class="empty">아직 키우는 동물이 없어요.</div>';MEDIA_OVR=null}}
   catch(e){MEDIA_OVR=null;B.innerHTML='<p class="msg err">'+esc(fbErr(e))+'</p>'}}
 async function frClick(ev){const b=ev.target.closest('button');if(!b)return;if(FR_LP.done&&b.dataset.fr){FR_LP.done=false;return}
+  if(b.id==='srv-e'){srvEdit=true;$('srv-bar').innerHTML=srvBar();const x=$('srv-in');if(x)x.focus();return}
+  if(b.id==='srv-ok'){const v=srvNorm($('srv-in').value);if(!v){$('srv-in').focus();return}srvEdit=false;await srvSave(v);RK='srv';$('srv-bar').innerHTML=srvBar();toast(`"${v}" 서버에 들어갔어요`);setTimeout(loadRank,600);return}
+  if(b.id==='srv-out'){srvEdit=false;await srvSave('');if(RK==='srv')RK='all';$('srv-bar').innerHTML=srvBar();loadRank();return}
   if(b.dataset.rk){RK=b.dataset.rk;loadRank();return}
   if(b.id==='fr-delacc'){if(!confirm('정말 계정을 삭제할까요?\n운동·식단 기록, 루틴, 다마고치, 친구 연결이 모두 지워지고 되돌릴 수 없어요.'))return;const pw=prompt('본인 확인을 위해 비밀번호를 입력해 주세요');if(!pw)return;b.disabled=true;b.textContent='삭제하는 중…';try{await fbDeleteAccount(pw)}catch(e){FB.deleting=false;alert(typeof e==='string'?e:fbErr(e));b.disabled=false;b.textContent='계정 삭제'}return}
   if(b.dataset.fr){FB.view=b.dataset.fr;FB.sub='hist';renderFriends();scrollTo(0,0);return}
@@ -2257,7 +2332,7 @@ async function frClick(ev){const b=ev.target.closest('button');if(!b)return;if(F
   if(b.id==='fr-av'){avPick=!avPick;renderProfile();return}
   if(b.dataset.avi!=null){const i=+b.dataset.avi;const o=i>=0&&FB.avOpts?FB.avOpts[i]:null;AV=o?{an:o.an,vi:o.vi,seed:o.seed,st:o.st}:null;saveAvatar();avPick=false;renderProfile();return}
   if(b.dataset.fsub){FB.sub=b.dataset.fsub;renderFriend(FB.view);return}
-  if(b.id==='fr-inv'){shareKakao(`운동 기록 앱에서 같이 기록 공유해요!\n내 친구 코드: ${FB.me.code}\n앱 → 친구 탭 → 친구 추가에 입력해 줘`,$('fr-mmsg'));return}
+  if(b.id==='fr-inv'){b.disabled=true;let link='';try{link=invLink(await mkInvite())}catch(e){}b.disabled=false;shareKakao(`💪 운동 기록 — ${FB.me.nick}님이 친구 요청을 보냈어요!\n${link?'아래 링크를 누르면 앱에서 바로 수락·거절할 수 있어요.\n'+link+'\n\n':''}링크가 안 열리면: 앱 → 친구 탭 → 친구 추가에 코드 ${FB.me.code} 입력`,$('fr-mmsg'));return}
   if(b.id==='fr-today'){shareTodayImg(today(),$('fr-mmsg'));return}
   if(b.id==='fr-add'){const m=$('fr-amsg');m.className='msg';m.textContent='추가하는 중…';b.disabled=true;try{const o=await fbAddFriend($('fr-code').value);FB.amsg=ADDMSG[o.r](o.nick);m.textContent=FB.amsg;toast(o.r==='accepted'?'친구가 됐어요 🎉':o.r==='sent'?'친구 요청을 보냈어요 📨':FB.amsg.slice(0,30));$('fr-code').value='';setTimeout(renderFriends,1500)}catch(e){m.className='msg err';m.textContent=fbErr(e)}finally{b.disabled=false}return}
   if(b.id==='fr-nick'){const n=(prompt('새 닉네임 (10자 이내)',FB.me.nick)||'').trim().slice(0,10);if(!n)return;FB.me.nick=n;try{await FB.fs.doc('users/'+FB.uid).set({nick:n},{merge:true})}catch(e){}renderProfile();return}
@@ -2282,6 +2357,7 @@ $('fr-root').addEventListener('click',frClick);$('pf-root').addEventListener('cl
   db.collection('media').onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.k&&okData(v.d))m[v.k]={d:v.d,t:v.t==='gif'?'gif':'img'}});MEDIA=m;renderPet();if(FB.on&&!$('v-friends').hidden&&!FB.view)renderFriends();if(FB.on&&!$('v-profile').hidden)renderProfile()},()=>{});
   db.doc('config/avatar').onSnapshot(snap=>{const d=snap.exists?snap.data():null;AV=d&&d.av&&ANI[d.av.an]?{an:d.av.an,vi:+d.av.vi||0,seed:(+d.av.seed)>>>0,st:+d.av.st||0}:null;fbPushAvatar()},()=>{});
   db.doc('config/pet').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&d.cur){PETD=cleanPet(d);renderPet()}else if(!d){ensurePet();savePet();renderPet()}else if(d&&d.name){PETD={cur:{animal:ANI[d.animal]?d.animal:'cat',variant:0,seed:newSeed(),name:String(d.name).slice(0,10),startXP:0,startDate:(records.map(r=>r.date).sort()[0])||today()},dex:[]};renderPet();savePet()}},()=>{});
+  db.doc('config/quotes').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&Array.isArray(d.q)){MYQ=d.q.filter(q=>q&&typeof q.t==='string').map(q=>({t:q.t.slice(0,80),by:String(q.by||'').slice(0,16)})).slice(-50);try{localStorage.setItem('wk-myq',JSON.stringify(MYQ))}catch(e){}if($('myq-box')&&!$('sheet').hidden)renderMyq();renderHeader()}},()=>{});
   db.doc('config/equip').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&Array.isArray(d.locs)&&d.locs.length){const locs=d.locs.filter(l=>l&&l.id).map(l=>({id:String(l.id),name:String(l.name||'장소').slice(0,12),have:Array.isArray(l.have)?l.have.filter(k=>EQN.some(x=>x[0]===k)):[]}));if(locs.length){EQS={cur:locs.some(l=>l.id===d.cur)?String(d.cur):locs[0].id,locs,on:d.on!==false,v:+d.v||1};{const ae=document.activeElement;const typing=ae&&ae.closest&&ae.closest('#rt-root')&&/INPUT|TEXTAREA/.test(ae.tagName);renderLift();if(!typing)renderLib();update()}}}},()=>{});
   db.doc('config/recipes').onSnapshot(snap=>{const d=snap.exists?snap.data():null;myRecipes=Array.isArray(d?.list)?d.list.filter(r=>r&&r.name&&Array.isArray(r.ings)).map(r=>({id:String(r.id||''),name:String(r.name),serv:+r.serv||1,kcal:+r.kcal||0,ings:r.ings.filter(g=>g&&g.name).map(g=>({name:String(g.name),k100:+g.k100||0,ul:String(g.ul||''),ug:+g.ug||0,unit:g.unit==='u'?'u':'g',amt:+g.amt||0}))})):[];if(!$('v-diet').hidden){renderDiet();renderRecipe()}},()=>{});
   db.doc('config/foods').onSnapshot(snap=>{const d=snap.exists?snap.data():null;myFoods=Array.isArray(d?.list)?d.list.filter(f=>f&&f.name).map(f=>({name:String(f.name),unit:String(f.unit||''),kcal:+f.kcal||0})):[];if(!$('v-diet').hidden)renderDiet()},()=>{});
