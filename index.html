@@ -234,6 +234,8 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 .toast.on{opacity:1;transform:translateX(-50%)}
 .tabs a.on{background:var(--ink);color:var(--bg)}
 .cd.sel,.cd.sel.sun,.cd.sel.sat{color:var(--bg)!important}
+.stp{gap:2px}.stp button{width:32px!important}.stp input{min-width:44px;font-size:16px;padding:0 1px!important}
+.stp span.u{font-size:10.5px;line-height:1.1;min-width:0!important;width:auto!important;text-align:left;letter-spacing:-.02em;white-space:nowrap}
 
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
@@ -546,7 +548,7 @@ function calc(st){const out={it:[],vol:0,sets:0,lift:0,run:0,swim:0,act:0,km:0,s
     for(const m in c.mus)out.mus[m]=(out.mus[m]||0)+c.mus[m]});
   out.total=out.lift+out.run+out.swim+out.act;return out}
 function unitOf(e){return e.bw?'추가 kg':e.x2?'덤벨 한 손 무게 kg':e.id==='ohext'?'덤벨 1개 무게 kg':'kg'}
-function stepper(i,j,f,val,step,unit,pre){pre=pre||'';return `<div class="stp"><button type="button" aria-label="감소" data-${pre}a="${i},${j},${f},-${step}">−</button><input inputmode="${f?'numeric':'decimal'}" data-${pre}i="${i},${j},${f}" value="${esc(val)}" aria-label="${f?'횟수':'무게'}"><button type="button" aria-label="증가" data-${pre}a="${i},${j},${f},${step}">+</button><span>${unit}</span></div>`}
+function stepper(i,j,f,val,step,unit,pre){pre=pre||'';return `<div class="stp"><button type="button" aria-label="감소" data-${pre}a="${i},${j},${f},-${step}">−</button><input inputmode="${f?'numeric':'decimal'}" data-${pre}i="${i},${j},${f}" value="${esc(val)}" aria-label="${f?'횟수':'무게'}"><button type="button" aria-label="증가" data-${pre}a="${i},${j},${f},${step}">+</button><span class="u">${unit.replace('/','<br>/')}</span></div>`}
 function dSum(e,d){if(!e)return '';if(isSet(e)){const a=Array.isArray(d)?d:[];if(!a.length)return '0세트';const w=a[0][0];return `${a.length}세트 · ${e.bw?(+w?'+'+w+'kg':'맨몸'):w+'kg'+(e.x2?'/손':'')} × ${a[0][1]}회${a.some(s=>s[0]!==a[0][0]||s[1]!==a[0][1])?' 외':''}`}
   const o=d||{};if(e.t==='run')return rtName(o.type)+(o.km?' · '+o.km+'km':'');if(e.t==='swim')return stName(o.type)+(o.m?' · '+o.m+'m':'')+' · '+(o.pool||25)+'m 레인';return (o.min!=null?o.min:e.dm)+'분'}
 
