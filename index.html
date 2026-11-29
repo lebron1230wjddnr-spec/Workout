@@ -775,7 +775,7 @@ function heroRow(o,extra){const c=[...(extra||[]),[Math.round(o.vol).toLocaleStr
   return c.map(([v,l])=>`<div><b class="num">${v}</b><span class="lbl">${l}</span></div>`).join('')}
 function renderAll(){$('dt').value=S.date;renderChips();renderToday();update();renderRoutine()}
 const renderLift=()=>{renderToday()};const renderLib=()=>{renderRoutine()};
-$('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;if(r===S.rid&&S.recId&&S.hide&&!S.fromHist){S=Object.assign(fresh(r),{date:S.date});open={};renderAll();$('msg').textContent='';toast(`"${S.rname}" 새 기록을 시작해요 (같은 날 ${records.filter(x=>x.date===S.date&&x.routine===r).length+1}번째)`);const L=$('lift');if(L)L.scrollIntoView({behavior:'smooth',block:'start'});return}
+$('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;if(r===S.rid&&S.recId&&S.hide&&(!S.fromHist||!S.dirty)){S=Object.assign(fresh(r),{date:S.date});open={};renderAll();$('msg').textContent='';toast(`"${S.rname}" 새 기록을 시작해요 (같은 날 ${records.filter(x=>x.date===S.date&&x.routine===r).length+1}번째)`);const L=$('lift');if(L)L.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(r===S.rid){S.hide=!S.hide;renderChips();renderToday();update();if(!S.hide){const L=$('lift');if(L)L.scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(S.dirty&&S.items.length&&!S.recId&&calc(S).total>0&&!confirm('지금 입력한 오늘 기록을 지우고 다른 루틴을 불러올까요?'))return;
   S=Object.assign(fresh(r),{date:S.recId?today():S.date});open={};renderAll();$('msg').textContent=''});
@@ -966,7 +966,7 @@ $('save').addEventListener('click',async()=>{try{petBefore={seed:PETD.cur?.seed,
     const isNew=!S.recId;
     if(db)await db.collection('workouts').doc(rec.id).set(rec);
     else{const all=loadLocal();all[rec.id]=rec;localStorage.setItem('wk-records',JSON.stringify(all));records=Object.values(all).map(r=>({...r,id:rid(r)})).sort(recSort);renderHistory()}
-    S.recId=rec.id;S.dirty=false;try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}
+    S.recId=rec.id;S.dirty=false;S.fromHist=false;try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}
     if(!records.some(r=>rid(r)===rec.id)){records=[rec,...records].sort(recSort)}
     const n=records.filter(r=>r.date===rec.date).length;
     m.innerHTML=`${esc(rec.date)} ${esc(rec.rname)} ${isNew?'저장됨':'수정됨'} · ${rec.kcal.total}kcal${n>1?` · 이날 기록 ${n}개`:''}`;
