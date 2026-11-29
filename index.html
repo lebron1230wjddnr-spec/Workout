@@ -298,7 +298,7 @@ input.wpk{cursor:pointer;caret-color:transparent;text-decoration:underline dotte
 .balg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.balg div{display:flex;flex-direction:column}.balg small{color:var(--mute);font-size:12px}.balg b{font-size:22px}.up{color:var(--red)}.dn{color:#2f6b3f}
 .daybal{display:flex;flex-wrap:wrap;gap:10px;padding:8px 10px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;font-size:14px}.daybal b{font-size:16px}
 input.auto{color:var(--red);font-weight:700}.autot{color:var(--red)}
-.shapew{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start}.shape{width:88px;height:220px;color:var(--steel)}.shapet p{margin:0 0 6px;font-size:14px;line-height:1.5}
+.shapew{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}.shape{width:96px;height:200px;color:var(--steel)}.shapet p{margin:0 0 6px;font-size:14px;line-height:1.5}
 .shapetb{margin-top:8px}.shapetb tr:first-child td{color:var(--mute);font-size:12px}.shapetb td:nth-child(2){text-align:right;white-space:nowrap}.shapetb small{color:var(--mute);font-size:11px;font-weight:400}
 .tdh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.tdh .kk{min-height:34px;padding:0 12px;font-size:13px}
 .myg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.myf{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 10px;min-height:54px;border-radius:10px}.myf small{color:var(--mute);font-size:12px}.myf.added{background:var(--ink);color:var(--bg)}.myf.ed{border-color:var(--red)}.myf .del{position:absolute;top:4px;right:8px;color:var(--red)}
@@ -309,6 +309,7 @@ input.auto{color:var(--red);font-weight:700}.autot{color:var(--red)}
 .spl{display:flex;flex-direction:column;align-items:center;gap:10px}.spl img{width:88px;height:88px;border-radius:22px}.spl b{font-size:22px}.spl small{color:var(--mute)}
 .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
 #pf-s{font-size:13px}
+.hctres{margin-top:8px;padding:10px;border-radius:10px;font-size:14px;line-height:1.5}.hctres.ok{background:light-dark(#e8f5ec,#16301f)}.hctres.no{background:light-dark(#fdecec,#3a1a1a)}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -1593,7 +1594,7 @@ function renderHc(){const el=$('hcbox');if(!el)return;HC.st=hcStatus();
 <button type="button" class="save" id="hc-go" style="margin-top:4px">삼성헬스(Health Connect) 연결하기</button><button type="button" class="lnk" id="hc-set">권한 창이 안 뜨면: Health Connect 설정 열기</button><button type="button" class="lnk" id="hc-diag">연결이 안 되면: 연결 점검</button>${HC.diag?hcDiagHtml(HC.diag):''}<p class="msg${HC.err?' err':''}">${esc(HC.msg)}</p>`;return}
   const L=hcRuns();const nw=L.filter(x=>+x.m>0&&(!hcHave(x)||hcOld(x)));let miss=0;try{miss=AndroidBridge.hcMissing?AndroidBridge.hcMissing():0}catch(e){}
   el.innerHTML=head+`<label class="ckl" style="margin:0 0 8px"><input type="checkbox" id="hc-auto" ${HC.auto?'checked':''}> 앱을 열 때 새 러닝 자동으로 가져오기</label>
-${miss?`<div class="hcwarn">상승 고도·속도·파워 같은 상세 값 권한 ${miss}개가 아직 꺼져 있어요. <button type="button" id="hc-go">상세 권한 허용하기</button></div>`:''}<div class="mini" style="margin:0"><button type="button" id="hc-read" class="pri" ${HC.busy?'disabled':''}>${HC.busy?'불러오는 중…':'최근 30일 러닝 불러오기'}</button>${hcHistBtn()}${nw.length?`<button type="button" id="hc-all">새 기록·상세 ${nw.length}개 모두 가져오기</button>`:''}<button type="button" id="hc-set">권한 설정</button><button type="button" id="hc-diag">연결 점검</button><button type="button" id="hc-sh">삼성헬스 열기</button></div>${HC.diag?hcDiagHtml(HC.diag):''}
+${miss?`<div class="hcwarn">상승 고도·속도·파워 같은 상세 값 권한 ${miss}개가 아직 꺼져 있어요. <button type="button" id="hc-go">상세 권한 허용하기</button></div>`:''}<div class="mini" style="margin:0"><button type="button" id="hc-read" class="pri" ${HC.busy?'disabled':''}>${HC.busy?'불러오는 중…':'최근 30일 러닝 불러오기'}</button>${hcHistBtn()}${nw.length?`<button type="button" id="hc-all">새 기록·상세 ${nw.length}개 모두 가져오기</button>`:''}<button type="button" id="hc-set">권한 설정</button><button type="button" id="hc-diag">연결 점검</button><button type="button" id="hc-sh">삼성헬스 열기</button><button type="button" id="hc-test">🧪 연동 테스트</button></div>${hcTestHtml()}${HC.diag?hcDiagHtml(HC.diag):''}
 <p class="msg${HC.err?' err':''}">${esc(HC.msg)}</p>
 ${HC.runs?(L.length?L.map((x,i)=>{const km=(+x.m||0)/1000;const sec=Math.round((x.end-x.start)/1000);const d=new Date(x.start);const have=hcHave(x)&&!hcOld(x);const upd=hcOld(x);
   return `<div class="hcr"><span><b>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${km?r1(km)+'km':'거리 없음'}${x.tm?' · 트레드밀':''}</b><small>${fT(sec)}${km?' · '+fT(sec/km)+'/km':''}${x.hr?' · 심박 '+Math.round(x.hr):''}${x.d&&x.d.elev!=null?' · ▲'+Math.round(x.d.elev)+'m':''}${x.steps&&sec>60?' · '+Math.round(x.steps/(sec/60))+'spm':''} · ${esc(hcOrigin(x.origin))}</small></span>${have?'<span class="hcok">가져옴 ✓</span>':km?`<button type="button" data-hci="${i}">${upd?'상세 채우기':'가져오기'}</button>`:`<button type="button" data-hckm="${i}">km 넣고 가져오기</button>`}</div>`}).join(''):'<p class="note">최근 30일 동안 Health Connect에 들어온 러닝이 없어요. 삼성헬스 → 설정 → Health Connect에서 공유가 켜져 있는지, 삼성헬스에서 동기화가 됐는지 확인해 주세요.</p>'):''}
@@ -1620,7 +1621,7 @@ function hcDiagHtml(d){if(d.busy)return '<div class="hcdiag"><p class="note" sty
   if(d.err)L.push(`<li>오류: ${esc(d.err)}</li>`);
   if(!tips.length)tips.push('연결 상태가 좋아요. 러닝이 안 보이면 삼성헬스 앱을 한 번 열어 동기화한 뒤 다시 불러와 주세요.');
   return `<div class="hcdiag"><p class="sst" style="margin:0 0 4px">연결 점검 결과</p><ul class="note" style="margin:0;padding-left:18px">${L.join('')}</ul><p class="hctip">${tips.map(esc).join('<br>')}</p><p class="note" style="margin:4px 0 0"><a href="https://developer.samsung.com/health/health-connect-faq.html" target="_blank" rel="noopener">삼성 공식 Health Connect 안내</a> · Health Connect는 처음 연결한 날 기준 30일 전 기록부터 읽을 수 있어요${sdk>=35?' (30일 이전 기록 권한을 켜면 더 오래된 것도 읽어요)':''}.</p></div>`}
-window.wkHcDiag=function(json){try{HC.diag=JSON.parse(json)||{}}catch(e){HC.diag={err:'점검 결과를 읽지 못했어요.'}}renderHc()};
+window.wkHcDiag=function(json){let d={};try{d=JSON.parse(json)||{}}catch(e){d={err:'점검 결과를 읽지 못했어요.'}}if(HCT0&&HCT0.wait){HCT0.wait=false;HCT0.res=d;saveHct();renderHc();return}HC.diag=d;renderHc()};
 function hcRead(days){if(HC.busy)return;HC.busy=true;HC.days=days||30;if(!(days>30))HC.msg='';HC.err=false;renderHc();try{AndroidBridge.hcRead(days||30)}catch(e){HC.busy=false;HC.msg='불러오지 못했어요.';HC.err=true;renderHc()}}
 window.wkHcRuns=async function(json){HC.busy=false;try{HC.runs=JSON.parse(json)||[]}catch(e){HC.runs=[]}
   if(HC.autoRun){HC.autoRun=false;const n=await hcImport(hcRuns());if(n)toast(`삼성헬스 러닝 ${n}개를 가져왔어요 🏃`)}
@@ -1914,16 +1915,17 @@ function bodyShape(){const h=+P.h||0,w=+P.w||0,wc=+P.wc||0,m=P.sex!=='f',a=age()
   rs.forEach(r=>{const mu=r.mus||{};for(const g in G)G[g].forEach(k=>{sum[g]+=+mu[k]||0})});const runKm=rs.reduce((x,r)=>x+(+r.run?.km||0),0);const days=new Set(rs.map(r=>r.date)).size;
   return {h,w,wc,m,bmi,whtr,bf,bfSrc,ffmi,sum,runKm,days,n:rs.length}}
 function bmiCls(b){return b<18.5?'저체중':b<23?'정상':b<25?'비만 전단계(과체중)':b<30?'1단계 비만':b<35?'2단계 비만':'3단계 비만'}
-function crPath(P){const n=P.length;let d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];
-  const t=p=>p.map(v=>v.toFixed(1)).join(',');d+=` C${t([p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6])} ${t([p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6])} ${t(p2)}`}return d+'Z'}
-function shapeSvg(o){const up=Math.min(1,o.sum.up/120),lo=Math.min(1,(o.sum.lo+o.runKm*.6)/80);const fem=!o.m;const fat=Math.max(-4,Math.min(12,(o.bmi-22)));
-  const sh=(fem?30:35)+7*up+fat*.35;const r=o.whtr||(.42+(o.bf-(fem?24:16))*.006);const wst=Math.max(15,Math.min(46,24+(r-.45)*130));
-  const hip=Math.max(wst+(fem?5:1),(fem?33:28)+fat*.9);const ch=Math.max(wst+2,sh-6+(fem?1:0)+fat*.2);const leg=Math.max(10,hip*.5+2.5*lo+fat*.15),ank=4+1.2*lo;const arm=7.5+4*up+Math.max(0,fat)*.35;
-  const kc=hip*.45,kw=Math.max(9,hip*.4+2*lo+fat*.15),ac=kc*.92;const L=[[7,42],[8,52],[sh*.5,57],[sh-4,60],[sh-.5,66],[sh+.5,74],[ch,90],[ch-1,104],[wst,124],[(wst+hip)/2+1,140],[hip,157],[hip-1.5,180],[kc+kw/2+1.5,212],[kc+kw/2-.5,233],[kc+kw/2+1.2,252],[ac+3,281],[ac+4.5,291],[ac+4,297],[ac-3.5,297],[ac-3,282],[kc-kw/2-1.5,256],[kc-kw/2,233],[kc-kw/2-1.5,212],[2.2,196],[0,190]];
-  const pts=[...L.map(([x,y])=>[100-x,y]),...L.slice(0,-1).reverse().map(([x,y])=>[100+x,y])];
-  const armP=s=>{const x0=sh-1,x1=Math.max(hip,wst,ch)+arm*.55+3;const W=[[70,1.05],[82,1.12],[100,.95],[121,.74],[138,.82],[158,.55],[170,.72],[178,.5]];const cx=y=>x0+(x1-x0)*((y-70)/108);
-    const out=W.map(([y,w])=>[100+s*(cx(y)+arm*w/2),y]),inn=W.slice().reverse().map(([y,w])=>[100+s*(cx(y)-arm*w/2),y]);return crPath([...out,[100+s*cx(181),181],...inn])};
-  return `<svg viewBox="40 0 120 300" class="shape" aria-hidden="true"><path d="${armP(-1)}" fill="currentColor"/><path d="${armP(1)}" fill="currentColor"/><path d="${crPath(pts)}" fill="currentColor"/><ellipse cx="100" cy="25" rx="13" ry="16" fill="currentColor"/></svg>`}
+function shapeSvg(o){const up=Math.min(1,o.sum.up/120),lo=Math.min(1,(o.sum.lo+o.runKm*.6)/80);const fem=!o.m;const fat=Math.max(-4,Math.min(12,o.bmi-22));
+  const r=o.whtr||(.42+(o.bf-(fem?24:16))*.006);
+  const sh=(fem?24:28)+6*up+fat*.3;const wst=Math.max(14,Math.min(40,20+(r-.45)*110));const hip=Math.max(wst+(fem?4:0),(fem?24:21)+fat*.7);
+  const arm=(fem?8:9.5)+3.5*up+Math.max(0,fat)*.3;const leg=(fem?14:15)+3.5*lo+Math.max(0,fat)*.55;const lg=Math.max(hip-leg/2-1.5,leg/2+2.5);
+  const y0=52,yw=104,yh=146,rr=11;
+  const torso=`M${100-sh+rr},${y0} L${100+sh-rr},${y0} Q${100+sh},${y0} ${100+sh},${y0+rr} C${100+sh},${y0+28} ${100+wst+2},${yw-14} ${100+wst},${yw} C${100+wst-1},${yw+16} ${100+hip},${yh-16} ${100+hip},${yh-4} Q${100+hip},${yh+6} ${100+hip-8},${yh+6} L${100-hip+8},${yh+6} Q${100-hip},${yh+6} ${100-hip},${yh-4} C${100-hip},${yh-16} ${100-wst+1},${yw+16} ${100-wst},${yw} C${100-wst-2},${yw-14} ${100-sh},${y0+28} ${100-sh},${y0+rr} Q${100-sh},${y0} ${100-sh+rr},${y0} Z`;
+  const ax=sh+arm/2+2.5,ex=Math.max(sh,wst+arm*.4)+arm/2+4,hx=Math.max(hip,wst)+arm/2+5;
+  const seg=(x1,y1,x2,y2,w)=>`<path d="M${x1},${y1} L${x2},${y2}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  const armP=s=>`<g >${seg(100+s*ax,y0+arm/2+1,100+s*ex,y0+46,arm*1.08)}${seg(100+s*ex,y0+46,100+s*hx,y0+88,arm*.86)}</g>`;
+  const legP=s=>`<g >${seg(100+s*lg,yh+10,100+s*(lg-.5),yh+64,leg*1.12)}${seg(100+s*(lg-.5),yh+64,100+s*(lg-1),yh+122,leg*.82)}</g>`;
+  return `<svg viewBox="30 0 140 290" class="shape" aria-hidden="true">${armP(-1)}${armP(1)}${legP(-1)}${legP(1)}<path d="${torso}" fill="currentColor"/><rect x="94" y="38" width="12" height="16" rx="5" fill="currentColor"/><circle cx="100" cy="25" r="16.5" fill="currentColor"/></svg>`}
 
 function renderShape(){const el=$('b-shape');if(!el)return;const o=bodyShape();
   if(!o){el.innerHTML='<p class="sst" style="margin:0">🧍 예상 신체 형태</p><p class="note" style="margin:4px 0 0">키·체중(가능하면 허리둘레도)을 저장하면 체형을 예상해 그려 줘요.</p>';return}
@@ -2014,6 +2016,24 @@ setTimeout(hideSplash,9000);
 function libClosed(r){return RED.libX==null?!!(r&&r.items.length):RED.libX}
 function pfFold(){const need=!(+P.h>0&&+P.w>0&&+P.by>0);const on=DUI.pf||need;const b=$('pf-body');if(b)b.hidden=!on;const s=$('pf-s');if(s)s.textContent=on?'접기 ▴':`${+P.h||'-'}cm · ${+P.w||'-'}kg${+P.wc?' · 허리 '+P.wc+'cm':''} · 펼치기 ▾`}
 $('pf-t').addEventListener('click',()=>{const need=!(+P.h>0&&+P.w>0&&+P.by>0);DUI.pf=!(DUI.pf||need);saveDui();pfFold()});
+
+/* ===== 삼성헬스 연동 테스트: 연결 뒤 새 기록이 들어오는지 ===== */
+let HCT0=null;try{HCT0=JSON.parse(localStorage.getItem('wk-hctest')||'null')}catch(e){}
+function saveHct(){try{localStorage.setItem('wk-hctest',JSON.stringify(HCT0))}catch(e){}}
+function hcTestHtml(){if(!HCT0)return '';const t0=new Date(HCT0.t);const tt=`${t0.getMonth()+1}/${t0.getDate()} ${String(t0.getHours()).padStart(2,'0')}:${String(t0.getMinutes()).padStart(2,'0')}`;
+  let res='';const d=HCT0.res;
+  if(HCT0.wait)res='<p class="note" style="margin:6px 0 0">확인하는 중…</p>';
+  else if(d){const ok=+d.last>=HCT0.t-120000;const O=d.origins||{};const shN=Object.entries(O).filter(([k])=>/shealth/.test(k)).reduce((a,[,v])=>a+v,0);const T=d.types||{};const runN=(+T[33]||0)+(+T[34]||0);
+    res=ok?`<div class="hctres ok"><b>✅ 연결 뒤 새 기록은 잘 들어와요</b><br>테스트 이후 운동이 Health Connect에 들어왔어요${shN?' (삼성헬스 '+shN+'개)':''}. 그러니 안 보이던 건 <b>연결하기 전 기록</b>이에요. 삼성헬스는 연결한 뒤 <b>새로 생기거나 바뀐 기록만</b> 보내요. 앞으로 뛴 러닝은 자동으로 가져와요.${runN?'':'<br>※ 러닝으로 저장된 건 아직 없어요. 러닝은 "달리기"로 측정해야 가져와요.'}</div>`
+      :`<div class="hctres no"><b>❌ 테스트 이후 새 운동이 아직 안 들어왔어요</b><br>① 삼성헬스에서 운동을 <b>종료·저장</b>했는지 ② 삼성헬스 앱을 한 번 열어 1–2분 기다렸는지 확인하고 다시 눌러 보세요.<br>그래도 안 되면 삼성헬스가 운동을 아예 안 보내는 상태예요 → 삼성헬스 앱 안 ⋮ → 설정 → Health Connect → 앱 권한 → 삼성 헬스에서 운동 권한 켜기, 설정 → 삼성 클라우드와 동기화 켜기.${d.oth?`<br><small>최근 7일 삼성헬스가 보낸 다른 데이터: 걸음 ${Object.entries(d.oth.steps||{}).filter(([k])=>/shealth/.test(k)).reduce((a,[,v])=>a+v,0)}건 · 심박 ${Object.entries(d.oth.hr||{}).filter(([k])=>/shealth/.test(k)).reduce((a,[,v])=>a+v,0)}건</small>`:''}</div>`}
+  return `<div class="hcdiag"><p class="sst" style="margin:0 0 4px">🧪 연동 테스트 (${tt} 시작)</p><ol class="note" style="margin:0;padding-left:18px"><li>"삼성헬스 열기" → 운동 → <b>달리기</b>(걷기도 돼요) 시작</li><li>1–2분 뒤 <b>종료하고 저장</b></li><li>이 앱으로 돌아와 아래 "결과 확인"</li></ol>
+<div class="mini" style="margin:6px 0 0"><button type="button" class="pri" id="hct-chk">결과 확인</button><button type="button" id="hct-x">테스트 끝내기</button></div>${res}</div>`}
+function hctCheck(){if(!HCT0)return;HCT0.wait=true;HCT0.res=null;renderHc();try{AndroidBridge.hcDiag()}catch(e){HCT0.wait=false;HCT0.res={err:'점검 불가'};renderHc()}}
+$('hcbox').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.id==='hc-test'){HCT0={t:Date.now()};saveHct();renderHc();return}
+  if(b.id==='hct-chk'){hctCheck();return}
+  if(b.id==='hct-x'){HCT0=null;saveHct();renderHc();return}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&HCT0&&!HCT0.res&&!$('sheet').hidden)setTimeout(hctCheck,2500)});
 
 function route(){const h=location.hash.replace('#','')||'log';const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
