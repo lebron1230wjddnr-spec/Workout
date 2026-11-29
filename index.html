@@ -128,8 +128,8 @@ textarea{width:100%;font:inherit;font-size:16px;background:var(--bg);border:1px 
 .pet .sg{font-size:12px;color:var(--mute)}
 .xpbar{height:10px;background:var(--steelbg);border-radius:5px;overflow:hidden;margin:6px 0 2px}.xpbar i{display:block;height:100%;background:var(--red);border-radius:5px;transition:width .5s}
 .pet .xpt{font-size:12px;color:var(--mute)}.pet .st{font-size:13px;margin:4px 0 0}
-.bubble{position:absolute;left:150px;right:10px;top:8px;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:12px;max-width:240px;z-index:2}
-.bubble:after{content:"";position:absolute;left:-6px;top:12px;border:6px solid transparent;border-right-color:var(--ink);border-left:0}
+.bubble{position:relative;grid-column:1/-1;justify-self:stretch;margin:2px 0 2px 40px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:7px 11px;border-radius:12px;z-index:2;word-break:keep-all;overflow-wrap:anywhere}
+.bubble:after{content:"";position:absolute;left:34px;bottom:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
 .pet details{grid-column:1/-1;font-size:13px}.pet details summary{font-weight:500;font-size:13px;min-height:28px;color:var(--mute)}
 .road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0}.road div{text-align:center;font-size:11px;color:var(--mute);border-radius:8px;padding:4px 2px;background:var(--bg)}.road div.on{background:var(--red);color:#fff}
 .lvup{grid-column:1/-1;background:var(--red);color:#fff;border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;text-align:center}
@@ -322,7 +322,7 @@ input.auto{color:var(--red);font-weight:700}.autot{color:var(--red)}
 .dhd{white-space:nowrap;gap:8px}.dhd span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .catw{position:relative}.catw::after{content:'';position:absolute;right:0;top:0;bottom:12px;width:44px;background:linear-gradient(to right,transparent,var(--card));pointer-events:none}.cmore{position:absolute;right:2px;top:4px;font-size:22px;font-weight:700;color:var(--red);pointer-events:none;z-index:1;animation:nudge 1.4s ease-in-out infinite}.catw.end::after,.catw.end .cmore{display:none}@keyframes nudge{50%{transform:translateX(3px)}}
 .locbox{border:1px solid var(--line);border-radius:12px;padding:4px 10px 8px;margin:0 0 10px}
-small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600}
+small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600;white-space:nowrap;text-align:right}
 .card .cm>.th{grid-column:1;grid-row:1}.card .cm>span:not(.th){grid-column:2;grid-row:1;min-width:0}.card .cm small{display:block}
 .tgl{position:relative;height:auto;min-height:0;border:0;border-radius:0;padding:0;font-size:14px;justify-content:flex-start;text-align:left;box-sizing:border-box;width:100%;flex:1 1 100%;display:flex!important;flex-direction:row!important;align-items:center;flex-wrap:wrap;gap:4px 10px!important;margin:6px 0 8px;cursor:pointer;color:var(--ink)!important}.tgl input{position:absolute!important;left:0;top:0;opacity:0;width:1px!important;height:1px!important;margin:0;padding:0;border:0}.tgl i{position:relative;flex:none;width:46px;height:26px;border-radius:13px;background:var(--line);transition:background .15s}.tgl i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}.tgl input:checked+i{background:var(--red)}.tgl input:checked+i::after{transform:translateX(20px)}.tgl input:focus-visible+i{outline:2px solid var(--red);outline-offset:2px}.tgl b{font-size:14px;color:var(--ink)}.tgl .note{margin:0!important;flex:1 1 100%;padding-left:56px;font-size:12px;color:var(--mute)}
 .ill.one{display:block}.ill.one img{height:170px}.drn img{object-fit:contain;background:#fff}.drlist img{object-fit:contain;background:#fff}
@@ -346,6 +346,7 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 .lbi img{width:64px;height:64px;border-radius:10px;image-rendering:pixelated}.lbi b{display:block;font-size:15px}.lbi small{display:block;color:var(--mute);font-size:12px;margin-top:1px}.lbi p{margin:4px 0 0;font-size:13px;line-height:1.5}.lbi .lbq{color:var(--red);font-size:12.5px}
 .lbi.lock{opacity:.6}.lbx{width:64px;height:64px;border-radius:10px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:var(--mute)}
 #lbtog{margin-top:6px}
+.pet .nm b{word-break:keep-all;overflow-wrap:normal}.pet .nm .sg{word-break:keep-all}.lbi b{word-break:keep-all}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -993,6 +994,11 @@ const HEROES=[{"n":"거울 속의 나","y":"","r":"모든 이야기의 시작","
 const heroOf=st=>HEROES[Math.max(0,Math.min(HMAX,+st||0))];const heroNm=st=>heroOf(st).n;
 const heroImg=st=>`img/hero/h${String(Math.max(0,Math.min(HMAX,+st||0))).padStart(2,'0')}.png`;
 const QALL=HEROES.flatMap(h=>h.q.map(q=>({q,n:h.n})));const QEXTRA=[{"q":"물방울이 바위를 뚫는 것은 힘이 아니라 끈기 덕분이다.","n":"푸블리우스 오비디우스 나소"},{"q":"건강한 몸에 건강한 정신이 깃들기를 빌어야 한다.","n":"유베날리스"},{"q":"작은 일에도 정성을 다하면 결국 크게 이루어진다.","n":"『중용』"},{"q":"가장 큰 영광은 넘어지지 않는 데 있지 않고, 넘어질 때마다 일어서는 데 있다.","n":"올리버 골드스미스"},{"q":"영광은 경기장에 선 사람, 먼지와 땀과 피로 얼굴이 범벅이 된 사람의 것이다.","n":"시어도어 루스벨트"},{"q":"몸이 약할수록 명령하고, 강할수록 복종한다.","n":"장 자크 루소"},{"q":"낙관은 성취로 이끄는 믿음이다.","n":"헬렌 켈러"},{"q":"오늘 할 수 있는 일을 내일로 미루지 마라.","n":"벤저민 프랭클린"}];
+const HQX={"0": ["(거울 속의 내가 나를 바라본다.)", "(오늘의 나는 어제의 나보다 조금 더 단단해졌을까?)", "(첫 기록을 남기면 이야기가 시작된다.)"], "1": ["아는 사람은 말하지 않고, 말하는 사람은 알지 못한다.", "가장 좋은 것은 물과 같다."], "2": ["우물 안 개구리에게는 바다를 이야기할 수 없다."], "3": ["지나침은 모자람과 같다.", "세 사람이 길을 가면 반드시 그중에 나의 스승이 있다."], "4": ["하늘이 주는 때는 땅의 이로움만 못하고, 땅의 이로움은 사람의 화합만 못하다."], "5": ["나는 적어도 내가 모른다는 것을 안다는 점에서 조금 더 지혜롭다."], "6": ["시작이 일의 가장 중요한 부분이다."], "9": ["가장 훌륭한 의사는 철학자이기도 하다.", "(검투사의 상처를 꿰매며 오늘도 인체를 배운다.)"], "10": ["먼저 네가 무엇이 되고자 하는지 스스로에게 말하라. 그리고 해야 할 일을 하라."], "12": ["네가 하는 모든 일을 생애 마지막 일처럼 하라."], "13": ["싸우지 않고 적을 굴복시키는 것이 최선 중의 최선이다."], "14": ["몸을 굽혀 온 힘을 다하고, 죽은 뒤에야 그친다."], "15": ["나는 유 장군의 두터운 은혜를 입었고 함께 죽기로 맹세했으니, 저버릴 수 없다.", "(청룡언월도를 고쳐 쥔다.)"], "16": ["신묘한 계책은 하늘의 이치를 꿰뚫었고, 기묘한 셈은 땅의 이치를 다했도다."], "17": [{"q": "은혜와 덕택은 하늘에 닿았고, 위엄과 무용은 온 세상에 떨쳤다.", "n": "광개토대왕릉비"}, "(말 위에서 드넓은 북방을 내다본다.)"], "18": ["(오늘도 백성을 위한 글자를 다듬는다.)"], "19": ["(약초를 고르고 또 고른다. 몸을 살피는 것이 먼저다.)"], "20": ["가볍게 움직이지 말라. 산처럼 무겁게 행동하라."], "24": ["가장 뛰어난 예술가라도 대리석 한 덩이가 이미 품고 있지 않은 것은 떠올리지 못한다."], "25": ["(책보다 몸이 먼저다. 직접 해부해 눈으로 확인한다.)", "(근육 하나하나에 이름을 붙여 그린다.)"], "28": ["(오늘도 머릿속에 선율이 흐른다.)", "(연습, 또 연습. 건반 앞에서 하루가 간다.)"], "32": [{"q": "아침을 든든히 먹어라. 저녁은 저승에서 먹게 될 것이다.", "n": "레오니다스 1세 (전해지는 말)"}], "34": ["(초원을 달린다. 오늘은 어제보다 한 걸음 더 멀리.)", "(말에서 내리지 않고 하루를 보낸다.)"], "36": ["아버지에게서는 생명을 받았지만, 스승에게서는 훌륭하게 사는 법을 배웠다."], "37": ["(열두 과업 가운데 하나를 또 끝냈다.)", "(오늘의 과업: 어제보다 조금 더 무겁게.)"]};
+function heroLines(st){st=Math.max(0,+st||0);const k=Math.min(st,HMAX),h=heroOf(st);const L=h.q.map(q=>`"${q}" -${h.n}-`);
+  for(const x of (HQX[k]||[]))L.push(typeof x==='string'?(x[0]==='('?x:`"${x}" -${h.n}-`):`"${x.q}" -${x.n}-`);
+  return L.length?L:['(오늘도 함께 기록을 쌓아 간다.)']}
+function petBubHtml(t){const m=/^"([\s\S]*)" -(.+)-$/.exec(t);if(!m)return esc(t);return `"${esc(m[1])}"<small class="by">-${esc(m[2])}-</small>`}
 let LBOPEN=false;
 function lbHtml(st){if(!LBOPEN)return '';return `<div class="lb">${HEROES.map((h,i)=>i<=st?`<div class="lbi"><img src="${heroImg(i)}" alt="" loading="lazy"><div><b>${i+1}단계 · ${esc(h.n)}</b><small>${esc(h.r)}${h.y?' · '+esc(h.y):''}</small><p>${esc(h.i)}</p>${h.q.length?`<p class="lbq">"${esc(h.q[0])}"</p>`:''}</div></div>`:`<div class="lbi lock"><span class="lbx" aria-hidden="true">?</span><div><b>${i+1}단계 · ???</b><small>운동을 계속 기록하면 만날 수 있어요</small></div></div>`).join('')}</div>`}
 const ANI={
@@ -1060,8 +1066,7 @@ function savePet(){(async()=>{try{if(db)await db.doc('config/pet').set(PETD);els
 const PLINES={stress:['💢 …','💢 기분 안 좋아'],hype:['오늘도 같이 뛰었네! 신난다','방금 운동했지? 나도 힘이 넘쳐!','이대로 쭉 가자!','오늘의 너, 반짝반짝 빛나 ✨','땀 흘린 너가 제일 멋져!'],happy:['어제 운동 덕분에 기분 좋아','오늘도 같이 움직여 볼까?','물 많이 마셨어?','천천히 가도 괜찮아, 같이 가자','너랑 있으면 마음이 편해 🌷'],bored:['심심해… 오늘은 운동하러 가자','며칠 쉬었으니 이제 산책 가고 싶어','가볍게라도 움직여 보자!','스트레칭 10분만 같이 할래?'],sad:['조금 시무룩해… 같이 운동하자','배고프고 심심해…','짧게 런닝이라도 어때?','보고 싶었어… 오늘은 같이 움직이자 🥺'],sleep:['쿨쿨… (운동 기록을 남기면 깨어나요)','zZ… 깨워 줘…']};
 const PLINES_M=[];
 function petLine(mood){if(mood==='sleep'&&Math.random()<.3)return PLINES.sleep[Math.floor(Math.random()*PLINES.sleep.length)];
-  const h=heroOf(petState().st);const own=h.q.map(q=>({q,n:h.n}));const L=own.length&&Math.random()<.6?own:QALL;let o=L[0],t='';
-  for(let i=0;i<5;i++){o=L[Math.floor(Math.random()*L.length)];t=`"${o.q}" -${o.n}-`;if(t!==petBubble)break}return t}
+  const L=heroLines(petState().st);let t=L[0];for(let i=0;i<6;i++){t=L[Math.floor(Math.random()*L.length)];if(t!==petBubble)break}return t}
 
 const PSTRESS=['💢 그만 좀 두드려!','💢 아파! 살살 해!','💢 나 지금 화났어','💢 …'];
 const PIDLE=['💢 며칠이나 나를 안 봤잖아…','💢 나 혼자 심심해서 화났어','💢 이제 와서?'];
@@ -1097,7 +1102,7 @@ function renderPet(){try{petIdleCheck()}catch(e){}const el=$('pet');if(!el)retur
   const days=Math.max(1,Math.round((new Date(today())-new Date(c.startDate||today()))/864e5)+1);
   const dexTotal=Object.values(ANI).reduce((a,x)=>a+x.vars.length,0);const dexDone=new Set(PETD.dex.map(d=>d.animal+':'+d.variant)).size;
   el.className='pet'+(p.mood==='sleep'?' sleep':'')+(p.mood==='stress'?' stress':'');
-  el.innerHTML=`${petBubble?`<div class="bubble">${esc(petBubble)}</div>`:''}<button type="button" class="stage" id="petpoke" aria-label="${esc(HN)} 쓰다듬기">${spr(c.animal,c.variant,c.seed,p.st,p.mood)}${petFx?`<i class="pfx ${petFx.c}">${esc(petFx.t)}</i>`:''}</button>
+  el.innerHTML=`${petBubble?`<div class="bubble">${petBubHtml(petBubble)}</div>`:''}<button type="button" class="stage" id="petpoke" aria-label="${esc(HN)} 쓰다듬기">${spr(c.animal,c.variant,c.seed,p.st,p.mood)}${petFx?`<i class="pfx ${petFx.c}">${esc(petFx.t)}</i>`:''}</button>
 <div><div class="nm"><b>${esc(HN)}</b><span class="sg">${esc(petTitle(p.st))}${HH.y?' · '+esc(HH.y):''}</span><span class="sg">${stgName(p.st)} · ${moodTxt}</span></div><p class="pintro">${esc(HH.i)}</p>
 <div class="xpbar" aria-label="성장도"><i style="width:${pc}%"></i></div><div class="xpt">성장 ${p.pxp.toLocaleString()} / ${nx.toLocaleString()} · ${stgName(p.st+1)}까지 ${(nx-p.pxp).toLocaleString()}</div>
 ${petMini2(p)}<p class="st">${days}일째 · ${p.total?`운동 ${p.total}회${p.streak>1?` · 연속 ${p.streak}일째`:p.gap===0?' · 오늘 운동 완료':p.gap<99?` · 마지막 운동 ${p.gap}일 전`:''}`:'운동 기록을 저장하면 자라기 시작해요'}</p><button type="button" class="chip sm" id="lbtog" aria-expanded="${LBOPEN}">📜 기록지 ${Math.min(p.st,HMAX)+1}/${HMAX+1} ${LBOPEN?'▴':'▾'}</button></div>
