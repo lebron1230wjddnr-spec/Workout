@@ -284,6 +284,15 @@ input.wpk{cursor:pointer;caret-color:transparent;text-decoration:underline dotte
 .wdin{display:flex;align-items:center;gap:6px}.wdin button{min-width:58px;font-weight:700}.wdin input{flex:1;min-width:0;text-align:center;font-size:24px;font-weight:700;height:48px}.wdin span{color:var(--mute)}
 .wgr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}.wgr button{min-height:40px;padding:0;font-variant-numeric:tabular-nums}.wgr button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .hcdiag{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--steelbg)}.hcdiag li{margin:2px 0}.hctip{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--ink)}
+.dhd{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:0;min-height:40px;font-size:16px;font-weight:700;color:var(--ink);text-align:left}.dhd span{font-size:13px;font-weight:500;color:var(--mute)}
+.fsr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.fsr small{display:block;color:var(--mute);font-size:12px}.fsr .k{font-size:18px;white-space:nowrap}.fsr .k small{display:inline;font-size:11px}.fsr button{min-height:38px;padding:0 14px}
+.fsm{grid-template-columns:minmax(0,1fr) 80px auto}.fsm input{min-width:0}
+.ccr{padding:8px 0;border-top:1px solid var(--line)}.cct small{color:var(--mute);font-size:12px;margin-left:6px}.ccin{display:grid;grid-template-columns:70px minmax(0,1fr) auto auto;gap:6px;align-items:center;margin-top:6px}.ccin input,.ccin select{min-width:0;height:40px}.ccin b{font-size:17px;white-space:nowrap}.ccin b small{font-size:11px}.ccin button{min-height:40px;padding:0 12px}
+.todone .tdr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.todone .tdr:first-of-type{border-top:0}.tdr small{display:block;color:var(--mute);font-size:12px}.tdk{color:var(--red);font-size:20px;white-space:nowrap}.tdk small{font-size:11px}.tdr button{min-height:36px;padding:0 12px;font-size:13px}
+.chip.half{border-style:dashed}
+.rtbar{display:flex;justify-content:space-between;align-items:center;gap:8px}.rtbar #rsave{min-height:38px;padding:0 16px}.rtbar #rsave:disabled{opacity:.6}
+.lvc{margin:6px 0 4px}.lvc .chip small{opacity:.7;font-size:11px}
+.lvt{width:100%;border-collapse:collapse;font-size:13px}.lvt td{padding:4px 2px;border-top:1px solid var(--line)}.lvt td:last-child{text-align:right;white-space:nowrap}.howl{margin:0 0 6px;padding-left:20px;font-size:14px}.howl li{margin:2px 0}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -293,25 +302,26 @@ input.wpk{cursor:pointer;caret-color:transparent;text-decoration:underline dotte
 <div class="app">
 <header class="top"><button type="button" class="hav" id="hav" aria-label="프로필 · 멘트 바꾸기"></button><button type="button" class="hbub" id="hbub" aria-live="polite"></button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></header>
 <div class="dtrow"><h1>운동 기록</h1><input type="date" id="dt" aria-label="날짜" style="width:auto"></div>
-<nav class="tabs"><a href="#log" id="t-log">운동</a><a href="#diet" id="t-diet">식단</a><a href="#history" id="t-history">누적기록</a><a href="#body" id="t-body">내 몸</a><a href="#friends" id="t-friends" hidden>친구<i class="bdg" id="fr-bdg" hidden></i></a><a href="#profile" id="t-profile" hidden>프로필</a></nav>
+<nav class="tabs"><a href="#log" id="t-log">운동</a><a href="#diet" id="t-diet">식단</a><a href="#history" id="t-history">누적기록</a><a href="#body" id="t-body">나의 정보</a><a href="#friends" id="t-friends" hidden>친구<i class="bdg" id="fr-bdg" hidden></i></a><a href="#profile" id="t-profile" hidden>프로필</a></nav>
 
 <section id="v-log">
 <div class="seg2" role="tablist"><a href="#log" class="on" aria-current="page">오늘 기록</a><a href="#routine">루틴 설정</a></div>
 <div class="pet" id="pet"></div>
 <div class="hero" aria-live="polite">
 <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="10"/><circle cx="50" cy="50" r="12" fill="#fff"/></svg>
-<div class="lbl">오늘 소모 칼로리 (추정)</div>
+<div class="lbl">오늘 완료한 운동 칼로리</div>
 <div><span class="big num" id="h-kcal">0</span><span class="unit num">kcal</span></div>
 <div class="lbl" id="h-day"></div>
 <div class="row" id="h-row"></div>
 </div>
-<p class="sst" id="rp-h" hidden>오늘 할 루틴 고르기</p>
+<div id="todone"></div>
+<p class="sst" id="rp-h" hidden>오늘 할 루틴 고르기 · 다시 누르면 닫혀요</p>
 <div class="chips" id="chips"></div>
 <div id="lift"></div>
-<div class="ss" id="muscle"><details open><summary>근육 부위별 유효 세트</summary><div id="bars"></div><p class="note">주동근 1세트, 협력근 0.5세트로 계산해요.</p></details></div>
+<div class="ss" id="muscle"><details open><summary>오늘 완료한 운동 · 근육 부위별 유효 세트</summary><div id="bars"></div><p class="note">주동근 1세트, 협력근 0.5세트로 계산해요.</p></details></div>
 <button class="save" id="save">기록 저장</button>
 <p class="msg" id="msg" role="status"></p>
-<p class="note">칼로리 = 세트당 4kcal + 중량×횟수×0.01 (체중은 '내 몸' 탭 값). 맨몸 운동은 체중 비율 포함, "한 손" 표시 덤벨은 양손 합산. 러닝 ≈ 체중×km, 수영·필라테스 등은 MET × 체중 × 시간.</p>
+<p class="note">칼로리 = 세트당 4kcal + 중량×횟수×0.01 (체중은 '나의 정보' 탭 값). 맨몸 운동은 체중 비율 포함, "한 손" 표시 덤벨은 양손 합산. 러닝 ≈ 체중×km, 수영·필라테스 등은 MET × 체중 × 시간.</p>
 </section>
 <section id="v-routine" hidden>
 <div class="seg2" role="tablist"><a href="#log">오늘 기록</a><a href="#routine" class="on" aria-current="page">루틴 설정</a></div>
@@ -327,7 +337,11 @@ input.wpk{cursor:pointer;caret-color:transparent;text-decoration:underline dotte
 </div>
 <p class="sst">어느 끼니에 넣을까요?</p>
 <div class="chips" id="d-meals"></div>
-<div class="ss">
+<div class="ss dbox" id="fs-box"></div>
+<div class="ss dbox" id="cc-box"></div>
+<p class="sst" style="margin-top:4px" id="d-day-h">오늘 먹은 것</p>
+<div id="d-list"></div>
+<div hidden aria-hidden="true"><div class="ss">
 <p class="sst">내 식사 불러오기 · 누르면 바로 추가돼요</p>
 <div id="d-my"></div>
 <p class="sst" style="margin-top:14px">칼로리 바로 입력</p>
@@ -336,8 +350,6 @@ input.wpk{cursor:pointer;caret-color:transparent;text-decoration:underline dotte
 <label class="ckl" style="margin-top:8px"><input type="checkbox" id="m-save"> 내 식사로 저장해서 다음에 불러오기</label>
 <p class="note" style="margin:4px 0 0">칼로리를 모르면 맨 아래 칼로리 계산기로 계산해요.</p>
 </div>
-<p class="sst" style="margin-top:4px" id="d-day-h">오늘 먹은 것</p>
-<div id="d-list"></div>
 <div class="ss" id="rc">
 <p class="sst" style="font-size:15px;color:var(--ink);font-weight:700">🧮 칼로리 계산기</p>
 <div class="seg2" id="d-tabs" hidden><button type="button" data-dt="r" class="on">검색·계산</button><button type="button" data-dt="a">Claude 추정</button></div>
@@ -358,6 +370,7 @@ input.wpk{cursor:pointer;caret-color:transparent;text-decoration:underline dotte
 <textarea id="ai-q" rows="2" placeholder="엄마가 끓인 김치찌개 1그릇, 밥 반 공기, 계란말이 2조각"></textarea>
 <div class="mini"><button type="button" id="ai-go">칼로리 추정</button><label class="fileb" id="ai-photo-l" hidden>사진으로 추정<input type="file" id="ai-photo" accept="image/*" hidden></label></div>
 <p class="note" id="ai-msg"></p></div></div>
+</div>
 </div>
 <datalist id="fracs"><option value="1/4"><option value="1/3"><option value="1/2"><option value="2/3"><option value="3/4"><option value="1"><option value="1 1/4"><option value="1 1/3"><option value="1 1/2"><option value="2"><option value="1/5"><option value="1/6"><option value="1/8"><option value="2 1/2"><option value="3"></datalist>
 </section>
@@ -419,6 +432,7 @@ input.wpk{cursor:pointer;caret-color:transparent;text-decoration:underline dotte
 <p class="sst" style="margin-top:16px">앱 정보</p><p class="note" id="sh-ver" style="margin:0"></p><p class="note" style="margin:4px 0 0"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
 <div id="exitdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ex-t"><b id="ex-t" style="font-size:18px">앱을 종료하시겠습니까?</b><p class="note">뒤로가기를 3번 눌렀어요.</p><div class="dlgb"><button type="button" id="exit-no">아니오</button><button type="button" id="exit-yes" class="pri">예</button></div></div></div>
 <div id="wdlg" class="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="wd-t"><div class="shh"><b id="wd-t">무게</b><button type="button" id="wd-x" aria-label="닫기">✕</button></div><div id="wd-body"></div></div></div>
+<div id="rtdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="rt-t"><b id="rt-t" style="font-size:18px">루틴을 저장하시겠습니까?</b><p class="note" id="rt-d">바꾼 내용을 저장하지 않으면 원래대로 돌아가요.</p><div class="dlgb"><button type="button" id="rt-no">아니오</button><button type="button" id="rt-yes" class="pri">예</button></div></div></div>
 <div id="askdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ask-t"><b id="ask-t" style="font-size:18px"></b><p class="note" id="ask-d"></p><div class="dlgb"><button type="button" id="ask-no">아니오</button><button type="button" id="ask-yes" class="pri" style="background:var(--red);border-color:var(--red);color:#fff">예</button></div></div></div>
 <script src="firebase.js"></script><script>window.FB_CONFIG={"apiKey": "AIzaSyBiyLOeg7qBtxfPfEV4IP_ptnq7IYgWEi8", "authDomain": "workout-2a9ad.firebaseapp.com", "projectId": "workout-2a9ad", "storageBucket": "workout-2a9ad.firebasestorage.app", "messagingSenderId": "257274566873", "appId": "1:257274566873:web:803d87cadb3eb29c9446c8"}</script>
 <script>
@@ -437,7 +451,7 @@ const PDEF=BLANK?{sex:'m',by:'',h:'',w:'',bf:'',wc:'',act:1.55}:{sex:'m',by:2001
 let P={...PDEF};
 const MN={cu:'가슴 상부',cm:'가슴 중·하부',fd:'어깨 전면',sd:'어깨 측면',rd:'어깨 후면',ut:'상부 승모근',lat:'광배근',mb:'등 중부',er:'척추기립근',bi:'이두',fa:'전완',tri:'삼두',abs:'복근',glu:'둔근',ham:'햄스트링',qd:'대퇴사두근',obl:'복사근'};
 const CORE=['cu','cm','lat','mb','er','fd','sd','rd','ut','bi','tri'];
-const CATS=[['chest','가슴'],['back','등'],['sh','어깨'],['arm','팔'],['leg','하체'],['core','코어'],['cardio','유산소'],['ball','구기'],['hobby','취미·자기관리']];
+const CATS=[['chest','가슴'],['back','등'],['sh','어깨'],['arm','팔'],['leg','하체'],['core','코어'],['bw','맨몸'],['cardio','유산소'],['ball','구기'],['hobby','취미·자기관리']];
 const L=(id,n,k,c,pose,st,dw,dr,m,tip,o={})=>({id,n,k,c,pose,st,dw,dr,m,tip,...o});
 const LIB=[
 L('bench','Barbell Bench Press','바벨 벤치 프레스','chest','bench',2.5,40,10,{cm:1,fd:.5,tri:.5},'바를 가슴 중앙까지 내리고, 팔꿈치는 몸통에서 45–75°.'),
@@ -486,7 +500,17 @@ L('conc','Concentration Curl','컨센트레이션 컬','arm','curl',1,8,12,{bi:1
 L('kick','Dumbbell Kickback','덤벨 킥백','arm','pushdown',1,5,12,{tri:1},'상체를 숙이고 팔꿈치를 몸통에 붙인 채 뒤로 쭉 펴요.',{x2:1}),
 L('dblunge','Dumbbell Lunge','덤벨 런지','leg','',1,8,12,{qd:1,glu:1,ham:.5},'양손에 덤벨을 들고 한 발 앞으로 내딛어 무릎을 90°까지 굽혀요. 횟수는 한쪽 기준.',{x2:1}),
 L('dbrdl','Dumbbell Romanian Deadlift','덤벨 루마니안 데드리프트','leg','hinge',1,14,10,{ham:1,glu:1,er:.5},'무릎을 살짝 굽힌 채 엉덩이를 뒤로 빼며 덤벨을 정강이까지 내려요.',{x2:1}),
-L('goblet','Goblet Squat','고블릿 스쿼트','leg','',1,12,12,{qd:1,glu:.75,ham:.25},'덤벨 1개를 가슴 앞에 세워 들고 스쿼트해요.',{one:1})
+L('goblet','Goblet Squat','고블릿 스쿼트','leg','',1,12,12,{qd:1,glu:.75,ham:.25},'덤벨 1개를 가슴 앞에 세워 들고 스쿼트해요.',{one:1}),
+L('crunch','Crunch','크런치','bw','',2.5,0,20,{abs:1},'무릎을 세우고 누워 어깨뼈가 바닥에서 떨어질 만큼만 말아 올려요. 목은 손으로 당기지 않아요.',{bw:.25,ico:'🤸'}),
+L('situp','Sit-up','윗몸일으키기','bw','',2.5,0,20,{abs:1,obl:.5},'발을 고정하고 상체를 끝까지 일으켜요. 반동은 쓰지 않아요.',{bw:.35,ico:'🤸'}),
+L('legraise','Lying Leg Raise','레그 레이즈','bw','',2.5,0,15,{abs:1},'허리를 바닥에 붙인 채 다리를 90°까지 들었다가 천천히 내려요.',{bw:.3,ico:'🦵'}),
+L('burpee','Burpee','버피','bw','',2.5,0,10,{qd:1,cm:.5,abs:.5,glu:.5},'스쿼트 → 플랭크 → (푸시업) → 점프를 한 번에 이어서 해요.',{bw:.8,ico:'🔥'}),
+L('mclimb','Mountain Climber','마운틴 클라이머','bw','',2.5,0,30,{abs:1,fd:.5,qd:.5},'플랭크 자세에서 무릎을 가슴 쪽으로 번갈아 빠르게 당겨요. 횟수는 양쪽 합.',{bw:.25,ico:'⛰️'}),
+L('bwlunge','Bodyweight Lunge','맨몸 런지','bw','',2.5,0,12,{qd:1,glu:1,ham:.5},'한 발 앞으로 내딛어 양 무릎을 90°까지 굽혀요. 횟수는 한쪽 기준.',{bw:.6,ico:'🦵'}),
+L('jjack','Jumping Jack','팔벌려뛰기','bw','',2.5,0,30,{qd:.5,sd:.5},'점프하며 팔다리를 벌렸다 모아요.',{bw:.2,ico:'⭐'}),
+L('bridge','Glute Bridge','힙 브릿지','bw','',2.5,0,15,{glu:1,ham:.5},'누워서 무릎을 세우고 엉덩이를 들어 어깨~무릎을 일직선으로 만들어요.',{bw:.4,ico:'🍑'}),
+L('pikepu','Pike Push-up','파이크 푸시업','bw','',2.5,0,8,{fd:1,tri:.5},'엉덩이를 높이 든 ㅅ자 자세에서 머리를 바닥 쪽으로 내려요. 어깨 운동이에요.',{bw:.5,ico:'🔺'}),
+L('kneepu','Knee Push-up','무릎 푸시업','bw','',2.5,0,12,{cm:1,fd:.5,tri:.5},'무릎을 대고 하는 쉬운 푸시업이에요.',{bw:.5,ico:'🤸'})
 ];
 const ABS={id:'abs10',n:'Abdominal Circuit',k:'복근 서킷',c:'core',t:'time',met:3.8,dm:10,m:{abs:1,obl:1},mt:{abs:.6,obl:.4},ico:'🔥',yt:'https://youtu.be/Ys3kc4vYmyI',tip:'Extended Crunches → Hip Raise → Bicycle Crunches → T-Rotation → Tabletop Crunches → Leg Raise → Twist Crunches → Seated Rotation → V In & Out → Plank Knee Up (각 40초 운동 / 20초 휴식). 다리를 드는 동작은 허리를 바닥에 붙인 채.'};
 const TA=(id,n,k,c,met,dm,m,ico,tip,o={})=>({id,n,k,c,t:'time',met,dm,m,ico,tip,...o});
@@ -524,7 +548,9 @@ TA('jokgu','Jokgu (Foot Volleyball)','족구','ball',5.0,60,{qd:.75,glu:.5,ham:.
 TA('golf','Golf (Walking)','골프 (걸어서)','ball',4.3,240,{obl:.5,abs:.5,glu:.25},'⛳','클럽을 들고 걸으며 18홀 기준이에요. 카트를 타면 3.5예요.'),
 TA('golfr','Golf Driving Range','골프 연습장','ball',3.0,60,{obl:.5,abs:.25},'🏌️','스크린·연습장 스윙 연습 기준이에요.',{est:1}),
 TA('bowling','Bowling','볼링','ball',3.0,60,{fa:.5,qd:.25},'🎳','볼링장 기준이에요.'),
-TA('billiard','Billiards','당구','ball',2.5,90,{},'🎱','서서 치는 시간을 넣어요.')];
+TA('billiard','Billiards','당구','ball',2.5,90,{},'🎱','서서 치는 시간을 넣어요.'),
+TA('plank','Plank','플랭크','bw',2.8,3,{abs:1,obl:.5},'🧱','팔꿈치는 어깨 아래, 몸은 일직선. 버틴 시간을 분으로 넣어요.'),
+TA('bwcirc','Bodyweight Circuit / HIIT','맨몸 서킷·HIIT','bw',6.0,20,{qd:.5,glu:.5,abs:.5,cm:.25},'🔥','여러 맨몸 운동을 쉬지 않고 이어 하는 서킷이에요. 강도를 골라요.')];
 const LX=Object.fromEntries([...LIB,ABS,...ACTS].map(e=>[e.id,e]));
 const ALLX=[...LIB,ABS,...ACTS];
 const DEFAULT=[];
@@ -560,12 +586,12 @@ const regroup=a=>{let g=1;a.forEach((it,i)=>{if(!okLink(a,i))it.link=false;it.g=
 function cDef(e,d){d=d&&typeof d==='object'&&!Array.isArray(d)?d:{};
   if(e.t==='run')return {type:RT.some(x=>x[0]===d.type)?d.type:'road',km:d.km!=null?String(d.km):'',time:'',pace:'',hr:'',cad:''};
   if(e.t==='swim')return {type:ST.some(x=>x[0]===d.type)?d.type:'free',m:d.m!=null?String(d.m):'',time:'',pool:String(d.pool)==='50'?'50':'25',hr:''};
-  return {min:String(d.min!=null&&+d.min>=0?+d.min:e.dm)}}
+  return {min:String(d.min!=null&&+d.min>=0?+d.min:e.dm),lv:e.lv&&d.lv!=null&&+d.lv>=0&&+d.lv<e.lv.length?+d.lv:(e.dl||0)}}
 function cleanD(e,d){if(isSet(e))return Array.isArray(d)&&d.length?d.filter(Array.isArray).map(s=>[r1(+s[0]||0),parseInt(s[1])||0]):[[e.dw,e.dr],[e.dw,e.dr],[e.dw,e.dr]];
   const o=d&&typeof d==='object'&&!Array.isArray(d)?d:{};
   if(e.t==='run')return {type:RT.some(x=>x[0]===o.type)?o.type:'road',km:o.km!=null&&o.km!==''&&+o.km>=0?String(o.km):''};
   if(e.t==='swim')return {type:ST.some(x=>x[0]===o.type)?o.type:'free',m:o.m!=null&&o.m!==''&&+o.m>=0?String(o.m):'',pool:String(o.pool)==='50'?'50':'25'};
-  return {min:o.min!=null&&o.min!==''&&+o.min>=0?Math.min(600,+o.min):e.dm}}
+  return {min:o.min!=null&&o.min!==''&&+o.min>=0?Math.min(600,+o.min):e.dm,lv:e.lv&&o.lv!=null&&+o.lv>=0&&+o.lv<e.lv.length?+o.lv:(e.dl||0)}}
 function cleanRoutines(list){return (Array.isArray(list)?list:[]).filter(r=>r&&r.id&&Array.isArray(r.items)).map(r=>{const seen=new Set();
   const items=r.items.filter(i=>i&&LX[i.ex]&&!seen.has(i.ex)&&seen.add(i.ex)).map(i=>({ex:i.ex,g:+i.g||1,d:cleanD(LX[i.ex],i.d)}));
   return {id:String(r.id),name:String(r.name||'루틴').slice(0,20),items}})}
@@ -576,7 +602,7 @@ let S=blankS();let records=[];let db=null;let open={};
 const thumb2=e=>EK[e.id]?`<img class="th" src="img/ex/${EK[e.id]}-t.png" alt="" loading="lazy">`:`<span class="th emo" aria-hidden="true">${e.ico||'🏋️'}</span>`;
 function effW(e,w){w=parseFloat(w)||0;return e.bw?BW*e.bw+w:e.x2?w*2:w}
 const EQN=[['barbell','바벨·랙'],['dumbbell','덤벨'],['bench','벤치(각도 조절)'],['cable','케이블 머신'],['latpulldown','랫풀다운 머신'],['pecdeck','펙덱 머신'],['chestpress','체스트 프레스 머신'],['pullupbar','철봉'],['dipbar','딥스 바'],['romanchair','로만 체어'],['tbar','T바 로우'],['preacher','프리처 벤치']];
-const EQX={bench:['barbell','bench'],dbbench:['dumbbell','bench'],incl:['dumbbell','bench'],inclbb:['barbell','bench'],mpress:['chestpress'],pec:['pecdeck'],cfly:['cable'],cflylh:['cable'],pushup:[],dip:['dipbar'],pull:['pullupbar'],chin:['pullupbar'],latpd:['latpulldown'],srow:['cable'],row:['dumbbell','bench'],bbrow:['barbell'],tbar:['tbar'],dl:['barbell'],backext:['romanchair'],superman:[],ohp:['barbell'],dbsp:['dumbbell'],lraise:['dumbbell'],clraise:['cable'],fraise:['dumbbell'],rpec:['pecdeck'],fpull:['cable'],shrug:['barbell'],bbcurl:['barbell'],dbcurl:['dumbbell'],hammer:['dumbbell'],preacher:['preacher'],pushdown:['cable'],ohext:['dumbbell'],dbfly:['dumbbell','bench'],idbfly:['dumbbell','bench'],dbrfly:['dumbbell'],dbshrug:['dumbbell'],arnold:['dumbbell'],conc:['dumbbell'],kick:['dumbbell'],dblunge:['dumbbell'],dbrdl:['dumbbell'],goblet:['dumbbell'],skull:['barbell','bench'],cgbench:['barbell','bench'],abs10:[]};
+const EQX={bench:['barbell','bench'],dbbench:['dumbbell','bench'],incl:['dumbbell','bench'],inclbb:['barbell','bench'],mpress:['chestpress'],pec:['pecdeck'],cfly:['cable'],cflylh:['cable'],pushup:[],dip:['dipbar'],pull:['pullupbar'],chin:['pullupbar'],latpd:['latpulldown'],srow:['cable'],row:['dumbbell','bench'],bbrow:['barbell'],tbar:['tbar'],dl:['barbell'],backext:['romanchair'],superman:[],ohp:['barbell'],dbsp:['dumbbell'],lraise:['dumbbell'],clraise:['cable'],fraise:['dumbbell'],rpec:['pecdeck'],fpull:['cable'],shrug:['barbell'],bbcurl:['barbell'],dbcurl:['dumbbell'],hammer:['dumbbell'],preacher:['preacher'],pushdown:['cable'],ohext:['dumbbell'],dbfly:['dumbbell','bench'],idbfly:['dumbbell','bench'],dbrfly:['dumbbell'],dbshrug:['dumbbell'],arnold:['dumbbell'],conc:['dumbbell'],kick:['dumbbell'],dblunge:['dumbbell'],dbrdl:['dumbbell'],goblet:['dumbbell'],crunch:[],situp:[],legraise:[],burpee:[],mclimb:[],bwlunge:[],jjack:[],bridge:[],pikepu:[],kneepu:[],skull:['barbell','bench'],cgbench:['barbell','bench'],abs10:[]};
 const eqName=k=>(EQN.find(x=>x[0]===k)||[0,k])[1];
 let EQS={cur:'gym',locs:[{id:'gym',name:'헬스장',have:EQN.map(x=>x[0])},{id:'home',name:'집',have:[]}]};let eqEdit=false;let onlyCan=true;
 const curLoc=()=>EQS.locs.find(l=>l.id===EQS.cur)||EQS.locs[0];
@@ -619,12 +645,12 @@ function runInfo(c){const r=runStats(c);const out=[];
   if(r.hr){const h=hrZone(r.hr);out.push(`심박 ${r.hr}bpm = 최대심박(220−나이 ≈ ${h.mx})의 ${Math.round(h.pc)}% · <b style="color:${h.z[1]}">${h.z[0]}</b>`)}
   if(r.cad)out.push(`케이던스 ${r.cad}spm · ${r.cad<160?'낮은 편':r.cad<170?'보통':'좋음'} (흔히 권장 170–180spm)`);
   return out.join('<br>')||'거리와 시간을 넣으면 페이스와 칼로리를 계산해요.'}
-function infoBox(e){const hasM=e.m&&Object.keys(e.m).length;return `<div class="info">${pose(e.id)}${hasM?`<div class="info2">${bodymap(e.m)}<p class="tx">${tags(e.m)}<br>${esc(e.tip)}</p></div>`:`<p class="tx">${esc(e.tip)}</p>`}${e.t==='time'?`<p class="tx" style="margin-top:6px;color:var(--mute)">칼로리 = MET ${e.met}${e.est?' (추정치)':''} × 체중 × 시간 · 2024 성인 신체활동 목록(Compendium of Physical Activities) 기준</p>`:''}${e.yt?`<p class="tx" style="margin-top:6px"><a href="${e.yt}" target="_blank" rel="noopener">영상 열기</a></p>`:''}</div>`}
+function infoBox(e){const hasM=e.m&&Object.keys(e.m).length;return `<div class="info">${pose(e.id)}${hasM?`<div class="info2">${bodymap(e.m)}<p class="tx">${tags(e.m)}<br>${esc(e.tip)}</p></div>`:`<p class="tx">${esc(e.tip)}</p>`}${e.t==='time'?'':detHtml(e)}${detHtml(e)}${e.t==='time'?`<p class="tx" style="margin-top:6px;color:var(--mute)">칼로리 = MET ${e.lv?'(강도별 위 표)':e.met}${e.est?' (추정치)':''} × 체중 × 시간 · 2024 성인 신체활동 목록(Compendium of Physical Activities) 기준</p>`:''}${e.yt?`<p class="tx" style="margin-top:6px"><a href="${e.yt}" target="_blank" rel="noopener">영상 열기</a></p>`:''}</div>`}
 function itemCalc(it){const e=LX[it.ex];const z={kcal:0,vol:0,sets:0,km:0,sm:0,min:0,mus:{}};if(!e)return z;
   if(isSet(e)){let v=0,k=0;(it.sets||[]).forEach(s=>{const vv=effW(e,s[0])*(parseInt(s[1])||0);v+=vv;k+=4+vv*0.01});const mus={};for(const m in e.m)mus[m]=e.m[m]*(it.sets||[]).length;return {...z,kcal:k,vol:v,sets:(it.sets||[]).length,mus}}
   if(e.t==='run'){const r=runStats(it.c);const mus={};if(r.km)for(const m in e.m)mus[m]=Math.min(12,e.m[m]*r.km);return {...z,kcal:r.km*BW,km:r.km,mus}}
   if(e.t==='swim'){const w=swimStats(it.c);const u=w.m/100;const mus={};if(u)[['lat',.6],['fd',.4],['rd',.2],['tri',.3],['abs',.3],['glu',.2]].forEach(([k,v])=>{mus[k]=Math.min(12,v*u)});return {...z,kcal:w.kcal,sm:w.m,mus}}
-  const min=Math.max(0,parseFloat(it.c&&it.c.min)||0);const mus={};const mt=e.mt||e.m||{};if(min)for(const m in mt)mus[m]=Math.min(12,mt[m]*(e.mt?10:1)*min/10);return {...z,kcal:e.met*BW*min/60,min,mus}}
+  const min=Math.max(0,parseFloat(it.c&&it.c.min)||0);const mus={};const mt=e.mt||e.m||{};if(min)for(const m in mt)mus[m]=Math.min(12,mt[m]*(e.mt?10:1)*min/10);return {...z,kcal:metOf(e,it.c)*BW*min/60,min,mus}}
 function calc(st){const out={it:[],vol:0,sets:0,lift:0,run:0,swim:0,act:0,km:0,sm:0,min:0,mus:{},total:0};
   (st.items||[]).forEach(it=>{const c=itemCalc(it);out.it.push(c);const e=LX[it.ex];if(!e)return;
     if(isSet(e)){out.vol+=c.vol;out.sets+=c.sets;out.lift+=c.kcal}else if(e.t==='run'){out.run+=c.kcal;out.km+=c.km}else if(e.t==='swim'){out.swim+=c.kcal;out.sm+=c.sm}else{out.act+=c.kcal;out.min+=c.min}
@@ -637,12 +663,12 @@ function dSum(e,d){if(!e)return '';if(isSet(e)){const a=Array.isArray(d)?d:[];if
 
 /* ===== 오늘 기록 ===== */
 function renderChips(){const el=$('chips');$('rp-h').hidden=!ROUTINES.length;
-  el.innerHTML=ROUTINES.map(r=>`<button type="button" class="chip${S.rid===r.id?' on':''}" data-r="${esc(r.id)}" data-lpr="${esc(r.id)}">${esc(r.name)}</button>`).join('')}
+  el.innerHTML=ROUTINES.map(r=>`<button type="button" class="chip${S.rid===r.id&&!S.hide?' on':''}${S.rid===r.id&&S.hide&&S.dirty&&!S.recId?' half':''}" data-r="${esc(r.id)}" data-lpr="${esc(r.id)}">${esc(r.name)}${S.rid===r.id&&!S.hide?' ▴':''}</button>`).join('')}
 function runForm(c,i,pre){pre=pre||'';const d=RTD[c.type];return `<div class="chips sc">${RT.map(([k,n])=>`<button type="button" class="chip sm${c.type===k?' on':''}" data-${pre}rt="${i},${k}">${n}</button>`).join('')}</div>${!pre&&d?`<div class="rtd"><b>${rtName(c.type)}</b> · ${d[0]}<div class="kv" style="margin:6px 0 4px"><span>효과</span><b style="font-family:inherit;font-size:14px">${d[1]}</b><span>강도</span><b style="font-family:inherit;font-size:14px">${d[2]}</b></div><span>${d[3]}</span></div>`:''}`}
 function msIn(i,k,v,pm,ps){const t=pT(v);const m=v&&t?Math.floor(t/60):'',sc=v&&t?Math.round(t%60):'';
   return `<span class="msin"><input data-cm="${i},${k},m" inputmode="numeric" value="${m}" placeholder="${pm}" aria-label="분" maxlength="3"><em>분</em><input data-cm="${i},${k},s" inputmode="numeric" value="${sc===''?'':String(sc).padStart(2,'0')}" placeholder="${ps}" aria-label="초" maxlength="2"><em>초</em></span>`}
 function todayItem(it,i){const e=LX[it.ex];const c=it.c;
-  const head=`<div class="exh"><button type="button" class="exn" data-info="${i}"><span class="i">i</span>${isSet(e)?'':`<span aria-hidden="true">${e.ico}</span>`}${esc(e.n)}</button><span class="kc num" id="k-${i}"></span></div><p class="exk">${esc(e.k)}${isSet(e)?' · '+unitOf(e):e.t==='time'?` · MET ${e.met}${e.est?' (추정)':''}`:''}</p>`+(open[it.ex]?infoBox(e):'');
+  const head=`<div class="exh"><button type="button" class="exn" data-info="${i}"><span class="i">i</span>${isSet(e)?'':`<span aria-hidden="true">${e.ico}</span>`}${esc(e.n)}</button><span class="kc num" id="k-${i}"></span></div><p class="exk">${esc(e.k)}${isSet(e)?' · '+unitOf(e):e.t==='time'?` · MET ${metOf(e,c)}${e.est?' (추정)':''}`:''}</p>`+(open[it.ex]?infoBox(e):'');
   if(isSet(e))return `<div class="ex">${head}${e.x2?`<p class="perhand">무게는 <b>한 손 덤벨</b> 기준이에요${e.id==='row'||e.alt?' (한쪽씩)':''} · 볼륨·칼로리는 ${e.id==='row'||e.alt?'양쪽':'양손'} 합산</p>`:''}`
     +it.sets.map((s,j)=>`<div class="set"><span class="sl num">${j+1}</span>${stepper(i,j,0,s[0],e.st,e.x2?'kg/손':'kg')}${stepper(i,j,1,s[1],1,'회')}</div>`).join('')
     +`<div class="mini"><button type="button" data-add="${i}">+ 세트</button><button type="button" data-del="${i}" ${it.sets.length?'':'disabled'}>− 세트</button>${it.sets.length?'':'<span class="note" style="margin:0;align-self:center">오늘은 건너뛰어요</span>'}</div></div>`;
@@ -653,8 +679,8 @@ function todayItem(it,i){const e=LX[it.ex];const c=it.c;
 <div class="runf"><label>거리 (m)<input data-c="${i},m" inputmode="numeric" value="${esc(c.m)}" placeholder="1000"></label><label>시간${msIn(i,"time",c.time,"30","00")}</label>
 <label>레인 길이<select data-c="${i},pool">${['25','50'].map(v=>`<option value="${v}" ${c.pool===v?'selected':''}>${v}m</option>`).join('')}</select></label><label>평균 심박수 (bpm)<input data-c="${i},hr" inputmode="numeric" value="${esc(c.hr)}" placeholder="140"></label>
 <p class="note" id="ci-${i}" style="grid-column:1/-1;margin:0"></p></div></div>`;
-  return `<div class="ex">${head}<div class="set"><span class="sl"></span><div class="stp"><button type="button" data-tm="${i},-5" aria-label="5분 줄이기">−</button><input inputmode="numeric" data-c="${i},min" value="${esc(c.min)}" aria-label="시간(분)"><button type="button" data-tm="${i},5" aria-label="5분 늘리기">+</button><span>분</span></div></div>${+c.min>0?'':'<p class="note" style="margin:2px 0 0">0분이면 오늘은 건너뛰어요</p>'}</div>`}
-function renderToday(){const L=$('lift');if(!L)return;
+  return `<div class="ex">${head}${lvChips(e,c,i,'')}<div class="set"><span class="sl"></span><div class="stp"><button type="button" data-tm="${i},-5" aria-label="5분 줄이기">−</button><input inputmode="numeric" data-c="${i},min" value="${esc(c.min)}" aria-label="시간(분)"><button type="button" data-tm="${i},5" aria-label="5분 늘리기">+</button><span>분</span></div></div>${+c.min>0?'':'<p class="note" style="margin:2px 0 0">0분이면 오늘은 건너뛰어요</p>'}</div>`}
+function renderToday(){const L=$('lift');if(!L)return;if(S.hide&&S.items.length){L.innerHTML='';return}
   if(!S.items.length){
     L.innerHTML=!ROUTINES.length&&!S.recId?`<div class="ss emptyc"><p style="margin:0 0 4px"><b>아직 내 루틴이 없어요</b></p><p class="note" style="margin:0 0 10px">기본 루틴은 없어요. 루틴 설정에서 내 루틴을 만들고, 여기서 오늘 할 루틴을 골라 기록해요.</p><button type="button" class="save" id="go-new" style="margin:0">+ 내 루틴 추가하기</button></div>`
      :S.rid?`<div class="ss"><p class="note" style="margin:0">"${esc(S.rname)}" 루틴에 아직 운동이 없어요. <a href="#routine">루틴 설정</a>에서 운동을 넣어 주세요.</p></div>`
@@ -665,18 +691,20 @@ function renderToday(){const L=$('lift');if(!L)return;
     +'<p class="note lockn">🔒 오늘 기록에서는 세트·횟수(무게·시간·거리)만 바꿀 수 있어요. 운동 종류와 순서는 루틴 설정에서만 바뀌고, 오늘 기록은 루틴에 영향을 주지 않아요.</p>'}
 function update(){
   const c=calc(S);
-  const sv=records.filter(r=>r.date===S.date&&rid(r)!==S.recId);const st=recStats(sv);const sk=st.kcal;
-  $('h-kcal').textContent=Math.round(sk+c.total).toLocaleString();
-  {const r=bmrCalc();const parts=[];if(sk&&c.total)parts.push(`저장된 기록 ${Math.round(sk).toLocaleString()} + 지금 입력 ${Math.round(c.total).toLocaleString()} kcal`);else if(sk)parts.push(`저장된 기록 ${sv.length}개`);
-   if(+P.w>0&&+P.h>0&&+P.by>0)parts.push(`기초대사·일상 포함 하루 총 ≈ ${(Math.round(r.use*1.2)+Math.round(sk+c.total)).toLocaleString()} kcal`);else parts.push('내 몸 탭에 키·체중을 넣으면 하루 총 소모도 보여줘요');$('h-day').textContent=parts.join(' · ')}
-  $('h-row').innerHTML=heroRow({vol:st.vol+c.vol,sets:st.sets+c.sets,km:st.km+c.km,sm:st.sm+c.sm,min:st.min+c.min});
+  const sv=records.filter(r=>r.date===S.date);const st=recStats(sv);const sk=st.kcal;
+  $('h-kcal').textContent=Math.round(sk).toLocaleString();
+  {const r=bmrCalc();const parts=[sv.length?`완료한 운동 ${sv.length}개`:'아직 완료한 운동이 없어요'];
+   if(+P.w>0&&+P.h>0&&+P.by>0)parts.push(`기초대사·일상 포함 하루 총 ≈ ${(Math.round(r.use*1.2)+Math.round(sk)).toLocaleString()} kcal`);else parts.push('나의 정보 탭에 키·체중을 넣으면 하루 총 소모도 보여줘요');$('h-day').textContent=parts.join(' · ')}
+  $('h-row').innerHTML=heroRow(st);
   c.it.forEach((x,i)=>{const el=$('k-'+i);if(el)el.textContent=Math.round(x.kcal)+' kcal'});
   S.items.forEach((it,i)=>{const el=$('ci-'+i);if(!el)return;const e=LX[it.ex];el.innerHTML=e.t==='run'?runInfo(it.c):swimInfo(it.c)});
-  const keys=[...CORE,...Object.keys(c.mus).filter(k=>!CORE.includes(k)&&c.mus[k])];
-  const mx=Math.max(12,...Object.values(c.mus));
-  $('bars').innerHTML=keys.map(k=>{const v=c.mus[k]||0;return `<div class="bar${v<4?' low':''}"><span>${MN[k]}</span><div class="track"><div class="fill" style="width:${v/mx*100}%"></div></div><span class="v">${r1(v)}</span></div>`}).join('');
-  $('muscle').hidden=!Object.values(c.mus).some(v=>v>0);
-  $('save').hidden=!S.items.length;
+  const M={};sv.forEach(r=>{const mu=r.mus&&typeof r.mus==='object'?r.mus:{};for(const k in mu)if(MN[k])M[k]=(M[k]||0)+(+mu[k]||0)});
+  const keys=[...CORE,...Object.keys(M).filter(k=>!CORE.includes(k)&&M[k])];
+  const mx=Math.max(12,...Object.values(M));
+  $('bars').innerHTML=keys.map(k=>{const v=M[k]||0;return `<div class="bar${v<4?' low':''}"><span>${MN[k]}</span><div class="track"><div class="fill" style="width:${v/mx*100}%"></div></div><span class="v">${r1(v)}</span></div>`}).join('');
+  $('muscle').hidden=!Object.values(M).some(v=>v>0);
+  renderTodone(sv);
+  $('save').hidden=!S.items.length||!!S.hide;
   try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}
 }
 function recStats(rs){const o={kcal:0,vol:0,sets:0,km:0,sm:0,min:0,n:rs.length,days:new Set(rs.map(r=>r.date)).size};rs.forEach(r=>{o.kcal+=+r.kcal?.total||0;o.vol+=+r.vol||0;o.sets+=+r.sets||0;o.km+=+r.run?.km||0;o.sm+=+r.swim?.m||0;o.min+=Array.isArray(r.act)?r.act.reduce((a,x)=>a+(+x.min||0),0):(r.fin?.abs10||r.abs?10:0)});return o}
@@ -685,7 +713,7 @@ function heroRow(o,extra){const c=[...(extra||[]),[Math.round(o.vol).toLocaleStr
   return c.map(([v,l])=>`<div><b class="num">${v}</b><span class="lbl">${l}</span></div>`).join('')}
 function renderAll(){$('dt').value=S.date;renderChips();renderToday();update();renderRoutine()}
 const renderLift=()=>{renderToday()};const renderLib=()=>{renderRoutine()};
-$('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;if(r===S.rid&&!S.recId)return;
+$('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;if(r===S.rid){S.hide=!S.hide;renderChips();renderToday();update();if(!S.hide){const L=$('lift');if(L)L.scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(S.dirty&&S.items.length&&!S.recId&&calc(S).total>0&&!confirm('지금 입력한 오늘 기록을 지우고 다른 루틴을 불러올까요?'))return;
   S=Object.assign(fresh(r),{date:S.recId?today():S.date});open={};renderAll();$('msg').textContent=''});
 $('lift').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
@@ -698,6 +726,7 @@ $('lift').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
   else if(b.dataset.tm){const[i,dv]=b.dataset.tm.split(',');const c=S.items[i].c;c.min=String(Math.max(0,Math.min(600,(parseFloat(c.min)||0)+(+dv))))}
   else if(b.dataset.rt){const[i,k]=b.dataset.rt.split(',');S.items[i].c.type=k}
   else if(b.dataset.st){const[i,k]=b.dataset.st.split(',');S.items[i].c.type=k}
+  else if(b.dataset.lv){const[i,k]=b.dataset.lv.split(',');S.items[i].c.lv=+k}
   else return;
   renderToday();update()});
 $('lift').addEventListener('input',ev=>{const t=ev.target;
@@ -712,7 +741,9 @@ $('dt').addEventListener('change',ev=>{S.date=ev.target.value||today();update();
 /* ===== 루틴 설정 ===== */
 const RED={id:null,mode:false,open:{},cat:'chest',lib:null,newOpen:false,msg:'',err:false};let rtSaveT=null;let lpT=null,lpFired=false,lpXY=null;
 function rtMsg(t,err){RED.msg=t||'';RED.err=!!err;const m=$('rt-msg');if(m){m.className='msg'+(err?' err':'');m.textContent=RED.msg}}
-function saveRoutines(note){if(note)rtMsg(note);clearTimeout(rtSaveT);rtSaveT=setTimeout(async()=>{const list=ROUTINES.map(r=>({id:r.id,name:r.name,items:r.items.map(i=>({ex:i.ex,g:i.g,d:i.d}))}));
+let SAVED_RT='[]';
+function saveRoutines(note){if(RED.id&&!$('v-routine').hidden){RED.dirty=true;if(note)rtMsg(note);rtBar();return}persistRoutines(note)}
+function persistRoutines(note){RED.dirty=false;SAVED_RT=JSON.stringify(ROUTINES);rtBar();if(note)rtMsg(note);clearTimeout(rtSaveT);rtSaveT=setTimeout(async()=>{const list=ROUTINES.map(r=>({id:r.id,name:r.name,items:r.items.map(i=>({ex:i.ex,g:i.g,d:i.d}))}));
   try{if(db)await db.doc('config/routines').set({list});else localStorage.setItem('wk-routines',JSON.stringify(list))}catch(e){rtMsg('루틴을 저장하지 못했어요. 연결을 확인해 주세요.',1)}},300)}
 const curRT=()=>RED.id&&ROUTINES.find(x=>x.id===RED.id);
 function setRItems(r,a,note){regroup(a);r.items=a.map(i=>({ex:i.ex,g:i.g,d:i.d}));saveRoutines(note);if(S.rid===r.id&&!S.dirty&&!S.recId)S=Object.assign(fresh(r.id),{date:S.date});renderAll()}
@@ -735,28 +766,28 @@ function defEditor(e,it,i){const d=it.d;
   if(isSet(e))return `<div class="rdef"><p class="sst">기본 세트 · 오늘 기록의 시작값이 돼요</p>${d.map((s,j)=>`<div class="set"><span class="sl num">${j+1}</span>${stepper(i,j,0,s[0],e.st,e.x2?'kg/손':'kg','d')}${stepper(i,j,1,s[1],1,'회','d')}</div>`).join('')}<div class="mini"><button type="button" data-dadd="${i}">+ 세트</button><button type="button" data-ddel="${i}" ${d.length>1?'':'disabled'}>− 세트</button></div></div>`;
   if(e.t==='run')return `<div class="rdef"><p class="sst">러닝 종류 · 목표 거리</p>${runForm(d,i,'d')}<div class="runf"><label>목표 거리 (km, 선택)<input data-dc="${i},km" inputmode="decimal" value="${esc(d.km)}" placeholder="5"></label></div></div>`;
   if(e.t==='swim')return `<div class="rdef"><p class="sst">영법 · 목표 거리</p><div class="chips sc">${ST.map(([k,n])=>`<button type="button" class="chip sm${d.type===k?' on':''}" data-dst="${i},${k}">${n}</button>`).join('')}</div><div class="runf"><label>목표 거리 (m, 선택)<input data-dc="${i},m" inputmode="numeric" value="${esc(d.m)}" placeholder="1000"></label><label>레인 길이<select data-dc="${i},pool">${['25','50'].map(v=>`<option value="${v}" ${d.pool===v?'selected':''}>${v}m</option>`).join('')}</select></label></div></div>`;
-  return `<div class="rdef"><p class="sst">기본 시간</p><div class="set"><span class="sl"></span><div class="stp"><button type="button" data-dtm="${i},-5" aria-label="5분 줄이기">−</button><input inputmode="numeric" data-dc="${i},min" value="${esc(d.min)}" aria-label="기본 시간(분)"><button type="button" data-dtm="${i},5" aria-label="5분 늘리기">+</button><span>분</span></div></div></div>`}
+  return `<div class="rdef"><p class="sst">${e.lv&&e.lv.length>1?'기본 강도 · 시간':'기본 시간'}</p>${lvChips(e,d,i,'d')}<div class="set"><span class="sl"></span><div class="stp"><button type="button" data-dtm="${i},-5" aria-label="5분 줄이기">−</button><input inputmode="numeric" data-dc="${i},min" value="${esc(d.min)}" aria-label="기본 시간(분)"><button type="button" data-dtm="${i},5" aria-label="5분 늘리기">+</button><span>분</span></div></div></div>`}
 function rowHtml(it,i,a){const e=LX[it.ex];const lk=it.link,lkp=i>0&&a[i-1].link;const op=RED.open[it.ex];
   return `<div class="rrow${lk?' lk':''}${lkp?' lkp':''}${op?' op':''}" data-lp="${i}"><button type="button" class="rr-main" data-rx="${esc(it.ex)}">${thumb2(e)}<span><b>${esc(e.n)}</b><small>${esc(e.k)} · ${esc(dSum(e,it.d))}${lk||lkp?' · <em>슈퍼세트</em>':''}</small></span></button><button type="button" class="x" data-rrm="${i}" aria-label="${esc(e.k)} 빼기">×</button></div>${op?defEditor(e,it,i):''}`}
 function modeRows(a){return a.map((it,i)=>{const e=LX[it.ex];return `<div class="erow${it.link?' lk':''}${i>0&&a[i-1].link?' lkp':''}"><span class="num eno">${i+1}</span><span class="en"><b>${esc(e.n)}</b><small>${esc(e.k)}</small></span><button type="button" class="ic" data-mup="${i}" ${i?'':'disabled'} aria-label="위로">↑</button><button type="button" class="ic" data-mdn="${i}" ${i<a.length-1?'':'disabled'} aria-label="아래로">↓</button><span></span></div>`
   +(i<a.length-1?(okLink(a,i)?`<button type="button" class="lnk${it.link?' on':''}" data-mlink="${i}">${it.link?'슈퍼세트로 묶임 · 눌러서 풀기':'＋ 다음 운동과 슈퍼세트로 묶기'}</button>`:'<div class="lnkgap"></div>'):'')}).join('')}
 let onlyCan2=true;
-function libHtml(r){const inR=new Set(r.items.map(i=>i.ex));const W=['chest','back','sh','arm','leg','core'].includes(RED.cat);
-  const all=ALLX.filter(e=>e.c===RED.cat&&!inR.has(e.id));const list=all.filter(e=>!W||!isSet(e)||!onlyCan2||canDo(e.id));const nNo=all.filter(e=>isSet(e)&&!canDo(e.id)).length;
-  return `<div class="ss" id="rlib"><p class="sst">운동 추가 · 추가한 운동은 목록에서 사라져요</p>${W?eqBar():''}<div class="cats" role="tablist">${CATS.map(([k,n])=>`<button type="button" data-cat="${k}" class="${RED.cat===k?'on':''}">${n}</button>`).join('')}</div>
+function libHtml(r){if(RED.libX)return '<div class="ss" id="rlib"><button type="button" class="dhd" id="rlib-t">＋ 운동 추가<span>열기 ▾</span></button></div>';const inR=new Set(r.items.map(i=>i.ex));const W=['chest','back','sh','arm','leg','core'].includes(RED.cat);
+  const all=ALLX.filter(e=>(RED.cat==='bw'?(e.c==='bw'||e.bw||e.id==='abs10'):e.c===RED.cat)&&!inR.has(e.id));const list=all.filter(e=>!W||!isSet(e)||!onlyCan2||canDo(e.id));const nNo=all.filter(e=>isSet(e)&&!canDo(e.id)).length;
+  return `<div class="ss" id="rlib"><button type="button" class="dhd" id="rlib-t">＋ 운동 추가<span>닫기 ✕</span></button><p class="note" style="margin:0 0 6px">추가한 운동은 목록에서 사라져요.</p>${W?eqBar():''}<div class="cats" role="tablist">${CATS.map(([k,n])=>`<button type="button" data-cat="${k}" class="${RED.cat===k?'on':''}">${n}</button>`).join('')}</div>
 ${W&&nNo?`<label class="ckl" style="margin:0 0 8px"><input type="checkbox" id="onlycan" ${onlyCan2?'checked':''}> ${esc(curLoc().name)}에서 가능한 운동만 보기 <span class="note" style="margin:0">(불가 ${nNo})</span></label>`:''}
 ${list.map(e=>{const ms=isSet(e)?missing(e.id):[];const sub=isSet(e)?Object.keys(e.m).filter(k=>e.m[k]>=1).map(k=>MN[k]).join('·'):e.t==='time'?`기본 ${e.dm}분 · MET ${e.met}`:e.t==='run'?'거리·페이스·심박':'영법·거리·시간';
   return `<div class="card${ms.length?' no':''}"><div class="cw"><button type="button" class="cm" data-lib="${e.id}">${thumb2(e)}<span><b>${esc(e.n)}</b><small>${esc(e.k)} · ${esc(sub)}</small>${isSet(e)?`<small class="eqn">${ms.length?'필요: '+ms.map(eqName).join('·'):(EQX[e.id]||[]).length?'기구: '+EQX[e.id].map(eqName).join('·'):'맨몸 가능'}</small>`:''}</span></button><button type="button" class="qadd" data-addex="${e.id}" aria-label="${esc(e.k)} 추가">+</button></div>`
   +(RED.lib===e.id?`<div class="det">${infoBox(e)}<button type="button" class="go addb" data-addex="${e.id}">+ "${esc(r.name)}"에 추가</button></div>`:'')+'</div>'}).join('')||`<p class="note">${all.length?'이 장소에서 할 수 있는 운동을 모두 추가했어요.':'이 분류의 운동을 모두 추가했어요.'}</p>`}</div>`}
-function renderRoutine(){const R=$('rt-root');if(!R)return;const r=curRT();if(RED.id&&!r){RED.id=null;RED.mode=false}
+function renderRoutine(){const R=$('rt-root');if(!R)return;{const ae=document.activeElement;if(window.__ime&&ae&&R.contains(ae)){clearTimeout(window.__rrT);window.__rrT=setTimeout(renderRoutine,500);return}}const r=curRT();if(RED.id&&!r){RED.id=null;RED.mode=false}
   if(!r){R.innerHTML=`<div class="ss"><p class="sst">내 루틴${ROUTINES.length?` (${ROUTINES.length})`:''}</p>
 ${ROUTINES.length?ROUTINES.map(x=>`<div class="rcard" data-lpr="${esc(x.id)}"><button type="button" class="rc-open" data-ropen="${esc(x.id)}"><b>${esc(x.name)}</b><small>${esc(rSummary(x))}</small></button><button type="button" class="rc-del" data-rdel="${esc(x.id)}">삭제</button></div>`).join(''):'<p class="note" style="margin:0 0 4px">아직 루틴이 없어요. 기본 루틴은 없으니 나만의 루틴을 만들어 보세요. 웨이트·러닝·수영·필라테스·요가 등을 한 루틴에 함께 넣을 수 있어요.</p>'}
-${RED.newOpen?`<div class="newr" style="margin:10px 0 0"><input id="rnew-name" maxlength="20" placeholder="예: 가슴·등, 하체, 필라테스 데이" aria-label="새 루틴 이름"><button type="button" id="rnew-go" class="pri">만들기</button></div>`:`<button type="button" class="save" id="rnew" style="margin-top:10px">+ 내 루틴 추가하기</button>`}
+${RED.newOpen?`<div class="newr" style="margin:10px 0 0"><input id="rnew-name" maxlength="20" placeholder="예: 가슴·등, 하체, 필라테스 데이" aria-label="새 루틴 이름"><button type="button" id="rnew-go" class="pri">만들기</button><button type="button" id="rnew-x">취소</button></div>`:`<button type="button" class="save" id="rnew" style="margin-top:10px">+ 내 루틴 추가하기</button>`}
 ${ROUTINES.length?'<p class="note" style="margin:6px 0 0">💡 루틴을 꾹 누르면 바로 삭제할 수 있어요.</p>':''}<p class="msg${RED.err?' err':''}" id="rt-msg">${esc(RED.msg)}</p></div>
 <div class="ss"><p class="sst">루틴 코드로 가져오기 · 친구가 보낸 코드를 붙여넣어요</p><textarea id="rimp-code" rows="3" placeholder="WK-로 시작하는 루틴 코드 (카톡 메시지를 통째로 붙여넣어도 돼요)"></textarea><div class="mini"><button type="button" id="rpaste">붙여넣기</button><button type="button" id="rimp" class="pri">가져오기</button></div><p class="msg" id="rimp-msg"></p>${window.FB&&FB.on?'<p class="note">친구 탭 → 친구 이름 → 루틴에서도 친구 루틴을 바로 가져올 수 있어요.</p>':''}</div>`;
     if(RED.newOpen)setTimeout(()=>{const x=$('rnew-name');if(x)x.focus()},30);return}
   const a=linkG(r.items.map(i=>({...i})));
-  R.innerHTML=`<button type="button" class="lnk back" id="rback">← 내 루틴 목록</button>
+  R.innerHTML=`<div class="rtbar"><button type="button" class="lnk back" id="rback">← 내 루틴 목록</button><button type="button" id="rsave" class="pri"${RED.dirty?"":" disabled"}>${RED.dirty?"저장하기":"저장됨 ✓"}</button></div>
 <div class="ss"><label class="sst" for="rname" style="display:block">루틴 이름</label><input id="rname" value="${esc(r.name)}" maxlength="20" style="width:100%">
 <p class="sst" style="margin-top:12px">운동 ${a.length}개${RED.mode?' · 순서·슈퍼세트 편집 중':''}</p>
 ${!a.length?'<p class="note">아래에서 운동을 골라 추가해요.</p>':RED.mode?modeRows(a):a.map((it,i)=>rowHtml(it,i,a)).join('')}
@@ -789,7 +820,9 @@ $('rt-root').addEventListener('click',async ev=>{const b=ev.target.closest('butt
     ROUTINES=ROUTINES.filter(q=>q.id!==id);if(RED.id===id)RED.id=null;if(S.rid===id&&!S.dirty)S=Object.assign(blankS(),{date:S.date});saveRoutines(`"${x.name}" 루틴을 삭제했어요. 저장된 운동 기록은 그대로 남아요.`);renderAll();return}
   if(b.id==='rpaste'){try{const t=window.AndroidBridge&&AndroidBridge.paste?AndroidBridge.paste():await navigator.clipboard.readText();if(t)$('rimp-code').value=t}catch(e){$('rimp-msg').textContent='길게 눌러 붙여넣기 해 주세요.'}return}
   if(b.id==='rimp'){const m=$('rimp-msg');try{const x=parseCode($('rimp-code').value);const id='r'+Date.now().toString(36);ROUTINES.push({id,name:uniqName(x.name),items:x.items});RED.id=id;RED.msg='';saveRoutines(`"${ROUTINES[ROUTINES.length-1].name}" 루틴을 가져왔어요.`);renderAll();scrollTo(0,0)}catch(e){m.className='msg err';m.textContent=typeof e==='string'?e:'가져오지 못했어요.'}return}
-  if(b.id==='rback'){RED.id=null;RED.mode=false;RED.msg='';renderRoutine();return}
+  if(b.id==='rback'){rtLeave(()=>{RED.id=null;RED.mode=false;RED.msg='';renderRoutine()});return}
+  if(b.id==='rsave'){persistRoutines('루틴을 저장했어요 ✓');renderAll();return}
+  if(b.id==='rnew-x'){RED.newOpen=false;renderRoutine();return}
   if(!r)return;
   if(b.id==='rmode-done'){RED.mode=false;RED.msg='';renderRoutine();return}
   if(b.id==='rcode'||b.id==='rshare'){const t=rShareText(r);if(b.id==='rshare'){shareKakao(t,$('rcode-msg'));return}const ok=await copyText(t,$('rcode-box'));const m=$('rcode-msg');m.className='msg';m.textContent=ok?'루틴 코드를 복사했어요. 친구에게 카톡으로 붙여넣어 보내요.':'아래 코드를 길게 눌러 복사해 주세요.';if(!ok){$('rcode-box').hidden=false;$('rcode-box').value=t}return}
@@ -802,7 +835,9 @@ $('rt-root').addEventListener('click',async ev=>{const b=ev.target.closest('butt
   if(b.dataset.dadd){const it=r.items[b.dataset.dadd];const e=LX[it.ex];it.d.push([...(it.d[it.d.length-1]||[e.dw,e.dr])]);saveRoutines();renderRoutine();return}
   if(b.dataset.ddel){const it=r.items[b.dataset.ddel];if(it.d.length>1)it.d.pop();saveRoutines();renderRoutine();return}
   if(b.dataset.drt||b.dataset.dst){const[i,k]=(b.dataset.drt||b.dataset.dst).split(',');r.items[i].d.type=k;saveRoutines();renderRoutine();return}
+  if(b.dataset.dlv){const[i,k]=b.dataset.dlv.split(',');r.items[i].d.lv=+k;saveRoutines();renderRoutine();return}
   if(b.dataset.dtm){const[i,dv]=b.dataset.dtm.split(',');const d=r.items[i].d;d.min=Math.max(0,Math.min(600,(+d.min||0)+(+dv)));saveRoutines();renderRoutine();return}
+  if(b.id==='rlib-t'){RED.libX=!RED.libX;renderRoutine();return}
   if(b.dataset.cat){RED.cat=b.dataset.cat;RED.lib=null;renderRoutine();return}
   if(b.dataset.lib){RED.lib=RED.lib===b.dataset.lib?null:b.dataset.lib;renderRoutine();return}
   if(b.dataset.addex){const id=b.dataset.addex;const e=LX[id];if(r.items.some(i=>i.ex===id))return;const g=Math.max(0,...r.items.map(i=>i.g))+1;r.items.push({ex:id,g,d:cleanD(e,null)});RED.lib=null;
@@ -832,7 +867,7 @@ function record(){
     if(isSet(e)){if(it.sets.length)ex.push({id:it.ex,g:it.g,n:e.n,k:e.k,sets:it.sets.map(s=>[r1(parseFloat(s[0])||0),parseInt(s[1])||0]),kcal:Math.round(ci.kcal),vol:Math.round(ci.vol)})}
     else if(e.t==='run'){const q=runStats(it.c);if(q.km)run={type:it.c.type||'road',km:r1(q.km),sec:Math.round(q.t),min:r1(q.t/60),pace:Math.round(q.p),hr:q.hr||null,cad:q.cad||null}}
     else if(e.t==='swim'){const w=swimStats(it.c);if(w.m)swim={type:it.c.type||'free',m:Math.round(w.m),pool:+it.c.pool||25,sec:Math.round(w.t)||null,p100:w.t?Math.round(w.p):null,laps:w.laps||null,hr:w.hr||null}}
-    else if(ci.min>0)act.push({id:it.ex,n:e.n,k:e.k,min:r1(ci.min),kcal:Math.round(ci.kcal)})});
+    else if(ci.min>0)act.push({id:it.ex,n:e.n,k:e.k,min:r1(ci.min),kcal:Math.round(ci.kcal),...(e.lv?{lv:lvIdx(e,it.c),lvn:e.lv[lvIdx(e,it.c)][0]}:{})})});
   return {id:S.recId||newRecId(S.date),date:S.date,routine:S.rid||'',rname:rn,v:2,ord:S.items.map(i=>[i.ex,i.g]),ex,act,fin:null,run,swim,
     kcal:{lift:Math.round(c.lift),run:Math.round(c.run),swim:Math.round(c.swim),act:Math.round(c.act),total:Math.round(c.total)},vol:Math.round(c.vol),sets:c.sets,min:Math.round(c.min),mus:Object.fromEntries(Object.entries(c.mus).map(([k,v])=>[k,r1(v)])),savedAt:new Date().toISOString()};
 }
@@ -850,7 +885,7 @@ function validate(){
 function recToState(r){const n=blankS();n.date=r.date;n.recId=rid(r);n.rid=r.routine||null;n.rname=rname(r);n.dirty=true;n.fromHist=true;const it=[];
   (Array.isArray(r.ex)?r.ex:[]).forEach(e=>{if(LX[e.id]&&isSet(LX[e.id])&&!it.some(x=>x.ex===e.id))it.push({ex:e.id,g:+e.g||100+it.length,sets:(Array.isArray(e.sets)?e.sets:[]).map(s=>[s[0],s[1]])})});
   if(r.fin&&typeof r.fin==='object'){SETFIN.forEach(id=>{if(Array.isArray(r.fin[id])&&!it.some(x=>x.ex===id))it.push({ex:id,g:200+it.length,sets:r.fin[id].map(s=>[s[0],s[1]])})});if(r.fin.abs10)it.push({ex:'abs10',g:300,c:{min:'10'}})}else if(r.abs)it.push({ex:'abs10',g:300,c:{min:'10'}});
-  (Array.isArray(r.act)?r.act:[]).forEach(a=>{if(LX[a.id]&&!it.some(x=>x.ex===a.id))it.push({ex:a.id,g:400+it.length,c:{min:String(a.min)}})});
+  (Array.isArray(r.act)?r.act:[]).forEach(a=>{if(LX[a.id]&&!it.some(x=>x.ex===a.id))it.push({ex:a.id,g:400+it.length,c:{min:String(a.min),lv:a.lv}})});
   if(r.run)it.push({ex:'run',g:500,c:{type:r.run.type||'road',km:String(r.run.km??''),time:r.run.sec?fT(r.run.sec):'',pace:r.run.pace&&!r.run.sec?fT(r.run.pace):'',hr:r.run.hr?String(r.run.hr):'',cad:r.run.cad?String(r.run.cad):''}});
   if(r.swim)it.push({ex:'swim',g:600,c:{type:r.swim.type||'free',m:String(r.swim.m??''),time:r.swim.sec?fT(r.swim.sec):'',pool:String(r.swim.pool||25),hr:r.swim.hr?String(r.swim.hr):''}});
   if(Array.isArray(r.ord)){const o=r.ord;it.forEach(x=>{const k=o.findIndex(q=>Array.isArray(q)&&q[0]===x.ex);if(k>=0)x.g=+o[k][1]||x.g;x._o=k<0?999:k});it.sort((a,b)=>a._o-b._o);it.forEach(x=>delete x._o)}else it.sort((a,b)=>a.g-b.g);
@@ -867,6 +902,7 @@ $('save').addEventListener('click',async()=>{try{petBefore={seed:PETD.cur?.seed,
     if(!records.some(r=>rid(r)===rec.id)){records=[rec,...records].sort(recSort)}
     const n=records.filter(r=>r.date===rec.date).length;
     m.innerHTML=`${esc(rec.date)} ${esc(rec.rname)} ${isNew?'저장됨':'수정됨'} · ${rec.kcal.total}kcal${n>1?` · 이날 기록 ${n}개`:''}<br><button type="button" id="newrec" class="lnk" style="padding:0;min-height:30px">+ 같은 날 다른 운동 새로 기록하기</button>`;
+    records=records.map(r=>rid(r)===rec.id?rec:r);S.hide=true;renderChips();renderToday();update();
     renderHeader();wkStatus();
   }catch(e){m.className='msg err';m.textContent=e&&e.code==='quota_exceeded'?'저장 공간이 가득 찼어요. 오래된 기록을 지워 주세요.':'저장하지 못했어요. 잠시 후 다시 눌러 주세요.'}
 });
@@ -1080,7 +1116,7 @@ function recHtml(r,own){
     const rows=(Array.isArray(r.ex)?r.ex:[]).map(e=>`<tr><td>${esc(e.n)}<br><small style="color:var(--mute)">${(Array.isArray(e.sets)?e.sets:[]).map(s=>esc(s[0])+'×'+esc(s[1])).join(', ')}${LX[e.id]?.x2?' · 한 손 kg':''}</small></td><td>${esc(e.kcal)} kcal</td></tr>`).join('')
       +(r.fin&&typeof r.fin==='object'?SETFIN.filter(id=>Array.isArray(r.fin[id])).map(id=>`<tr><td>${LX[id].n}<br><small style="color:var(--mute)">${r.fin[id].map(s=>esc(s[0])+'×'+esc(s[1])).join(', ')}</small></td><td>${esc(r.kcal?.fin?.[id]??'')} kcal</td></tr>`).join('')+(r.fin.abs10?`<tr><td>Abdominal Circuit 10분</td><td>${esc(r.kcal?.fin?.abs10??46)} kcal</td></tr>`:'')
         :(r.abs?`<tr><td>Abdominal Circuit 10분</td><td>${esc(r.kcal?.abs??46)} kcal</td></tr>`:'')+(r.sup?`<tr><td>Superman 2세트</td><td>${esc(r.kcal?.sup??8)} kcal</td></tr>`:''))
-      +(Array.isArray(r.act)?r.act.map(a=>`<tr><td>${esc(LX[a.id]?.ico||'')} ${esc(a.k||a.n)} ${esc(a.min)}분<br><small style="color:var(--mute)">${esc(a.n)}</small></td><td>${esc(a.kcal)} kcal</td></tr>`).join(''):'')
+      +(Array.isArray(r.act)?r.act.map(a=>`<tr><td>${esc(LX[a.id]?.ico||'')} ${esc(a.k||a.n)} ${esc(a.min)}분<br><small style="color:var(--mute)">${esc(a.n)}${a.lvn?' · '+esc(a.lvn):''}</small></td><td>${esc(a.kcal)} kcal</td></tr>`).join(''):'')
       +(r.swim?`<tr><td>${esc(stName(r.swim.type))} ${esc(r.swim.m)}m${r.swim.sec?' · '+esc(fT(r.swim.sec)):''}<br><small style="color:var(--mute)">${[r.swim.p100?'100m당 '+esc(fT(r.swim.p100)):'',r.swim.laps?esc(r.swim.laps)+'바퀴 ('+esc(r.swim.pool)+'m)':'',r.swim.hr?'심박 '+esc(r.swim.hr)+'bpm':''].filter(Boolean).join(' · ')}</small></td><td>${esc(r.kcal?.swim??0)} kcal</td></tr>`:'')
       +(r.run?`<tr><td>${esc(rtName(r.run.type))} ${esc(r.run.km)}km${r.run.sec?' · '+esc(fT(r.run.sec)):r.run.min?' · '+esc(r.run.min)+'분':''}<br><small style="color:var(--mute)">${[r.run.pace?'페이스 '+esc(fT(r.run.pace))+'/km':'',r.run.hr?'심박 '+esc(r.run.hr)+'bpm':'',r.run.cad?'케이던스 '+esc(r.run.cad)+'spm':''].filter(Boolean).join(' · ')}</small></td><td>${esc(r.kcal?.run??0)} kcal</td></tr>`:'');
     return `<div class="rec"><div class="rech"><span><span class="num" style="font-size:20px">${esc(r.date)}</span> · ${esc(rname(r))}</span><b class="num" style="color:var(--red);font-size:22px">${esc(r.kcal?.total??0)} kcal</b></div><div class="note" style="margin:2px 0 0">${[r.sets?'볼륨 '+esc((r.vol||0).toLocaleString())+'kg · '+esc(r.sets)+'세트':'',r.run?'러닝 '+esc(r.run.km)+'km'+(r.run.elev!=null?' ▲'+esc(r.run.elev)+'m':''):'',r.swim?'수영 '+esc(r.swim.m)+'m':'',Array.isArray(r.act)&&r.act.length?esc(r.act.map(a=>a.k).join('·'))+' '+esc(r.act.reduce((x,a)=>x+(+a.min||0),0))+'분':''].filter(Boolean).join(' · ')||'&nbsp;'}</div>
@@ -1140,7 +1176,7 @@ $('p-save').addEventListener('click',async()=>{const m=$('p-msg');const by=parse
   try{if(db)await db.doc('config/profile').set(P);else localStorage.setItem('wk-profile',JSON.stringify(P));m.textContent='저장했어요. 운동 칼로리도 체중 '+w+'kg 기준으로 계산해요.';update();renderBody()}
   catch(e){m.className='msg err';m.textContent='저장하지 못했어요. 다시 시도해 주세요.'}});
 function applyProfile(p){if(!p)return;P={...PDEF,...p};const w=parseFloat(P.w);if(w>30&&w<250)BW=w;update();if(!$('v-body').hidden)renderBody()}
-const FOODS=[["쌀밥", "1공기(210g)", 310, "밥"], ["현미밥", "1공기(210g)", 300, "밥"], ["잡곡밥", "1공기(210g)", 305, "밥"], ["햇반(작은 공기)", "1개(130g)", 195, "밥"], ["김밥", "1줄", 480, "밥"], ["참치김밥", "1줄", 530, "밥"], ["삼각김밥(참치마요)", "1개", 200, "밥"], ["비빔밥", "1인분", 600, "밥"], ["돌솥비빔밥", "1인분", 700, "밥"], ["김치볶음밥", "1인분", 650, "밥"], ["오므라이스", "1인분", 700, "밥"], ["카레라이스", "1인분", 700, "밥"], ["제육덮밥", "1인분", 800, "밥"], ["짜장밥", "1인분", 700, "밥"], ["회덮밥", "1인분", 550, "밥"], ["유부초밥", "5개", 300, "밥"], ["초밥", "10개", 500, "밥"], ["야채죽", "1그릇", 250, "밥"], ["라면", "1봉지", 500, "면"], ["컵라면(큰컵)", "1개", 480, "면"], ["컵라면(작은컵)", "1개", 290, "면"], ["짜장면", "1그릇", 800, "면"], ["짬뽕", "1그릇", 700, "면"], ["물냉면", "1그릇", 550, "면"], ["비빔냉면", "1그릇", 600, "면"], ["칼국수", "1그릇", 600, "면"], ["잔치국수", "1그릇", 450, "면"], ["우동", "1그릇", 450, "면"], ["쫄면", "1그릇", 550, "면"], ["토마토 파스타", "1인분", 650, "면"], ["크림 파스타", "1인분", 800, "면"], ["쌀국수", "1그릇", 450, "면"], ["김치찌개", "1인분", 250, "국찌개"], ["된장찌개", "1인분", 200, "국찌개"], ["순두부찌개", "1인분", 300, "국찌개"], ["부대찌개", "1인분", 500, "국찌개"], ["미역국", "1그릇", 120, "국찌개"], ["소고기무국", "1그릇", 150, "국찌개"], ["갈비탕", "1그릇", 500, "국찌개"], ["설렁탕", "1그릇", 450, "국찌개"], ["삼계탕", "1그릇", 900, "국찌개"], ["감자탕", "1인분", 700, "국찌개"], ["순대국", "1그릇", 550, "국찌개"], ["육개장", "1그릇", 350, "국찌개"], ["떡국", "1그릇", 550, "국찌개"], ["해장국", "1그릇", 400, "국찌개"], ["삼겹살 구이", "1인분(200g)", 700, "고기"], ["목살 구이", "1인분(200g)", 520, "고기"], ["소불고기", "1인분", 400, "고기"], ["제육볶음", "1인분", 450, "고기"], ["소고기 등심 구이", "150g", 400, "고기"], ["닭가슴살", "100g", 110, "고기"], ["닭가슴살 스테이크(시판)", "1팩(100g)", 130, "고기"], ["후라이드치킨", "1조각", 250, "고기"], ["후라이드치킨", "반 마리", 1000, "고기"], ["양념치킨", "반 마리", 1200, "고기"], ["치킨너겟", "5개", 250, "고기"], ["돈까스", "1인분", 750, "고기"], ["탕수육", "1인분", 600, "고기"], ["족발", "1인분", 600, "고기"], ["보쌈", "1인분", 550, "고기"], ["닭갈비", "1인분", 600, "고기"], ["찜닭", "1인분", 700, "고기"], ["훈제오리", "100g", 300, "고기"], ["계란후라이", "1개", 90, "반찬"], ["삶은 계란", "1개", 75, "반찬"], ["계란말이", "1인분", 150, "반찬"], ["김치", "1접시(50g)", 15, "반찬"], ["두부", "반 모(150g)", 120, "반찬"], ["나물 반찬", "1접시", 40, "반찬"], ["멸치볶음", "1접시", 60, "반찬"], ["어묵볶음", "1접시", 90, "반찬"], ["감자조림", "1접시", 100, "반찬"], ["고등어구이", "1토막", 250, "반찬"], ["연어", "100g", 200, "반찬"], ["참치캔", "1캔(100g)", 200, "반찬"], ["김(조미김)", "1봉", 25, "반찬"], ["떡볶이", "1인분", 500, "분식"], ["순대", "1인분", 450, "분식"], ["튀김", "1개", 100, "분식"], ["군만두", "5개", 300, "분식"], ["찐만두", "5개", 250, "분식"], ["라볶이", "1인분", 650, "분식"], ["어묵꼬치", "1개", 70, "분식"], ["핫도그", "1개", 300, "분식"], ["토스트", "1개", 400, "분식"], ["식빵", "1장", 100, "빵"], ["베이글", "1개", 270, "빵"], ["크루아상", "1개", 230, "빵"], ["단팥빵", "1개", 280, "빵"], ["불고기버거", "1개", 450, "빵"], ["빅사이즈 버거", "1개", 550, "빵"], ["감자튀김", "1개(M)", 350, "빵"], ["피자", "1조각(L)", 300, "빵"], ["샌드위치", "1개", 400, "빵"], ["도넛", "1개", 250, "빵"], ["케이크", "1조각", 350, "빵"], ["사과", "1개", 130, "과일"], ["바나나", "1개", 90, "과일"], ["귤", "1개", 40, "과일"], ["오렌지", "1개", 70, "과일"], ["딸기", "10개", 35, "과일"], ["포도", "1송이(200g)", 120, "과일"], ["수박", "1조각(300g)", 90, "과일"], ["배", "반 개", 110, "과일"], ["키위", "1개", 50, "과일"], ["블루베리", "100g", 57, "과일"], ["방울토마토", "10개", 35, "과일"], ["우유", "200ml", 130, "음료"], ["저지방 우유", "200ml", 90, "음료"], ["두유", "1팩(190ml)", 120, "음료"], ["그릭요거트", "100g", 100, "음료"], ["플레인 요거트", "1개", 90, "음료"], ["슬라이스 치즈", "1장", 60, "음료"], ["아메리카노", "1잔", 10, "음료"], ["카페라떼", "1잔(톨)", 180, "음료"], ["바닐라라떼", "1잔(톨)", 250, "음료"], ["콜라", "1캔(355ml)", 150, "음료"], ["제로 콜라", "1캔", 0, "음료"], ["사이다", "1캔(355ml)", 150, "음료"], ["오렌지주스", "200ml", 90, "음료"], ["이온음료", "500ml", 120, "음료"], ["프로틴 쉐이크", "1스쿱", 120, "음료"], ["맥주", "500ml", 200, "음료"], ["소주", "1병", 400, "음료"], ["막걸리", "1병(750ml)", 350, "음료"], ["와인", "1잔", 120, "음료"], ["고구마", "1개(중)", 180, "간식"], ["감자", "1개", 100, "간식"], ["옥수수", "1개", 160, "간식"], ["견과류", "1줌(30g)", 180, "간식"], ["아몬드", "20알", 140, "간식"], ["초콜릿", "1개(30g)", 160, "간식"], ["과자", "1봉지(소)", 250, "간식"], ["아이스크림", "1개", 200, "간식"], ["떡", "1인분(100g)", 220, "간식"], ["에너지바", "1개", 200, "간식"], ["단백질바", "1개", 200, "간식"], ["오트밀", "1컵(40g)", 150, "간식"], ["그래놀라", "50g", 230, "간식"], ["시리얼 + 우유", "1그릇", 300, "간식"], ["닭가슴살 샐러드", "1개", 300, "샐러드"], ["그린 샐러드(드레싱 포함)", "1개", 150, "샐러드"]];
+const FOODS=[["쌀밥", "1공기(210g)", 310, "밥"], ["현미밥", "1공기(210g)", 300, "밥"], ["잡곡밥", "1공기(210g)", 305, "밥"], ["햇반(작은 공기)", "1개(130g)", 195, "밥"], ["김밥", "1줄", 480, "밥"], ["참치김밥", "1줄", 530, "밥"], ["삼각김밥(참치마요)", "1개", 200, "밥"], ["비빔밥", "1인분", 600, "밥"], ["돌솥비빔밥", "1인분", 700, "밥"], ["김치볶음밥", "1인분", 650, "밥"], ["오므라이스", "1인분", 700, "밥"], ["카레라이스", "1인분", 700, "밥"], ["제육덮밥", "1인분", 800, "밥"], ["짜장밥", "1인분", 700, "밥"], ["회덮밥", "1인분", 550, "밥"], ["유부초밥", "5개", 300, "밥"], ["초밥", "10개", 500, "밥"], ["야채죽", "1그릇", 250, "밥"], ["라면", "1봉지", 500, "면"], ["컵라면(큰컵)", "1개", 480, "면"], ["컵라면(작은컵)", "1개", 290, "면"], ["짜장면", "1그릇", 800, "면"], ["짬뽕", "1그릇", 700, "면"], ["물냉면", "1그릇", 550, "면"], ["비빔냉면", "1그릇", 600, "면"], ["칼국수", "1그릇", 600, "면"], ["잔치국수", "1그릇", 450, "면"], ["우동", "1그릇", 450, "면"], ["쫄면", "1그릇", 550, "면"], ["토마토 파스타", "1인분", 650, "면"], ["크림 파스타", "1인분", 800, "면"], ["쌀국수", "1그릇", 450, "면"], ["김치찌개", "1인분", 250, "국찌개"], ["된장찌개", "1인분", 200, "국찌개"], ["순두부찌개", "1인분", 300, "국찌개"], ["부대찌개", "1인분", 500, "국찌개"], ["미역국", "1그릇", 120, "국찌개"], ["소고기무국", "1그릇", 150, "국찌개"], ["갈비탕", "1그릇", 500, "국찌개"], ["설렁탕", "1그릇", 450, "국찌개"], ["삼계탕", "1그릇", 900, "국찌개"], ["감자탕", "1인분", 700, "국찌개"], ["순대국", "1그릇", 550, "국찌개"], ["육개장", "1그릇", 350, "국찌개"], ["떡국", "1그릇", 550, "국찌개"], ["해장국", "1그릇", 400, "국찌개"], ["삼겹살 구이", "1인분(200g)", 700, "고기"], ["목살 구이", "1인분(200g)", 520, "고기"], ["소불고기", "1인분", 400, "고기"], ["제육볶음", "1인분", 450, "고기"], ["소고기 등심 구이", "150g", 400, "고기"], ["닭가슴살", "100g", 110, "고기"], ["닭가슴살 스테이크(시판)", "1팩(100g)", 130, "고기"], ["후라이드치킨", "1조각", 250, "고기"], ["후라이드치킨", "반 마리", 1000, "고기"], ["양념치킨", "반 마리", 1200, "고기"], ["치킨너겟", "5개", 250, "고기"], ["돈까스", "1인분", 750, "고기"], ["탕수육", "1인분", 600, "고기"], ["족발", "1인분", 600, "고기"], ["보쌈", "1인분", 550, "고기"], ["닭갈비", "1인분", 600, "고기"], ["찜닭", "1인분", 700, "고기"], ["훈제오리", "100g", 300, "고기"], ["계란후라이", "1개", 90, "반찬"], ["삶은 계란", "1개", 75, "반찬"], ["계란말이", "1인분", 150, "반찬"], ["김치", "1접시(50g)", 15, "반찬"], ["두부", "반 모(150g)", 120, "반찬"], ["나물 반찬", "1접시", 40, "반찬"], ["멸치볶음", "1접시", 60, "반찬"], ["어묵볶음", "1접시", 90, "반찬"], ["감자조림", "1접시", 100, "반찬"], ["고등어구이", "1토막", 250, "반찬"], ["연어", "100g", 200, "반찬"], ["참치캔", "1캔(100g)", 200, "반찬"], ["김(조미김)", "1봉", 25, "반찬"], ["떡볶이", "1인분", 500, "분식"], ["순대", "1인분", 450, "분식"], ["튀김", "1개", 100, "분식"], ["군만두", "5개", 300, "분식"], ["찐만두", "5개", 250, "분식"], ["라볶이", "1인분", 650, "분식"], ["어묵꼬치", "1개", 70, "분식"], ["핫도그", "1개", 300, "분식"], ["토스트", "1개", 400, "분식"], ["식빵", "1장", 100, "빵"], ["베이글", "1개", 270, "빵"], ["크루아상", "1개", 230, "빵"], ["단팥빵", "1개", 280, "빵"], ["불고기버거", "1개", 450, "빵"], ["빅사이즈 버거", "1개", 550, "빵"], ["감자튀김", "1개(M)", 350, "빵"], ["피자", "1조각(L)", 300, "빵"], ["샌드위치", "1개", 400, "빵"], ["도넛", "1개", 250, "빵"], ["케이크", "1조각", 350, "빵"], ["사과", "1개", 130, "과일"], ["바나나", "1개", 90, "과일"], ["귤", "1개", 40, "과일"], ["오렌지", "1개", 70, "과일"], ["딸기", "10개", 35, "과일"], ["포도", "1송이(200g)", 120, "과일"], ["수박", "1조각(300g)", 90, "과일"], ["배", "반 개", 110, "과일"], ["키위", "1개", 50, "과일"], ["블루베리", "100g", 57, "과일"], ["방울토마토", "10개", 35, "과일"], ["우유", "200ml", 130, "음료"], ["저지방 우유", "200ml", 90, "음료"], ["두유", "1팩(190ml)", 120, "음료"], ["그릭요거트", "100g", 100, "음료"], ["플레인 요거트", "1개", 90, "음료"], ["슬라이스 치즈", "1장", 60, "음료"], ["아메리카노", "1잔", 10, "음료"], ["카페라떼", "1잔(톨)", 180, "음료"], ["바닐라라떼", "1잔(톨)", 250, "음료"], ["콜라", "1캔(355ml)", 150, "음료"], ["제로 콜라", "1캔", 0, "음료"], ["사이다", "1캔(355ml)", 150, "음료"], ["오렌지주스", "200ml", 90, "음료"], ["이온음료", "500ml", 120, "음료"], ["프로틴 쉐이크", "1스쿱", 120, "음료"], ["맥주", "500ml", 200, "음료"], ["소주", "1병", 400, "음료"], ["막걸리", "1병(750ml)", 350, "음료"], ["와인", "1잔", 120, "음료"], ["고구마", "1개(중)", 180, "간식"], ["감자", "1개", 100, "간식"], ["옥수수", "1개", 160, "간식"], ["견과류", "1줌(30g)", 180, "간식"], ["아몬드", "20알", 140, "간식"], ["초콜릿", "1개(30g)", 160, "간식"], ["과자", "1봉지(소)", 250, "간식"], ["아이스크림", "1개", 200, "간식"], ["떡", "1인분(100g)", 220, "간식"], ["에너지바", "1개", 200, "간식"], ["단백질바", "1개", 200, "간식"], ["오트밀", "1컵(40g)", 150, "간식"], ["그래놀라", "50g", 230, "간식"], ["시리얼 + 우유", "1그릇", 300, "간식"], ["닭가슴살 샐러드", "1개", 300, "샐러드"], ["그린 샐러드(드레싱 포함)", "1개", 150, "샐러드"], ["후토마키", "1줄(8조각)", 650, "배달"], ["연어 후토마키", "1줄(8조각)", 600, "배달"], ["마라탕", "1인분(보통)", 800, "배달"], ["마라샹궈", "1인분", 1200, "배달"], ["꿔바로우", "1인분(소)", 900, "배달"], ["탕후루(딸기)", "1꼬치", 150, "간식"], ["탕후루(샤인머스캣)", "1꼬치", 180, "간식"], ["연어초밥", "10개", 450, "배달"], ["모둠초밥", "12개", 600, "배달"], ["사케동(연어덮밥)", "1그릇", 700, "배달"], ["포케", "1볼", 550, "배달"], ["부리또", "1개", 700, "배달"], ["타코", "2개", 400, "배달"], ["팟타이", "1인분", 650, "배달"], ["분짜", "1인분", 600, "배달"], ["반미", "1개", 500, "배달"], ["양꼬치", "10개", 500, "배달"], ["훠궈", "1인분", 900, "배달"], ["마파두부덮밥", "1그릇", 750, "배달"], ["짬뽕밥", "1그릇", 650, "배달"], ["양장피", "1인분", 500, "배달"], ["깐풍기", "1인분", 800, "배달"], ["유린기", "1인분", 800, "배달"], ["쟁반짜장", "1인분", 900, "배달"], ["돈코츠 라멘", "1그릇", 750, "배달"], ["규동", "1그릇", 700, "배달"], ["카츠동", "1그릇", 900, "배달"], ["텐동", "1그릇", 900, "배달"], ["냉모밀", "1그릇", 500, "배달"], ["가라아게", "1인분", 600, "배달"], ["로제떡볶이", "1인분", 800, "배달"], ["매운 떡볶이(배달)", "1인분", 650, "배달"], ["크림 떡볶이", "1인분", 750, "배달"], ["순살치킨", "반 마리", 1000, "배달"], ["간장치킨", "반 마리", 1100, "배달"], ["시즈닝치킨(뿌링클류)", "반 마리", 1150, "배달"], ["닭강정", "1컵(중)", 700, "배달"], ["닭발", "1인분", 600, "배달"], ["곱창구이", "1인분", 800, "배달"], ["막창구이", "1인분", 700, "배달"], ["대창구이", "1인분", 900, "배달"], ["아구찜", "1인분", 400, "배달"], ["해물찜", "1인분", 400, "배달"], ["낙곱새", "1인분", 600, "배달"], ["쭈꾸미볶음", "1인분", 450, "배달"], ["닭볶음탕", "1인분", 500, "배달"], ["피자", "반 판(L)", 1300, "배달"], ["햄버거 세트", "버거+감자튀김+콜라", 1000, "배달"], ["서브웨이 샌드위치", "15cm", 400, "배달"], ["크로플", "1개", 300, "간식"], ["요거트 아이스크림", "1컵", 500, "간식"], ["버블티", "1잔", 400, "음료"], ["빙수", "1인분", 600, "간식"], ["와플", "1개", 350, "간식"], ["마카롱", "1개", 150, "간식"], ["붕어빵", "1개", 150, "간식"], ["호떡", "1개", 230, "간식"], ["꼬마김밥", "5개", 300, "분식"], ["콩국수", "1그릇", 600, "면"], ["비빔국수", "1그릇", 500, "면"], ["짜파게티", "1봉지", 600, "면"], ["불닭볶음면", "1봉지", 530, "면"], ["육회비빔밥", "1그릇", 650, "밥"], ["물회", "1그릇", 450, "배달"], ["회(광어·연어 모둠)", "1인분(200g)", 300, "배달"], ["연어 샐러드", "1개", 400, "샐러드"], ["샤인머스캣", "10알(80g)", 55, "과일"], ["참외", "1개(400g)", 120, "과일"], ["복숭아", "1개(200g)", 80, "과일"], ["자두", "1개", 30, "과일"], ["망고", "1개", 150, "과일"], ["파인애플", "100g", 50, "과일"], ["체리", "10알", 50, "과일"], ["단감", "1개", 120, "과일"], ["곶감", "1개", 100, "과일"], ["멜론", "1조각(200g)", 70, "과일"], ["석류", "반 개", 80, "과일"], ["자몽", "반 개", 60, "과일"], ["아보카도", "반 개", 120, "과일"], ["쌈채소", "1접시", 20, "채소"], ["찐 브로콜리", "100g", 35, "채소"], ["오이", "1개", 30, "채소"], ["당근", "1개", 40, "채소"], ["파프리카", "1개", 40, "채소"], ["채소 스틱", "1컵", 40, "채소"], ["양배추 샐러드(드레싱 없이)", "1접시", 25, "채소"]];
 const MEALS_N=[['b','아침'],['l','점심'],['d','저녁'],['s','간식']];
 let MEALS={};let myFoods=[];let curMeal=(()=>{const h=new Date().getHours();return h<10?'b':h<15?'l':h<21?'d':'s'})();let mealTimer=null;let sample=null;
 const dItems=()=>MEALS[S.date]?.items||[];
@@ -1199,7 +1235,7 @@ async function aiRun(text,img){const m=$('ai-msg');if(!sample)return;m.textConte
   finally{$('ai-go').disabled=false}}
 $('ai-go').addEventListener('click',()=>{const t=$('ai-q').value.trim();if(!t){$('ai-msg').textContent='먹은 음식을 적어 주세요.';return}aiRun(t)});
 $('ai-photo').addEventListener('change',ev=>{const f=ev.target.files?.[0];if(f)aiRun($('ai-q').value.trim(),f);ev.target.value=''});
-const INGS=[["쌀(생쌀)", 363, "컵(160g)", 160], ["지은 밥", 150, "공기(210g)", 210], ["현미(생쌀)", 350, "컵(160g)", 160], ["밀가루", 360, "큰술(8g)", 8], ["부침가루", 360, "큰술(8g)", 8], ["빵가루", 380, "큰술(5g)", 5], ["국수(건면)", 350, "1인분(100g)", 100], ["라면 면(사리)", 450, "1개(110g)", 110], ["스파게티 면(건)", 360, "1인분(100g)", 100], ["당면(건)", 350, "1줌(50g)", 50], ["떡볶이 떡", 230, "1인분(150g)", 150], ["떡국 떡", 230, "1인분(150g)", 150], ["식빵", 270, "1장(37g)", 37], ["감자", 70, "1개(150g)", 150], ["고구마", 130, "1개(150g)", 150], ["옥수수", 140, "1개(150g)", 150], ["오트밀", 380, "컵(40g)", 40], ["돼지 삼겹살", 330, "", 0], ["돼지 목살", 210, "", 0], ["돼지 앞다리살", 180, "", 0], ["돼지 안심", 110, "", 0], ["돼지 다짐육", 230, "", 0], ["소고기 등심", 220, "", 0], ["소고기 국거리(양지)", 170, "", 0], ["소고기 불고기용", 190, "", 0], ["소고기 다짐육", 220, "", 0], ["닭가슴살", 110, "1덩이(120g)", 120], ["닭다리살", 160, "", 0], ["닭고기(통닭, 껍질 포함)", 190, "", 0], ["오리고기", 300, "", 0], ["햄", 220, "1장(15g)", 15], ["통조림 햄(스팸류)", 300, "1캔(200g)", 200], ["베이컨", 400, "1장(15g)", 15], ["소시지", 280, "1개(20g)", 20], ["고등어", 180, "", 0], ["연어", 200, "", 0], ["오징어", 90, "1마리(250g)", 250], ["새우", 90, "1마리(15g)", 15], ["참치캔(기름 뺀 것)", 150, "1캔(100g)", 100], ["멸치(건)", 300, "1줌(15g)", 15], ["어묵", 140, "1장(30g)", 30], ["바지락", 70, "", 0], ["게맛살", 100, "1개(15g)", 15], ["달걀", 150, "1개(50g)", 50], ["두부", 85, "1모(300g)", 300], ["순두부", 50, "1봉(350g)", 350], ["우유", 65, "1컵(200ml)", 200], ["생크림", 340, "큰술(15g)", 15], ["모짜렐라 치즈", 300, "1줌(30g)", 30], ["슬라이스 치즈", 330, "1장(18g)", 18], ["버터", 750, "큰술(13g)", 13], ["양파", 35, "1개(200g)", 200], ["대파", 30, "1대(100g)", 100], ["마늘", 130, "1쪽(5g)", 5], ["배추김치", 25, "1컵(150g)", 150], ["배추", 15, "", 0], ["무", 20, "", 0], ["당근", 35, "1개(200g)", 200], ["애호박", 20, "1개(300g)", 300], ["버섯", 25, "1줌(50g)", 50], ["양배추", 25, "", 0], ["시금치", 25, "", 0], ["콩나물", 30, "1봉(300g)", 300], ["숙주", 15, "", 0], ["브로콜리", 30, "", 0], ["오이", 15, "1개(200g)", 200], ["토마토", 20, "1개(200g)", 200], ["고추", 30, "1개(10g)", 10], ["깻잎", 40, "10장(20g)", 20], ["상추", 15, "", 0], ["파프리카", 30, "1개(150g)", 150], ["식용유", 900, "큰술(13g)", 13], ["올리브유", 900, "큰술(13g)", 13], ["참기름", 900, "큰술(13g)", 13], ["설탕", 390, "큰술(12g)", 12], ["고추장", 210, "큰술(18g)", 18], ["된장", 180, "큰술(18g)", 18], ["간장", 60, "큰술(15g)", 15], ["굴소스", 110, "큰술(18g)", 18], ["고춧가루", 300, "큰술(7g)", 7], ["마요네즈", 700, "큰술(14g)", 14], ["케첩", 120, "큰술(17g)", 17], ["올리고당·물엿", 300, "큰술(20g)", 20], ["꿀", 300, "큰술(20g)", 20], ["카레 분말", 470, "1인분(25g)", 25], ["짜장 분말", 450, "1인분(25g)", 25], ["라면 스프", 300, "1개(10g)", 10], ["소금", 0, "작은술(5g)", 5], ["땅콩", 570, "1줌(30g)", 30], ["아몬드", 580, "1줌(30g)", 30]];
+const INGS=[["쌀(생쌀)", 363, "컵(160g)", 160], ["지은 밥", 150, "공기(210g)", 210], ["현미(생쌀)", 350, "컵(160g)", 160], ["밀가루", 360, "큰술(8g)", 8], ["부침가루", 360, "큰술(8g)", 8], ["빵가루", 380, "큰술(5g)", 5], ["국수(건면)", 350, "1인분(100g)", 100], ["라면 면(사리)", 450, "1개(110g)", 110], ["스파게티 면(건)", 360, "1인분(100g)", 100], ["당면(건)", 350, "1줌(50g)", 50], ["떡볶이 떡", 230, "1인분(150g)", 150], ["떡국 떡", 230, "1인분(150g)", 150], ["식빵", 270, "1장(37g)", 37], ["감자", 70, "1개(150g)", 150], ["고구마", 130, "1개(150g)", 150], ["옥수수", 140, "1개(150g)", 150], ["오트밀", 380, "컵(40g)", 40], ["돼지 삼겹살", 330, "", 0], ["돼지 목살", 210, "", 0], ["돼지 앞다리살", 180, "", 0], ["돼지 안심", 110, "", 0], ["돼지 다짐육", 230, "", 0], ["소고기 등심", 220, "", 0], ["소고기 국거리(양지)", 170, "", 0], ["소고기 불고기용", 190, "", 0], ["소고기 다짐육", 220, "", 0], ["닭가슴살", 110, "1덩이(120g)", 120], ["닭다리살", 160, "", 0], ["닭고기(통닭, 껍질 포함)", 190, "", 0], ["오리고기", 300, "", 0], ["햄", 220, "1장(15g)", 15], ["통조림 햄(스팸류)", 300, "1캔(200g)", 200], ["베이컨", 400, "1장(15g)", 15], ["소시지", 280, "1개(20g)", 20], ["고등어", 180, "", 0], ["연어", 200, "", 0], ["오징어", 90, "1마리(250g)", 250], ["새우", 90, "1마리(15g)", 15], ["참치캔(기름 뺀 것)", 150, "1캔(100g)", 100], ["멸치(건)", 300, "1줌(15g)", 15], ["어묵", 140, "1장(30g)", 30], ["바지락", 70, "", 0], ["게맛살", 100, "1개(15g)", 15], ["달걀", 150, "1개(50g)", 50], ["두부", 85, "1모(300g)", 300], ["순두부", 50, "1봉(350g)", 350], ["우유", 65, "1컵(200ml)", 200], ["생크림", 340, "큰술(15g)", 15], ["모짜렐라 치즈", 300, "1줌(30g)", 30], ["슬라이스 치즈", 330, "1장(18g)", 18], ["버터", 750, "큰술(13g)", 13], ["양파", 35, "1개(200g)", 200], ["대파", 30, "1대(100g)", 100], ["마늘", 130, "1쪽(5g)", 5], ["배추김치", 25, "1컵(150g)", 150], ["배추", 15, "", 0], ["무", 20, "", 0], ["당근", 35, "1개(200g)", 200], ["애호박", 20, "1개(300g)", 300], ["버섯", 25, "1줌(50g)", 50], ["양배추", 25, "", 0], ["시금치", 25, "", 0], ["콩나물", 30, "1봉(300g)", 300], ["숙주", 15, "", 0], ["브로콜리", 30, "", 0], ["오이", 15, "1개(200g)", 200], ["토마토", 20, "1개(200g)", 200], ["고추", 30, "1개(10g)", 10], ["깻잎", 40, "10장(20g)", 20], ["상추", 15, "", 0], ["파프리카", 30, "1개(150g)", 150], ["식용유", 900, "큰술(13g)", 13], ["올리브유", 900, "큰술(13g)", 13], ["참기름", 900, "큰술(13g)", 13], ["설탕", 390, "큰술(12g)", 12], ["고추장", 210, "큰술(18g)", 18], ["된장", 180, "큰술(18g)", 18], ["간장", 60, "큰술(15g)", 15], ["굴소스", 110, "큰술(18g)", 18], ["고춧가루", 300, "큰술(7g)", 7], ["마요네즈", 700, "큰술(14g)", 14], ["케첩", 120, "큰술(17g)", 17], ["올리고당·물엿", 300, "큰술(20g)", 20], ["꿀", 300, "큰술(20g)", 20], ["카레 분말", 470, "1인분(25g)", 25], ["짜장 분말", 450, "1인분(25g)", 25], ["라면 스프", 300, "1개(10g)", 10], ["소금", 0, "작은술(5g)", 5], ["땅콩", 570, "1줌(30g)", 30], ["아몬드", 580, "1줌(30g)", 30], ["사과", 57, "1개(250g)", 250], ["배", 46, "1개(500g)", 500], ["바나나", 89, "1개(껍질 빼고 100g)", 100], ["귤", 39, "1개(80g)", 80], ["오렌지", 47, "1개(180g)", 180], ["포도", 60, "1송이(200g)", 200], ["샤인머스캣", 66, "10알(80g)", 80], ["딸기", 34, "1개(15g)", 15], ["수박", 31, "1조각(300g)", 300], ["참외", 31, "1개(400g)", 400], ["멜론", 36, "1조각(200g)", 200], ["복숭아", 41, "1개(200g)", 200], ["자두", 46, "1개(70g)", 70], ["키위", 61, "1개(80g)", 80], ["망고", 60, "1개(250g)", 250], ["파인애플", 50, "1조각(100g)", 100], ["블루베리", 57, "1컵(150g)", 150], ["체리", 63, "10알(80g)", 80], ["단감", 70, "1개(180g)", 180], ["곶감", 250, "1개(40g)", 40], ["석류", 83, "반 개(100g)", 100], ["레몬", 29, "1개(100g)", 100], ["자몽", 42, "반 개(150g)", 150], ["아보카도", 160, "1개(150g)", 150], ["방울토마토", 18, "1개(15g)", 15], ["무화과", 74, "1개(50g)", 50], ["대추(말린 것)", 287, "5알(20g)", 20], ["가지", 25, "1개(150g)", 150], ["단호박", 60, "1/4통(250g)", 250], ["연근", 74, "", 0], ["우엉", 72, "", 0], ["청경채", 13, "1포기(50g)", 50], ["케일", 40, "1장(20g)", 20], ["양상추", 14, "1/4통(150g)", 150], ["로메인", 17, "1장(15g)", 15], ["아스파라거스", 20, "1줄기(20g)", 20], ["셀러리", 14, "1줄기(40g)", 40], ["비트", 43, "1개(150g)", 150], ["콜리플라워", 25, "", 0], ["쪽파", 32, "", 0], ["부추", 30, "", 0], ["생강", 80, "", 0], ["피망", 20, "1개(100g)", 100], ["완두콩", 81, "", 0], ["고사리(삶은 것)", 20, "", 0], ["미나리", 16, "", 0], ["양송이버섯", 22, "1개(20g)", 20], ["표고버섯", 34, "1개(20g)", 20], ["팽이버섯", 37, "1봉(150g)", 150], ["새송이버섯", 35, "1개(80g)", 80], ["느타리버섯", 30, "", 0], ["알배추", 13, "", 0], ["무순·새싹채소", 25, "", 0], ["옥수수(삶은 것)", 96, "1개(150g)", 150]];
 /* ===== 음식·재료 데이터 추가 (1인분·100g당 추정치) ===== */
 [
 ["찹쌀(생쌀)",370,"컵(160g)",160],["귀리(생)",380,"컵(90g)",90],["보리(생)",350,"컵(160g)",160],["현미밥(지은)",150,"공기(210g)",210],["잡곡밥(지은)",155,"공기(210g)",210],["누룽지",380,"1줌(30g)",30],
@@ -1466,15 +1502,16 @@ async function fbDeleteAccount(pw){const u=FB.auth.currentUser;if(!u)throw '로�
 window.wkBack=function(){
   if(!$('exitdlg').hidden){exitNo();return true}
   if(!$('askdlg').hidden){$('askdlg').hidden=true;return true}
+  if(!$('rtdlg').hidden){$('rtdlg').hidden=true;return true}
   if(!$('wdlg').hidden){$('wdlg').hidden=true;return true}
   if(!$('sheet').hidden){closeSheet();return true}
   const h=location.hash.replace('#','')||'log';
-  if(h==='routine'){if(RED.mode){RED.mode=false;renderRoutine();return true}if(RED.id){RED.id=null;renderRoutine();return true}go('log');return true}
+  if(h==='routine'){if(RED.mode){RED.mode=false;renderRoutine();return true}if(RED.id){rtLeave(()=>{RED.id=null;renderRoutine()});return true}go('log');return true}
   if(h==='friends'&&FB.view){FB.view=null;renderFriends();return true}
   if(h!=='log'){go('log');return true}
   return false};
-function go(h){try{history.replaceState(history.state,'','#'+h)}catch(e){location.hash=h}route();scrollTo(0,0)}
-document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(!a||a.target)return;const h=a.getAttribute('href').slice(1);if(!h)return;ev.preventDefault();go(h)});
+function go(h){if(h!=='routine'&&RED.dirty&&!$('v-routine').hidden){rtLeave(()=>go(h));return}try{history.replaceState(history.state,'','#'+h)}catch(e){location.hash=h}route();scrollTo(0,0)}
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(!a||a.target)return;const h=a.getAttribute('href').slice(1);if(!h)return;ev.preventDefault();if(h==='routine'&&!$('v-routine').hidden&&a.closest('.seg2')){go('log');return}go(h)});
 function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1800)}
 let webBackN=0;
 function exitNo(){$('exitdlg').hidden=true;webBackN=0;try{window.AndroidBridge&&AndroidBridge.resetBack&&AndroidBridge.resetBack()}catch(e){}}
@@ -1557,9 +1594,14 @@ function hcDiagHtml(d){if(d.busy)return '<div class="hcdiag"><p class="note" sty
   if(d.n!=null){const T=d.types||{};const run=(+T[33]||0)+(+T[34]||0);L.push(`<li>최근 30일 Health Connect 운동: <b>${d.n}개</b>${d.n?' ('+Object.entries(T).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${esc(HCT[k]||'종류'+k)} ${v}`).join(', ')+')':''}</li>`);
     const O=d.origins||{};if(d.n)L.push(`<li>보낸 앱: ${Object.entries(O).map(([k,v])=>`${esc(hcOrigin(k))} ${v}`).join(', ')}</li>`);
     if(d.last)L.push(`<li>가장 최근 운동: ${esc(new Date(+d.last).toLocaleString('ko-KR'))}</li>`);
-    if(!d.n)tips.push('Health Connect에 운동이 하나도 없어요 → 삼성헬스가 데이터를 보내지 않고 있어요. 삼성헬스 → ⋮ → 설정 → Health Connect(또는 "데이터 연결") → 삼성헬스의 쓰기 권한(운동·거리·심박)을 켜고, 삼성헬스를 한 번 열어 동기화해 주세요.');
-    else if(!run)tips.push('운동은 있지만 "러닝"으로 저장된 게 없어요. 삼성헬스에서 운동 종류를 달리기(러닝)로 골라 측정해야 가져와요.');
-    else if(!Object.keys(O).some(k=>/shealth/.test(k)))tips.push('삼성헬스가 보낸 운동이 없어요. 삼성헬스 → 설정 → Health Connect에서 쓰기 권한을 확인해 주세요.')}
+    const OT=d.oth||{};const sh=o=>Object.entries(o||{}).filter(([k])=>/shealth/.test(k)).reduce((a,[,v])=>a+v,0);const any=o=>Object.values(o||{}).reduce((a,v)=>a+v,0);
+    if(d.oth)L.push(`<li>최근 7일 다른 데이터: 걸음 수 ${any(OT.steps)}건(삼성헬스 ${sh(OT.steps)}) · 거리 ${any(OT.dist)}건(삼성헬스 ${sh(OT.dist)}) · 심박 ${any(OT.hr)}건(삼성헬스 ${sh(OT.hr)})</li>`);
+    const shOk=sh(OT.steps)+sh(OT.dist)+sh(OT.hr)+sh(OT.cal)>0;
+    if(!d.n&&shOk)tips.push('삼성헬스가 걸음 수·심박은 Health Connect로 보내고 있지만 "운동(Exercise)" 기록은 안 보내고 있어요. ① Health Connect → 앱 권한 → 삼성 헬스 → "쓰기 허용됨"에서 활동 안의 "운동"을 켜 주세요. ② 러닝은 삼성헬스 → 운동 → 달리기로 시작해 기록해야 운동 기록으로 저장돼요(걸음 수만 있는 산책은 안 돼요). ③ 삼성헬스를 한 번 열면 동기화돼요.');
+    else if(!d.n&&d.oth)tips.push('삼성헬스가 Health Connect로 아무 데이터도 보내지 않고 있어요. 삼성헬스 → ⋮ → 설정 → Health Connect(데이터 연결)에서 동기화를 켜고, Health Connect → 앱 권한 → 삼성 헬스의 "쓰기 허용됨"을 모두 켜 주세요.');
+    if(!d.n&&!d.oth)tips.push('Health Connect에 운동이 하나도 없어요 → 삼성헬스가 데이터를 보내지 않고 있어요. 삼성헬스 → ⋮ → 설정 → Health Connect(또는 "데이터 연결") → 삼성헬스의 쓰기 권한(운동·거리·심박)을 켜고, 삼성헬스를 한 번 열어 동기화해 주세요.');
+    else if(d.n&&!run)tips.push('운동은 있지만 "러닝"으로 저장된 게 없어요. 삼성헬스에서 운동 종류를 달리기(러닝)로 골라 측정해야 가져와요.');
+    else if(d.n&&!Object.keys(O).some(k=>/shealth/.test(k)))tips.push('삼성헬스가 보낸 운동이 없어요. 삼성헬스 → 설정 → Health Connect에서 쓰기 권한을 확인해 주세요.')}
   if(d.err)L.push(`<li>오류: ${esc(d.err)}</li>`);
   if(!tips.length)tips.push('연결 상태가 좋아요. 러닝이 안 보이면 삼성헬스 앱을 한 번 열어 동기화한 뒤 다시 불러와 주세요.');
   return `<div class="hcdiag"><p class="sst" style="margin:0 0 4px">연결 점검 결과</p><ul class="note" style="margin:0;padding-left:18px">${L.join('')}</ul><p class="hctip">${tips.map(esc).join('<br>')}</p><p class="note" style="margin:4px 0 0">Health Connect는 처음 연결한 날 기준 30일 전 기록부터 읽을 수 있어요${sdk>=35?' (30일 이전 기록 권한을 켜면 더 오래된 것도 읽어요)':''}.</p></div>`}
@@ -1653,8 +1695,144 @@ async function fbLoadSent(){let s;try{s=await FB.fs.collection('users/'+FB.uid+'
     if(fr||!pend){try{await d.ref.delete()}catch(e){}continue}out.push({id:fid,...d.data()})}
   FB.sent=out;return out}
 function sentCard(f){return `<div class="frc" style="cursor:default"><span class="mini-spr" style="display:flex;align-items:center;justify-content:center;font-size:30px">📨</span><span><b>${esc(f.nick||'친구')}</b><br><small>친구 요청을 보냈어요. 상대가 수락하면 서로 기록이 보여요.</small><br><button type="button" class="lnk" data-rqc="${esc(f.id)}" style="padding:0;min-height:28px">요청 취소</button></span></div>`}
+/* ===== 활동 상세 (방법 · 효과 · 주의) + 강도 단계 ===== */
+const DET={
+walk:{how:['허리를 펴고 시선은 10–15m 앞','팔은 90°로 굽혀 자연스럽게 흔들기','뒤꿈치 → 발바닥 → 앞꿈치 순서로 굴리듯 딛기'],eff:'관절 부담이 적은 유산소예요. 식후 10–15분만 걸어도 혈당이 덜 올라가요.',care:'빠르게 걷기(대화는 되지만 노래는 힘든 정도)부터 중강도 운동으로 쳐요.'},
+hike:{how:['오르막은 보폭을 줄이고 발 전체로 딛기','내리막은 무릎을 살짝 굽히고 스틱 사용','1시간마다 물·간식 보충'],eff:'엉덩이·허벅지 근지구력과 심폐 지구력을 같이 키워요.',care:'내리막에서 무릎(슬개대퇴관절)에 체중의 몇 배 하중이 실려요. 하산 속도를 줄여요.'},
+spin:{how:['안장 높이: 페달이 가장 아래일 때 무릎이 25–35° 굽게','핸들은 가볍게 잡고 상체 힘 빼기','저항을 올려 서서 타기(댄싱)와 앉아 타기를 번갈아'],eff:'무릎 충격 없이 심박을 빠르게 올려요. 하체 근지구력에 좋아요.',care:'안장이 너무 낮으면 무릎 앞쪽 통증이 생겨요.'},
+rope:{how:['줄은 손목으로 돌리고 팔은 옆구리에','앞꿈치로 2–3cm만 가볍게 뛰기','30초 뛰기 + 30초 쉬기로 시작'],eff:'짧은 시간에 소모가 큰 고강도 유산소예요. 종아리·발목 탄력도 좋아져요.',care:'쉬는 시간은 빼고 실제 뛴 시간만 넣어요. 딱딱한 바닥보다 매트 위가 좋아요.'},
+ellip:{how:['손잡이를 밀고 당기며 팔도 같이','발뒤꿈치가 뜨지 않게','저항·경사로 강도 조절'],eff:'러닝과 비슷한 동작이지만 착지 충격이 거의 없어 무릎이 아플 때 대신하기 좋아요.',care:'손잡이에 기대면 소모가 줄어요.'},
+rowm:{how:['다리로 밀기 → 상체 뒤로 → 팔 당기기','돌아올 땐 팔 → 상체 → 다리 순서','힘의 60%는 다리, 20% 몸통, 20% 팔'],eff:'전신 근육의 약 80%를 쓰는 유산소예요. 등·엉덩이·허벅지를 같이 써요.',care:'허리를 둥글게 말고 당기면 허리에 무리가 가요. 화면의 와트(W)로 강도를 골라요.'},
+pilates:{how:['코로 들이쉬고 입으로 길게 내쉬기','갈비뼈를 모으고 복부를 납작하게 유지','동작은 천천히, 정확하게'],eff:'깊은 코어(복횡근)와 자세 근육을 단련해 허리 안정성이 좋아져요.',care:'칼로리 소모는 낮은 편이에요. 근력·자세 개선용으로 생각해요.'},
+reformer:{how:['스프링 개수로 저항 조절','움직임 끝에서 반동 없이 멈추기','호흡과 동작을 맞추기'],eff:'스프링 저항 덕분에 매트보다 하체·엉덩이 근력 자극이 커요.',care:'기구 전용 MET 값이 없어 필라테스 일반 값으로 계산해요(추정).'},
+barre:{how:['발레 바를 가볍게 잡고 1–2cm 범위로 작게 반복','플리에(무릎 굽히기)·릴레베(뒤꿈치 들기) 위주','근육이 떨릴 때까지 버티기'],eff:'엉덩이·허벅지 안쪽·코어의 근지구력을 키워요.',care:'공식 MET 값이 없어 추정치예요.'},
+yoga:{how:['자세마다 5–8번 호흡하며 유지','통증 없이 당기는 느낌까지만','마지막에 사바아사나로 이완'],eff:'유연성·균형·호흡 조절에 좋아요. 스트레스 완화 효과도 있어요.',care:'칼로리 소모는 낮아요.'},
+vinyasa:{how:['호흡 한 번에 동작 하나','태양경배(수리야 나마스카라) 흐름 반복','손목은 손가락을 넓게 펴 체중 분산'],eff:'요가 중 심박이 비교적 높고 상체 근지구력도 써요.',care:'손목 통증이 있으면 주먹이나 블록을 써요.'},
+pyoga:{how:['근력 자세를 길게 유지','플랭크·차투랑가·전사 자세 위주','쉬는 시간 짧게'],eff:'요가 중 근력 운동 성격이 가장 강해요.',care:'MET 값이 추정치예요.'},
+stretch:{how:['운동 전: 가볍게 움직이는 동적 스트레칭','운동 후: 한 부위 20–30초 정적 스트레칭','반동 주지 않기'],eff:'관절 가동범위를 유지하고 운동 후 뻣뻣함을 줄여요.',care:'운동 전 긴 정적 스트레칭은 순간 근력을 약간 떨어뜨릴 수 있어요.'},
+zumba:{how:['스텝을 따라가며 팔 동작은 나중에','발 전체로 착지','숨이 차면 제자리 걷기로 이어가기'],eff:'재미있게 심박을 올리는 유산소예요.',care:'공식 MET 값이 없어 추정치예요.'},
+climb:{how:['팔은 펴고 다리로 밀어 올라가기','엉덩이를 벽에 가깝게','홀드마다 3점 지지 유지'],eff:'전완(악력)·등·코어를 강하게 써요.',care:'쉬는 시간이 길어서, 벽에 붙어 있던 시간만 넣으면 더 정확해요. 손가락 힘줄 부상에 주의해요.'},
+boxing:{how:['턱은 당기고 가드는 얼굴 앞','펀치는 발 → 골반 → 어깨 순서로 회전','3분 + 1분 휴식 라운드'],eff:'어깨·코어·하체를 같이 쓰는 고강도 운동이에요.',care:'손목 보호를 위해 붕대(핸드랩)를 감아요.'},
+run:{how:['상체를 살짝 앞으로, 착지는 몸 바로 아래','케이던스 170–180spm을 목표로 보폭 줄이기','대화가 되는 속도(존 2)로 전체의 80%'],eff:'심폐 지구력과 하체 근지구력을 키워요. 칼로리 ≈ 체중 × 거리.',care:'주간 거리는 10% 넘게 한꺼번에 늘리지 않아요(부상 예방).'},
+swim:{how:['몸을 수면과 평평하게','숨은 옆으로 짧게 쉬기','발차기는 허벅지부터 작고 빠르게'],eff:'관절 부담이 거의 없는 전신 운동이에요. 등(광배근)·어깨를 많이 써요.',care:'영법과 100m당 속도로 강도가 크게 달라져요.'},
+abs10:{how:['영상 따라 40초 운동 + 20초 휴식','허리가 뜨지 않게 복부에 힘','목은 손으로 당기지 않기'],eff:'복직근·복사근을 고르게 써요.',care:'허리 통증이 있으면 레그 레이즈 대신 데드버그로 바꿔요.'},
+bwcirc:{how:['4–6가지 맨몸 운동을 쉬지 않고 한 바퀴','바퀴 사이 1–2분 휴식','3–5바퀴 반복'],eff:'근력과 심폐 지구력을 같이 써요. 강도는 쉬는 시간으로 조절해요.',care:'HIIT는 주 2–3회면 충분해요.'},
+plank:{how:['팔꿈치는 어깨 바로 아래','머리부터 발뒤꿈치까지 일직선','엉덩이가 처지거나 솟지 않게'],eff:'코어 안정성(복횡근·복직근)을 키워요.',care:'자세가 무너지면 바로 쉬어요. 시간보다 자세가 중요해요.'},
+soccer:{how:['경기 전 10분 동적 워밍업','짧은 전력질주와 조깅이 반복','쉬는 시간은 빼고 뛴 시간만'],eff:'인터벌 달리기와 비슷해 심폐·하체 근력을 같이 써요.',care:'방향 전환이 많아 발목·무릎(전방십자인대) 부상에 주의해요.'},
+futsal:{how:['짧은 거리 스프린트 반복','공을 발바닥으로 다루는 일이 많아요','교체 시간은 빼고 넣기'],eff:'좁은 코트라 가속·감속이 많아 순발력이 좋아져요.',care:'실내 바닥은 미끄러워 발목을 잘 접질려요.'},
+bball:{how:['점프 착지는 무릎을 굽혀 부드럽게','수비 자세는 낮게','쿼터 사이 수분 보충'],eff:'점프·스프린트가 많아 하체 순발력과 심폐를 써요.',care:'점프 착지 때 발목 염좌가 가장 흔해요.'},
+tennis:{how:['스윙은 팔이 아니라 몸통 회전으로','스플릿 스텝으로 준비','포인트 사이 호흡 정리'],eff:'하체 순발력과 몸통 회전력, 전완을 써요.',care:'팔꿈치 바깥쪽 통증(테니스 엘보)에 주의해요.'},
+tennis2:{how:['네트 앞 발리 위주','짝과 위치 맞추기','짧은 스텝으로 이동'],eff:'단식보다 덜 뛰지만 반응 속도와 손목·어깨를 써요.',care:'어깨를 쓰는 서브 전에 어깨 워밍업을 해요.'},
+badm:{how:['라켓은 가볍게 쥐고 임팩트 순간에만 힘','런지로 앞으로 받기','중앙으로 빠르게 복귀'],eff:'짧은 순간 가속이 많아 하체 순발력과 심폐를 써요.',care:'런지 동작에서 아킬레스건·무릎 부상에 주의해요.'},
+ttennis:{how:['무릎을 살짝 굽힌 기본 자세','허리 회전으로 치기','공을 끝까지 보기'],eff:'반응 속도와 손-눈 협응을 키워요.',care:'칼로리 소모는 중간 이하예요.'},
+vball:{how:['리시브는 팔을 펴고 무릎으로','점프 후 두 발로 착지','로테이션마다 스트레칭'],eff:'점프·리시브로 하체와 어깨를 써요.',care:'손가락 염좌·어깨 부상에 주의해요.'},
+squash:{how:['T 위치로 빠르게 복귀','짧고 빠른 스윙','랠리 사이 짧게 쉬기'],eff:'라켓 운동 중 강도가 가장 높아요.',care:'심박이 매우 빨리 올라가요. 처음엔 짧게 쳐요.'},
+hball:{how:['패스·슛은 몸통 회전으로','몸싸움 전에 자세 낮추기','교체 시간은 빼고 넣기'],eff:'달리기·점프·던지기를 다 써요.',care:'접촉이 많아 손가락·어깨 부상에 주의해요.'},
+baseball:{how:['배팅·송구 전 어깨·팔꿈치 워밍업','주루는 전력질주','수비는 낮은 자세'],eff:'순간 근력(배팅·송구·주루)을 써요.',care:'벤치 시간이 길어 실제 소모는 더 적을 수 있어요.'},
+jokgu:{how:['킥은 발등·발 안쪽으로','점프 착지 주의','세트 사이 휴식'],eff:'하체 순발력과 균형감각을 써요.',care:'공식 MET 값이 없어 추정치예요.'},
+golf:{how:['스윙 전 몸통·어깨 회전 스트레칭','클럽을 들고 걸으면 운동량 증가','라운드 중 수분 보충'],eff:'18홀을 걸으면 8–10km를 걸어요.',care:'허리 회전이 반복돼 허리 통증에 주의해요.'},
+golfr:{how:['스윙 사이 충분히 쉬기','양쪽 회전 스트레칭','공 200개 이하로'],eff:'몸통 회전 근육을 써요.',care:'MET 값이 추정치예요.'},
+bowling:{how:['공은 손목을 고정하고 진자처럼','마지막 스텝에서 무릎을 굽혀 낮게','양쪽 스트레칭'],eff:'가벼운 활동이에요.',care:'한쪽 팔만 쓰니 반대쪽도 풀어 줘요.'},
+billiard:{how:['허리를 숙일 때 무릎을 살짝 굽히기','오래 숙이면 중간에 허리 펴기'],eff:'가벼운 활동이에요.',care:'칼로리 소모는 매우 낮아요.'}};
+const LV={
+walk:[['천천히 (시속 4km)',3.0],['보통 (시속 5km)',3.8],['빠르게 (시속 5.6km)',4.8],['아주 빠르게 (시속 6.4km)',5.5],['오르막 (경사 1–5%)',5.3]],
+hike:[['일반 등산',6.0],['배낭 메고',7.8]],
+spin:[['가볍게 (약 50W)',4.0],['보통 (90–100W)',6.0],['스피닝 수업',9.0],['고강도 (200W 이상)',10.8]],
+ellip:[['보통',5.0],['강하게',9.0]],
+rowm:[['보통 (100W 미만)',5.0],['강하게 (100–149W)',7.5],['아주 강하게 (150–199W)',11.0]],
+pilates:[['매트 (전통 방식)',1.8],['일반',2.8]],
+climb:[['쉬운·보통 루트',5.8],['어려운 루트',7.3],['볼더링',8.8]],
+boxing:[['샌드백',5.8],['샌드백 빠르게 (분당 120회)',8.5],['스파링',7.8],['킥복싱',7.3]],
+soccer:[['친선·동네 경기',7.0],['시합',9.5]],
+bball:[['슈팅 연습',5.0],['일반',7.5],['경기',8.0]],
+tennis:[['가볍게 랠리',6.8],['단식 경기',8.0]],
+badm:[['친선',5.5],['시합',7.0]],
+vball:[['일반',4.0],['시합',6.0],['비치발리볼',8.0]],
+squash:[['일반',7.3],['시합',12.0]],
+golf:[['걸어서 (클럽 들고)',4.3],['카트 타고',3.5]],
+bwcirc:[['가볍게',3.5],['맨몸 서킷',6.0],['HIIT 보통',7.0],['HIIT 강하게',11.0]]};
+const LVD={walk:1,spin:2,pilates:1,bball:2,tennis:1,bwcirc:1};
+ALLX.forEach(e=>{if(LV[e.id]){e.lv=LV[e.id];e.dl=LVD[e.id]||0;if(e.id==='climb'||e.id==='boxing')e.est=0}});
+const lvIdx=(e,c)=>{if(!e.lv)return 0;const k=c&&c.lv!=null&&c.lv!==''?+c.lv:e.dl;return k>=0&&k<e.lv.length?k:e.dl||0};
+const metOf=(e,c)=>e.lv?e.lv[lvIdx(e,c)][1]:e.met;
+function lvChips(e,c,i,pre){if(!e.lv||e.lv.length<2)return '';const k=lvIdx(e,c);return `<div class="chips sc lvc">${e.lv.map(([n,m],j)=>`<button type="button" class="chip sm${j===k?' on':''}" data-${pre}lv="${i},${j}">${esc(n)} <small>${m}</small></button>`).join('')}</div>`}
+function detHtml(e){const d=DET[e.id];if(!d&&!e.lv)return '';const w=+BW||70;
+  return `<div class="det2">${e.lv?`<p class="sst" style="margin:8px 0 4px">강도별 소모 (체중 ${w}kg · 30분)</p><table class="lvt">${e.lv.map(([n,m])=>`<tr><td>${esc(n)}</td><td>MET ${m}</td><td><b>${Math.round(m*w*.5)}</b> kcal</td></tr>`).join('')}</table>`:''}
+${d?`<p class="sst" style="margin:8px 0 4px">이렇게 해요</p><ol class="howl">${d.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="tx"><b>효과</b> ${esc(d.eff)}</p><p class="tx"><b>주의</b> ${esc(d.care)}</p>`:''}</div>`}
 
-function route(){const h=location.hash.replace('#','')||'log';const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe()}if(v==='history')setHV(HV)}
+const RELADD={"배달": ["치킨", "피자", "마라탕", "후토마키", "떡볶이", "족발", "보쌈", "짜장면", "짬뽕", "탕수육", "초밥", "햄버거", "곱창", "찜닭", "포케", "부리또"], "마라": ["마라탕", "마라샹궈", "꿔바로우", "훠궈", "양꼬치"], "초밥": ["후토마키", "연어초밥", "모둠초밥", "유부초밥", "사케동"], "김밥": ["후토마키", "꼬마김밥", "참치김밥", "삼각김밥"], "베트남": ["쌀국수", "분짜", "반미", "팟타이"], "멕시코": ["부리또", "타코"], "곱창": ["곱창구이", "막창구이", "대창구이", "낙곱새"], "탕후루": ["탕후루(딸기)", "탕후루(샤인머스캣)"], "찜": ["찜닭", "아구찜", "해물찜", "갈비찜"], "덮밥": ["제육덮밥", "사케동", "규동", "카츠동", "텐동", "마파두부덮밥", "회덮밥"]};
+/* ===== 식단: 음식 검색 → 추가 · 칼로리 계산기(재료) → 추가 ===== */
+Object.entries(RELADD).forEach(([k,v])=>{REL[k]=[...new Set([...(REL[k]||[]),...v])]});
+REL['과일']=[...new Set([...(REL['과일']||[]),...FOODS.filter(f=>f[3]==='과일').map(f=>f[0]),'샤인머스캣','참외','복숭아','망고','체리','단감','멜론'])];
+['채소','야채'].forEach(k=>{REL[k]=[...new Set([...(REL[k]||[]),'가지','단호박','청경채','케일','양상추','로메인','아스파라거스','셀러리','콜리플라워','부추','버섯','쌈채소','오이','당근','파프리카'])]});
+const DUI={fs:true,cc:true,fq:'',cq:''};try{const x=JSON.parse(localStorage.getItem('wk-dui')||'{}');if(x&&typeof x==='object'){DUI.fs=x.fs!==false;DUI.cc=x.cc!==false}}catch(e){}
+function saveDui(){try{localStorage.setItem('wk-dui',JSON.stringify({fs:DUI.fs,cc:DUI.cc}))}catch(e){}}
+const nz2=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
+function srch(list,q0,cat){const q=nz2(q0);if(!q)return {L:[],rel:[]};const relRaw=relTerms(q0.trim());const rel=relRaw.map(nz2);
+  const sc=f=>{const n=nz2(f[0]);if(n===q)return 0;if(n.startsWith(q))return .5;if(n.includes(q))return 1;if(cat&&nz2(f[3]||'')===q)return 1.5;const k=rel.findIndex(t=>t&&n.includes(t));return k<0?99:2+k/100};
+  const L=list.map(f=>[f,sc(f)]).filter(x=>x[1]<99).sort((a,b)=>a[1]-b[1]).slice(0,24).map(x=>x[0]);
+  return {L,rel:relRaw.filter(t=>list.some(f=>nz2(f[0]).includes(nz2(t)))).slice(0,12)}}
+const foodList=()=>[...myFoods.map(f=>[f.name,f.unit||'1회',Math.round(+f.kcal||0),'내 식사']),...myRecipes.map(r=>[r.name,'1인분',Math.round((+r.kcal||0)/(+r.serv||1)),'내 식사']),...FOODS];
+const QUICK=['배달','치킨','마라','초밥','면','밥','분식','과일','채소','음료','간식','술'];
+function dhd(k,t){return `<button type="button" class="dhd" data-dui="${k}" aria-expanded="${DUI[k]}">${t}<span>${DUI[k]?'닫기 ✕':'열기 ▾'}</span></button>`}
+function renderFS(){const B=$('fs-box');if(!B)return;
+  B.innerHTML=dhd('fs','🍱 음식 검색')+(DUI.fs?`<input id="fs-q" value="${esc(DUI.fq)}" placeholder="후토마키, 마라탕, 김치찌개, 사과…" aria-label="음식 검색" autocomplete="off" style="width:100%"><div id="fs-out"></div>`:'');if(DUI.fs)fsOut()}
+function fsOut(){const el=$('fs-out');if(!el)return;const q=DUI.fq.trim();
+  if(!q){el.innerHTML=`<div class="relc"><span class="rl">빠른 검색</span>${QUICK.map(t=>`<button type="button" class="chip" data-fsq="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;return}
+  const R=srch(foodList(),q,true);el._L=R.L;
+  el.innerHTML=(R.rel.length?`<div class="relc"><span class="rl">연관</span>${R.rel.map(t=>`<button type="button" class="chip" data-fsq="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:'')
+   +(R.L.length?R.L.map((f,i)=>`<div class="fsr"><span><b>${esc(f[0])}</b><small>${esc(f[1])}${f[3]?' · '+esc(f[3]):''}</small></span><b class="num k">${esc(f[2])}<small> kcal</small></b><button type="button" class="pri" data-fsa="${i}">추가</button></div>`).join('')
+     :'<p class="note" style="margin:6px 0">찾는 음식이 없어요. 칼로리를 알면 아래에 넣어 추가하고, 모르면 칼로리 계산기에서 재료로 계산해요.</p>')
+   +`<div class="fsr fsm"><span><b>"${esc(q)}"</b><small>칼로리 직접 넣기 (포장지 표기 등)</small></span><input id="fs-k" inputmode="decimal" placeholder="kcal" aria-label="칼로리"><button type="button" data-fsman="1">추가</button></div>`}
+function renderCC(){const B=$('cc-box');if(!B)return;
+  B.innerHTML=dhd('cc','🧮 칼로리 계산기 · 재료로 계산')+(DUI.cc?`<p class="note" style="margin:0 0 6px">재료·과일·채소를 검색해서 먹은 양(g 또는 개)을 넣으면 칼로리를 계산해 바로 추가해요.</p><input id="cc-q" value="${esc(DUI.cq)}" placeholder="닭가슴살, 사과, 브로콜리, 밥…" aria-label="재료 검색" autocomplete="off" style="width:100%"><div id="cc-out"></div>`:'');if(DUI.cc)ccOut()}
+function ccK(x,amt,u){const g=u==='u'?(+amt||0)*(+x[3]||0):(+amt||0);return Math.round(g*(+x[1]||0)/100)}
+function ccOut(){const el=$('cc-out');if(!el)return;const q=DUI.cq.trim();
+  if(!q){el.innerHTML=`<div class="relc"><span class="rl">빠른 검색</span>${['과일','채소','고기','닭','생선','계란','두부','밥','면','버섯','견과','기름','소스'].map(t=>`<button type="button" class="chip" data-ccq="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;return}
+  const R=srch(INGS,q,false);el._L=R.L;
+  el.innerHTML=(R.rel.length?`<div class="relc"><span class="rl">연관</span>${R.rel.map(t=>`<button type="button" class="chip" data-ccq="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:'')
+   +R.L.map((x,i)=>{const u=x[3]?'u':'g';const amt=x[3]?1:100;return `<div class="ccr" data-cci="${i}"><div class="cct"><b>${esc(x[0])}</b><small>100g당 ${esc(x[1])}kcal${x[3]?' · '+esc(x[2]):''}</small></div>
+<div class="ccin"><input inputmode="decimal" data-cca="${i}" value="${amt}" aria-label="먹은 양"><select data-ccu="${i}" aria-label="단위">${x[3]?`<option value="u" selected>× ${esc(x[2])}</option>`:''}<option value="g"${u==='g'?' selected':''}>g</option></select><b class="num" id="cck-${i}">${ccK(x,amt,u)}<small> kcal</small></b><button type="button" class="pri" data-ccadd="${i}">추가</button></div></div>`}).join('')
+   +(R.L.length?'':'<p class="note" style="margin:6px 0">찾는 재료가 없어요. 포장지의 100g당 칼로리로 계산해요.</p>')
+   +`<div class="ccr"><div class="cct"><b>"${esc(q)}" 직접 계산</b><small>100g당 칼로리 × 먹은 g</small></div><div class="ccin"><input inputmode="decimal" id="cc-mk" placeholder="100g당" aria-label="100g당 칼로리"><input inputmode="decimal" id="cc-mg" placeholder="g" aria-label="먹은 g"><button type="button" data-ccman="1">추가</button></div></div>`}
+function dAdded(n,k){toast(`${MEALN[curMeal]}에 "${n}" ${k}kcal 추가했어요`)}
+['fs-box','cc-box'].forEach(id=>{const B=$(id);if(!B)return;
+  B.addEventListener('input',ev=>{const t=ev.target;
+    if(t.id==='fs-q'){DUI.fq=t.value;fsOut();return}
+    if(t.id==='cc-q'){DUI.cq=t.value;ccOut();return}
+    if(t.dataset.cca!=null){const i=+t.dataset.cca;const x=$('cc-out')._L[i];const u=B.querySelector(`[data-ccu="${i}"]`).value;const k=$('cck-'+i);if(k)k.innerHTML=ccK(x,parseFloat(String(t.value).replace(',','.')),u)+'<small> kcal</small>'}});
+  B.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.ccu==null)return;const i=+t.dataset.ccu;const x=$('cc-out')._L[i];const a=B.querySelector(`[data-cca="${i}"]`);
+    a.value=t.value==='u'?'1':String(x[3]||100);$('cck-'+i).innerHTML=ccK(x,+a.value,t.value)+'<small> kcal</small>'});
+  B.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+    if(b.dataset.dui){DUI[b.dataset.dui]=!DUI[b.dataset.dui];saveDui();b.dataset.dui==='fs'?renderFS():renderCC();return}
+    if(b.dataset.fsq){DUI.fq=b.dataset.fsq;renderFS();return}
+    if(b.dataset.ccq){DUI.cq=b.dataset.ccq;renderCC();return}
+    if(b.dataset.fsa!=null){const f=$('fs-out')._L[+b.dataset.fsa];if(!f)return;addFood(f[0],f[1],f[2],f[3]==='내 식사'?'my':'db');dAdded(f[0],f[2]);b.textContent='추가됨 ✓';setTimeout(()=>{b.textContent='추가'},1200);return}
+    if(b.dataset.fsman){const k=parseFloat(String($('fs-k').value).replace(',','.'));const n=DUI.fq.trim();if(!n)return;if(!(k>=0&&k<10000)){$('fs-k').focus();toast('칼로리를 숫자로 넣어 주세요');return}addFood(n,'',Math.round(k),'manual');dAdded(n,Math.round(k));$('fs-k').value='';return}
+    if(b.dataset.ccadd!=null){const i=+b.dataset.ccadd;const x=$('cc-out')._L[i];const a=parseFloat(String(B.querySelector(`[data-cca="${i}"]`).value).replace(',','.'));const u=B.querySelector(`[data-ccu="${i}"]`).value;
+      if(!(a>0&&a<5000)){toast('먹은 양을 넣어 주세요');return}if(u==='u'&&a>30){toast('개수가 너무 많아요. g으로 넣으려면 단위를 g으로 바꿔 주세요');return}const k=ccK(x,a,u);const lb=u==='u'?(a===1?x[2]:`${r1(a)} × ${x[2]}`):`${r1(a)}g`;
+      addFood(`${x[0]} ${lb}`,'',k,'calc');dAdded(x[0],k);b.textContent='추가됨 ✓';setTimeout(()=>{b.textContent='추가'},1200);return}
+    if(b.dataset.ccman){const k1=parseFloat(String($('cc-mk').value).replace(',','.')),g=parseFloat(String($('cc-mg').value).replace(',','.'));const n=DUI.cq.trim();
+      if(!(k1>=0&&k1<1000)){$('cc-mk').focus();toast('100g당 칼로리를 넣어 주세요');return}if(!(g>0&&g<5000)){$('cc-mg').focus();toast('먹은 g을 넣어 주세요');return}const k=Math.round(k1*g/100);addFood(`${n} ${r1(g)}g`,'',k,'calc');dAdded(n,k);return}})});
+
+/* ===== 오늘 완료한 운동 (메인) ===== */
+function recLine(r){const a=[];(r.ex||[]).forEach(e=>a.push(e.k||e.n));if(r.run)a.push(`러닝 ${r.run.km}km`);if(r.swim)a.push(`수영 ${r.swim.m}m`);(r.act||[]).forEach(x=>a.push(`${x.k||x.n} ${x.min}분`));return a.slice(0,5).join(' · ')+(a.length>5?' 외':'')}
+function renderTodone(sv){const el=$('todone');if(!el)return;if(!sv.length){el.innerHTML='';return}
+  el.innerHTML=`<div class="ss todone"><p class="sst">${S.date===today()?'오늘':esc(S.date)} 완료한 운동</p>${sv.map(r=>`<div class="tdr"><span><b>${esc(rname(r))}</b><small>${esc(recLine(r))}</small></span><b class="num tdk">${esc(r.kcal?.total??0)}<small> kcal</small></b><button type="button" data-tded="${esc(rid(r))}">고치기</button></div>`).join('')}</div>`}
+$('todone').addEventListener('click',ev=>{const b=ev.target.closest('[data-tded]');if(!b)return;const r=records.find(x=>rid(x)===b.dataset.tded);if(!r)return;S=recToState(r);S.hide=false;open={};renderAll();$('msg').textContent='';const L=$('lift');if(L)L.scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* ===== 루틴 저장 확인 ===== */
+function rtBar(){const b=$('rsave');if(!b)return;b.disabled=!RED.dirty;b.textContent=RED.dirty?'저장하기':'저장됨 ✓'}
+let rtNext=null;
+function rtLeave(fn){if(!RED.dirty){fn();return}rtNext=fn;$('rtdlg').hidden=false}
+function rtRevert(){try{ROUTINES=cleanRoutines(JSON.parse(SAVED_RT||'[]'))}catch(e){}RED.dirty=false;RED.mode=false;if(RED.id&&!ROUTINES.some(r=>r.id===RED.id))RED.id=null;
+  if(S.rid&&!S.recId&&!S.dirty)S=ROUTINES.some(r=>r.id===S.rid)?Object.assign(fresh(S.rid),{date:S.date,hide:S.hide}):Object.assign(blankS(),{date:S.date});renderAll()}
+$('rt-yes').addEventListener('click',()=>{$('rtdlg').hidden=true;persistRoutines('루틴을 저장했어요 ✓');renderAll();const f=rtNext;rtNext=null;if(f)f()});
+$('rt-no').addEventListener('click',()=>{$('rtdlg').hidden=true;rtRevert();const f=rtNext;rtNext=null;if(f)f()});
+$('rtdlg').addEventListener('click',ev=>{if(ev.target.id==='rtdlg'){$('rtdlg').hidden=true;rtNext=null}});
+document.addEventListener('compositionstart',()=>{window.__ime=true});document.addEventListener('compositionend',()=>{window.__ime=false});
+
+function route(){const h=location.hash.replace('#','')||'log';const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
 
 try{const d=JSON.parse(localStorage.getItem('wk-draft3')||'null');if(d&&d.v===2&&d.date===today()&&Array.isArray(d.items))S=Object.assign(blankS(),d,{items:regroup(linkG(d.items.filter(i=>i&&LX[i.ex]).map(i=>isSet(LX[i.ex])?{ex:i.ex,g:+i.g||1,sets:Array.isArray(i.sets)?i.sets:[]}:{ex:i.ex,g:+i.g||1,c:Object.assign(cDef(LX[i.ex],null),i.c||{})})))})}catch(e){}
@@ -1796,7 +1974,7 @@ $('fr-root').addEventListener('click',frClick);$('pf-root').addEventListener('cl
 (async()=>{
   try{db=window.claude&&claude.use?await claude.use('db'):null}catch(e){db=null}
   if(!db&&window.FB_CONFIG){try{db=await fbStart()}catch(e){db=null}}
-  if(!db){try{const lr=JSON.parse(localStorage.getItem('wk-routines')||'null');if(Array.isArray(lr))ROUTINES=cleanRoutines(lr);applyProfile(JSON.parse(localStorage.getItem('wk-profile')||'null'))}catch(e){}
+  if(!db){try{const lr=JSON.parse(localStorage.getItem('wk-routines')||'null');if(Array.isArray(lr))ROUTINES=cleanRoutines(lr);SAVED_RT=JSON.stringify(ROUTINES);applyProfile(JSON.parse(localStorage.getItem('wk-profile')||'null'))}catch(e){}
     records=Object.entries(loadLocal()).map(([k,r])=>({...r,id:r.id||k})).sort(recSort);try{MEALS=JSON.parse(localStorage.getItem('wk-meals')||'{}')||{};myFoods=JSON.parse(localStorage.getItem('wk-myfoods')||'[]')||[];myRecipes=JSON.parse(localStorage.getItem('wk-recipes')||'[]')||[];const pd=JSON.parse(localStorage.getItem('wk-pet2')||'null');if(pd&&pd.cur)PETD=cleanPet(pd);loadMediaLocal();try{const a=JSON.parse(localStorage.getItem('wk-avatar')||'null');if(a&&ANI[a.an])AV=a}catch(e){}const eqd=JSON.parse(localStorage.getItem('wk-equip')||'null');if(eqd&&Array.isArray(eqd.locs)&&eqd.locs.length)EQS=eqd}catch(e){}renderAll();renderHistory();route();$('dbnote').textContent='지금은 이 기기에만 저장돼요.';return}
   const t=setTimeout(()=>{$('dbnote').textContent='기록을 아직 불러오지 못했어요. 연결을 확인해 주세요.'},10000);
   db.collection('meals').orderBy('date','desc').limit(120).onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.date&&Array.isArray(v.items))m[v.date]={date:String(v.date),items:v.items.filter(x=>x&&typeof x==='object').map(x=>({meal:['b','l','d','s'].includes(x.meal)?x.meal:'s',name:String(x.name||''),unit:String(x.unit||''),base:+x.base||0,amt:+x.amt||1,kcal:+x.kcal||0,src:String(x.src||'')}))}});
@@ -1804,15 +1982,15 @@ $('fr-root').addEventListener('click',frClick);$('pf-root').addEventListener('cl
   db.collection('media').onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.k&&okData(v.d))m[v.k]={d:v.d,t:v.t==='gif'?'gif':'img'}});MEDIA=m;renderPet();if(FB.on&&!$('v-friends').hidden&&!FB.view)renderFriends();if(FB.on&&!$('v-profile').hidden)renderProfile()},()=>{});
   db.doc('config/avatar').onSnapshot(snap=>{const d=snap.exists?snap.data():null;AV=d&&d.av&&ANI[d.av.an]?{an:d.av.an,vi:+d.av.vi||0,seed:(+d.av.seed)>>>0,st:+d.av.st||0}:null;fbPushAvatar()},()=>{});
   db.doc('config/pet').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&d.cur){PETD=cleanPet(d);renderPet()}else if(!d){ensurePet();savePet();renderPet()}else if(d&&d.name){PETD={cur:{animal:ANI[d.animal]?d.animal:'cat',variant:0,seed:newSeed(),name:String(d.name).slice(0,10),startXP:0,startDate:(records.map(r=>r.date).sort()[0])||today()},dex:[]};renderPet();savePet()}},()=>{});
-  db.doc('config/equip').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&Array.isArray(d.locs)&&d.locs.length){const locs=d.locs.filter(l=>l&&l.id).map(l=>({id:String(l.id),name:String(l.name||'장소').slice(0,12),have:Array.isArray(l.have)?l.have.filter(k=>EQN.some(x=>x[0]===k)):[]}));if(locs.length){EQS={cur:locs.some(l=>l.id===d.cur)?String(d.cur):locs[0].id,locs};renderLift();renderLib();update()}}},()=>{});
+  db.doc('config/equip').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&Array.isArray(d.locs)&&d.locs.length){const locs=d.locs.filter(l=>l&&l.id).map(l=>({id:String(l.id),name:String(l.name||'장소').slice(0,12),have:Array.isArray(l.have)?l.have.filter(k=>EQN.some(x=>x[0]===k)):[]}));if(locs.length){EQS={cur:locs.some(l=>l.id===d.cur)?String(d.cur):locs[0].id,locs};{const ae=document.activeElement;const typing=ae&&ae.closest&&ae.closest('#rt-root')&&/INPUT|TEXTAREA/.test(ae.tagName);renderLift();if(!typing)renderLib();update()}}}},()=>{});
   db.doc('config/recipes').onSnapshot(snap=>{const d=snap.exists?snap.data():null;myRecipes=Array.isArray(d?.list)?d.list.filter(r=>r&&r.name&&Array.isArray(r.ings)).map(r=>({id:String(r.id||''),name:String(r.name),serv:+r.serv||1,kcal:+r.kcal||0,ings:r.ings.filter(g=>g&&g.name).map(g=>({name:String(g.name),k100:+g.k100||0,ul:String(g.ul||''),ug:+g.ug||0,unit:g.unit==='u'?'u':'g',amt:+g.amt||0}))})):[];if(!$('v-diet').hidden){renderDiet();renderRecipe()}},()=>{});
   db.doc('config/foods').onSnapshot(snap=>{const d=snap.exists?snap.data():null;myFoods=Array.isArray(d?.list)?d.list.filter(f=>f&&f.name).map(f=>({name:String(f.name),unit:String(f.unit||''),kcal:+f.kcal||0})):[];if(!$('v-diet').hidden)renderDiet()},()=>{});
   db.doc('config/profile').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&typeof d==='object')applyProfile({sex:d.sex==='f'?'f':'m',by:+d.by||PDEF.by,h:+d.h||PDEF.h,w:+d.w||PDEF.w,bf:d.bf===''||d.bf==null?'':+d.bf,wc:d.wc===''||d.wc==null?'':+d.wc,act:+d.act||1.55})},()=>{});
-  db.doc('config/routines').onSnapshot(snap=>{const d=snap.exists?snap.data():null;ROUTINES=cleanRoutines(d&&d.list);
+  db.doc('config/routines').onSnapshot(snap=>{const d=snap.exists?snap.data():null;SAVED_RT=JSON.stringify(cleanRoutines(d&&d.list));if(RED.dirty)return;ROUTINES=cleanRoutines(d&&d.list);
     if(S.rid&&!S.dirty&&!S.recId&&ROUTINES.some(r=>r.id===S.rid))S=Object.assign(fresh(S.rid),{date:S.date});
     const ae=document.activeElement;const typing=ae&&ae.closest&&ae.closest('#rt-root')&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
     $('dt').value=S.date;renderChips();renderToday();update();if(!typing&&!RED.mode)renderRoutine()},()=>{});
-  db.collection('workouts').orderBy('date','desc').limit(1000).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(t);$('dbnote').textContent=''}records=snap.docs.map(d=>{const v=d.data();return v?{...v,id:v.id||d.id}:null}).filter(Boolean).sort(recSort);renderHistory()},e=>{clearTimeout(t);$('dbnote').textContent='기록을 불러오지 못했어요.'});
+  db.collection('workouts').orderBy('date','desc').limit(1000).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(t);$('dbnote').textContent=''}records=snap.docs.map(d=>{const v=d.data();return v?{...v,id:v.id||d.id}:null}).filter(Boolean).sort(recSort);renderHistory();try{update()}catch(e){}},e=>{clearTimeout(t);$('dbnote').textContent='기록을 불러오지 못했어요.'});
 })();
 }
 </script>
