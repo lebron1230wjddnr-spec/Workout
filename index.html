@@ -270,6 +270,7 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 .deat{min-height:34px;font-size:12px;padding:0 10px;color:#2f6b3f;border-color:#2f6b3f;white-space:nowrap}
 .stp{gap:2px}.stp button{width:32px!important}.stp input{min-width:44px;font-size:16px;padding:0 1px!important}
 .stp span.u{font-size:10.5px;line-height:1.1;min-width:0!important;width:auto!important;text-align:left;letter-spacing:-.02em;white-space:nowrap}
+.msin{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:4px;align-items:center}.msin input{width:100%;text-align:center;padding:0 4px}.msin em{font-style:normal;font-size:13px;color:var(--mute)}
 
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
@@ -599,16 +600,18 @@ function dSum(e,d){if(!e)return '';if(isSet(e)){const a=Array.isArray(d)?d:[];if
 function renderChips(){const el=$('chips');$('rp-h').hidden=!ROUTINES.length;
   el.innerHTML=ROUTINES.map(r=>`<button type="button" class="chip${S.rid===r.id?' on':''}" data-r="${esc(r.id)}" data-lpr="${esc(r.id)}">${esc(r.name)}</button>`).join('')}
 function runForm(c,i,pre){pre=pre||'';const d=RTD[c.type];return `<div class="chips sc">${RT.map(([k,n])=>`<button type="button" class="chip sm${c.type===k?' on':''}" data-${pre}rt="${i},${k}">${n}</button>`).join('')}</div>${!pre&&d?`<div class="rtd"><b>${rtName(c.type)}</b> · ${d[0]}<div class="kv" style="margin:6px 0 4px"><span>효과</span><b style="font-family:inherit;font-size:14px">${d[1]}</b><span>강도</span><b style="font-family:inherit;font-size:14px">${d[2]}</b></div><span>${d[3]}</span></div>`:''}`}
+function msIn(i,k,v,pm,ps){const t=pT(v);const m=v&&t?Math.floor(t/60):'',sc=v&&t?Math.round(t%60):'';
+  return `<span class="msin"><input data-cm="${i},${k},m" inputmode="numeric" value="${m}" placeholder="${pm}" aria-label="분" maxlength="3"><em>분</em><input data-cm="${i},${k},s" inputmode="numeric" value="${sc===''?'':String(sc).padStart(2,'0')}" placeholder="${ps}" aria-label="초" maxlength="2"><em>초</em></span>`}
 function todayItem(it,i){const e=LX[it.ex];const c=it.c;
   const head=`<div class="exh"><button type="button" class="exn" data-info="${i}"><span class="i">i</span>${isSet(e)?'':`<span aria-hidden="true">${e.ico}</span>`}${esc(e.n)}</button><span class="kc num" id="k-${i}"></span></div><p class="exk">${esc(e.k)}${isSet(e)?' · '+unitOf(e):e.t==='time'?` · MET ${e.met}${e.est?' (추정)':''}`:''}</p>`+(open[it.ex]?infoBox(e):'');
   if(isSet(e))return `<div class="ex">${head}${e.x2?`<p class="perhand">무게는 <b>한 손 덤벨</b> 기준이에요${e.id==='row'?' (한쪽씩)':''} · 볼륨·칼로리는 ${e.id==='row'?'양쪽':'양손'} 합산</p>`:''}`
     +it.sets.map((s,j)=>`<div class="set"><span class="sl num">${j+1}</span>${stepper(i,j,0,s[0],e.st,e.x2?'kg/손':'kg')}${stepper(i,j,1,s[1],1,'회')}</div>`).join('')
     +`<div class="mini"><button type="button" data-add="${i}">+ 세트</button><button type="button" data-del="${i}" ${it.sets.length?'':'disabled'}>− 세트</button>${it.sets.length?'':'<span class="note" style="margin:0;align-self:center">오늘은 건너뛰어요</span>'}</div></div>`;
-  if(e.t==='run')return `<div class="ex">${head}${runForm(c,i)}<div class="runf"><label>거리 (km)<input data-c="${i},km" inputmode="decimal" value="${esc(c.km)}" placeholder="5"></label><label>시간 (분:초)<input data-c="${i},time" inputmode="numeric" value="${esc(c.time)}" placeholder="27:30"></label>
-<label>평균 페이스 (분:초/km)<input data-c="${i},pace" inputmode="numeric" value="${esc(c.pace)}" placeholder="자동 계산"></label><label>평균 심박수 (bpm)<input data-c="${i},hr" inputmode="numeric" value="${esc(c.hr)}" placeholder="150"></label>
+  if(e.t==='run')return `<div class="ex">${head}${runForm(c,i)}<div class="runf"><label>거리 (km)<input data-c="${i},km" inputmode="decimal" value="${esc(c.km)}" placeholder="5"></label><label>시간${msIn(i,"time",c.time,"27","30")}</label>
+<label>평균 페이스 (/km)${msIn(i,"pace",c.pace,"자동","")}</label><label>평균 심박수 (bpm)<input data-c="${i},hr" inputmode="numeric" value="${esc(c.hr)}" placeholder="150"></label>
 <label>평균 케이던스 (spm)<input data-c="${i},cad" inputmode="numeric" value="${esc(c.cad)}" placeholder="175"></label><span></span><p class="note" id="ci-${i}" style="grid-column:1/-1;margin:0"></p></div></div>`;
   if(e.t==='swim')return `<div class="ex">${head}<div class="chips sc">${ST.map(([k,n])=>`<button type="button" class="chip sm${c.type===k?' on':''}" data-st="${i},${k}">${n}</button>`).join('')}</div>${(()=>{const d=STD[c.type];return d?`<div class="rtd"><b>${stName(c.type)}</b> · ${d[0]}<br><span>${d[1]}</span></div>`:''})()}
-<div class="runf"><label>거리 (m)<input data-c="${i},m" inputmode="numeric" value="${esc(c.m)}" placeholder="1000"></label><label>시간 (분:초)<input data-c="${i},time" inputmode="numeric" value="${esc(c.time)}" placeholder="30:00"></label>
+<div class="runf"><label>거리 (m)<input data-c="${i},m" inputmode="numeric" value="${esc(c.m)}" placeholder="1000"></label><label>시간${msIn(i,"time",c.time,"30","00")}</label>
 <label>레인 길이<select data-c="${i},pool">${['25','50'].map(v=>`<option value="${v}" ${c.pool===v?'selected':''}>${v}m</option>`).join('')}</select></label><label>평균 심박수 (bpm)<input data-c="${i},hr" inputmode="numeric" value="${esc(c.hr)}" placeholder="140"></label>
 <p class="note" id="ci-${i}" style="grid-column:1/-1;margin:0"></p></div></div>`;
   return `<div class="ex">${head}<div class="set"><span class="sl"></span><div class="stp"><button type="button" data-tm="${i},-5" aria-label="5분 줄이기">−</button><input inputmode="numeric" data-c="${i},min" value="${esc(c.min)}" aria-label="시간(분)"><button type="button" data-tm="${i},5" aria-label="5분 늘리기">+</button><span>분</span></div></div>${+c.min>0?'':'<p class="note" style="margin:2px 0 0">0분이면 오늘은 건너뛰어요</p>'}</div>`}
@@ -660,7 +663,9 @@ $('lift').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
   renderToday();update()});
 $('lift').addEventListener('input',ev=>{const t=ev.target;
   if(t.dataset.i){const[i,j,f]=t.dataset.i.split(',');S.items[i].sets[j][f]=t.value;S.dirty=true;update();return}
-  if(t.dataset.c){const[i,k]=t.dataset.c.split(',');S.items[i].c[k]=t.value;S.dirty=true;update()}});
+  if(t.dataset.c){const[i,k]=t.dataset.c.split(',');S.items[i].c[k]=t.value;S.dirty=true;update();return}
+  if(t.dataset.cm){const[i,k,f]=t.dataset.cm.split(',');t.value=t.value.replace(/[^0-9]/g,'');const w=t.closest('.msin');const m=w.querySelector('[data-cm$=",m"]').value,sc=w.querySelector('[data-cm$=",s"]').value;
+    if(f==='s'&&+sc>59){t.value='59'}S.items[i].c[k]=m===''&&sc===''?'':`${+m||0}:${String(Math.min(59,+sc||0)).padStart(2,'0')}`;S.dirty=true;update();if(f==='m'&&t.value.length>=3)w.querySelector('[data-cm$=",s"]').focus()}});
 $('lift').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.c&&t.tagName==='SELECT'){const[i,k]=t.dataset.c.split(',');S.items[i].c[k]=t.value;S.dirty=true;update()}
   if(t.dataset.c&&/,min$/.test(t.dataset.c))renderToday(),update()});
 $('dt').addEventListener('change',ev=>{S.date=ev.target.value||today();update();if(!$('v-diet').hidden)renderDiet()});
