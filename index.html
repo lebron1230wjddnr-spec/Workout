@@ -1180,7 +1180,7 @@ let HOPEN=null;
 const dowK=d=>{const t=new Date(d+'T00:00:00');return isNaN(t)?'':'('+'일월화수목금토'[t.getDay()]+')'};
 function renderDays(){const L=$('list');if(!L)return;const g=[];const ix={};
   for(const r of records){const d=r.date||'';if(ix[d]==null){ix[d]=g.length;g.push({d,rs:[]})}g[ix[d]].rs.push(r)}
-  if(!HOPEN)HOPEN=new Set(g.length?[g[0].d]:[]);
+  if(!HOPEN)HOPEN=new Set();
   const all=g.length&&g.every(x=>HOPEN.has(x.d));
   L.innerHTML=`<div class="hdtools"><span>${g.length}일 · ${records.length}회</span><button type="button" class="lnk" data-hall="${all?0:1}">${all?'모두 접기 ▴':'모두 펼치기 ▾'}</button></div>`+g.map(x=>{const on=HOPEN.has(x.d);const k=x.rs.reduce((a,r)=>a+(+r.kcal?.total||0),0);
     return `<div class="hday${on?' on':''}"><button type="button" class="hdh" data-hday="${esc(x.d)}" aria-expanded="${on}"><span class="hdt"><b class="num">${esc(x.d)}</b> <small>${dowK(x.d)}${x.rs.length>1?' · '+x.rs.length+'회':''}</small><small class="hdn">${esc(x.rs.map(rname).join(' · '))}</small></span><span class="hdk"><b class="num">${Math.round(k).toLocaleString()}</b> kcal <i>${on?'▴':'▾'}</i></span></button>${on?`<div class="hdb">${x.rs.map(r=>recHtml(r,true)).join('')}</div>`:''}</div>`}).join('')}
