@@ -251,6 +251,11 @@ header.top{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;al
 .seg2.three{grid-template-columns:repeat(3,1fr)}
 .hero .row{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))!important}
 .hcr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.hcr b{display:block;font-size:14px}.hcr small{color:var(--mute);font-size:12px}.hcr button{min-height:36px;font-size:13px}
+.hcd .kv{grid-template-columns:minmax(0,1fr) auto}.hcd .kv b{font-family:inherit;font-size:14px}
+.hcch{margin:10px 0 0}.hcchh{display:flex;justify-content:space-between;align-items:baseline}.hcchh b{font-size:13px}.hcchh small{font-size:11px;color:var(--mute)}.hcch svg{width:100%;height:76px;display:block;background:var(--soft);border-radius:8px}.hcax{display:flex;justify-content:space-between;font-size:10px;color:var(--mute)}
+.zbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-bottom:4px}.zbar i{display:block}.zrow{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}.zrow i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.zrow small{color:var(--mute)}
+.splr{display:grid;grid-template-columns:48px minmax(0,1fr) 72px;gap:8px;align-items:center;font-size:13px;padding:2px 0}.splr b{text-align:right;font-family:"Barlow Condensed",sans-serif;font-size:16px}.sb{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.sb i{display:block;height:100%;background:var(--steel);border-radius:5px}
+.hcwarn{background:var(--steelbg);color:var(--steel);border-radius:10px;padding:8px 10px;font-size:13px;margin:0 0 8px}.hcwarn button{min-height:34px;font-size:13px;margin-top:6px}
 .hcok{color:#2f6b3f;font-size:13px;font-weight:700}.hcsteps{padding-left:18px;margin:0 0 6px}.hcsteps li{margin:3px 0}
 .relc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.relc:empty{display:none}.relc .chip{min-height:32px;font-size:13px;padding:0 10px}.relc .rl{font-size:12px;color:var(--mute);align-self:center}
 .rgh{font-size:12px;color:var(--mute);margin:10px 0 2px;font-weight:700}
@@ -997,8 +1002,8 @@ function recHtml(r,own){
       +(Array.isArray(r.act)?r.act.map(a=>`<tr><td>${esc(LX[a.id]?.ico||'')} ${esc(a.k||a.n)} ${esc(a.min)}분<br><small style="color:var(--mute)">${esc(a.n)}</small></td><td>${esc(a.kcal)} kcal</td></tr>`).join(''):'')
       +(r.swim?`<tr><td>${esc(stName(r.swim.type))} ${esc(r.swim.m)}m${r.swim.sec?' · '+esc(fT(r.swim.sec)):''}<br><small style="color:var(--mute)">${[r.swim.p100?'100m당 '+esc(fT(r.swim.p100)):'',r.swim.laps?esc(r.swim.laps)+'바퀴 ('+esc(r.swim.pool)+'m)':'',r.swim.hr?'심박 '+esc(r.swim.hr)+'bpm':''].filter(Boolean).join(' · ')}</small></td><td>${esc(r.kcal?.swim??0)} kcal</td></tr>`:'')
       +(r.run?`<tr><td>${esc(rtName(r.run.type))} ${esc(r.run.km)}km${r.run.sec?' · '+esc(fT(r.run.sec)):r.run.min?' · '+esc(r.run.min)+'분':''}<br><small style="color:var(--mute)">${[r.run.pace?'페이스 '+esc(fT(r.run.pace))+'/km':'',r.run.hr?'심박 '+esc(r.run.hr)+'bpm':'',r.run.cad?'케이던스 '+esc(r.run.cad)+'spm':''].filter(Boolean).join(' · ')}</small></td><td>${esc(r.kcal?.run??0)} kcal</td></tr>`:'');
-    return `<div class="rec"><div class="rech"><span><span class="num" style="font-size:20px">${esc(r.date)}</span> · ${esc(rname(r))}</span><b class="num" style="color:var(--red);font-size:22px">${esc(r.kcal?.total??0)} kcal</b></div><div class="note" style="margin:2px 0 0">${[r.sets?'볼륨 '+esc((r.vol||0).toLocaleString())+'kg · '+esc(r.sets)+'세트':'',r.run?'러닝 '+esc(r.run.km)+'km':'',r.swim?'수영 '+esc(r.swim.m)+'m':'',Array.isArray(r.act)&&r.act.length?esc(r.act.map(a=>a.k).join('·'))+' '+esc(r.act.reduce((x,a)=>x+(+a.min||0),0))+'분':''].filter(Boolean).join(' · ')||'&nbsp;'}</div>
-<details><summary style="font-weight:500;font-size:14px;margin-top:6px">상세 보기</summary><table>${rows}</table>
+    return `<div class="rec"><div class="rech"><span><span class="num" style="font-size:20px">${esc(r.date)}</span> · ${esc(rname(r))}</span><b class="num" style="color:var(--red);font-size:22px">${esc(r.kcal?.total??0)} kcal</b></div><div class="note" style="margin:2px 0 0">${[r.sets?'볼륨 '+esc((r.vol||0).toLocaleString())+'kg · '+esc(r.sets)+'세트':'',r.run?'러닝 '+esc(r.run.km)+'km'+(r.run.elev!=null?' ▲'+esc(r.run.elev)+'m':''):'',r.swim?'수영 '+esc(r.swim.m)+'m':'',Array.isArray(r.act)&&r.act.length?esc(r.act.map(a=>a.k).join('·'))+' '+esc(r.act.reduce((x,a)=>x+(+a.min||0),0))+'분':''].filter(Boolean).join(' · ')||'&nbsp;'}</div>
+<details><summary style="font-weight:500;font-size:14px;margin-top:6px">상세 보기</summary><table>${rows}</table>${r.src==='hc'?hcDetailHtml(r):''}
 ${own?`<div class="mini"><button type="button" data-edit="${esc(rid(r))}">불러와서 수정</button><button type="button" data-rm="${esc(rid(r))}">삭제</button></div>`:''}</details></div>`}
 
 const listClick=async ev=>{const b=ev.target.closest('button');if(!b)return;
@@ -1406,12 +1411,40 @@ function hcMark(id){try{const s=hcDoneIds();s.add(id);localStorage.setItem('wk-h
 const hcId=x=>'hc-'+String(x.id||x.start).replace(/[^A-Za-z0-9_-]/g,'').slice(0,60);
 const hcHave=x=>records.some(r=>r.id===hcId(x))||hcDoneIds().has(hcId(x));
 function hcStatus(){try{return window.AndroidBridge&&AndroidBridge.hcStatus?AndroidBridge.hcStatus():'web'}catch(e){return 'web'}}
-function hcRec(x){const d=new Date(x.start);const km=r1((+x.m||0)/1000);const sec=Math.max(1,Math.round((x.end-x.start)/1000));const cad=x.steps&&sec>60?Math.round(x.steps/(sec/60)):null;const k=Math.round(BW*km);
+function hcZones(raw){const z=[0,0,0,0,0];if(!Array.isArray(raw))return z;const mx=220-age();raw.forEach(([dt,b])=>{const pc=b/mx*100;z[pc<60?0:pc<70?1:pc<80?2:pc<90?3:4]+=+dt||0});return z.map(Math.round)}
+function hcRec(x){const d=new Date(x.start);const D=x.d||{};const km=r1((+x.m||0)/1000);const el=Math.max(1,Math.round((x.end-x.start)/1000));const sec=D.mv>0?Math.round(D.mv/1000):el;
+  const cad0=D.cadAvg?Math.round(D.cadAvg):x.steps&&sec>60?Math.round(x.steps/(sec/60)):null;const k=Math.round(BW*km);
+  const det={};['elev','hrMax','hrMin','cadAvg','cadMax','spdAvg','spdMax','pwrAvg','pwrMax','act','vo2','restM','restS'].forEach(f=>{if(D[f]!=null&&isFinite(+D[f]))det[f]=Math.round(+D[f]*100)/100});
+  ['splits','laps','hrS','spS'].forEach(f=>{if(Array.isArray(D[f])&&D[f].length)det[f]=D[f].slice(0,f==='splits'||f==='laps'?100:130)});if(D.hrAll)det.z=hcZones(D.hrAll);det.mx=220-age();
   return {id:hcId(x),date:dkey(d),routine:'',rname:'러닝 · '+hcOrigin(x.origin),v:2,ord:[['run',1]],ex:[],act:[],fin:null,
-    run:{type:x.tm?'treadmill':'road',km,sec,min:r1(sec/60),pace:km?Math.round(sec/km):0,hr:x.hr?Math.round(x.hr):null,cad:cad&&cad>=60&&cad<=260?cad:null},swim:null,
+    run:{type:x.tm?'treadmill':'road',km,sec,min:r1(sec/60),pace:km?Math.round(sec/km):0,hr:x.hr?Math.round(x.hr):null,cad:cad0&&cad0>=60&&cad0<=260?cad0:null,elev:det.elev!=null?Math.round(det.elev):null},swim:null,
     kcal:{lift:0,run:k,swim:0,act:0,total:k},vol:0,sets:0,min:0,mus:{qd:Math.min(12,km),ham:Math.min(12,km/2),glu:Math.min(12,km/2)},src:'hc',
-    hc:{origin:x.origin||'',kcal:x.kcal?Math.round(x.kcal):null,start:x.start,end:x.end,title:String(x.title||'').slice(0,40)},savedAt:new Date().toISOString()}}
-async function hcImport(list){let n=0;for(const x of list){if(!(+x.m>0)||hcHave(x))continue;const rec=hcRec(x);
+    hc:{origin:x.origin||'',kcal:x.kcal?Math.round(x.kcal):null,steps:x.steps?Math.round(x.steps):null,start:x.start,end:x.end,el,title:String(x.title||'').slice(0,40),d:det,dv:2},savedAt:new Date().toISOString()}}
+const hcOld=x=>{const r=records.find(q=>q.id===hcId(x));return r&&r.src==='hc'&&!(r.hc&&r.hc.dv>=2)&&x.d?r:null};
+function hcChart(pts,o){if(!Array.isArray(pts)||pts.length<3)return '';const W=300,H=76,P=4;const xs=pts.map(p=>+p[0]),ys=pts.map(p=>o.f?o.f(+p[1]):+p[1]);const x0=Math.min(...xs),x1=Math.max(...xs)||1;
+  let y0=Math.min(...ys),y1=Math.max(...ys);if(y1-y0<1){y0-=1;y1+=1}const X=v=>P+(v-x0)/(x1-x0||1)*(W-2*P),Y=v=>o.inv?P+(v-y0)/(y1-y0)*(H-2*P):H-P-(v-y0)/(y1-y0)*(H-2*P);
+  const bands=(o.bands||[]).map(([a,b,c])=>{const ya=Y(Math.max(y0,Math.min(y1,a))),yb=Y(Math.max(y0,Math.min(y1,b)));return `<rect x="0" y="${Math.min(ya,yb)}" width="${W}" height="${Math.abs(ya-yb)}" fill="${c}" opacity=".13"/>`}).join('');
+  const d=pts.map((p,i)=>(i?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(ys[i]).toFixed(1)).join(' ');
+  return `<div class="hcch"><div class="hcchh"><b>${o.t}</b><small>${o.inv?`가장 빠름 ${o.lab(y0)} · 가장 느림 ${o.lab(y1)}`:`최고 ${o.lab(y1)} · 최저 ${o.lab(y0)}`}</small></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${o.t} 그래프">${bands}<path d="${d}" fill="none" stroke="${o.c}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg><div class="hcax"><span>0:00</span><span>${fT(x1)||''}</span></div></div>`}
+function hcDetailHtml(r){const h=r.hc;const d=h&&h.d;if(!d)return h&&h.src!=='x'&&r.src==='hc'?'<p class="note">누적기록 탭 → 삼성헬스 러닝 불러오기를 누르면 고도·심박 그래프 같은 상세 값이 채워져요.</p>':'';const R=r.run||{};const kv=[];
+  const add=(k,v)=>{if(v!==''&&v!=null&&v!==false)kv.push(`<span>${k}</span><b>${v}</b>`)};
+  add('운동 시간',fT(R.sec)+(h.el&&h.el>R.sec+30?` <small>(경과 ${fT(h.el)})</small>`:''));add('거리',R.km+' km');
+  add('평균 페이스',R.pace?fT(R.pace)+' /km':'');if(d.spdMax)add('최고 페이스',fT(1000/d.spdMax)+' /km');if(d.spdAvg)add('평균 속도',r1(d.spdAvg*3.6)+' km/h');
+  if(d.elev!=null)add('상승 고도',Math.round(d.elev)+' m');
+  if(R.hr)add('평균 심박',R.hr+' bpm');if(d.hrMax)add('최고 심박',Math.round(d.hrMax)+' bpm');if(d.hrMin)add('최저 심박',Math.round(d.hrMin)+' bpm');
+  if(R.cad)add('평균 케이던스',R.cad+' spm');if(d.cadMax)add('최고 케이던스',Math.round(d.cadMax)+' spm');if(h.steps)add('걸음 수',h.steps.toLocaleString()+' 걸음');
+  if(d.pwrAvg)add('평균 파워',Math.round(d.pwrAvg)+' W');if(d.pwrMax)add('최고 파워',Math.round(d.pwrMax)+' W');
+  if(d.vo2)add('최대산소섭취량 VO2max',r1(d.vo2)+' ml/kg/min');
+  if(h.kcal)add('칼로리 (삼성헬스 총)',h.kcal+' kcal');if(d.act)add('활동 칼로리 (삼성헬스)',Math.round(d.act)+' kcal');
+  const mx=d.mx||(220-age());const ZC=['#8fb4d1','#3c8d4f','#b8860b','#d1622b','#c0392b'],ZN=['Zone 1 회복','Zone 2 유산소','Zone 3 템포','Zone 4 젖산역치','Zone 5 최대'];
+  const zt=(d.z||[]).reduce((a,b)=>a+b,0);
+  const zones=zt?`<p class="sst" style="margin:10px 0 4px">심박 구간 (최대심박 ${mx} = 220 − 나이 기준)</p><div class="zbar">${d.z.map((v,i)=>v?`<i style="flex:${v};background:${ZC[i]}" title="${ZN[i]}"></i>`:'').join('')}</div>${d.z.map((v,i)=>v?`<div class="zrow"><span><i style="background:${ZC[i]}"></i>${ZN[i]} <small>${[0,60,70,80,90][i]}–${[60,70,80,90,100][i]}%</small></span><b>${fT(v)} · ${Math.round(v/zt*100)}%</b></div>`:'').join('')}`:'';
+  const sp=Array.isArray(d.splits)&&d.splits.length?(()=>{const mxs=Math.max(...d.splits),mns=Math.min(...d.splits);return `<p class="sst" style="margin:10px 0 4px">1km 구간 기록</p>${d.splits.map((t,i)=>`<div class="splr"><span>${i+1}km</span><span class="sb"><i style="width:${Math.round(40+60*(mxs-t)/(mxs-mns||1))}%;${t===mns?'background:var(--red)':''}"></i></span><b>${fT(t)}</b></div>`).join('')}${d.restM?`<div class="splr"><span>+${d.restM}m</span><span class="sb"></span><b>${fT(d.restS)}</b></div>`:''}`})():'';
+  const laps=Array.isArray(d.laps)&&d.laps.length>1?`<p class="sst" style="margin:10px 0 4px">랩</p>${d.laps.map((l,i)=>`<div class="splr"><span>랩 ${i+1}</span><span>${l[2]?(l[2]/1000).toFixed(2)+'km':''}</span><b>${fT(l[1])}${l[2]?' · '+fT(l[1]/(l[2]/1000))+'/km':''}</b></div>`).join('')}`:'';
+  const hrBands=[[0,mx*.6,ZC[0]],[mx*.6,mx*.7,ZC[1]],[mx*.7,mx*.8,ZC[2]],[mx*.8,mx*.9,ZC[3]],[mx*.9,mx*1.2,ZC[4]]];
+  const ch=hcChart(d.hrS,{t:'심박수',c:'#d1222b',lab:v=>Math.round(v)+'bpm',bands:hrBands})+hcChart((d.spS||[]).filter(p=>+p[1]>500),{t:'페이스',c:'#24455e',f:v=>1e6/v,inv:true,lab:v=>fT(v)+'/km'});
+  return `<div class="hcd"><p class="sst" style="margin:8px 0 4px">📈 ${esc(hcOrigin(h.origin))} 상세</p><div class="kv">${kv.join('')}</div>${ch}${zones}${sp}${laps}</div>`}
+async function hcImport(list){let n=0;for(const x of list){if(!(+x.m>0))continue;const old=hcOld(x);if(hcHave(x)&&!old)continue;const rec=hcRec(x);if(old){rec.date=old.date;rec.rname=old.rname}
     try{if(db)await db.collection('workouts').doc(rec.id).set(rec);else{const all=loadLocal();all[rec.id]=rec;localStorage.setItem('wk-records',JSON.stringify(all));records=Object.values(all).map(r=>({...r,id:rid(r)})).sort(recSort)}
       hcMark(rec.id);if(!records.some(r=>r.id===rec.id))records=[rec,...records].sort(recSort);n++}catch(e){}}
   if(n){renderHistory();update()}return n}
@@ -1423,13 +1456,13 @@ function renderHc(){const el=$('hcbox');if(!el)return;HC.st=hcStatus();
   if(HC.st==='denied'){el.innerHTML=head+`<p class="note" style="margin:0 0 8px">삼성헬스로 측정한 러닝(거리·시간·페이스·심박·케이던스)을 이 앱 기록으로 가져와요. 휴대폰에 들어 있는 Health Connect를 거쳐 연결돼요.</p>
 <ol class="note hcsteps"><li><b>삼성헬스</b> 앱 → 오른쪽 위 ⋮ → <b>설정</b> → <b>Health Connect</b> → 앱 권한에서 삼성헬스의 운동 데이터 공유를 켜요.</li><li>아래 <b>연결하기</b>를 눌러 운동·거리·심박수·걸음 수·칼로리 읽기를 허용해요.</li></ol>
 <button type="button" class="save" id="hc-go" style="margin-top:4px">삼성헬스(Health Connect) 연결하기</button><button type="button" class="lnk" id="hc-set">권한 창이 안 뜨면: Health Connect 설정 열기</button><p class="msg${HC.err?' err':''}">${esc(HC.msg)}</p>`;return}
-  const L=hcRuns();const nw=L.filter(x=>+x.m>0&&!hcHave(x));
+  const L=hcRuns();const nw=L.filter(x=>+x.m>0&&(!hcHave(x)||hcOld(x)));let miss=0;try{miss=AndroidBridge.hcMissing?AndroidBridge.hcMissing():0}catch(e){}
   el.innerHTML=head+`<label class="ckl" style="margin:0 0 8px"><input type="checkbox" id="hc-auto" ${HC.auto?'checked':''}> 앱을 열 때 새 러닝 자동으로 가져오기</label>
-<div class="mini" style="margin:0"><button type="button" id="hc-read" class="pri" ${HC.busy?'disabled':''}>${HC.busy?'불러오는 중…':'최근 30일 러닝 불러오기'}</button>${nw.length?`<button type="button" id="hc-all">새 기록 ${nw.length}개 모두 가져오기</button>`:''}<button type="button" id="hc-set">권한 설정</button></div>
+${miss?`<div class="hcwarn">상승 고도·속도·파워 같은 상세 값 권한 ${miss}개가 아직 꺼져 있어요. <button type="button" id="hc-go">상세 권한 허용하기</button></div>`:''}<div class="mini" style="margin:0"><button type="button" id="hc-read" class="pri" ${HC.busy?'disabled':''}>${HC.busy?'불러오는 중…':'최근 30일 러닝 불러오기'}</button>${nw.length?`<button type="button" id="hc-all">새 기록·상세 ${nw.length}개 모두 가져오기</button>`:''}<button type="button" id="hc-set">권한 설정</button></div>
 <p class="msg${HC.err?' err':''}">${esc(HC.msg)}</p>
-${HC.runs?(L.length?L.map((x,i)=>{const km=(+x.m||0)/1000;const sec=Math.round((x.end-x.start)/1000);const d=new Date(x.start);const have=hcHave(x);
-  return `<div class="hcr"><span><b>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${km?r1(km)+'km':'거리 없음'}${x.tm?' · 트레드밀':''}</b><small>${fT(sec)}${km?' · '+fT(sec/km)+'/km':''}${x.hr?' · 심박 '+Math.round(x.hr):''}${x.steps&&sec>60?' · '+Math.round(x.steps/(sec/60))+'spm':''} · ${esc(hcOrigin(x.origin))}</small></span>${have?'<span class="hcok">가져옴 ✓</span>':km?`<button type="button" data-hci="${i}">가져오기</button>`:'<span class="note" style="margin:0">거리 없음</span>'}</div>`}).join(''):'<p class="note">최근 30일 동안 Health Connect에 들어온 러닝이 없어요. 삼성헬스 → 설정 → Health Connect에서 공유가 켜져 있는지, 삼성헬스에서 동기화가 됐는지 확인해 주세요.</p>'):''}
-<p class="note" style="margin:6px 0 0">칼로리는 이 앱 방식(체중×거리)으로 계산해요. 시간에는 일시정지가 포함될 수 있어요.</p>`}
+${HC.runs?(L.length?L.map((x,i)=>{const km=(+x.m||0)/1000;const sec=Math.round((x.end-x.start)/1000);const d=new Date(x.start);const have=hcHave(x)&&!hcOld(x);const upd=hcOld(x);
+  return `<div class="hcr"><span><b>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${km?r1(km)+'km':'거리 없음'}${x.tm?' · 트레드밀':''}</b><small>${fT(sec)}${km?' · '+fT(sec/km)+'/km':''}${x.hr?' · 심박 '+Math.round(x.hr):''}${x.d&&x.d.elev!=null?' · ▲'+Math.round(x.d.elev)+'m':''}${x.steps&&sec>60?' · '+Math.round(x.steps/(sec/60))+'spm':''} · ${esc(hcOrigin(x.origin))}</small></span>${have?'<span class="hcok">가져옴 ✓</span>':km?`<button type="button" data-hci="${i}">${upd?'상세 채우기':'가져오기'}</button>`:'<span class="note" style="margin:0">거리 없음</span>'}</div>`}).join(''):'<p class="note">최근 30일 동안 Health Connect에 들어온 러닝이 없어요. 삼성헬스 → 설정 → Health Connect에서 공유가 켜져 있는지, 삼성헬스에서 동기화가 됐는지 확인해 주세요.</p>'):''}
+<p class="note" style="margin:6px 0 0">칼로리는 이 앱 방식(체중×거리)으로 계산하고, 삼성헬스 값은 상세에 따로 보여요. 시간은 일시정지를 뺀 운동 시간이에요(값이 있을 때).</p>`}
 function hcRead(days){if(HC.busy)return;HC.busy=true;HC.msg='';HC.err=false;renderHc();try{AndroidBridge.hcRead(days||30)}catch(e){HC.busy=false;HC.msg='불러오지 못했어요.';HC.err=true;renderHc()}}
 window.wkHcRuns=async function(json){HC.busy=false;try{HC.runs=JSON.parse(json)||[]}catch(e){HC.runs=[]}
   if(HC.autoRun){HC.autoRun=false;const n=await hcImport(hcRuns());if(n)toast(`삼성헬스 러닝 ${n}개를 가져왔어요 🏃`)}
@@ -1441,7 +1474,7 @@ $('hcbox').addEventListener('click',async ev=>{const b=ev.target.closest('button
   if(b.id==='hc-set'){try{AndroidBridge.hcSettings()}catch(e){}return}
   if(b.id==='hc-read'){hcRead(30);return}
   if(b.id==='hc-all'){b.disabled=true;const n=await hcImport(hcRuns());HC.msg=n?`${n}개를 가져왔어요.`:'새로 가져올 기록이 없어요.';HC.err=false;renderHc();return}
-  if(b.dataset.hci!=null){const x=hcRuns()[+b.dataset.hci];if(!x)return;b.disabled=true;const n=await hcImport([x]);HC.msg=n?'가져왔어요. 누적기록과 다마고치 성장에 반영돼요.':'이미 가져온 기록이에요.';HC.err=false;renderHc()}});
+  if(b.dataset.hci!=null){const x=hcRuns()[+b.dataset.hci];if(!x)return;b.disabled=true;const n=await hcImport([x]);HC.msg=n?'가져왔어요. 누적기록 → 기록의 "상세 보기"에서 고도·심박 그래프를 볼 수 있어요.':'이미 가져온 기록이에요.';HC.err=false;renderHc()}});
 $('hcbox').addEventListener('change',ev=>{if(ev.target.id==='hc-auto'){HC.auto=ev.target.checked;try{localStorage.setItem('wk-hc-auto',HC.auto?'1':'0')}catch(e){}}});
 function hcAuto(){if(HC.busy||!HC.auto||hcStatus()!=='ok')return;HC.autoRun=true;hcRead(7)}
 setTimeout(hcAuto,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(hcAuto,1500)});
