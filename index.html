@@ -941,22 +941,20 @@ function addBonus(c,n){const T=totalXP().xp;const cur=T-(+c.startXP||0)+(+c.bonu
 function petIdleCheck(){const c=PETD.cur;if(!c||!c.touch)return;const td=today();const idle=Math.round((new Date(td)-new Date(c.touch))/864e5);if(idle<4||c.pen===td)return;
   const from=c.pen&&c.pen>c.touch?Math.round((new Date(c.pen)-new Date(c.touch))/864e5):3;const days=Math.max(1,idle-from);const lost=-addBonus(c,-5*days);c.pen=td;savePetSoon();
   if(lost>0)setTimeout(()=>toast(`${J(c.name,'이','가')} ${idle}일 동안 못 만나서 스트레스를 받았어요 💢 성장 −${lost}`),600)}
-function petMini2(p){const c=PETD.cur;const hd=c.hd&&c.hd.d===today()?c.hd.n:0;const worked=records.some(r=>r.date===today());const snack=worked&&c.snack!==today();
-  return `<div class="pint"><span>❤️ 오늘 하트 ${hd}/10</span>${p.mood==='stress'?`<span class="warn">💢 ${p.idle>=4?p.idle+'일째 안 만나서':'연타해서'} 스트레스 · 천천히 3번 쓰다듬어 달래 주세요</span>`:''}${snack?'<button type="button" class="nmed" id="petsnack">🍖 간식 주기 +5</button>':''}</div>`}
-function petTap(){const now=Date.now();const c=PETD.cur;const td=today();const hr=new Date().getHours();tapTimes=tapTimes.filter(t=>now-t<2500);tapTimes.push(now);
+function petMini2(p){const c=PETD.cur;const hd=c.hd&&c.hd.d===today()?c.hd.n:0;
+  return `<div class="pint"><span>${hd?'❤️ 오늘 하트 받음':'🤍 오늘 하트 아직 · 쓰다듬어 보세요'}</span>${p.mood==='stress'?`<span class="warn">💢 ${p.idle>=4?p.idle+'일째 안 만나서':'연타해서'} 스트레스 · 천천히 3번 쓰다듬어 달래 주세요</span>`:''}</div>`}
+function petTap(){const now=Date.now();const c=PETD.cur;const td=today();tapTimes=tapTimes.filter(t=>now-t<2500);tapTimes.push(now);
   const p0=petState();const wasIdle=p0.idle>=4;c.touch=td;
   if(tapTimes.length>=7){tapTimes=[];c.su=now+30*60*1000;c.calm=0;const lost=-addBonus(c,-8);petBubble=PSTRESS[Math.floor(Math.random()*PSTRESS.length)];showFx('💢 −'+lost,'ang');toast(`${J(c.name,'이','가')} 스트레스를 받았어요 💢 성장 −${lost}. 천천히 쓰다듬어 달래 주세요`)}
   else if(wasIdle||(+c.su||0)>now){const gap=tapTimes.length<2?9e9:now-tapTimes[tapTimes.length-2];
     if(wasIdle){c.su=now+10*60*1000;c.calm=1;petBubble=PIDLE[Math.floor(Math.random()*PIDLE.length)]}
     else if(gap>1200){c.calm=(+c.calm||0)+1;if(c.calm>=3){c.su=0;c.calm=0;petBubble='…이제 좀 괜찮아. 고마워';showFx('♥','heart')}else petBubble=['…살살 해 줘','흥. 조금만 더.'][c.calm-1]||'…'}
     else petBubble='💢 너무 빨라! 천천히…'}
-  else if(hr<6){petBubble='zZ… 지금은 잘 시간이야. 아침에 놀자'}
   else{petBubble=petLine(p0.mood);const hd=c.hd&&c.hd.d===td?c.hd:{d:td,n:0};
-    if(c.greet!==td){c.greet=td;petBubble=['왔구나! 오늘 처음 만났네 🐾','기다렸어! 오늘도 같이 하자','반가워! 오늘 컨디션 어때?'][Math.floor(Math.random()*3)];if(hd.n<10){addBonus(c,2);hd.n++;showFx('♥ +2','heart')}}
-    else if(hd.n<10){const r=Math.random();if(r<0.03){addBonus(c,10);hd.n++;showFx('💛 +10','gold');toast('✨ 황금 하트! 성장 +10')}else if(r<0.3){addBonus(c,2);hd.n++;showFx('♥ +2','heart')}}
+    if(c.greet!==td){c.greet=td;petBubble=['왔구나! 오늘 처음 만났네 🐾','기다렸어! 오늘도 같이 하자','반가워! 오늘 컨디션 어때?'][Math.floor(Math.random()*3)]}
+    if(hd.n<1){const r=Math.random();if(r<0.03){addBonus(c,10);hd.n++;showFx('💛 +10','gold');toast('✨ 황금 하트! 성장 +10')}else if(r<0.3){addBonus(c,2);hd.n++;showFx('♥ +2','heart')}}
     c.hd=hd}
   savePetSoon();renderPet();const st=$('petpoke');if(st)st.classList.add(c.su>now?'shake':'jump');clearTimeout(petTimer);petTimer=setTimeout(()=>{petBubble='';renderPet()},Math.min(7000,2200+petBubble.length*70))}
-function petSnack(){const c=PETD.cur;if(c.snack===today()||!records.some(r=>r.date===today()))return;c.snack=today();c.touch=today();addBonus(c,5);petBubble=['냠냠! 운동한 보람이 있네 🍖','맛있다! 내일도 운동하자','간식 최고! 힘이 난다 💪'][Math.floor(Math.random()*3)];showFx('🍖 +5','heart');savePet();renderPet();clearTimeout(petTimer);petTimer=setTimeout(()=>{petBubble='';renderPet()},3500)}
 function renderPet(){try{petIdleCheck()}catch(e){}const el=$('pet');if(!el)return;fbPushSummary();const p=petState();const c=PETD.cur;const A=ANI[c.animal],V=A.vars[c.variant]||A.vars[0];
   const full=p.st>=9;const nx=stTh(p.st+1),cu=stTh(p.st);const pc=Math.max(0,Math.min(100,(p.pxp-cu)/(nx-cu)*100));
   let up=false;if(petBefore&&petBefore.seed===c.seed&&p.st>petBefore.st){up=true;petBefore=null}
@@ -976,7 +974,7 @@ ${petPick?pickHtml():''}
 <div class="road">${Array.from({length:p.st+1},(_,i)=>i).slice(Math.max(0,p.st-8)).map(i=>`<div class="on">${stgName(i)}<br>${stTh(i)}</div>`).join('')}<div class="nx">? 다음<br>${stTh(p.st+1)}</div></div>
 <p class="sst" style="margin:10px 0 0">성장 모습</p><p class="note" style="margin:2px 0">지금까지 온 단계 모습을 볼 수 있고, 바로 다음 단계는 물음표로만 보여요. 2단계부터는 단계마다 고양이·강아지 meme 중 하나로 랜덤 변신해요. 어떤 meme이 나올지는 키우는 친구마다 달라요.</p>
 <div class="medg">${Array.from({length:p.st+1},(_,i)=>i).map(i=>`<div><span class="mini-spr">${petImg(c.animal,c.variant,c.seed,i,'happy')}</span>${stgName(i)}</div>`).join('')}<div class="lock qm"><span class="mini-spr"><img src="img/q.svg" alt="다음 단계는 비밀" class="qimg"></span>${stgName(p.st+1)}</div></div>
-<p class="note" style="margin:4px 0">쓰다듬기: 30% 확률로 하트 +2 (하루 10개까지) · 3% 황금 하트 +10 · 운동한 날 간식 +5 · 빠르게 연타하면 스트레스 −8 · 4일 넘게 한 번도 안 만지면 스트레스로 하루 −5 · 새벽 0–6시엔 자요.<br>운동 1회 = 20 + 세트×0.5 + 소모 kcal÷25 · 러닝 1km = 3 · 식단 기록한 날 = 6 · 연속 운동 하루마다 +2. 거의 매일 운동·식단을 기록하면 약 한 달에 10단계가 되고, 그 뒤로도 성장 300마다 한 단계씩(약 1주일) 끝없이 올라가요. 원할 때 도감에 등록하고 새 친구를 맞이할 수 있어요.</p>
+<p class="note" style="margin:4px 0">쓰다듬기: 30% 확률로 하트 +2 (3%는 황금 하트 +10) · 하트는 하루 한 번 · 빠르게 연타하면 스트레스 −8 · 4일 넘게 한 번도 안 만지면 스트레스로 하루 −5.<br>운동 1회 = 20 + 세트×0.5 + 소모 kcal÷25 · 러닝 1km = 3 · 식단 기록한 날 = 6 · 연속 운동 하루마다 +2. 거의 매일 운동·식단을 기록하면 약 한 달에 10단계가 되고, 그 뒤로도 성장 300마다 한 단계씩(약 1주일) 끝없이 올라가요. 원할 때 도감에 등록하고 새 친구를 맞이할 수 있어요.</p>
 <div class="newr" style="margin:6px 0 0"><input id="petname" value="${esc(c.name)}" maxlength="10" aria-label="이름"><button type="button" id="petren">이름 짓기</button></div>
 <div class="mini"><button type="button" id="petswap">${petPick?'고르기 닫기':'다른 동물 키우기'}</button></div>${petPick?'':'<p class="note" style="margin:2px 0 0">바꿔도 지금 친구는 성장 그대로 "키운 동물"에 보관되고, 언제든 다시 키울 수 있어요.</p>'}
 ${keptHtml()}
@@ -989,7 +987,6 @@ $('pet').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(b.dataset.med!=null){medPend={key:mkey(PETD.cur.animal,PETD.cur.variant,+b.dataset.med),st:+b.dataset.med};medInput().click();return}
   if(b.dataset.medrm!=null){const k=mkey(PETD.cur.animal,PETD.cur.variant,+b.dataset.medrm);delMedia(k);return}
   if(b.id==='petpoke'){petTap();return}
-  if(b.id==='petsnack'){petSnack();return}
   if(b.id==='petren'){const n=$('petname').value.trim();if(!n)return;PETD.cur.name=n.slice(0,10);renderPet();savePet();return}
   if(b.id==='bgtog'){bgEdit=!bgEdit;renderPet();return}
   if(b.dataset.bg!=null){PETD.bg=b.dataset.bg;savePet();renderPet();return}
