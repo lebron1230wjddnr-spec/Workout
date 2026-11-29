@@ -340,6 +340,12 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 #day-box .dhd{margin:0}
 .todone .tdh{gap:8px}.tdt{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;background:none;border:0;padding:0;text-align:left;color:var(--ink);min-height:40px}.tdt .sst{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdt i{font-style:normal;color:var(--mute)}
 .spnav{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 8px}.spnav button{min-width:40px;min-height:36px;border-radius:10px;font-size:20px;line-height:1;padding:0 10px}.spnav button.lnk{font-size:13px;min-width:0;padding:0 4px}.spnav b{font-size:15px;min-width:120px;text-align:center}.spnav button:disabled{opacity:.3}
+.pimg.hero{image-rendering:pixelated;border-radius:14px;object-fit:cover}
+.pintro{margin:4px 0 6px;font-size:13px;line-height:1.5;color:var(--mute)}
+.lb{grid-column:1/-1;margin-top:10px;display:grid;gap:8px}.lbi{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.lbi img{width:64px;height:64px;border-radius:10px;image-rendering:pixelated}.lbi b{display:block;font-size:15px}.lbi small{display:block;color:var(--mute);font-size:12px;margin-top:1px}.lbi p{margin:4px 0 0;font-size:13px;line-height:1.5}.lbi .lbq{color:var(--red);font-size:12.5px}
+.lbi.lock{opacity:.6}.lbx{width:64px;height:64px;border-radius:10px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:var(--mute)}
+#lbtog{margin-top:6px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -473,7 +479,7 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 <p class="note" id="dbnote"></p>
 <div class="bk" id="bkbox" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0"><button type="button" id="bk-save">백업 파일로 저장</button><label class="btnlike" style="display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:44px;background:var(--card);cursor:pointer">백업 불러오기<input type="file" id="bk-load" accept=".json,application/json" hidden></label></div><p class="note" id="bk-msg" style="margin-top:4px">앱을 지우면 기록도 지워져요. 가끔 백업해 두세요. (다운로드 폴더에 저장)</p>
 </section>
-<p class="credit">운동 그림: <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">everkinetic</a> (CC BY-SA 4.0) · 유산소·구기·요가·맨몸·세부 훈련 그림: 이 앱에서 직접 그린 선화 · 근육 그림: <a href="https://commons.wikimedia.org/wiki/File:Muscular_system.svg" target="_blank" rel="noopener">Wikimedia Commons</a>, 근육 표시 <a href="https://github.com/wger-project/wger" target="_blank" rel="noopener">wger</a> (CC BY-SA) · 동물: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> 사진을 도트로 변환 · 밈·아이콘 이미지는 모두 도트(픽셀) 처리</p>
+<p class="credit">운동 그림: <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">everkinetic</a> (CC BY-SA 4.0) · 유산소·구기·요가·맨몸·세부 훈련 그림: 이 앱에서 직접 그린 선화 · 근육 그림: <a href="https://commons.wikimedia.org/wiki/File:Muscular_system.svg" target="_blank" rel="noopener">Wikimedia Commons</a>, 근육 표시 <a href="https://github.com/wger-project/wger" target="_blank" rel="noopener">wger</a> (CC BY-SA) · EGO 위인 그림·앱 아이콘: 이 앱에서 직접 그린 그림</p>
 </div>
 <div id="sheet" class="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="shh"><b id="sh-t">설정</b><button type="button" id="sh-x" aria-label="닫기">✕</button></div>
 <p class="sst">화면 테마</p><div class="thm"><button type="button" data-th="light">☀️ 라이트 (기본)</button><button type="button" data-th="dark">🌙 다크 모드</button><button type="button" data-th="system">📱 시스템 설정 따르기</button></div>
@@ -983,6 +989,12 @@ const newRecId=d=>d+'-'+Date.now().toString(36);
 function loadLocal(){try{return JSON.parse(localStorage.getItem('wk-records')||'{}')}catch(e){return {}}}
 function rname(r){if(r.rname)return r.rname;if(r.routine==='cb')return '가슴·등';if(r.routine==='run')return '런닝';if(r.routine==='swim')return '수영';const x=ROUTINES.find(q=>q.id===r.routine);return x?x.name:'운동'}
 
+const HEROES=[{"n":"거울 속의 나","y":"","r":"모든 이야기의 시작","i":"거울 앞에 선 오늘의 나. 운동을 기록할수록 역사 속 위인을 한 명씩 만나게 돼요.","q":[]},{"n":"노자","y":"기원전 6세기경 (추정)","r":"중국 춘추시대 사상가","i":"도가의 시조로 전해지며 『도덕경』을 남겼다고 알려져 있어요. 억지로 하지 않고 자연을 따르는 '무위자연'을 말했어요.","q":["천 리 길도 한 걸음부터 시작된다.","남을 이기는 사람은 힘이 있고, 자신을 이기는 사람은 강하다."]},{"n":"장자","y":"기원전 369?~286?","r":"중국 전국시대 사상가","i":"노자의 사상을 이어 도가를 발전시켰어요. 꿈에서 나비가 된 '호접몽' 이야기로 유명해요.","q":["물이 깊지 않으면 큰 배를 띄울 힘이 없다."]},{"n":"공자","y":"기원전 551~479","r":"중국 춘추시대 사상가","i":"유교를 세운 인물로, 제자들이 그의 말을 엮어 『논어』를 만들었어요. 배움과 어짊(仁)을 무엇보다 중요하게 여겼어요.","q":["배우고 때때로 익히면 또한 기쁘지 아니한가.","아는 것을 안다 하고 모르는 것을 모른다 하는 것, 이것이 아는 것이다."]},{"n":"맹자","y":"기원전 372?~289?","r":"중국 전국시대 유학자","i":"공자의 사상을 이어 사람의 본성은 착하다는 '성선설'을 주장했어요. 자식 교육을 위해 세 번 이사한 어머니 이야기(맹모삼천지교)도 유명해요.","q":["하늘이 장차 큰 일을 맡기려 할 때는 먼저 그 마음과 뜻을 괴롭히고, 근육과 뼈를 수고롭게 한다."]},{"n":"소크라테스","y":"기원전 470?~399","r":"고대 그리스 철학자","i":"질문과 대화로 상대가 스스로 답을 찾게 하는 '문답법'으로 유명해요. 직접 쓴 책은 없고, 제자 플라톤의 글로 전해져요.","q":["검토하지 않는 삶은 살 가치가 없다."]},{"n":"플라톤","y":"기원전 428?~348?","r":"고대 그리스 철학자","i":"소크라테스의 제자이자 아리스토텔레스의 스승이에요. 아테네에 학교 '아카데메이아'를 세웠고, 젊은 시절 레슬링을 했다고 전해져요.","q":["자기 자신을 이기는 것이 모든 승리 가운데 으뜸이다."]},{"n":"아리스토텔레스","y":"기원전 384~322","r":"고대 그리스 철학자","i":"플라톤의 제자이자 알렉산더 대왕의 스승이에요. 논리학·생물학·윤리학 등 수많은 학문의 기초를 닦았어요.","q":["우리는 옳은 일을 함으로써 옳은 사람이 된다.","제비 한 마리가 봄을 만들지 않듯, 하루가 사람을 행복하게 만들지 않는다."]},{"n":"히포크라테스","y":"기원전 460?~370?","r":"고대 그리스 의사","i":"병을 신의 벌이 아닌 자연의 원인으로 보고 관찰로 치료해 '의학의 아버지'로 불려요. 의사의 윤리를 담은 '히포크라테스 선서'에 이름이 남아 있어요.","q":["인생은 짧고 의술은 길다.","돕거나, 적어도 해를 끼치지 마라."]},{"n":"갈레노스","y":"129?~216?","r":"로마 제국의 의사","i":"검투사 담당 의사로 일하며 상처를 통해 인체를 익혔어요. 그의 의학은 1,000년 넘게 서양 의학의 기준이었어요.","q":[]},{"n":"에픽테토스","y":"50?~135?","r":"그리스의 스토아 철학자","i":"노예로 태어나 자유를 얻은 뒤 철학을 가르쳤어요. 제자가 그의 가르침을 정리한 『엥케이리디온』이 전해져요.","q":["어떤 것은 우리에게 달려 있고, 어떤 것은 그렇지 않다.","어려움은 그 사람이 어떤 사람인지 보여 준다."]},{"n":"세네카","y":"기원전 4?~65","r":"로마의 스토아 철학자","i":"네로 황제의 스승이었던 정치가이자 철학자예요. 친구에게 보낸 편지를 모은 『도덕 서한』으로 유명해요.","q":["때로는 살아 있는 것 자체가 용기다.","운명은 따르는 자는 이끌고, 거부하는 자는 끌고 간다."]},{"n":"마르쿠스 아우렐리우스","y":"121~180","r":"로마 제국 황제","i":"로마의 '5현제' 가운데 마지막 황제예요. 전쟁터에서도 스스로를 돌아보며 쓴 『명상록』을 남긴 스토아 철학자예요.","q":["앞을 가로막는 것이 곧 길이 된다."]},{"n":"손무","y":"기원전 544?~496?","r":"중국 춘추시대 병법가","i":"'손자'로 불리며, 전쟁의 원리를 정리한 『손자병법』을 쓴 것으로 알려져 있어요.","q":["적을 알고 나를 알면 백 번 싸워도 위태롭지 않다."]},{"n":"제갈량","y":"181~234","r":"중국 삼국시대 촉한의 재상","i":"자는 공명이에요. 유비가 세 번 찾아간 '삼고초려' 끝에 세상에 나와 촉한을 세우는 데 큰 역할을 했어요.","q":["고요함으로 몸을 닦고, 검소함으로 덕을 기른다."]},{"n":"관우","y":"?~220","r":"중국 삼국시대 촉한의 장수","i":"유비·장비와 의형제를 맺은 장수로, 의리와 충성의 상징이에요. 후대에 신으로 받들어졌어요.","q":[]},{"n":"을지문덕","y":"6~7세기","r":"고구려 장군","i":"612년 수나라 대군을 살수(청천강)에서 크게 물리쳤어요(살수대첩). 적장에게 보낸 시로도 유명해요.","q":["싸워 이긴 공이 이미 높으니, 만족할 줄 알고 그치기를 바라노라."]},{"n":"광개토대왕","y":"374~412","r":"고구려 제19대 왕","i":"재위 동안 영토를 크게 넓혀 고구려의 전성기를 열었어요. 업적은 광개토대왕릉비에 새겨져 있어요.","q":[]},{"n":"세종대왕","y":"1397~1450","r":"조선 제4대 왕","i":"1443년 훈민정음(한글)을 만들고 측우기·해시계 등 과학 발전을 이끌었어요.","q":["사람마다 쉽게 익혀 날마다 쓰기에 편하게 하고자 할 따름이니라."]},{"n":"허준","y":"1539~1615","r":"조선의 의관","i":"선조와 광해군의 어의였어요. 1610년 의학 백과사전 『동의보감』을 완성했고, 이 책은 유네스코 세계기록유산이에요.","q":["통하면 아프지 않고, 통하지 않으면 아프다."]},{"n":"이순신","y":"1545~1598","r":"조선 수군 장수","i":"임진왜란 때 한산도·명량 등에서 일본 수군을 크게 물리쳤어요. 전쟁 중 쓴 『난중일기』가 남아 있어요.","q":["죽고자 하면 살고, 살고자 하면 죽는다.","신에게는 아직 열두 척의 배가 있습니다."]},{"n":"정약용","y":"1762~1836","r":"조선 후기 실학자","i":"호는 다산이에요. 수원 화성을 지을 때 거중기를 고안했고, 18년 유배 생활 중 『목민심서』 등 500여 권을 썼어요.","q":["부지런함과 검소함, 이 두 글자는 좋은 밭이나 기름진 땅보다 낫다."]},{"n":"미야모토 무사시","y":"1584?~1645","r":"일본 에도시대 검객","i":"두 자루 칼을 쓰는 '이도류'로 유명하며, 60여 차례 결투에서 진 적이 없다고 스스로 적었어요. 병법서 『오륜서』를 남겼어요.","q":["천 일의 연습을 단(鍛)이라 하고, 만 일의 연습을 련(鍊)이라 한다.","오늘은 어제의 나를 이긴다."]},{"n":"레오나르도 다빈치","y":"1452~1519","r":"이탈리아 르네상스 예술가·과학자","i":"「모나리자」「최후의 만찬」을 그렸고, 사람 몸을 직접 해부해 정밀한 해부도를 남겼어요.","q":["쇠는 쓰지 않으면 녹슬고, 고인 물은 썩는다. 게으름은 정신의 힘을 빼앗는다."]},{"n":"미켈란젤로","y":"1475~1564","r":"이탈리아 르네상스 조각가·화가","i":"「다비드」상을 조각하고 시스티나 성당 천장화를 그렸어요. 근육과 인체 표현의 대가예요.","q":[]},{"n":"안드레아스 베살리우스","y":"1514~1564","r":"플랑드르 출신 해부학자","i":"1543년 『인체의 구조에 관하여』를 펴내 직접 해부한 관찰로 갈레노스 의학의 오류를 바로잡았어요. '근대 해부학의 아버지'로 불려요.","q":[]},{"n":"갈릴레오 갈릴레이","y":"1564~1642","r":"이탈리아 과학자","i":"망원경으로 목성의 위성과 달의 표면을 관찰했고, 지동설을 지지하다 종교 재판을 받았어요.","q":["그래도 지구는 돈다. (전해지는 말)"]},{"n":"아이작 뉴턴","y":"1643~1727","r":"영국 과학자","i":"만유인력과 운동의 세 가지 법칙을 밝혀 『프린키피아』를 썼어요.","q":["내가 더 멀리 보았다면, 그것은 거인들의 어깨 위에 서 있었기 때문이다."]},{"n":"볼프강 아마데우스 모차르트","y":"1756~1791","r":"오스트리아 작곡가","i":"다섯 살에 작곡을 시작한 신동으로, 35년의 짧은 생애 동안 600곡이 넘는 작품을 남겼어요.","q":[]},{"n":"루트비히 판 베토벤","y":"1770~1827","r":"독일 작곡가","i":"청력을 잃어 가면서도 「운명」 교향곡과 「합창」 교향곡 같은 걸작을 썼어요.","q":["나는 운명의 목을 조르겠다. 운명이 나를 완전히 굴복시키지는 못할 것이다."]},{"n":"에이브러햄 링컨","y":"1809~1865","r":"미국 제16대 대통령","i":"남북전쟁을 이끌고 노예 해방을 선언했어요. 젊은 시절 레슬링 실력자로도 알려져 있어요.","q":["국민의, 국민에 의한, 국민을 위한 정부는 지상에서 사라지지 않을 것이다."]},{"n":"프리드리히 니체","y":"1844~1900","r":"독일 철학자","i":"『차라투스트라는 이렇게 말했다』에서 스스로를 넘어서는 '위버멘쉬(초인)'를 이야기했어요.","q":["나를 죽이지 못하는 것은 나를 더 강하게 만든다.","춤추는 별을 낳으려면 내면에 혼돈을 품고 있어야 한다."]},{"n":"레오니다스 1세","y":"?~기원전 480","r":"스파르타의 왕","i":"테르모필레 전투에서 300명의 스파르타 전사를 이끌고 페르시아 대군을 막아섰어요.","q":["와서 가져가라. (무기를 내놓으라는 요구에 대한 답)"]},{"n":"율리우스 카이사르","y":"기원전 100~44","r":"로마의 장군·정치가","i":"갈리아를 정복하고 로마의 권력을 잡았어요. 그의 이름은 '황제'를 뜻하는 말(카이저, 차르)이 되었어요.","q":["왔노라, 보았노라, 이겼노라.","주사위는 던져졌다."]},{"n":"칭기즈 칸","y":"1162?~1227","r":"몽골 제국의 창시자","i":"흩어진 몽골 부족을 통일하고, 역사상 가장 넓은 육상 제국의 기틀을 세웠어요.","q":[]},{"n":"나폴레옹 보나파르트","y":"1769~1821","r":"프랑스 황제","i":"군인에서 황제에 올라 유럽 대부분을 정복했어요. 그가 만든 『나폴레옹 법전』은 지금도 여러 나라 민법의 바탕이에요.","q":["'불가능'이라는 말은 프랑스어가 아니다."]},{"n":"알렉산더 대왕","y":"기원전 356~323","r":"마케도니아의 왕","i":"아리스토텔레스에게 배웠고, 그리스에서 인도 서북부에 이르는 대제국을 세웠어요.","q":[]},{"n":"헤라클레스","y":"","r":"그리스 신화의 영웅","i":"제우스의 아들로, 네메아의 사자를 맨손으로 잡는 등 '12가지 과업'을 해낸 힘의 상징이에요. 마지막 단계의 주인공이에요.","q":[]}];const HMAX=HEROES.length-1;
+const heroOf=st=>HEROES[Math.max(0,Math.min(HMAX,+st||0))];const heroNm=st=>heroOf(st).n;
+const heroImg=st=>`img/hero/h${String(Math.max(0,Math.min(HMAX,+st||0))).padStart(2,'0')}.png`;
+const QALL=HEROES.flatMap(h=>h.q.map(q=>({q,n:h.n})));const QEXTRA=[{"q":"물방울이 바위를 뚫는 것은 힘이 아니라 끈기 덕분이다.","n":"푸블리우스 오비디우스 나소"},{"q":"건강한 몸에 건강한 정신이 깃들기를 빌어야 한다.","n":"유베날리스"},{"q":"작은 일에도 정성을 다하면 결국 크게 이루어진다.","n":"『중용』"},{"q":"가장 큰 영광은 넘어지지 않는 데 있지 않고, 넘어질 때마다 일어서는 데 있다.","n":"올리버 골드스미스"},{"q":"영광은 경기장에 선 사람, 먼지와 땀과 피로 얼굴이 범벅이 된 사람의 것이다.","n":"시어도어 루스벨트"},{"q":"몸이 약할수록 명령하고, 강할수록 복종한다.","n":"장 자크 루소"},{"q":"낙관은 성취로 이끄는 믿음이다.","n":"헬렌 켈러"},{"q":"오늘 할 수 있는 일을 내일로 미루지 마라.","n":"벤저민 프랭클린"}];
+let LBOPEN=false;
+function lbHtml(st){if(!LBOPEN)return '';return `<div class="lb">${HEROES.map((h,i)=>i<=st?`<div class="lbi"><img src="${heroImg(i)}" alt="" loading="lazy"><div><b>${i+1}단계 · ${esc(h.n)}</b><small>${esc(h.r)}${h.y?' · '+esc(h.y):''}</small><p>${esc(h.i)}</p>${h.q.length?`<p class="lbq">"${esc(h.q[0])}"</p>`:''}</div></div>`:`<div class="lbi lock"><span class="lbx" aria-hidden="true">?</span><div><b>${i+1}단계 · ???</b><small>운동을 계속 기록하면 만날 수 있어요</small></div></div>`).join('')}</div>`}
 const ANI={
 cat:{n:'EGO',c:'pet',vars:[{n:'EGO',baby:['ot4'],adult:['oa2','oa1']}]}};
 const MEME={cat:Array.from({length:27},(_,i)=>`img/meme/cat${i+1}.jpg`),dog:Array.from({length:10},(_,i)=>`img/meme/dog${i+1}.jpg`)};
@@ -1002,11 +1014,8 @@ function petLook(an,vi,seed,stage){const A=ANI[an]||ANI.cat;const V=A.vars[vi]||
 let MEDIA={};let MEDIA_OVR=null;let AV=null;let medPend=null;let avPick=false;
 const mkey=(an,vi,st)=>`${an}-${+vi||0}-${+st||0}`;
 const okData=d=>typeof d==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(d);
-function petImg(an,vi,seed,stage,mood,extra){const mf=mood==='sleep'?' grayscale(.35) brightness(.82)':mood==='sad'?' saturate(.6) brightness(.92)':'';
-  if(+stage===0){const M0=(MEDIA_OVR||MEDIA)[mkey(an,+vi||0,0)];if(!(M0&&okData(M0.d)))return `<img class="pimg egg" src="img/pet/egg.png" alt="" style="width:52%;height:78%;transform:translateX(-50%);${(mf+(extra||'')).trim()?'filter:'+(mf+(extra||'')).trim():''}">`}
-  const mm=memeAt(an,seed,+stage);const MS=mm?{d:mm}:null;const M=MS||(MEDIA_OVR||MEDIA)[mkey(an,vi,stage)];if(MS||(M&&okData(M.d))){const f=(mf+(extra||'')).trim();return `<img class="pimg cust" ${pxAttr(M.d)} alt="" style="width:100%;height:100%;transform:translateX(-50%);filter:${f||'none'}">`}
-  const L=petLook(an,vi,seed,stage);
-  return `<img class="pimg" src="${L.src}" alt="" style="width:${L.s*100}%;height:${L.s*100}%;transform:translateX(-50%) scaleX(${L.flip});filter:hue-rotate(${L.hue}deg) brightness(${L.bri})${mf}${extra||''}">`}
+function petImg(an,vi,seed,stage,mood,extra){const mf=mood==='sleep'?' grayscale(.35) brightness(.82)':mood==='sad'?' saturate(.6) brightness(.92)':'';const f=(mf+(extra||'')).trim();
+  return `<img class="pimg hero" src="${heroImg(stage)}" alt="" style="width:100%;height:100%;transform:translateX(-50%);filter:${f||'none'}">`}
 const GSTAGES2=GSTAGES.map(([x,n])=>[Math.round(x*1.2),n]);const FULL=GSTAGES2[9][0];const STEP=300;
 const STAGE_XP=350;const stTh=i=>Math.max(0,i)*STAGE_XP;
 const XNM=['베테랑','고수','달인','장인','전설','신화','우주 최강'];
@@ -1029,7 +1038,7 @@ function petState(){ensurePet();const T=totalXP();const c=PETD.cur;const xp=Math
   let mood=T.gap<=0?'hype':T.gap<=1?'happy':T.gap<=3?'bored':T.gap<=6?'sad':'sleep';if((+c.su||0)>Date.now()||idle>=4)mood='stress';return {...T,pxp:xp,st,mood,idle}}
 const doneCount=an=>PETD.dex.filter(d=>d.animal===an).length;
 const unlockedVars=an=>Math.min(ANI[an].vars.length,doneCount(an)+1);
-function spr(an,vi,seed,st,mood,cls){return `<span class="spr ${cls||''}">${petImg(an,vi,seed,st,mood)}${mood==='sleep'?'<i class="fx zz">z<b>z</b></i>':mood==='hype'?'<i class="fx hrt">♥</i>':mood==='sad'?'<i class="fx swt"></i>':mood==='stress'?`<i class="fx ang">${P.sex!=='f'?'😤':'💢'}</i>`:''}</span>`}
+function spr(an,vi,seed,st,mood,cls){return `<span class="spr ${cls||''}">${petImg(an,vi,seed,st,mood)}${mood==='sleep'?'<i class="fx zz">z<b>z</b></i>':mood==='hype'?'<i class="fx hrt">♥</i>':mood==='sad'?'<i class="fx swt"></i>':mood==='stress'?`<i class="fx ang">💢</i>`:''}</span>`}
 function medInput(){let i=document.getElementById('medfile');if(!i){i=document.createElement('input');i.type='file';i.id='medfile';i.accept='image/*';i.hidden=true;document.body.appendChild(i);
   i.addEventListener('change',async()=>{const f=i.files[0];i.value='';if(!f||!medPend)return;const m=$('medmsg');try{if(m){m.className='msg';m.textContent='사진 넣는 중…'}const v=await fileToMedia(f,medPend.st);await putMedia(medPend.key,v);const m2=$('medmsg');if(m2){m2.className='msg';m2.textContent=f.type==='image/gif'?'gif는 멈춘 사진(첫 장면)으로 넣었어요.':'사진을 넣었어요!'}}catch(e){const m3=$('medmsg')||m;if(m3){m3.className='msg err';m3.textContent=typeof e==='string'?e:'사진을 넣지 못했어요. 다른 사진으로 해 보세요.'}if(0){m.textContent=typeof e==='string'?e:'사진을 넣지 못했어요. 다른 사진으로 해 보세요.'}}})}return i}
 const readURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
@@ -1049,83 +1058,51 @@ let avSent='';function fbPushAvatar(){if(!FB.on)return;const a=avatarPayload();c
 function saveAvatar(){(async()=>{try{if(db)await db.doc('config/avatar').set({av:AV||null});else localStorage.setItem('wk-avatar',JSON.stringify(AV))}catch(e){}})();fbPushAvatar()}
 function savePet(){(async()=>{try{if(db)await db.doc('config/pet').set(PETD);else localStorage.setItem('wk-pet2',JSON.stringify(PETD))}catch(e){}})()}
 const PLINES={stress:['💢 …','💢 기분 안 좋아'],hype:['오늘도 같이 뛰었네! 신난다','방금 운동했지? 나도 힘이 넘쳐!','이대로 쭉 가자!','오늘의 너, 반짝반짝 빛나 ✨','땀 흘린 너가 제일 멋져!'],happy:['어제 운동 덕분에 기분 좋아','오늘도 같이 움직여 볼까?','물 많이 마셨어?','천천히 가도 괜찮아, 같이 가자','너랑 있으면 마음이 편해 🌷'],bored:['심심해… 오늘은 운동하러 가자','며칠 쉬었으니 이제 산책 가고 싶어','가볍게라도 움직여 보자!','스트레칭 10분만 같이 할래?'],sad:['조금 시무룩해… 같이 운동하자','배고프고 심심해…','짧게 런닝이라도 어때?','보고 싶었어… 오늘은 같이 움직이자 🥺'],sleep:['쿨쿨… (운동 기록을 남기면 깨어나요)','zZ… 깨워 줘…']};
-const PLINES_M=[
-'"나를 죽이지 못하는 것은 나를 더 강하게 만든다.\" -니체-',
-'"너 자신이 되어라.\" -니체-',
-'"심연을 오래 들여다보면, 심연 또한 너를 들여다본다.\" -니체-',
-'"너 자신을 알라." -소크라테스- 네 1RM부터 알아라.',
-'"천 리 길도 한 걸음부터.\" -노자-',
-'"적을 알고 나를 알면 백 번 싸워도 위태롭지 않다.\" -손자-',
-'"하늘이 큰 일을 맡기려 할 때는 먼저 그 근육과 뼈를 수고롭게 한다.\" -맹자-',
-'"아는 것을 안다 하고, 모르는 것을 모른다 하는 것이 앎이다.\" -공자-',
-'"죽고자 하면 살 것이요, 살고자 하면 죽을 것이다.\" -이순신-',
-'"같은 강물에 두 번 들어갈 수 없다." -헤라클레이토스- 오늘의 세트는 오늘뿐이다.',
-'"우리는 현실보다 상상 속에서 더 자주 고통받는다.\" -세네카-',
-'"앞을 막는 것이 곧 길이 된다.\" -마르쿠스 아우렐리우스-',
-'"고난은 그 사람이 어떤 사람인지 보여 준다.\" -에픽테토스-',
-'"인간은 생각하는 갈대다." -파스칼- 생각만 하지 말고 들어라.',
-'"나는 생각한다, 고로 존재한다." -데카르트- 나는 든다, 고로 성장한다.',
-'"인생은 고통과 권태 사이를 오가는 시계추다." -쇼펜하우어- 그러니 운동해라.',
-'포기하지 않는 것. 그게 내가 걷는 길이다.',
-'동료가 기다린다. 쓰러져도 몇 번이고 일어나라.',
-'고통을 모르는 자는 강함도 모른다. 근육통은 네가 싸웠다는 증거다.',
-'느리다. 쓰러지는 것조차도. 그러니 일어나는 건 빨라라.',
-'영압이 끓어오른다… 오늘이 해방의 날이다.',
-'망설이는 칼끝으로는 아무것도 벨 수 없다.',
-'닿지 않는다고 하늘을 원망하지 마라. 한 칸 더 뛰어오르면 된다.',
-'한계라는 벽은, 부수라고 있는 거다.',
-'노력은 배신하지 않는다. 배신하는 건 언제나 포기다.',
-'주인공은 쓰러진 그 자리에서 각성한다.',
-'약한 놈은 쉴 이유를 찾고, 강한 놈은 할 이유를 찾는다.',
-'악! 한번 해병은 영원한 해병!',
-'안 되면 되게 하라. 실시!',
-'평시의 땀 한 방울이 전시의 피 한 방울을 아낀다.'];
+const PLINES_M=[];
 function petLine(mood){if(mood==='sleep'&&Math.random()<.3)return PLINES.sleep[Math.floor(Math.random()*PLINES.sleep.length)];
-  if(P.sex!=='f'){let l=PLINES_M[0];for(let i=0;i<5;i++){l=PLINES_M[Math.floor(Math.random()*PLINES_M.length)];if(l!==petBubble)break}return l}
-  const Ls=mood==='sleep'?PLINES.sad:(PLINES[mood]||PLINES.happy);return Ls[Math.floor(Math.random()*Ls.length)]}
+  const h=heroOf(petState().st);const own=h.q.map(q=>({q,n:h.n}));const L=own.length&&Math.random()<.6?own:QALL;let o=L[0],t='';
+  for(let i=0;i<5;i++){o=L[Math.floor(Math.random()*L.length)];t=`"${o.q}" -${o.n}-`;if(t!==petBubble)break}return t}
 
 const PSTRESS=['💢 그만 좀 두드려!','💢 아파! 살살 해!','💢 나 지금 화났어','💢 …'];
 const PIDLE=['💢 며칠이나 나를 안 봤잖아…','💢 나 혼자 심심해서 화났어','💢 이제 와서?'];
 const MSTRESS=['(실망했다.) …그런 식으론 강해질 수 없다','(실망했다.) 진심을 보여 줘라','(등을 돌렸다.)','(실망했다.) 수련은 장난이 아니다'];
 const MIDLE=['(실망했다.) 며칠이나 수련을 비웠군…','(기다리다 지쳤다.) 이제야 왔나','(동료를 잃은 기분이었다.)'];
 const MUP=['(용기를 얻었다.)','(투지가 솟았다.)','(결의가 굳어졌다.)','(각오가 단단해졌다.)'];
-const isM=()=>P.sex!=='f';const pick=a=>a[Math.floor(Math.random()*a.length)];
+const isM=()=>true;const pick=a=>a[Math.floor(Math.random()*a.length)];
 function savePetSoon(){clearTimeout(petSaveT);petSaveT=setTimeout(savePet,1500)}
 function showFx(t,c){petFx={t,c};clearTimeout(petFxT);petFxT=setTimeout(()=>{petFx=null;const e=document.querySelector('#petpoke .pfx');if(e)e.remove()},1300)}
 function addBonus(c,n){const T=totalXP().xp;const cur=T-(+c.startXP||0)+(+c.bonus||0);if(n<0)n=-Math.min(-n,Math.max(0,cur));c.bonus=(+c.bonus||0)+n;return n}
 function petIdleCheck(){const c=PETD.cur;if(!c||!c.touch)return;const td=today();const idle=Math.round((new Date(td)-new Date(c.touch))/864e5);if(idle<4||c.pen===td)return;
   const from=c.pen&&c.pen>c.touch?Math.round((new Date(c.pen)-new Date(c.touch))/864e5):3;const days=Math.max(1,idle-from);const lost=-addBonus(c,-5*days);c.pen=td;savePetSoon();
-  if(lost>0)setTimeout(()=>toast(isM()?`${J(c.name,'은','는')} ${idle}일 동안 홀로 남아 실망했다… 성장 −${lost}`:`${J(c.name,'이','가')} ${idle}일 동안 못 만나서 스트레스를 받았어요 💢 성장 −${lost}`),600)}
+  if(lost>0)setTimeout(()=>toast(isM()?`${J(heroNm(petState().st),'은','는')} ${idle}일 동안 홀로 남아 실망했다… 성장 −${lost}`:`${J(heroNm(petState().st),'이','가')} ${idle}일 동안 못 만나서 스트레스를 받았어요 💢 성장 −${lost}`),600)}
 function petMini2(p){const c=PETD.cur;const hd=c.hd&&c.hd.d===today()?c.hd.n:0;
   return `<div class="pint"><span>${isM()?(hd?'🔥 오늘 용기 얻음':'오늘 아직 · 쓰다듬어 보세요'):(hd?'❤️ 오늘 하트 받음':'🤍 오늘 하트 아직 · 쓰다듬어 보세요')}</span>${p.mood==='stress'?(isM()?`<span class="warn">😤 ${p.idle>=4?p.idle+'일째 홀로 남아':'연타에'} 실망한 상태 · 천천히 3번 다가가 마음을 돌려 주세요</span>`:`<span class="warn">💢 ${p.idle>=4?p.idle+'일째 안 만나서':'연타해서'} 스트레스 · 천천히 3번 쓰다듬어 달래 주세요</span>`):''}</div>`}
 function petTap(){const now=Date.now();const c=PETD.cur;const td=today();tapTimes=tapTimes.filter(t=>now-t<2500);tapTimes.push(now);
   const p0=petState();const wasIdle=p0.idle>=4;c.touch=td;
-  if(tapTimes.length>=7){tapTimes=[];c.su=now+30*60*1000;c.calm=0;const lost=-addBonus(c,-8);petBubble=isM()?pick(MSTRESS):pick(PSTRESS);showFx((isM()?'(실망했다) ':'💢 ')+'−'+lost,'ang');if(isM())toast(`${J(c.name,'은','는')} 실망했다… 성장 −${lost}. 천천히 다가가 마음을 돌려 주세요`);else toast(`${J(c.name,'이','가')} 스트레스를 받았어요 💢 성장 −${lost}. 천천히 쓰다듬어 달래 주세요`)}
+  if(tapTimes.length>=7){tapTimes=[];c.su=now+30*60*1000;c.calm=0;const lost=-addBonus(c,-8);petBubble=isM()?pick(MSTRESS):pick(PSTRESS);showFx((isM()?'(실망했다) ':'💢 ')+'−'+lost,'ang');if(isM())toast(`${J(heroNm(petState().st),'은','는')} 실망했다… 성장 −${lost}. 천천히 다가가 마음을 돌려 주세요`);else toast(`${J(heroNm(petState().st),'이','가')} 스트레스를 받았어요 💢 성장 −${lost}. 천천히 쓰다듬어 달래 주세요`)}
   else if(wasIdle||(+c.su||0)>now){const gap=tapTimes.length<2?9e9:now-tapTimes[tapTimes.length-2];
     if(wasIdle){c.su=now+10*60*1000;c.calm=1;petBubble=isM()?pick(MIDLE):pick(PIDLE)}
     else if(gap>1200){c.calm=(+c.calm||0)+1;if(c.calm>=3){c.su=0;c.calm=0;petBubble=isM()?'(다시 의지를 되찾았다!) 가자.':'…이제 좀 괜찮아. 고마워';showFx(isM()?'🔥':'♥','heart')}else petBubble=isM()?['(아직 마음이 풀리지 않았다.)','(조금 마음이 움직였다.)'][c.calm-1]||'…':['…살살 해 줘','흥. 조금만 더.'][c.calm-1]||'…'}
     else petBubble=isM()?'(성급하다…) 천천히.':'💢 너무 빨라! 천천히…'}
   else{petBubble=petLine(p0.mood);const hd=c.hd&&c.hd.d===td?c.hd:{d:td,n:0};
-    if(c.greet!==td){c.greet=td;petBubble=['왔구나! 오늘 처음 만났네 🐾','기다렸어! 오늘도 같이 하자','반가워! 오늘 컨디션 어때?'][Math.floor(Math.random()*3)]}
+    if(c.greet!==td){c.greet=td;petBubble=['왔구나! 오늘 처음 만났네 👋','기다렸어! 오늘도 같이 하자','반가워! 오늘 컨디션 어때?'][Math.floor(Math.random()*3)]}
     if(hd.n<1){const r=Math.random();if(r<0.03){addBonus(c,10);hd.n++;if(isM()){petBubble='(가슴에 불이 붙었다!) 오늘은 누구에게도 지지 않는다!';showFx('🔥 +10','gold');toast('🔥 가슴에 불이 붙었다! 성장 +10')}else{showFx('💛 +10','gold');toast('✨ 황금 하트! 성장 +10')}}else if(r<0.3){addBonus(c,2);hd.n++;if(isM()){const t=pick(MUP);petBubble=t+' '+petBubble;showFx(t+' +2','heart')}else showFx('♥ +2','heart')}}
     c.hd=hd}
   savePetSoon();renderPet();const st=$('petpoke');if(st)st.classList.add(c.su>now?'shake':'jump');clearTimeout(petTimer);petTimer=setTimeout(()=>{petBubble='';renderPet()},Math.min(7000,2200+petBubble.length*70))}
-const TITLE_M=['알 속의 영웅','떠돌이 견습생','수련 중인 무사','초보 검객','불굴의 투사','의리의 협객','미연공','강철 주먹','폭풍의 전사','천하장사','붉은 늑대','검은 호랑이','백전노장','영웅호걸','철벽의 수호자','바람의 검성','불꽃의 권왕','천둥의 사자','무적의 대장군','난세의 영웅','패도의 군주','강호의 전설','검신','권신','전쟁의 신','불멸의 투신','천하제일','무림맹주','패왕','전설의 패왕','천하무쌍','하늘을 가르는 자','별을 삼킨 자','신화의 영웅','만인지상','절대강자','초월자','천상천하 유아독존','신의 경지','끝없는 정점'];
-const TITLE_F=['알 속의 꿈','수줍은 새싹','빛나는 꽃봉오리','봄날의 햇살','이슬 머금은 꽃','사랑스러운 요정','반짝이는 별','무지개 소녀','나비의 춤','우아한 백조','꽃의 공주','숲의 요정','바람의 요정','달빛 소녀','별빛 공주','장미 정원의 주인','은하수 요정','봄의 여신','새벽의 여신','달빛 여신','태양의 공주','꽃의 여왕','별의 여왕','빛의 수호자','하늘의 무희','전설의 여왕','영원한 빛','천상의 꽃','오로라 여신','은하의 여왕','별을 품은 자','우주의 꽃','빛의 여신','영원의 공주','꿈의 여왕','찬란한 별','천상의 여왕','신화의 여신','무한의 빛','끝없는 빛'];
-function petTitle(st){const L=P.sex==='f'?TITLE_F:TITLE_M;st=Math.max(0,+st||0);return st<L.length?L[st]:L[L.length-1]+' '+'★'.repeat(Math.min(5,st-L.length+1))}
-function renderPet(){try{petIdleCheck()}catch(e){}const el=$('pet');if(!el)return;fbPushSummary();const p=petState();const c=PETD.cur;const A=ANI[c.animal],V=A.vars[c.variant]||A.vars[0];
+function petTitle(st){st=Math.max(0,+st||0);const h=heroOf(st);return st>HMAX?h.r+' '+'★'.repeat(Math.min(5,st-HMAX)):h.r}
+function renderPet(){try{petIdleCheck()}catch(e){}const el=$('pet');if(!el)return;fbPushSummary();const p=petState();const c=PETD.cur;const A=ANI[c.animal],V=A.vars[c.variant]||A.vars[0];const HN=heroNm(p.st),HH=heroOf(p.st);
   const full=p.st>=9;const nx=stTh(p.st+1),cu=stTh(p.st);const pc=Math.max(0,Math.min(100,(p.pxp-cu)/(nx-cu)*100));
   let up=false;if(petBefore&&petBefore.seed===c.seed&&p.st>petBefore.st){up=true;petBefore=null}
-  const _t0=0;const moodTxt={hype:'신남',happy:'기분 좋음',bored:'심심함',sad:'시무룩',sleep:'잠듦',stress:P.sex!=='f'?'실망함 😤':'스트레스 💢'}[p.mood];
+  const _t0=0;const moodTxt={hype:'신남',happy:'기분 좋음',bored:'심심함',sad:'시무룩',sleep:'잠듦',stress:'실망함 💢'}[p.mood];
   const days=Math.max(1,Math.round((new Date(today())-new Date(c.startDate||today()))/864e5)+1);
   const dexTotal=Object.values(ANI).reduce((a,x)=>a+x.vars.length,0);const dexDone=new Set(PETD.dex.map(d=>d.animal+':'+d.variant)).size;
   el.className='pet'+(p.mood==='sleep'?' sleep':'')+(p.mood==='stress'?' stress':'');
-  el.innerHTML=`${petBubble?`<div class="bubble">${esc(petBubble)}</div>`:''}<button type="button" class="stage" id="petpoke" aria-label="${esc(c.name)} 쓰다듬기">${spr(c.animal,c.variant,c.seed,p.st,p.mood)}${petFx?`<i class="pfx ${petFx.c}">${esc(petFx.t)}</i>`:''}</button>
-<div><div class="nm"><b>${esc(c.name)}</b><button type="button" class="nmed" id="nmtog">${nameEdit?'닫기':'이름 바꾸기'}</button><span class="sg">${esc(petTitle(p.st))} · ${stgName(p.st)} · ${moodTxt}</span></div>
-${nameEdit?`<div class="newr" style="margin:6px 0"><input id="petname2" value="${esc(c.name)}" maxlength="10" aria-label="새 이름"><button type="button" id="petren2">저장</button></div>`:''}<div class="xpbar" aria-label="성장도"><i style="width:${pc}%"></i></div><div class="xpt">성장 ${p.pxp.toLocaleString()} / ${nx.toLocaleString()} · ${stgName(p.st+1)}까지 ${(nx-p.pxp).toLocaleString()}</div>
-${petMini2(p)}<p class="st">${days}일째 · ${p.total?`운동 ${p.total}회${p.streak>1?` · 연속 ${p.streak}일째`:p.gap===0?' · 오늘 운동 완료':p.gap<99?` · 마지막 운동 ${p.gap}일 전`:''}`:'운동 기록을 저장하면 자라기 시작해요'}</p></div>
-${up?`<div class="lvup">${esc(J(c.name,'이','가'))} ${stgName(p.st)}로 자랐어요!</div>`:''}
-${full&&petDetail?`<div class="lvup" style="background:#2f6b3f">${esc(J(c.name,'이','가'))} 다 자랐어요! 계속 키우면 끝없이 더 높은 단계로 올라가요. 원하면 지금 도감에 등록하고 새 EGO를 맞이할 수도 있어요. <button type="button" id="dexreg" class="dexbtn">도감에 등록하고 새 EGO 맞이하기</button></div>`:''}
+  el.innerHTML=`${petBubble?`<div class="bubble">${esc(petBubble)}</div>`:''}<button type="button" class="stage" id="petpoke" aria-label="${esc(HN)} 쓰다듬기">${spr(c.animal,c.variant,c.seed,p.st,p.mood)}${petFx?`<i class="pfx ${petFx.c}">${esc(petFx.t)}</i>`:''}</button>
+<div><div class="nm"><b>${esc(HN)}</b><span class="sg">${esc(petTitle(p.st))}${HH.y?' · '+esc(HH.y):''}</span><span class="sg">${stgName(p.st)} · ${moodTxt}</span></div><p class="pintro">${esc(HH.i)}</p>
+<div class="xpbar" aria-label="성장도"><i style="width:${pc}%"></i></div><div class="xpt">성장 ${p.pxp.toLocaleString()} / ${nx.toLocaleString()} · ${stgName(p.st+1)}까지 ${(nx-p.pxp).toLocaleString()}</div>
+${petMini2(p)}<p class="st">${days}일째 · ${p.total?`운동 ${p.total}회${p.streak>1?` · 연속 ${p.streak}일째`:p.gap===0?' · 오늘 운동 완료':p.gap<99?` · 마지막 운동 ${p.gap}일 전`:''}`:'운동 기록을 저장하면 자라기 시작해요'}</p><button type="button" class="chip sm" id="lbtog" aria-expanded="${LBOPEN}">📜 기록지 ${Math.min(p.st,HMAX)+1}/${HMAX+1} ${LBOPEN?'▴':'▾'}</button></div>
+${up?`<div class="lvup">${stgName(p.st)}! ${esc(J(HN,'을','를'))} 만났어요 📜</div>`:''}
+${lbHtml(p.st)}
 ${petPick?pickHtml():''}`}
 function pickHtml(){const ks=Object.keys(ANI).filter(k=>catOf(k)===pickCat);return `<div class="pick"><p class="sst" style="margin:0 0 6px">새 알을 받아요 · 지금 친구는 성장 그대로 보관돼요</p>${PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).length<2?'<div hidden>':'<div class="chips pcats">'}${PCATS.map(([c,n])=>`<button type="button" data-pcat="${c}" class="${c===pickCat?'on':''}">${n}</button>`).join('')}</div><div class="anis">${ks.map(k=>{const A=ANI[k];const u=unlockedVars(k);return A.vars.slice(0,u).map((v,i)=>`<button type="button" data-adopt="${k},${i}"><span class="mini-spr">${petImg(k,i,7+i,9,'happy')}</span><span>${A.n}<br><small>${v.n}</small></span></button>`).join('')}).join('')}</div></div>`}
 function dexHtml(){return PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).map(([c,cn])=>{const ks=Object.keys(ANI).filter(k=>catOf(k)===c);const tot=ks.reduce((a,k)=>a+ANI[k].vars.length,0);const got=new Set(PETD.dex.filter(d=>catOf(d.animal)===c).map(d=>d.animal+':'+d.variant)).size;return `<h4 class="dexcat">${cn} <small>${got}/${tot}</small></h4><div class="dexg">`+ks.map(k=>{const A=ANI[k];return A.vars.map((v,i)=>{const done=PETD.dex.filter(d=>d.animal===k&&d.variant===i);const open=i<unlockedVars(k);const lb=A.n===v.n||v.n.includes(A.n)?v.n:A.n+' · '+v.n;
@@ -1135,6 +1112,7 @@ $('pet').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(b.dataset.med!=null){medPend={key:mkey(PETD.cur.animal,PETD.cur.variant,+b.dataset.med),st:+b.dataset.med};medInput().click();return}
   if(b.dataset.medrm!=null){const k=mkey(PETD.cur.animal,PETD.cur.variant,+b.dataset.medrm);delMedia(k);return}
   if(b.id==='petpoke'){petTap();return}
+  if(b.id==='lbtog'){LBOPEN=!LBOPEN;renderPet();return}
   if(b.id==='petren'){const n=$('petname').value.trim();if(!n)return;PETD.cur.name=n.slice(0,10);renderPet();savePet();return}
   if(b.id==='bgtog'){bgEdit=!bgEdit;renderPet();return}
   if(b.dataset.bg!=null){PETD.bg=b.dataset.bg;savePet();renderPet();return}
@@ -1144,8 +1122,8 @@ $('pet').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(b.id==='dexreg'){const p=petState();const c=PETD.cur;const days=Math.max(1,Math.round((new Date(today())-new Date(c.startDate||today()))/864e5)+1);PETD.dex.push({animal:c.animal,variant:c.variant,seed:c.seed,name:c.name,done:today(),days,st:p.st});
     PETD.cur={animal:c.animal,variant:Math.min(ANI[c.animal].vars.length-1,c.variant+1),seed:newSeed(),name:'EGO',startXP:totalXP().xp,startDate:today()};petPick=true;pickCat=catOf(c.animal);petDetail=true;renderPet();savePet();return}
   if(b.dataset.pcat){pickCat=b.dataset.pcat;renderPet();return}
-  if(b.dataset.adopt){const[k,i]=b.dataset.adopt.split(',');parkCur();PETD.cur={animal:k,variant:+i,seed:newSeed(),name:'득근이',startXP:totalXP().xp,startDate:today()};petPick=false;petDetail=true;renderPet();savePet();toast(`${J(PETD.cur.name,'과','와')} 새로 시작해요. 전에 키우던 친구는 "키운 동물"에 있어요`);return}
-  if(b.dataset.revive!=null){const k=(PETD.kept||[])[+b.dataset.revive];if(!k||!ANI[k.animal])return;PETD.kept.splice(+b.dataset.revive,1);parkCur();PETD.cur={animal:k.animal,variant:k.variant,seed:k.seed,name:k.name||'득근이',startXP:totalXP().xp-k.xp,startDate:k.startDate||today()};renderPet();savePet();toast(`${J(PETD.cur.name,'이','가')} 다시 돌아왔어요!`);return}});
+  if(b.dataset.adopt){const[k,i]=b.dataset.adopt.split(',');parkCur();PETD.cur={animal:k,variant:+i,seed:newSeed(),name:'득근이',startXP:totalXP().xp,startDate:today()};petPick=false;petDetail=true;renderPet();savePet();toast(`${J(heroNm(petState().st),'과','와')} 새로 시작해요. 전에 키우던 친구는 "키운 동물"에 있어요`);return}
+  if(b.dataset.revive!=null){const k=(PETD.kept||[])[+b.dataset.revive];if(!k||!ANI[k.animal])return;PETD.kept.splice(+b.dataset.revive,1);parkCur();PETD.cur={animal:k.animal,variant:k.variant,seed:k.seed,name:k.name||'득근이',startXP:totalXP().xp-k.xp,startDate:k.startDate||today()};renderPet();savePet();toast(`${J(heroNm(petState().st),'이','가')} 다시 돌아왔어요!`);return}});
 $('pet').addEventListener('input',ev=>{if(ev.target.id==='bgpick'){PETD.bg=ev.target.value;const s=$('petpoke');if(s){s.style.background=PETD.bg;s.classList.add('hasbg')}}});
 $('pet').addEventListener('change',ev=>{if(ev.target.id==='bgpick'){PETD.bg=ev.target.value;savePet();renderPet()}});
 $('pet').addEventListener('toggle',ev=>{if(ev.target.id==='petd')petDetail=ev.target.open;if(ev.target.id==='dexd'&&ev.target.open!==dexOpen){dexOpen=ev.target.open;renderPet()}},true);
@@ -1443,54 +1421,11 @@ $('rc').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.ia!==undefi
 $('rc').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.iu!==undefined){const g=RC.ings[+t.dataset.iu];const prevG=g.unit==='u'?(parseAmt(g.amt)||0)*g.ug:(parseAmt(g.amt)||0);g.unit=t.value;g.amt=g.unit==='u'?String(r1(prevG/(g.ug||1))):String(Math.round(prevG));renderRecipe()}
   if(t.dataset.ia!==undefined){const v=parseAmt(t.value);RC.ings[+t.dataset.ia].amt=isNaN(v)?'0':String(r1(v));renderRecipe()}});
 /* ===== 상단 프로필 · 동기부여 멘트 (3시간마다 바뀜) ===== */
-const MOT={
- f:{todo:[
-  '희망은 날개 달린 것. 오늘의 한 걸음이 그 날개예요 🕊️ — 에밀리 디킨슨',
-  '낙관은 성취로 이끄는 믿음이다. {n}님은 할 수 있어요 💛 — 헬렌 애덤스 켈러',
-  '천 리 길도 한 걸음에서 시작된다 🌱 — 노자',
-  '물방울이 바위를 뚫는 것은 힘이 아니라 끈기 덕분이다 💧 — 푸블리우스 오비디우스 나소',
-  '건강한 몸에 건강한 마음이 깃든다 🌷 — 데키무스 유니우스 유베날리스',
-  '작은 일에도 정성을 다하면 결국 크게 이루어진다 ✨ — 『중용』 23장',
-  '가장 큰 영광은 넘어지지 않는 데 있지 않고, 넘어질 때마다 일어서는 데 있다 🌸 — 올리버 골드스미스',
-  '꽃마다 피는 계절이 달라요. {n}님의 속도도 충분히 괜찮아요 🌷 — 득근이',
-  '몸은 {n}님이 평생 살아갈 집이에요. 오늘 조금만 돌봐 줘요 🏡 — 득근이',
-  '완벽한 날은 오지 않아요. 그래서 오늘이 딱 좋은 날이에요 ☀️ — 득근이'],
- done:[
-  '제비 한 마리가 봄을 만들지 않듯, 하루가 사람을 만들지 않는다. 오늘도 하루를 쌓았어요 💛 — 아리스토텔레스',
-  '오늘 할 수 있는 일을 내일로 미루지 마라. 오늘의 {n}님은 해냈어요 👏 — 벤저민 프랭클린',
-  '물방울이 바위를 뚫듯, 오늘의 한 번이 쌓여 가요 💧 — 푸블리우스 오비디우스 나소',
-  '천천히 가는 것을 두려워하지 말고, 멈추는 것을 두려워하라 🌙 — 중국 속담',
-  '오늘도 해냈어요, {n}님. 몸이 고맙다고 말하고 있을 거예요 💛 — 득근이',
-  '꾸준함이 제일 예쁜 재능이에요. 오늘은 푹 쉬어요 🌙 — 득근이']},
- m:{todo:[
-  '나를 죽이지 못하는 것은 나를 더 강하게 만든다. — 프리드리히 빌헬름 니체',
-  '춤추는 별을 낳으려면 내면에 혼돈을 품고 있어야 한다. — 프리드리히 빌헬름 니체',
-  '죽고자 하면 살 것이요, 살고자 하면 죽을 것이다. — 충무공 이순신',
-  '하늘이 큰 임무를 맡기려 할 때는 먼저 그 근육과 뼈를 수고롭게 한다. — 맹자',
-  '어려움은 그 사람이 어떤 사람인지 보여 준다. 오늘 보여 줘라, {n}. — 에픽테토스',
-  '앞을 가로막는 것이 곧 길이 된다. — 마르쿠스 아우렐리우스 안토니누스',
-  '운명은 따르는 자는 이끌고, 거부하는 자는 끌고 간다. — 루키우스 안나이우스 세네카',
-  '적을 알고 나를 알면 백 번 싸워도 위태롭지 않다. — 손무',
-  '천 일의 단련을 단(鍛)이라 하고, 만 일의 단련을 련(鍊)이라 한다. — 미야모토 무사시',
-  '오늘은 어제의 나를 이기고, 내일은 오늘의 나를 이긴다. — 미야모토 무사시',
-  '영광은 경기장에 선 사람, 먼지와 땀과 피로 얼굴이 범벅이 된 사람의 것이다. — 시어도어 루스벨트',
-  '몸이 약할수록 명령하고, 강할수록 복종한다. — 장 자크 루소',
-  '한번 해병은 영원한 해병. {n} 해병, 오늘 훈련 아직인가! — 대한민국 해병대',
-  '안 되면 되게 하라. 지금 바로 헬스장으로 돌격! — 대한민국 육군 특수전사령부',
-  '약한 자는 쉴 이유를 찾고, 강한 자는 해야 할 이유를 찾는다. {n|은/는} 어느 쪽이냐. — 득근이',
-  '포기하는 그 순간, 그곳이 너의 한계선이 된다. — 득근이'],
- done:[
-  '왔노라, 보았노라, 이겼노라. — 가이우스 율리우스 카이사르',
-  '나를 죽이지 못하는 것은 나를 더 강하게 만든다. 오늘의 {n|은/는} 어제보다 강하다. — 프리드리히 빌헬름 니체',
-  '가장 큰 영광은 넘어지지 않는 데 있지 않고, 넘어질 때마다 일어서는 데 있다. — 올리버 골드스미스',
-  '우리가 반복하는 것이 곧 우리다. 탁월함은 습관이다. — 윌 듀랜트 (아리스토텔레스 해설)',
-  '앞을 가로막는 것이 곧 길이 된다. 오늘 {n|은/는} 그 길을 걸었다. — 마르쿠스 아우렐리우스 안토니누스',
-  '악! 임무 완수! 잘했다, {n} 해병! — 대한민국 해병대',
-  '땀은 배신하지 않는다. 오늘 흘린 만큼 내일 돌아온다. — 득근이']}};
+const MOT={all:QALL.concat(QEXTRA).map(o=>o.q+' — '+o.n)};
 
 let bubOff=0;
 function myNick(){return (window.FB&&FB.me&&FB.me.nick)||''}
-function motLine(done){const sex=P.sex==='f'?'f':'m';const L=MOT[sex][done?'done':'todo'].concat(MYQ.map(q=>q.t+' — '+(q.by||'나')));const slot=Math.floor(new Date().getHours()/3);let h=0;for(const ch of today()+(FB.uid||''))h=(h*31+ch.charCodeAt(0))>>>0;
+function motLine(done){const sex='m';const L=MOT.all.concat(MYQ.map(q=>q.t+' — '+(q.by||'나')));const slot=Math.floor(new Date().getHours()/3);let h=0;for(const ch of today()+(FB.uid||''))h=(h*31+ch.charCodeAt(0))>>>0;
   return tpl(L[(h+slot*5+bubOff)%L.length],myNick()||(sex==='f'?'오늘의 나':'전사'))}
 function renderHeader(){const h=$('hav');if(h){let a='';try{a=avatarHtml(avatarPayload(),'havi')}catch(e){}h.innerHTML=a||'<span class="havi0">🙂</span>'}
   const done=records.some(r=>r.date===today());const t=motLine(done);const b=$('hbub');if(!b)return;
@@ -2278,7 +2213,7 @@ function openNewRt(pre){
 
 /* ===== v3.24: 다른 탭에 다녀오면 모두 접기 ===== */
 let LASTV=null,TDOPEN=false;
-function foldAll(){['fs','cc','my','day','pf'].forEach(k=>{DUI[k]=false});try{localStorage.setItem('wk-dui2',JSON.stringify(DUI))}catch(e){}
+function foldAll(){LBOPEN=false;['fs','cc','my','day','pf'].forEach(k=>{DUI[k]=false});try{localStorage.setItem('wk-dui2',JSON.stringify(DUI))}catch(e){}
   try{CCX=null}catch(e){}RED.locOpen=false;RED.libX=null;RED.open={};RED.lib=null;open={};TDOPEN=false;HOPEN=new Set();if(!S.dirty)S.hide=true;
   document.querySelectorAll('details[open]').forEach(d=>{d.open=false})}
 /* 기록 모아보기: 이전·다음 주/달/년 */
@@ -2375,7 +2310,7 @@ function renderProfile(){const R=$('pf-root');if(!R||!FB.on)return;const myAv=av
   const now=new Date(today());const wk=records.filter(r=>{const d=(now-new Date(r.date))/864e5;return d<7&&d>=0});
   R.innerHTML=`<div class="rec" style="text-align:center">${avatarHtml(myAv,'avhero')}<div style="margin-top:6px"><b style="font-size:22px">${esc(FB.me.nick)}</b></div>
 <div class="frbar" style="justify-content:center"><button type="button" id="fr-nick">닉네임 바꾸기</button><button type="button" id="fr-av">${avPick?'프로필 고르기 닫기':'프로필 사진 고르기'}</button></div>${avPick?avPickHtml():''}</div>
-<div class="rec"><b>내 기록 요약</b><div class="kv" style="margin-top:6px"><span>EGO</span><b style="font-family:inherit;font-size:15px">${esc(c.name)} · ${esc(ANI[c.animal].n)} · ${esc(stgName(p.st))}</b>
+<div class="rec"><b>내 기록 요약</b><div class="kv" style="margin-top:6px"><span>EGO</span><b style="font-family:inherit;font-size:15px">${esc(heroNm(p.st))} · ${esc(stgName(p.st))}</b>
 <span>총 운동 기록</span><b>${p.total}회</b><span>연속 운동</span><b>${p.streak}일</b><span>이번 주</span><b>${wk.length}회 · ${wk.reduce((a,r)=>a+(r.kcal?.total||0),0).toLocaleString()} kcal</b></div></div>
 <div class="rec"><b>계정</b><p class="note" style="margin:4px 0">${esc(FB.auth.currentUser?.email||'')}<br>친구 코드 <b>${esc(FB.me.code)}</b></p><div class="mini"><button type="button" id="fr-out">로그아웃</button><button type="button" id="fr-delacc" style="color:var(--red)">계정 삭제</button></div><p class="note">계정을 삭제하면 서버에 저장된 내 기록과 친구 연결이 모두 지워져요.</p></div>`}
 async function fbAddFriend(code){code=code.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code))throw '6자리 코드를 확인해 주세요.';if(code===FB.me.code)throw '내 코드예요. 친구의 코드를 입력해 주세요.';
@@ -2401,7 +2336,7 @@ async function renderFriend(fid){const R=$('fr-root');const f=FB.friends.find(x=
     else if(FB.sub==='diet'){const s=await FB.fs.collection(base+'meals').orderBy('date','desc').limit(14).get();const ms=s.docs.map(d=>fbDec(d.data())).filter(m=>m&&m.items&&m.items.length);
       B.innerHTML=ms.length?ms.map(m=>`<div class="rec"><div class="rech"><span class="num" style="font-size:18px">${esc(m.date)}</span><b class="num" style="color:var(--red);font-size:20px">${esc(m.items.reduce((a,x)=>a+(+x.kcal||0),0).toLocaleString())} kcal</b></div>${['b','l','d','s'].filter(k=>m.items.some(x=>x.meal===k)).map(k=>`<div style="margin-top:4px"><small style="color:var(--mute)">${MEALN[k]}</small> ${m.items.filter(x=>x.meal===k).map(x=>`${esc(x.name)} <small style="color:var(--mute)">${esc(x.kcal)}kcal</small>`).join(' · ')}</div>`).join('')}</div>`).join(''):'<div class="empty">아직 식단 기록이 없어요.</div>'}
     else{const d=await FB.fs.doc(base+'config/pet').get();const P=d.exists?fbDec(d.data()):null;const c=P&&P.cur;let FM={};try{const ms=await FB.fs.collection(base+'media').get();ms.docs.forEach(x=>{const v=x.data();if(v&&v.k&&okData(v.d))FM[v.k]={d:v.d,t:v.t}})}catch(e){}MEDIA_OVR=FM;
-      B.innerHTML=c&&ANI[c.animal]?`<div class="rec" style="text-align:center">${spr(c.animal,+c.variant||0,(+c.seed)>>>0,+pt?.st||0,pt?.mood||'happy')}<div><b>${esc(c.name||'')}</b> · ${esc(ANI[c.animal].vars[+c.variant||0]?.n||'')} · ${esc(stgName(Math.max(0,+pt?.st||0)))}</div><small style="color:var(--mute)">${esc(c.startDate||'')}부터 키우는 중</small></div>`:'<div class="empty">아직 키우는 동물이 없어요.</div>';MEDIA_OVR=null}}
+      B.innerHTML=c&&ANI[c.animal]?`<div class="rec" style="text-align:center">${spr(c.animal,+c.variant||0,(+c.seed)>>>0,+pt?.st||0,pt?.mood||'happy')}<div><b>${esc(heroNm(+pt?.st||0))}</b> · ${esc(stgName(Math.max(0,+pt?.st||0)))}</div><small style="color:var(--mute)">${esc(c.startDate||'')}부터 키우는 중</small></div>`:'<div class="empty">아직 키우는 동물이 없어요.</div>';MEDIA_OVR=null}}
   catch(e){MEDIA_OVR=null;B.innerHTML='<p class="msg err">'+esc(fbErr(e))+'</p>'}}
 async function frClick(ev){const b=ev.target.closest('button');if(!b)return;if(FR_LP.done&&b.dataset.fr){FR_LP.done=false;return}
   if(b.id==='srv-e'){srvEdit=true;$('srv-bar').innerHTML=srvBar();return}
