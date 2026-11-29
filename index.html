@@ -298,19 +298,24 @@ input.wpk{cursor:pointer;caret-color:transparent;text-decoration:underline dotte
 .balg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.balg div{display:flex;flex-direction:column}.balg small{color:var(--mute);font-size:12px}.balg b{font-size:22px}.up{color:var(--red)}.dn{color:#2f6b3f}
 .daybal{display:flex;flex-wrap:wrap;gap:10px;padding:8px 10px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;font-size:14px}.daybal b{font-size:16px}
 input.auto{color:var(--red);font-weight:700}.autot{color:var(--red)}
-.shapew{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start}.shape{width:120px;height:180px;color:var(--steel)}.shapet p{margin:0 0 6px;font-size:14px;line-height:1.5}
+.shapew{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start}.shape{width:88px;height:220px;color:var(--steel)}.shapet p{margin:0 0 6px;font-size:14px;line-height:1.5}
 .shapetb{margin-top:8px}.shapetb tr:first-child td{color:var(--mute);font-size:12px}.shapetb td:nth-child(2){text-align:right;white-space:nowrap}.shapetb small{color:var(--mute);font-size:11px;font-weight:400}
 .tdh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.tdh .kk{min-height:34px;padding:0 12px;font-size:13px}
 .myg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.myf{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 10px;min-height:54px;border-radius:10px}.myf small{color:var(--mute);font-size:12px}.myf.added{background:var(--ink);color:var(--bg)}.myf.ed{border-color:var(--red)}.myf .del{position:absolute;top:4px;right:8px;color:var(--red)}
 .myadd{display:grid;grid-template-columns:minmax(0,1fr) 80px 70px;gap:6px;margin-top:8px}.myadd button{min-height:40px}.myadd #my-ok{grid-column:1/3}
 .it{grid-template-columns:minmax(0,1fr) 76px 32px 32px;grid-template-areas:"n k s x" "a a a a"}.it>.star{grid-area:s}
 .star{min-width:32px;min-height:36px;padding:0;border:0;background:none;font-size:20px;color:var(--mute)}.star.on{color:#e0a800}.fsb{display:flex;align-items:center;gap:4px}
+#splash{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .25s}#splash.out{opacity:0}
+.spl{display:flex;flex-direction:column;align-items:center;gap:10px}.spl img{width:88px;height:88px;border-radius:22px}.spl b{font-size:22px}.spl small{color:var(--mute)}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+#pf-s{font-size:13px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </head>
 <body>
+<div id="splash" aria-live="polite"><div class="spl"><img src="icon-192.png" alt=""><b>운동 기록</b><i class="spin" aria-hidden="true"></i><small id="spl-t">불러오는 중…</small></div></div>
 <div class="app">
 <header class="top"><button type="button" class="hav" id="hav" aria-label="프로필 · 멘트 바꾸기"></button><button type="button" class="hbub" id="hbub" aria-live="polite"></button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></header>
 <div class="dtrow"><h1>운동 기록</h1><input type="date" id="dt" aria-label="날짜" style="width:auto"></div>
@@ -330,7 +335,7 @@ input.auto{color:var(--red);font-weight:700}.autot{color:var(--red)}
 <p class="sst" id="rp-h" hidden>오늘 할 루틴 고르기 · 다시 누르면 닫혀요</p>
 <div class="chips" id="chips"></div>
 <div id="lift"></div>
-<div class="ss" id="muscle"><details open><summary>오늘 완료한 운동 · 근육 부위별 유효 세트</summary><div id="bars"></div><p class="note">주동근 1세트, 협력근 0.5세트로 계산해요.</p></details></div>
+<div class="ss" id="muscle"><details><summary>오늘 완료한 운동 · 근육 부위별 유효 세트</summary><div id="bars"></div><p class="note">주동근 1세트, 협력근 0.5세트로 계산해요.</p></details></div>
 <button class="save" id="save">기록 저장</button>
 <p class="msg" id="msg" role="status"></p>
 <p class="note">칼로리 = 세트당 4kcal + 중량×횟수×0.01 (체중은 '정보' 탭 값). 맨몸 운동은 체중 비율 포함, "한 손" 표시 덤벨은 양손 합산. 러닝 ≈ 체중×km, 수영·필라테스 등은 MET × 체중 × 시간.</p>
@@ -404,7 +409,7 @@ input.auto{color:var(--red);font-weight:700}.autot{color:var(--red)}
 <div class="row"><div><b class="num" id="b-tdee">0</b><span class="lbl">유지 칼로리</span></div><div><b class="num" id="b-today">0</b><span class="lbl">오늘 총 소모</span></div><div><b class="num" id="b-bmi">0</b><span class="lbl">BMI</span></div></div>
 </div>
 <div class="ss">
-<p class="sst">내 정보 · 저장하면 칼로리 계산 체중도 같이 바뀌어요</p>
+<button type="button" class="dhd" id="pf-t">📝 내 정보 입력<span id="pf-s"></span></button><div id="pf-body"><p class="note" style="margin:0 0 6px">저장하면 칼로리 계산 체중도 같이 바뀌어요.</p>
 <div class="seg" role="radiogroup" aria-label="성별"><button type="button" data-sex="m">남성</button><button type="button" data-sex="f">여성</button></div>
 <div class="bf">
 <label>출생연도<input id="p-by" inputmode="numeric"></label>
@@ -422,7 +427,7 @@ input.auto{color:var(--red);font-weight:700}.autot{color:var(--red)}
 </div>
 <button class="save" id="p-save" style="margin-top:12px">내 정보 저장</button>
 <p class="msg" id="p-msg" role="status"></p>
-</div>
+</div></div>
 <div class="ss" id="b-shape"></div>
 <div class="ss" id="b-detail"></div>
 </section>
@@ -788,7 +793,7 @@ function rowHtml(it,i,a){const e=LX[it.ex];const lk=it.link,lkp=i>0&&a[i-1].link
 function modeRows(a){return a.map((it,i)=>{const e=LX[it.ex];return `<div class="erow${it.link?' lk':''}${i>0&&a[i-1].link?' lkp':''}"><span class="num eno">${i+1}</span><span class="en"><b>${esc(e.n)}</b><small>${esc(e.k)}</small></span><button type="button" class="ic" data-mup="${i}" ${i?'':'disabled'} aria-label="위로">↑</button><button type="button" class="ic" data-mdn="${i}" ${i<a.length-1?'':'disabled'} aria-label="아래로">↓</button><span></span></div>`
   +(i<a.length-1?(okLink(a,i)?`<button type="button" class="lnk${it.link?' on':''}" data-mlink="${i}">${it.link?'슈퍼세트로 묶임 · 눌러서 풀기':'＋ 다음 운동과 슈퍼세트로 묶기'}</button>`:'<div class="lnkgap"></div>'):'')}).join('')}
 let onlyCan2=true;
-function libHtml(r){if(RED.libX)return '<div class="ss" id="rlib"><button type="button" class="dhd" id="rlib-t">＋ 운동 추가<span>열기 ▾</span></button></div>';const inR=new Set(r.items.map(i=>i.ex));const W=['chest','back','sh','arm','leg','core'].includes(RED.cat);
+function libHtml(r){if(libClosed(r))return '<div class="ss" id="rlib"><button type="button" class="dhd" id="rlib-t">＋ 운동 추가<span>열기 ▾</span></button></div>';const inR=new Set(r.items.map(i=>i.ex));const W=['chest','back','sh','arm','leg','core'].includes(RED.cat);
   const all=ALLX.filter(e=>(RED.cat==='bw'?(e.c==='bw'||e.bw||e.id==='abs10'):e.c===RED.cat&&!BWONLY.includes(e.id))&&!inR.has(e.id));const list=all.filter(e=>!W||!isSet(e)||!onlyCan2||canDo(e.id));const nNo=all.filter(e=>isSet(e)&&!canDo(e.id)).length;
   return `<div class="ss" id="rlib"><button type="button" class="dhd" id="rlib-t">＋ 운동 추가<span>닫기 ✕</span></button><p class="note" style="margin:0 0 6px">추가한 운동은 목록에서 사라져요.</p>${W?eqBar():''}<div class="cats" role="tablist">${CATS.map(([k,n])=>`<button type="button" data-cat="${k}" class="${RED.cat===k?'on':''}">${n}</button>`).join('')}</div>
 ${W&&nNo?`<label class="ckl" style="margin:0 0 8px"><input type="checkbox" id="onlycan" ${onlyCan2?'checked':''}> ${esc(curLoc().name)}에서 가능한 운동만 보기 <span class="note" style="margin:0">(불가 ${nNo})</span></label>`:''}
@@ -853,7 +858,7 @@ $('rt-root').addEventListener('click',async ev=>{const b=ev.target.closest('butt
   if(b.dataset.drt||b.dataset.dst){const[i,k]=(b.dataset.drt||b.dataset.dst).split(',');r.items[i].d.type=k;saveRoutines();renderRoutine();return}
   if(b.dataset.dlv){const[i,k]=b.dataset.dlv.split(',');r.items[i].d.lv=+k;saveRoutines();renderRoutine();return}
   if(b.dataset.dtm){const[i,dv]=b.dataset.dtm.split(',');const d=r.items[i].d;d.min=Math.max(0,Math.min(600,(+d.min||0)+(+dv)));saveRoutines();renderRoutine();return}
-  if(b.id==='rlib-t'){RED.libX=!RED.libX;renderRoutine();return}
+  if(b.id==='rlib-t'){RED.libX=!libClosed(r);renderRoutine();return}
   if(b.dataset.cat){RED.cat=b.dataset.cat;RED.lib=null;renderRoutine();return}
   if(b.dataset.lib){RED.lib=RED.lib===b.dataset.lib?null:b.dataset.lib;renderRoutine();return}
   if(b.dataset.addex){const id=b.dataset.addex;const e=LX[id];if(r.items.some(i=>i.ex===id))return;const g=Math.max(0,...r.items.map(i=>i.g))+1;r.items.push({ex:id,g,d:cleanD(e,null)});RED.lib=null;
@@ -917,7 +922,7 @@ $('save').addEventListener('click',async()=>{try{petBefore={seed:PETD.cur?.seed,
     S.recId=rec.id;S.dirty=false;try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}
     if(!records.some(r=>rid(r)===rec.id)){records=[rec,...records].sort(recSort)}
     const n=records.filter(r=>r.date===rec.date).length;
-    m.innerHTML=`${esc(rec.date)} ${esc(rec.rname)} ${isNew?'저장됨':'수정됨'} · ${rec.kcal.total}kcal${n>1?` · 이날 기록 ${n}개`:''}<br><button type="button" id="newrec" class="lnk" style="padding:0;min-height:30px">+ 같은 날 다른 운동 새로 기록하기</button>`;
+    m.innerHTML=`${esc(rec.date)} ${esc(rec.rname)} ${isNew?'저장됨':'수정됨'} · ${rec.kcal.total}kcal${n>1?` · 이날 기록 ${n}개`:''}`;
     records=records.map(r=>rid(r)===rec.id?rec:r);S.hide=true;renderChips();renderToday();update();
     renderHeader();wkStatus();
   }catch(e){m.className='msg err';m.textContent=e&&e.code==='quota_exceeded'?'저장 공간이 가득 찼어요. 오래된 기록을 지워 주세요.':'저장하지 못했어요. 잠시 후 다시 눌러 주세요.'}
@@ -1065,23 +1070,13 @@ function renderPet(){try{petIdleCheck()}catch(e){}const el=$('pet');if(!el)retur
   const days=Math.max(1,Math.round((new Date(today())-new Date(c.startDate||today()))/864e5)+1);
   const dexTotal=Object.values(ANI).reduce((a,x)=>a+x.vars.length,0);const dexDone=new Set(PETD.dex.map(d=>d.animal+':'+d.variant)).size;
   el.className='pet'+(p.mood==='sleep'?' sleep':'')+(p.mood==='stress'?' stress':'');
-  el.innerHTML=`${petBubble?`<div class="bubble">${esc(petBubble)}</div>`:''}<button type="button" class="stage${PETD.bg?' hasbg':''}" id="petpoke" aria-label="${esc(c.name)} 쓰다듬기" style="${PETD.bg?'background:'+esc(PETD.bg):''}">${spr(c.animal,c.variant,c.seed,p.st,p.mood)}${petFx?`<i class="pfx ${petFx.c}">${esc(petFx.t)}</i>`:''}</button>
-<div><div class="nm"><b>${esc(c.name)}</b><button type="button" class="nmed" id="nmtog">${nameEdit?'닫기':'이름 바꾸기'}</button><button type="button" class="nmed" id="bgtog">${bgEdit?'닫기':'배경색'}</button><span class="sg">${esc(petTitle(p.st))} · ${stgName(p.st)} · ${moodTxt}</span></div>
-${bgEdit?`<div class="pal" role="group" aria-label="배경색">${PBG.map(([c,n])=>`<button type="button" class="sw${(PETD.bg||'')===c?' on':''}" data-bg="${c}" title="${n}" aria-label="${n}" style="background:${c||'transparent'}">${c?'':'✕'}</button>`).join('')}<label class="sw cus" title="직접 고르기" aria-label="직접 고르기">🎨<input type="color" id="bgpick" value="${esc(PETD.bg||'#dcefff')}"></label></div>`:''}
+  el.innerHTML=`${petBubble?`<div class="bubble">${esc(petBubble)}</div>`:''}<button type="button" class="stage" id="petpoke" aria-label="${esc(c.name)} 쓰다듬기">${spr(c.animal,c.variant,c.seed,p.st,p.mood)}${petFx?`<i class="pfx ${petFx.c}">${esc(petFx.t)}</i>`:''}</button>
+<div><div class="nm"><b>${esc(c.name)}</b><button type="button" class="nmed" id="nmtog">${nameEdit?'닫기':'이름 바꾸기'}</button><span class="sg">${esc(petTitle(p.st))} · ${stgName(p.st)} · ${moodTxt}</span></div>
 ${nameEdit?`<div class="newr" style="margin:6px 0"><input id="petname2" value="${esc(c.name)}" maxlength="10" aria-label="새 이름"><button type="button" id="petren2">저장</button></div>`:''}<div class="xpbar" aria-label="성장도"><i style="width:${pc}%"></i></div><div class="xpt">성장 ${p.pxp.toLocaleString()} / ${nx.toLocaleString()} · ${stgName(p.st+1)}까지 ${(nx-p.pxp).toLocaleString()}</div>
 ${petMini2(p)}<p class="st">${days}일째 · ${p.total?`운동 ${p.total}회${p.streak>1?` · 연속 ${p.streak}일째`:p.gap===0?' · 오늘 운동 완료':p.gap<99?` · 마지막 운동 ${p.gap}일 전`:''}`:'운동 기록을 저장하면 자라기 시작해요'}</p></div>
 ${up?`<div class="lvup">${esc(J(c.name,'이','가'))} ${stgName(p.st)}로 자랐어요!</div>`:''}
 ${full&&petDetail?`<div class="lvup" style="background:#2f6b3f">${esc(J(c.name,'이','가'))} 다 자랐어요! 계속 키우면 끝없이 더 높은 단계로 올라가요. 원하면 지금 도감에 등록하고 새 친구를 맞이할 수도 있어요. <button type="button" id="dexreg" class="dexbtn">도감에 등록하고 새 친구 맞이하기</button></div>`:''}
-${petPick?pickHtml():''}
-<details ${petDetail?'open':''} id="petd"><summary>성장 단계 · 도감 ${dexDone}/${dexTotal}</summary>
-<div class="road">${Array.from({length:p.st+1},(_,i)=>i).slice(Math.max(0,p.st-8)).map(i=>`<div class="on">${stgName(i)}<br>${stTh(i)}</div>`).join('')}<div class="nx">? 다음<br>${stTh(p.st+1)}</div></div>
-<p class="sst" style="margin:10px 0 0">성장 모습</p><p class="note" style="margin:2px 0">지금까지 온 단계 모습을 볼 수 있고, 바로 다음 단계는 물음표로만 보여요. 1단계는 알이고, 2단계부터 단계마다 고양이·강아지 meme 중 하나로 랜덤 변신해요. 어떤 meme이 나올지는 키우는 친구마다 달라요.</p>
-<div class="medg">${Array.from({length:p.st+1},(_,i)=>i).map(i=>`<div><span class="mini-spr">${petImg(c.animal,c.variant,c.seed,i,'happy')}</span>${stgName(i)}</div>`).join('')}<div class="lock qm"><span class="mini-spr"><img src="img/q.svg" alt="다음 단계는 비밀" class="qimg"></span>${stgName(p.st+1)}</div></div>
-<p class="note" style="margin:4px 0">${P.sex!=='f'?'쓰다듬기: 30% 확률로 (용기를 얻었다) +2, 3%는 (가슴에 불이 붙었다!) +10 · 하루 한 번 · 빠르게 연타하면 (실망했다) −8 · 4일 넘게 한 번도 안 만지면 실망해서 하루 −5.':'쓰다듬기: 30% 확률로 하트 +2 (3%는 황금 하트 +10) · 하트는 하루 한 번 · 빠르게 연타하면 스트레스 −8 · 4일 넘게 한 번도 안 만지면 스트레스로 하루 −5.'}<br>운동 1회 = 20 + 세트×0.5 + 소모 kcal÷25 · 러닝 1km = 3 · 식단 기록한 날 = 6 · 연속 운동 하루마다 +2. 한 단계 = 성장 350이라, 일주일 동안 매일 운동·식단을 기록해야 한 단계씩 올라가요. 1단계는 알이고, 2단계부터 38단계까지는 고양이·강아지 meme 37장이 겹치지 않고 하나씩 나와요. 39단계부터는 다시 섞어서 나와요. 10단계부터는 원할 때 도감에 등록하고 새 알을 받을 수 있어요.</p>
-<div class="newr" style="margin:6px 0 0"><input id="petname" value="${esc(c.name)}" maxlength="10" aria-label="이름"><button type="button" id="petren">이름 짓기</button></div>
-<div class="mini"><button type="button" id="petswap">${petPick?'닫기':'새 알 받기'}</button></div>${petPick?'':'<p class="note" style="margin:2px 0 0">새 알을 받아도 지금 친구는 성장 그대로 "키운 동물"에 보관되고, 언제든 다시 키울 수 있어요.</p>'}
-${keptHtml()}
-<details class="dexd" id="dexd" style="margin-top:10px" ${dexOpen?'open':''}><summary>도감 보기 (${dexDone}/${dexTotal})</summary>${dexOpen?dexHtml():''}</details></details>`}
+${petPick?pickHtml():''}`}
 function pickHtml(){const ks=Object.keys(ANI).filter(k=>catOf(k)===pickCat);return `<div class="pick"><p class="sst" style="margin:0 0 6px">새 알을 받아요 · 지금 친구는 성장 그대로 보관돼요</p>${PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).length<2?'<div hidden>':'<div class="chips pcats">'}${PCATS.map(([c,n])=>`<button type="button" data-pcat="${c}" class="${c===pickCat?'on':''}">${n}</button>`).join('')}</div><div class="anis">${ks.map(k=>{const A=ANI[k];const u=unlockedVars(k);return A.vars.slice(0,u).map((v,i)=>`<button type="button" data-adopt="${k},${i}"><span class="mini-spr">${petImg(k,i,7+i,9,'happy')}</span><span>${A.n}<br><small>${v.n}</small></span></button>`).join('')}).join('')}</div></div>`}
 function dexHtml(){return PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).map(([c,cn])=>{const ks=Object.keys(ANI).filter(k=>catOf(k)===c);const tot=ks.reduce((a,k)=>a+ANI[k].vars.length,0);const got=new Set(PETD.dex.filter(d=>catOf(d.animal)===c).map(d=>d.animal+':'+d.variant)).size;return `<h4 class="dexcat">${cn} <small>${got}/${tot}</small></h4><div class="dexg">`+ks.map(k=>{const A=ANI[k];return A.vars.map((v,i)=>{const done=PETD.dex.filter(d=>d.animal===k&&d.variant===i);const open=i<unlockedVars(k);const lb=A.n===v.n||v.n.includes(A.n)?v.n:A.n+' · '+v.n;
   return done.length?`<div class="dx on" title="${esc(lb)}"><span class="mini-spr">${petImg(k,i,done[done.length-1].seed,+done[done.length-1].st||9,'happy')}</span><span>${esc(lb)}${done.length>1?' ×'+done.length:''}<br><small>${esc(done[done.length-1].name)} · ${esc(done[done.length-1].days)}일 · ${(+done[done.length-1].st||9)+1}단계</small></span></div>`
@@ -1160,7 +1155,7 @@ function waistHtml(){const wc=parseFloat(P.wc),h=parseFloat(P.h);const cut=P.sex
 <span>허리-키 비율 WHtR (Waist-to-Height Ratio)</span><b style="color:${rc[1]}">${r.toFixed(2)} · ${rc[0]}</b></div>
 <p class="note">허리둘레는 내장지방(Visceral fat)을 반영해서, BMI보다 대사질환 위험을 더 잘 보여줘요. WHtR 정상 &lt;0.5 · 주의 0.5–0.59 · 위험 ≥0.6 (허리가 키의 절반을 넘지 않게).</p>`}
 function todayEx(){return Math.round(calc(S).total)}
-function renderBody(){try{renderShape()}catch(e){}
+function renderBody(){try{pfFold()}catch(e){}try{renderShape()}catch(e){}
   document.querySelectorAll('[data-sex]').forEach(b=>b.classList.toggle('on',b.dataset.sex===P.sex));
   if(document.activeElement?.closest?.('.bf')==null){$('p-by').value=P.by;$('p-h').value=P.h;$('p-w').value=P.w;$('p-bf').value=P.bf;$('p-wc').value=P.wc??'';$('p-act').value=String(P.act)}
   const r=bmrCalc();const ok=+P.w>0&&+P.h>0&&+P.by>0;const bmr=ok?Math.round(r.use):0;const tdee=ok?Math.round(r.use*(+P.act||1.2)):0;const ex=todayEx();const day=ok?Math.round(r.use*1.2)+ex:0;
@@ -1201,7 +1196,7 @@ function saveMeals(){clearTimeout(mealTimer);const d=S.date;mealTimer=setTimeout
 function burnOf(date){const r=bmrCalc();let ex=records.filter(x=>x.date===date&&!(date===S.date&&rid(x)===S.recId)).reduce((a,x)=>a+(x.kcal?.total||0),0);if(date===S.date)ex+=calc(S).total;return Math.round(r.use*1.2+ex)}
 function searchFoods(q){q=q.trim().replace(/\s+/g,'');if(!q)return [];const all=[...myRecipes.map(r=>[r.name,'1인분',Math.round(r.kcal/(r.serv||1)),'내 요리']),...myFoods.map(f=>[f.name,f.unit||'1회',f.kcal,'내 음식']),...FOODS];return all.filter(f=>f[0].replace(/\s+/g,'').includes(q)).slice(0,20)}
 function renderDiet(){
-  {const tot=Math.round(dItems().reduce((a,x)=>a+(+x.kcal||0),0));const on=DUI.day!==false;$('d-list').hidden=!on;$('d-day-s').textContent=(dItems().length?tot.toLocaleString()+' kcal · ':'')+(on?'접기 ▴':'펼치기 ▾')}
+  {const tot=Math.round(dItems().reduce((a,x)=>a+(+x.kcal||0),0));const on=!!DUI.day;$('d-list').hidden=!on;$('d-day-s').textContent=(dItems().length?tot.toLocaleString()+' kcal · ':'')+(on?'접기 ▴':'펼치기 ▾')}
   renderMyMeals();$('d-day-h').textContent=S.date===today()?'오늘 먹은 것':S.date+' 먹은 것';
   $('d-meals').innerHTML=MEALS_N.map(([k,n])=>`<button type="button" class="chip${curMeal===k?' on':''}" data-meal="${k}">${n}</button>`).join('');
   const it=dItems();const tin=Math.round(it.reduce((a,x)=>a+(+x.kcal||0),0));const out=burnOf(S.date);const bal=tin-out;
@@ -1231,7 +1226,7 @@ $('d-my').addEventListener('click',async ev=>{const d=ev.target.closest('[data-m
     toast(`${MEALN[curMeal]}에 "${m.name}" ${m.kcal}kcal 추가했어요`)}});
 $('d-tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-dt]');if(!b)return;document.querySelectorAll('#d-tabs [data-dt]').forEach(x=>x.classList.toggle('on',x===b));['r','a'].forEach(k=>$('dt-'+k).hidden=k!==b.dataset.dt);if(b.dataset.dt==='r')renderRecipe()});
 function addFood(name,unit,base,src){const a=[...dItems(),{meal:curMeal,name:String(name).slice(0,40),unit:String(unit||'').slice(0,20),base:+base||0,amt:1,kcal:Math.round(+base||0),src}];setItems(a)}
-$('d-day-t').addEventListener('click',()=>{DUI.day=DUI.day===false;saveDui();renderDiet()});
+$('d-day-t').addEventListener('click',()=>{DUI.day=!DUI.day;saveDui();renderDiet()});
 $('d-meals').addEventListener('click',ev=>{const b=ev.target.closest('[data-meal]');if(!b)return;curMeal=b.dataset.meal;renderDiet()});
 $('d-list').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=dItems().map(x=>({...x}));
   if(b.dataset.amt){const[i,dv]=b.dataset.amt.split(',');const x=a[i];const base=x.base||(+x.kcal/(x.amt||1));x.amt=Math.max(0.5,r1((x.amt||1)+(+dv)));x.base=base;x.kcal=Math.round(base*x.amt);setItems(a)}
@@ -1785,8 +1780,8 @@ const RELADD={"배달": ["치킨", "피자", "마라탕", "후토마키", "떡�
 Object.entries(RELADD).forEach(([k,v])=>{REL[k]=[...new Set([...(REL[k]||[]),...v])]});
 REL['과일']=[...new Set([...(REL['과일']||[]),...FOODS.filter(f=>f[3]==='과일').map(f=>f[0]),'샤인머스캣','참외','복숭아','망고','체리','단감','멜론'])];
 ['채소','야채'].forEach(k=>{REL[k]=[...new Set([...(REL[k]||[]),'가지','단호박','청경채','케일','양상추','로메인','아스파라거스','셀러리','콜리플라워','부추','버섯','쌈채소','오이','당근','파프리카'])]});
-const DUI={fs:true,cc:true,fq:'',cq:''};try{const x=JSON.parse(localStorage.getItem('wk-dui')||'{}');if(x&&typeof x==='object'){DUI.fs=x.fs!==false;DUI.cc=x.cc!==false;DUI.day=x.day!==false}}catch(e){}
-function saveDui(){try{localStorage.setItem('wk-dui',JSON.stringify({fs:DUI.fs,cc:DUI.cc,day:DUI.day!==false}))}catch(e){}}
+const DUI={fs:false,cc:false,my:false,day:false,pf:false,fq:'',cq:''};try{const x=JSON.parse(localStorage.getItem('wk-dui2')||'{}');if(x&&typeof x==='object')['fs','cc','my','day','pf'].forEach(k=>{if(typeof x[k]==='boolean')DUI[k]=x[k]})}catch(e){}
+function saveDui(){try{localStorage.setItem('wk-dui2',JSON.stringify({fs:DUI.fs,cc:DUI.cc,my:!!DUI.my,day:!!DUI.day,pf:!!DUI.pf}))}catch(e){}}
 const nz2=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
 function srch(list,q0,cat){const q=nz2(q0);if(!q)return {L:[],rel:[]};const relRaw=relTerms(q0.trim());const rel=relRaw.map(nz2);
   const sc=f=>{const n=nz2(f[0]);if(n===q)return 0;if(n.startsWith(q))return .5;if(n.includes(q))return 1;if(cat&&nz2(f[3]||'')===q)return 1.5;const k=rel.findIndex(t=>t&&n.includes(t));return k<0?99:2+k/100};
@@ -1919,12 +1914,17 @@ function bodyShape(){const h=+P.h||0,w=+P.w||0,wc=+P.wc||0,m=P.sex!=='f',a=age()
   rs.forEach(r=>{const mu=r.mus||{};for(const g in G)G[g].forEach(k=>{sum[g]+=+mu[k]||0})});const runKm=rs.reduce((x,r)=>x+(+r.run?.km||0),0);const days=new Set(rs.map(r=>r.date)).size;
   return {h,w,wc,m,bmi,whtr,bf,bfSrc,ffmi,sum,runKm,days,n:rs.length}}
 function bmiCls(b){return b<18.5?'저체중':b<23?'정상':b<25?'비만 전단계(과체중)':b<30?'1단계 비만':b<35?'2단계 비만':'3단계 비만'}
-function shapeSvg(o){const up=Math.min(1,o.sum.up/120),lo=Math.min(1,(o.sum.lo+o.runKm*.6)/80);const fem=!o.m;
-  const sh=(fem?37:43)+9*up+Math.max(-3,Math.min(6,(o.bmi-22)*.6));const r=o.whtr||(.42+(o.bf-(fem?24:16))*.006);const wst=Math.max(17,Math.min(50,27+(r-.45)*140));
-  const hip=Math.max(wst-1,(fem?37:31)+Math.max(-4,Math.min(10,(o.bmi-22)*1.2)));const ch=Math.max(wst+1,sh-9+(fem?3:0));const leg=hip*.52+3*lo,ank=7+2*lo,arm=7+5*up+Math.max(0,(o.bmi-22)*.4);
-  const L=[[7,42],[7,52],[sh*.55,56],[sh-3,60],[sh,68],[sh-1,80],[ch,96],[wst,124],[(wst+hip)/2+1,138],[hip,152],[hip-1,178],[leg,232],[ank+3,284],[ank+6,293],[3,293],[3,192],[0,186]];
-  const pts=[...L.map(([x,y])=>[100-x,y]),...L.slice().reverse().map(([x,y])=>[100+x,y])].map(p=>p.map(v=>Math.round(v*10)/10).join(',')).join(' ');
-  return `<svg viewBox="20 0 160 300" class="shape" aria-hidden="true"><circle cx="100" cy="26" r="15" fill="currentColor"/>${(()=>{const ax=sh+arm/2+1,bx=Math.max(hip,wst,ch)+arm/2+5;return `<path d="M${100-sh+2},66 Q${100-ax},70 ${100-ax},86 L${100-bx},166" fill="none" stroke="currentColor" stroke-width="${arm}" stroke-linecap="round" stroke-linejoin="round"/><path d="M${100+sh-2},66 Q${100+ax},70 ${100+ax},86 L${100+bx},166" fill="none" stroke="currentColor" stroke-width="${arm}" stroke-linecap="round" stroke-linejoin="round"/>`})()}<polygon points="${pts}" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>`}
+function crPath(P){const n=P.length;let d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];
+  const t=p=>p.map(v=>v.toFixed(1)).join(',');d+=` C${t([p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6])} ${t([p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6])} ${t(p2)}`}return d+'Z'}
+function shapeSvg(o){const up=Math.min(1,o.sum.up/120),lo=Math.min(1,(o.sum.lo+o.runKm*.6)/80);const fem=!o.m;const fat=Math.max(-4,Math.min(12,(o.bmi-22)));
+  const sh=(fem?30:35)+7*up+fat*.35;const r=o.whtr||(.42+(o.bf-(fem?24:16))*.006);const wst=Math.max(15,Math.min(46,24+(r-.45)*130));
+  const hip=Math.max(wst+(fem?5:1),(fem?33:28)+fat*.9);const ch=Math.max(wst+2,sh-6+(fem?1:0)+fat*.2);const leg=Math.max(10,hip*.5+2.5*lo+fat*.15),ank=4+1.2*lo;const arm=7.5+4*up+Math.max(0,fat)*.35;
+  const kc=hip*.45,kw=Math.max(9,hip*.4+2*lo+fat*.15),ac=kc*.92;const L=[[7,42],[8,52],[sh*.5,57],[sh-4,60],[sh-.5,66],[sh+.5,74],[ch,90],[ch-1,104],[wst,124],[(wst+hip)/2+1,140],[hip,157],[hip-1.5,180],[kc+kw/2+1.5,212],[kc+kw/2-.5,233],[kc+kw/2+1.2,252],[ac+3,281],[ac+4.5,291],[ac+4,297],[ac-3.5,297],[ac-3,282],[kc-kw/2-1.5,256],[kc-kw/2,233],[kc-kw/2-1.5,212],[2.2,196],[0,190]];
+  const pts=[...L.map(([x,y])=>[100-x,y]),...L.slice(0,-1).reverse().map(([x,y])=>[100+x,y])];
+  const armP=s=>{const x0=sh-1,x1=Math.max(hip,wst,ch)+arm*.55+3;const W=[[70,1.05],[82,1.12],[100,.95],[121,.74],[138,.82],[158,.55],[170,.72],[178,.5]];const cx=y=>x0+(x1-x0)*((y-70)/108);
+    const out=W.map(([y,w])=>[100+s*(cx(y)+arm*w/2),y]),inn=W.slice().reverse().map(([y,w])=>[100+s*(cx(y)-arm*w/2),y]);return crPath([...out,[100+s*cx(181),181],...inn])};
+  return `<svg viewBox="40 0 120 300" class="shape" aria-hidden="true"><path d="${armP(-1)}" fill="currentColor"/><path d="${armP(1)}" fill="currentColor"/><path d="${crPath(pts)}" fill="currentColor"/><ellipse cx="100" cy="25" rx="13" ry="16" fill="currentColor"/></svg>`}
+
 function renderShape(){const el=$('b-shape');if(!el)return;const o=bodyShape();
   if(!o){el.innerHTML='<p class="sst" style="margin:0">🧍 예상 신체 형태</p><p class="note" style="margin:4px 0 0">키·체중(가능하면 허리둘레도)을 저장하면 체형을 예상해 그려 줘요.</p>';return}
   const m=o.m;const bfN=m?[10,20]:[18,28];const ffN=m?[18,20]:[15,17];const upW=o.sum.up/4,loW=o.sum.lo/4,runW=o.runKm/4;
@@ -1991,7 +1991,7 @@ async function shareTodayImg(d,msgEl){d=d||S.date||today();const c=makeShareImg(
 const isMyF=n=>myFoods.some(f=>f.name===n);
 function toggleMyF(name,unit,kcal){if(isMyF(name)){myFoods=myFoods.filter(f=>f.name!==name);toast(`"${name}"을(를) 내 음식에서 뺐어요`)}else{myFoods=[{name:String(name).slice(0,40),unit:String(unit||'').slice(0,20),kcal:Math.round(+kcal||0)},...myFoods].slice(0,200);toast(`⭐ "${name}" 내 음식에 저장했어요`)}saveMyFoods();renderMy();try{renderDiet()}catch(e){}}
 let MYED=false,MYADD=false;
-function renderMy(){const B=$('my-box');if(!B)return;if(DUI.my==null)DUI.my=true;
+function renderMy(){const B=$('my-box');if(!B)return;
   const L=myFoods;B.innerHTML=dhd('my',`⭐ 내 음식 ${L.length?'('+L.length+')':''}`)+(DUI.my?(L.length?`<div class="myg2">${L.map((f,i)=>`<button type="button" class="myf${MYED?' ed':''}" data-myf="${i}"><b>${esc(f.name)}</b><small>${f.unit?esc(f.unit)+' · ':''}${esc(f.kcal)} kcal</small>${MYED?'<span class="del">✕</span>':''}</button>`).join('')}</div>`:'<p class="note" style="margin:0 0 6px">자주 먹는 음식을 저장해 두면 눌러서 바로 추가돼요. 검색 결과나 먹은 목록의 ☆을 누르거나 아래에서 직접 등록해요.</p>')
    +(MYADD?`<div class="myadd"><input id="my-n" placeholder="음식 이름" aria-label="음식 이름"><input id="my-u" placeholder="양 (선택)" aria-label="양"><input id="my-k" inputmode="decimal" placeholder="kcal" aria-label="칼로리"><button type="button" class="pri" id="my-ok">저장</button><button type="button" id="my-x">취소</button></div>`:'')
    +`<div class="mini" style="margin-top:6px">${MYADD?'':'<button type="button" id="my-new">+ 직접 등록</button>'}${L.length?`<button type="button" id="my-ed">${MYED?'편집 끝':'편집'}</button>`:''}</div>`:'')}
@@ -2006,6 +2006,14 @@ $('my-box').addEventListener('click',ev=>{const b=ev.target.closest('button');if
     addFood(f.name,f.unit,f.kcal,'my');dAdded(f.name,f.kcal);b.classList.add('added');setTimeout(()=>b.classList.remove('added'),800)}});
 $('d-list').addEventListener('click',ev=>{const b=ev.target.closest('[data-mysave]');if(!b)return;ev.stopPropagation();const x=dItems()[+b.dataset.mysave];if(!x)return;const base=x.base||Math.round((+x.kcal||0)/(x.amt||1));toggleMyF(x.name,x.unit,base)});
 $('hcbox').addEventListener('click',ev=>{const b=ev.target.closest('#hc-sh');if(!b)return;try{if(AndroidBridge.openApp&&AndroidBridge.openApp('com.sec.android.app.shealth'))return}catch(e){}toast('삼성헬스를 열 수 없어요')});
+
+/* ===== v3.13 ===== */
+function hideSplash(){const s=$('splash');if(s&&!s.hidden){s.classList.add('out');setTimeout(()=>{s.hidden=true},250)}}
+function showSplash(t){const s=$('splash');if(!s)return;s.hidden=false;s.classList.remove('out');if(t)$('spl-t').textContent=t}
+setTimeout(hideSplash,9000);
+function libClosed(r){return RED.libX==null?!!(r&&r.items.length):RED.libX}
+function pfFold(){const need=!(+P.h>0&&+P.w>0&&+P.by>0);const on=DUI.pf||need;const b=$('pf-body');if(b)b.hidden=!on;const s=$('pf-s');if(s)s.textContent=on?'접기 ▴':`${+P.h||'-'}cm · ${+P.w||'-'}kg${+P.wc?' · 허리 '+P.wc+'cm':''} · 펼치기 ▾`}
+$('pf-t').addEventListener('click',()=>{const need=!(+P.h>0&&+P.w>0&&+P.by>0);DUI.pf=!(DUI.pf||need);saveDui();pfFold()});
 
 function route(){const h=location.hash.replace('#','')||'log';const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
@@ -2055,7 +2063,7 @@ async function fbStart(){if(!window.firebase||!window.FB_CONFIG)return null;
   try{FB.fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
   try{await FB.fs.enablePersistence({synchronizeTabs:false})}catch(e){}
   const user=await new Promise(res=>{const un=FB.auth.onAuthStateChanged(u=>{un();res(u)})});
-  const u=user||await showLogin();
+  if(!user)hideSplash();const u=user||await showLogin();if(!user)showSplash('내 기록 불러오는 중…');
   FB.on=true;FB.uid=u.uid;await fbEnsureMe(u);
   $('t-friends').hidden=false;$('t-profile').hidden=false;fixTabs();fbWatchReq();const bk=$('bkbox');if(bk){bk.hidden=true;$('bk-msg').hidden=true}
   FB.auth.onAuthStateChanged(x=>{if(!x&&FB.on)location.reload()});
@@ -2150,7 +2158,7 @@ $('fr-root').addEventListener('click',frClick);$('pf-root').addEventListener('cl
   try{db=window.claude&&claude.use?await claude.use('db'):null}catch(e){db=null}
   if(!db&&window.FB_CONFIG){try{db=await fbStart()}catch(e){db=null}}
   if(!db){try{const lr=JSON.parse(localStorage.getItem('wk-routines')||'null');if(Array.isArray(lr))ROUTINES=cleanRoutines(lr);SAVED_RT=JSON.stringify(ROUTINES);try{if(!localStorage.getItem('wk-finmig')){localStorage.setItem('wk-finmig','1');setTimeout(finMig,50)}}catch(e){}applyProfile(JSON.parse(localStorage.getItem('wk-profile')||'null'))}catch(e){}
-    records=Object.entries(loadLocal()).map(([k,r])=>({...r,id:r.id||k})).sort(recSort);try{MEALS=JSON.parse(localStorage.getItem('wk-meals')||'{}')||{};myFoods=JSON.parse(localStorage.getItem('wk-myfoods')||'[]')||[];myRecipes=JSON.parse(localStorage.getItem('wk-recipes')||'[]')||[];const pd=JSON.parse(localStorage.getItem('wk-pet2')||'null');if(pd&&pd.cur)PETD=cleanPet(pd);loadMediaLocal();try{const a=JSON.parse(localStorage.getItem('wk-avatar')||'null');if(a&&ANI[a.an])AV=a}catch(e){}const eqd=JSON.parse(localStorage.getItem('wk-equip')||'null');if(eqd&&Array.isArray(eqd.locs)&&eqd.locs.length)EQS=eqd}catch(e){}renderAll();renderHistory();route();$('dbnote').textContent='지금은 이 기기에만 저장돼요.';return}
+    records=Object.entries(loadLocal()).map(([k,r])=>({...r,id:r.id||k})).sort(recSort);try{MEALS=JSON.parse(localStorage.getItem('wk-meals')||'{}')||{};myFoods=JSON.parse(localStorage.getItem('wk-myfoods')||'[]')||[];myRecipes=JSON.parse(localStorage.getItem('wk-recipes')||'[]')||[];const pd=JSON.parse(localStorage.getItem('wk-pet2')||'null');if(pd&&pd.cur)PETD=cleanPet(pd);loadMediaLocal();try{const a=JSON.parse(localStorage.getItem('wk-avatar')||'null');if(a&&ANI[a.an])AV=a}catch(e){}const eqd=JSON.parse(localStorage.getItem('wk-equip')||'null');if(eqd&&Array.isArray(eqd.locs)&&eqd.locs.length)EQS=eqd}catch(e){}renderAll();renderHistory();route();hideSplash();$('dbnote').textContent='지금은 이 기기에만 저장돼요.';return}
   const t=setTimeout(()=>{$('dbnote').textContent='기록을 아직 불러오지 못했어요. 연결을 확인해 주세요.'},10000);
   db.collection('meals').orderBy('date','desc').limit(120).onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.date&&Array.isArray(v.items))m[v.date]={date:String(v.date),items:v.items.filter(x=>x&&typeof x==='object').map(x=>({meal:['b','l','d','s'].includes(x.meal)?x.meal:'s',name:String(x.name||''),unit:String(x.unit||''),base:+x.base||0,amt:+x.amt||1,kcal:+x.kcal||0,src:String(x.src||'')}))}});
     if(mealTimer&&MEALS[S.date])m[S.date]=MEALS[S.date];MEALS=m;renderPet();if(!$('v-diet').hidden)renderDiet()},()=>{});
@@ -2165,7 +2173,7 @@ $('fr-root').addEventListener('click',frClick);$('pf-root').addEventListener('cl
     if(S.rid&&!S.dirty&&!S.recId&&ROUTINES.some(r=>r.id===S.rid))S=Object.assign(fresh(S.rid),{date:S.date});
     const ae=document.activeElement;const typing=ae&&ae.closest&&ae.closest('#rt-root')&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
     $('dt').value=S.date;renderChips();renderToday();update();if(!typing&&!RED.mode)renderRoutine()},()=>{});
-  db.collection('workouts').orderBy('date','desc').limit(1000).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(t);$('dbnote').textContent=''}records=snap.docs.map(d=>{const v=d.data();return v?{...v,id:v.id||d.id}:null}).filter(Boolean).sort(recSort);renderHistory();try{update()}catch(e){}},e=>{clearTimeout(t);$('dbnote').textContent='기록을 불러오지 못했어요.'});
+  db.collection('workouts').orderBy('date','desc').limit(1000).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(t);$('dbnote').textContent=''}records=snap.docs.map(d=>{const v=d.data();return v?{...v,id:v.id||d.id}:null}).filter(Boolean).sort(recSort);hideSplash();renderHistory();try{update()}catch(e){}},e=>{clearTimeout(t);$('dbnote').textContent='기록을 불러오지 못했어요.'});
 })();
 }
 </script>
