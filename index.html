@@ -2260,7 +2260,10 @@ function openNewRt(pre){
 let LASTV=null,TDOPEN=false;
 function foldAll(){LBOPEN=false;['fs','cc','my','day','pf'].forEach(k=>{DUI[k]=false});try{localStorage.setItem('wk-dui2',JSON.stringify(DUI))}catch(e){}
   try{CCX=null}catch(e){}RED.locOpen=false;RED.libX=null;RED.open={};RED.lib=null;open={};TDOPEN=false;HOPEN=new Set();if(!S.dirty)S.hide=true;
-  document.querySelectorAll('details[open]').forEach(d=>{d.open=false})}
+  document.querySelectorAll('details[open]').forEach(d=>{d.open=false});
+  try{FB.view=null;FB.sub='hist'}catch(e){}try{RK='all'}catch(e){}try{HV='list';SP='w';SPOFF=0}catch(e){}
+  try{bgEdit=false;petPick=false;nameEdit=false;dexOpen=false;avPick=false;myEdit=false;MYED=false;eqEdit=false}catch(e){}
+  try{if(typeof HC==='object'&&HC)HC.open=false}catch(e){}try{HROT=0;clearTimeout(HROT_T)}catch(e){}window.scrollTo(0,0)}
 /* 기록 모아보기: 이전·다음 주/달/년 */
 let SPOFF=0;
 function spLabel(a,e){const f=x=>x.slice(5).replace('-','/');if(SPOFF===0)return {w:'이번 주',m:'이번 달',y:'올해'}[SP];
@@ -2430,7 +2433,7 @@ document.addEventListener('pointermove',ev=>{if(!HDRAG)return;const dx=ev.client
 function hsUp(){if(!HDRAG)return;clearTimeout(HLP);if(HDRAG.moved||HDRAG.lp){HSUP=true;setTimeout(()=>HSUP=false,400);if(HDRAG.moved)hsHome()}HDRAG=null}
 document.addEventListener('pointerup',hsUp);document.addEventListener('pointercancel',hsUp);
 
-function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update()}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
+function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
 
 try{const d=JSON.parse(localStorage.getItem('wk-draft3')||'null');if(d&&d.v===2&&d.date===today()&&Array.isArray(d.items))S=Object.assign(blankS(),d,{items:regroup(linkG(d.items.filter(i=>i&&LX[i.ex]).map(i=>isSet(LX[i.ex])?{ex:i.ex,g:+i.g||1,sets:Array.isArray(i.sets)?i.sets:[]}:{ex:i.ex,g:+i.g||1,c:Object.assign(cDef(LX[i.ex],null),i.c||{})})))})}catch(e){}
