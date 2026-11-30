@@ -2440,12 +2440,12 @@ function hsUp(){if(!HDRAG)return;clearTimeout(HLP);if(HDRAG.moved||HDRAG.lp){HSU
 document.addEventListener('pointerup',hsUp);document.addEventListener('pointercancel',hsUp);
 
 /* v3.36: 이 앱의 운동·식단 → Health Connect → 삼성헬스 */
-let HCW={on:false,fm:{},test:null,busy:false,msg:'',err:false};try{Object.assign(HCW,JSON.parse(localStorage.getItem('wk-hcw')||'{}'));HCW.busy=false;HCW.msg='';}catch(e){}
-function saveHcw(){try{localStorage.setItem('wk-hcw',JSON.stringify({on:HCW.on,fm:HCW.fm,test:HCW.test}))}catch(e){}}
+let HCW={on:false,fm:{},fs:{},rs:{},test:null,busy:false,msg:'',err:false};try{Object.assign(HCW,JSON.parse(localStorage.getItem('wk-hcw')||'{}'));HCW.busy=false;HCW.msg='';}catch(e){}
+function saveHcw(){try{localStorage.setItem('wk-hcw',JSON.stringify({on:HCW.on,fm:HCW.fm,fs:HCW.fs,rs:HCW.rs,test:HCW.test}))}catch(e){}}
 const HCW_CB={};let HCW_N=0;
 window.wkHcw=(rq,ok,res)=>{const f=HCW_CB[rq];delete HCW_CB[rq];if(f)f(ok,res)};
 window.wkHcwPerm=n=>{HCW.msg=n===0?'보내기 권한을 받았어요. 아래 테스트를 눌러 보세요.':n<0?'이 휴대폰에서는 쓸 수 없어요.':`권한 ${n}개가 아직 꺼져 있어요. Health Connect 설정에서 '쓰기'를 허용해 주세요.`;HCW.err=n!==0;renderHc()};
-function hcwApi(){try{return typeof AndroidBridge!=='undefined'&&AndroidBridge.hcWrite&&HC.st&&HC.st!=='web'&&HC.st!=='unsupported'}catch(e){return false}}
+function hcwApi(){try{if(typeof AndroidBridge==='undefined'||!AndroidBridge.hcWrite)return false;const st=hcStatus();return !!st&&st!=='web'&&st!=='unsupported'}catch(e){return false}}
 function hcwMiss(){try{return AndroidBridge.hcwMissing()}catch(e){return 4}}
 function hcwCall(fn,arr){return new Promise(res=>{if(!hcwApi()||!arr.length){res({ok:false,r:'skip'});return}const rq='w'+(++HCW_N);HCW_CB[rq]=(ok,r)=>res({ok,r});setTimeout(()=>{if(HCW_CB[rq]){delete HCW_CB[rq];res({ok:false,r:'timeout'})}},15000);
   try{AndroidBridge[fn](rq,JSON.stringify(arr))}catch(e){delete HCW_CB[rq];res({ok:false,r:String(e)})}})}
@@ -2462,14 +2462,36 @@ function hcwFood(date){const it=(MEALS[date]&&MEALS[date].items)||[];const put=[
   for(const k of ['b','l','d','s']){const xs=it.filter(x=>x.meal===k);if(!xs.length){if(prev.includes(k))del.push({k:'food',id:date+'-'+k});continue}
     now.push(k);const st=dAt(date,HCW_MT[k][1]);put.push({k:'food',id:date+'-'+k,meal:HCW_MT[k][0],start:st,end:st+20*60000,kcal:xs.reduce((a,x)=>a+(+x.kcal||0),0),name:xs.map(x=>x.name).join(', ')})}
   return {put,del,now}}
+function hcwSig(o){const t=JSON.stringify(o);let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h.toString(36)}
+function hcwFrom(n){const f=new Date(Date.now()-(n-1)*864e5);return `${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}`}
 function hcwOwn(r){return r&&r.src!=='hc'&&!r.hc}
-async function hcwSendRec(r){if(!HCW.on||!hcwOwn(r))return;await hcwCall('hcWrite',[hcwEx(r)])}
-async function hcwDelRec(id){if(!HCW.on)return;await hcwCall('hcDelete',[{k:'ex',id}])}
-async function hcwSendDay(date){if(!HCW.on||!hcwApi())return;const f=hcwFood(date);if(f.put.length){const q=await hcwCall('hcWrite',f.put);if(!q.ok)return}if(f.del.length)await hcwCall('hcDelete',f.del);HCW.fm[date]=f.now;saveHcw()}
-async function hcwBackfill(){HCW.busy=true;HCW.msg='보내는 중…';HCW.err=false;renderHc();const from=new Date(Date.now()-6*864e5);const fd=`${from.getFullYear()}-${String(from.getMonth()+1).padStart(2,'0')}-${String(from.getDate()).padStart(2,'0')}`;
-  const rs=records.filter(r=>r.date>=fd&&hcwOwn(r));let ok=true;if(rs.length){const q=await hcwCall('hcWrite',rs.map(hcwEx));ok=q.ok}
-  let nd=0;for(const d of Object.keys(MEALS)){if(d<fd)continue;const f=hcwFood(d);if(f.put.length){const q=await hcwCall('hcWrite',f.put);if(q.ok){nd+=f.put.length;HCW.fm[d]=f.now}}}saveHcw();
-  HCW.busy=false;HCW.msg=ok?`최근 7일 운동 ${rs.length}개 · 식사 ${nd}끼를 보냈어요. 삼성헬스 앱을 열어 확인해 보세요.`:'보내지 못했어요. 권한을 확인해 주세요.';HCW.err=!ok;renderHc()}
+async function hcwSendRec(r){if(!HCW.on||!hcwOwn(r))return;const x=hcwEx(r);const q=await hcwCall('hcWrite',[x]);if(q.ok){HCW.rs[x.id]=hcwSig(x);saveHcw()}}
+async function hcwDelRec(id){if(!HCW.on)return;const q=await hcwCall('hcDelete',[{k:'ex',id}]);if(q.ok){delete HCW.rs[id];saveHcw()}}
+async function hcwSendDay(date){if(!HCW.on||!hcwApi())return;const f=hcwFood(date);if(f.put.length){const q=await hcwCall('hcWrite',f.put);if(!q.ok)return}if(f.del.length)await hcwCall('hcDelete',f.del);HCW.fm[date]=f.now;HCW.fs[date]=hcwSig(f.put);saveHcw()}
+const HCW_ML={b:'아침',l:'점심',d:'저녁',s:'간식'};
+function hcwMD(d){const [,m,dd]=d.split('-');return `${+m}/${+dd}`}
+/* force=true: 이미 보낸 것도 다시 보내기(덮어쓰기라 중복 안 생김) */
+async function hcwSync(force){if(!hcwApi())return null;if(hcwMiss()>0)return {ex:0,days:[],fail:true,perm:true};if(HCW.syncing)return null;HCW.syncing=true;const fd=hcwFrom(7);const out={ex:0,days:[],fail:false};
+  try{const rs=records.filter(r=>r.date>=fd&&hcwOwn(r)).map(hcwEx).filter(x=>force||HCW.rs[x.id]!==hcwSig(x));
+    if(rs.length){const q=await hcwCall('hcWrite',rs);if(q.ok){rs.forEach(x=>HCW.rs[x.id]=hcwSig(x));out.ex=rs.length}else out.fail=true}
+    for(const d of Object.keys(MEALS).sort()){if(d<fd)continue;const f=hcwFood(d);const sg=hcwSig(f.put);if(!force&&HCW.fs[d]===sg)continue;
+      let ok=true;if(f.put.length){const q=await hcwCall('hcWrite',f.put);ok=q.ok}if(ok&&f.del.length)await hcwCall('hcDelete',f.del);
+      if(ok){HCW.fm[d]=f.now;HCW.fs[d]=sg;if(f.now.length)out.days.push(hcwMD(d)+' '+f.now.map(k=>HCW_ML[k]).join('·'))}else out.fail=true}
+    for(const k of Object.keys(HCW.fs))if(k<hcwFrom(30))delete HCW.fs[k];
+    for(const k of Object.keys(HCW.fm))if(k<hcwFrom(30))delete HCW.fm[k];
+    const keep=new Set(records.map(rid));for(const k of Object.keys(HCW.rs))if(!keep.has(k))delete HCW.rs[k];
+    saveHcw()}finally{HCW.syncing=false}return out}
+function hcwSay(o,lead){if(!o)return;if(!o.ex&&!o.days.length&&!o.fail)return;
+  if(o.perm){HCW.msg='보내기 권한이 꺼져 있어요. 위의 권한 허용하기를 눌러 주세요.';HCW.err=true;renderHc();return}
+  const p=[];if(o.ex)p.push(`운동 ${o.ex}개`);if(o.days.length)p.push(`식사 ${o.days.join(', ')}`);
+  HCW.msg=(p.length?`${lead||''}삼성헬스로 보냈어요 — ${p.join(' · ')}. `:'')+(o.fail?'일부는 보내지 못했어요. 권한을 확인해 주세요.':'삼성헬스 앱을 열어 확인해 보세요.');HCW.err=!!o.fail;renderHc()}
+let hcwT=null;function hcwSyncSoon(){if(!HCW.on)return;clearTimeout(hcwT);hcwT=setTimeout(async()=>{if(!HCW.on)return;const o=await hcwSync(false);hcwSay(o,'자동으로 ')},2500)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)hcwSyncSoon()});
+setTimeout(()=>{try{hcwSyncSoon()}catch(e){}},5000);
+async function hcwBackfill(){HCW.busy=true;HCW.msg='보내는 중…';HCW.err=false;renderHc();const o=await hcwSync(true);HCW.busy=false;
+  if(!o){HCW.msg='지금은 보낼 수 없어요. 잠시 뒤 다시 눌러 주세요.';HCW.err=true;renderHc();return}
+  if(!o.ex&&!o.days.length&&!o.fail){HCW.msg='최근 7일 동안 보낼 운동·식단이 없어요.';HCW.err=false;renderHc();return}
+  hcwSay(o,'')}
 async function hcwTest(){HCW.busy=true;HCW.msg='';renderHc();const n=Date.now();
   const q=await hcwCall('hcWrite',[{k:'ex',id:'test',type:53,title:'운동기록 앱 테스트',notes:'운동기록 앱에서 보낸 테스트 기록이에요.',start:n-15*60000,end:n-5*60000,kcal:30},{k:'food',id:'test',meal:4,name:'운동기록 앱 테스트',kcal:10,start:n-3*60000,end:n-60000}]);
   HCW.busy=false;let r={};try{r=JSON.parse(q.r)}catch(e){}
@@ -2482,14 +2504,14 @@ function hcwHtml(){if(!hcwApi())return '';const miss=hcwMiss();const T=HCW.test;
   if(T){h+=T.ok?`<div class="hctres ok"><b>Health Connect에 보냈어요</b> (${t0.getHours()}:${String(t0.getMinutes()).padStart(2,'0')} · 운동 ${T.ex}개 · 식사 ${T.food}개)<br>삼성헬스 앱을 열고 1–2분 기다린 뒤 확인해 보세요.<br>① <b>운동</b> 기록: '운동기록 앱 테스트' 걷기 10분 · 30kcal<br>② <b>식사</b> 기록: 간식 '운동기록 앱 테스트' 10kcal<br><small>안 보이면: 삼성헬스 → ⋮ → 설정 → Health Connect → 앱 권한 → 삼성 헬스에서 <b>읽기</b>(운동·영양)를 켜고 다시 확인해요.</small></div>`
     :`<div class="hctres no"><b>보내지 못했어요</b><br><small>${esc(T.err)}</small></div>`}
   h+=`<label class="ckl" style="margin:10px 0 6px"><input type="checkbox" id="hcw-on" ${HCW.on?'checked':''}> 저장할 때마다 삼성헬스로 자동으로 보내기</label>`;
-  if(HCW.on)h+=`<div class="mini" style="margin:0"><button type="button" id="hcw-all" ${HCW.busy?'disabled':''}>최근 7일 기록 보내기</button></div>`;
+  h+=`<p class="note" style="margin:0 0 6px">켜 두면 앱을 열 때마다 최근 7일 중 아직 안 보낸 운동·식단도 알아서 보내요.</p><div class="mini" style="margin:0"><button type="button" id="hcw-all" ${HCW.busy?'disabled':''}>최근 7일 기록 지금 보내기</button></div>`;
   return h+`<p class="msg${HCW.err?' err':''}">${esc(HCW.msg)}</p></div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('#hcw-ask,#hcw-test,#hcw-tdel,#hcw-all');if(!b)return;
   if(b.id==='hcw-ask'){try{AndroidBridge.hcwAsk()}catch(e){}return}
   if(b.id==='hcw-test'){hcwTest();return}
   if(b.id==='hcw-tdel'){hcwTestDel();return}
   if(b.id==='hcw-all'){hcwBackfill();return}});
-document.addEventListener('change',ev=>{if(ev.target.id!=='hcw-on')return;HCW.on=ev.target.checked;HCW.msg=HCW.on?'이제 저장할 때마다 보내요. 이전 기록은 아래 버튼으로 보낼 수 있어요.':'자동으로 보내기를 껐어요. 이미 보낸 기록은 삼성헬스에 남아 있어요.';HCW.err=false;saveHcw();renderHc()});
+document.addEventListener('change',ev=>{if(ev.target.id!=='hcw-on')return;HCW.on=ev.target.checked;HCW.msg=HCW.on?'이제 저장할 때마다 보내요. 최근 7일 기록도 보내는 중…':'자동으로 보내기를 껐어요. 이미 보낸 기록은 삼성헬스에 남아 있어요.';HCW.err=false;saveHcw();renderHc();if(HCW.on)hcwSync(false).then(o=>{if(o&&(o.ex||o.days.length||o.fail))hcwSay(o,'');else{HCW.msg='이제 저장할 때마다 보내요.';renderHc()}})});
 
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
@@ -2641,7 +2663,7 @@ $('fr-root').addEventListener('click',frClick);$('pf-root').addEventListener('cl
     records=Object.entries(loadLocal()).map(([k,r])=>({...r,id:r.id||k})).sort(recSort);try{MEALS=JSON.parse(localStorage.getItem('wk-meals')||'{}')||{};myFoods=JSON.parse(localStorage.getItem('wk-myfoods')||'[]')||[];myRecipes=JSON.parse(localStorage.getItem('wk-recipes')||'[]')||[];const pd=JSON.parse(localStorage.getItem('wk-pet2')||'null');if(pd&&pd.cur)PETD=cleanPet(pd);loadMediaLocal();try{const a=JSON.parse(localStorage.getItem('wk-avatar')||'null');if(a&&ANI[a.an])AV=a}catch(e){}const eqd=JSON.parse(localStorage.getItem('wk-equip')||'null');if(eqd&&Array.isArray(eqd.locs)&&eqd.locs.length)EQS=eqd}catch(e){}renderAll();renderHistory();route();hideSplash();$('dbnote').textContent='지금은 이 기기에만 저장돼요.';return}
   const t=setTimeout(()=>{$('dbnote').textContent='기록을 아직 불러오지 못했어요. 연결을 확인해 주세요.'},10000);
   db.collection('meals').orderBy('date','desc').limit(120).onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.date&&Array.isArray(v.items))m[v.date]={date:String(v.date),items:v.items.filter(x=>x&&typeof x==='object').map(x=>({meal:['b','l','d','s'].includes(x.meal)?x.meal:'s',name:String(x.name||''),unit:String(x.unit||''),base:+x.base||0,amt:+x.amt||1,kcal:+x.kcal||0,src:String(x.src||'')}))}});
-    if(mealTimer&&MEALS[S.date])m[S.date]=MEALS[S.date];MEALS=m;renderPet();if(!$('v-diet').hidden)renderDiet()},()=>{});
+    if(mealTimer&&MEALS[S.date])m[S.date]=MEALS[S.date];MEALS=m;renderPet();if(!$('v-diet').hidden)renderDiet();try{hcwSyncSoon()}catch(e){}},()=>{});
   db.collection('media').onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.k&&okData(v.d))m[v.k]={d:v.d,t:v.t==='gif'?'gif':'img'}});MEDIA=m;renderPet();if(FB.on&&!$('v-friends').hidden&&!FB.view)renderFriends();if(FB.on&&!$('v-profile').hidden)renderProfile()},()=>{});
   db.doc('config/avatar').onSnapshot(snap=>{const d=snap.exists?snap.data():null;AV=d&&d.av&&ANI[d.av.an]?{an:d.av.an,vi:+d.av.vi||0,seed:(+d.av.seed)>>>0,st:+d.av.st||0}:null;fbPushAvatar()},()=>{});
   db.doc('config/pet').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&d.cur){PETD=cleanPet(d);renderPet()}else if(!d){ensurePet();savePet();renderPet()}else if(d&&d.name){PETD={cur:{animal:ANI[d.animal]?d.animal:'cat',variant:0,seed:newSeed(),name:String(d.name).slice(0,10),startXP:0,startDate:(records.map(r=>r.date).sort()[0])||today()},dex:[]};renderPet();savePet()}},()=>{});
@@ -2654,7 +2676,7 @@ $('fr-root').addEventListener('click',frClick);$('pf-root').addEventListener('cl
     if(S.rid&&!S.dirty&&!S.recId&&ROUTINES.some(r=>r.id===S.rid))S=Object.assign(fresh(S.rid),{date:S.date});
     const ae=document.activeElement;const typing=ae&&ae.closest&&ae.closest('#rt-root')&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
     $('dt').value=S.date;renderChips();renderToday();update();if(!typing&&!RED.mode)renderRoutine()},()=>{});
-  db.collection('workouts').orderBy('date','desc').limit(1000).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(t);$('dbnote').textContent=''}records=snap.docs.map(d=>{const v=d.data();return v?{...v,id:v.id||d.id}:null}).filter(Boolean).sort(recSort);hideSplash();renderHistory();try{update()}catch(e){}},e=>{clearTimeout(t);$('dbnote').textContent='기록을 불러오지 못했어요.'});
+  db.collection('workouts').orderBy('date','desc').limit(1000).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(t);$('dbnote').textContent=''}records=snap.docs.map(d=>{const v=d.data();return v?{...v,id:v.id||d.id}:null}).filter(Boolean).sort(recSort);hideSplash();renderHistory();try{update()}catch(e){}try{hcwSyncSoon()}catch(e){}},e=>{clearTimeout(t);$('dbnote').textContent='기록을 불러오지 못했어요.'});
 })();
 }
 </script>
