@@ -410,6 +410,15 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 .fdot.done{background:#1f9d55;border-color:transparent;color:#fff}.fdot.skip{opacity:.45;text-decoration:line-through}
 .fdot.cur{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 
+.set{flex-wrap:wrap}
+.stp.wstp{flex:1 1 calc(100% - 34px);width:auto!important;min-width:0;gap:2px}
+.set .sl+.wstp~.stp{margin-left:28px}
+.stp.wstp input{flex:1 1 52px;min-width:44px!important;font-weight:700}
+.stp button.wa{width:30px!important;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;line-height:1}
+.wa svg{width:22px;height:22px;display:block}.wa small{font-size:9px;color:var(--mute);margin-top:-3px;font-weight:600}
+.wa.ws svg{width:18px;height:18px}.wa.wl{background:var(--soft)}
+.flset{flex-direction:column;align-items:stretch}.flset .stp{width:100%!important;flex:none}.flset .stp:not(.wstp){justify-content:center}.flset .stp:not(.wstp) input{max-width:120px}
+
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -792,7 +801,7 @@ function calc(st){const out={it:[],vol:0,sets:0,lift:0,run:0,swim:0,act:0,km:0,s
     for(const m in c.mus)out.mus[m]=(out.mus[m]||0)+c.mus[m]});
   out.total=out.lift+out.run+out.swim+out.act;return out}
 function unitOf(e){return e.bw?'추가 kg':e.x2?'덤벨 한 손 무게 kg':e.id==='ohext'||e.one?'덤벨 1개 무게 kg':'kg'}
-function stepper(i,j,f,val,step,unit,pre){pre=pre||'';return `<div class="stp"><button type="button" aria-label="감소" data-${pre}a="${i},${j},${f},-${step}">−</button><input inputmode="${f?'numeric':'none'}" ${f?'':`readonly class="wpk" data-wp="${pre||'t'},${i},${j}"`} data-${pre}i="${i},${j},${f}" value="${esc(val)}" aria-label="${f?'횟수':'무게 (누르면 무게 고르기)'}"><button type="button" aria-label="증가" data-${pre}a="${i},${j},${f},${step}">+</button><span class="u">${unit.replace('/','<br>/')}</span></div>`}
+function stepper0(i,j,f,val,step,unit,pre){pre=pre||'';return `<div class="stp"><button type="button" aria-label="감소" data-${pre}a="${i},${j},${f},-${step}">−</button><input inputmode="${f?'numeric':'none'}" ${f?'':`readonly class="wpk" data-wp="${pre||'t'},${i},${j}"`} data-${pre}i="${i},${j},${f}" value="${esc(val)}" aria-label="${f?'횟수':'무게 (누르면 무게 고르기)'}"><button type="button" aria-label="증가" data-${pre}a="${i},${j},${f},${step}">+</button><span class="u">${unit.replace('/','<br>/')}</span></div>`}
 function dSum(e,d){if(!e)return '';if(isSet(e)){const a=Array.isArray(d)?d:[];if(!a.length)return '0세트';const w=a[0][0];return `${a.length}세트 · ${e.bw?(+w?'+'+w+'kg':'맨몸'):w+'kg'+(e.x2?'/손':'')} × ${a[0][1]}회${a.some(s=>s[0]!==a[0][0]||s[1]!==a[0][1])?' 외':''}`}
   const o=d||{};if(e.t==='run')return rtName(o.type)+(o.km?' · '+o.km+'km':'');if(e.t==='swim')return stName(o.type)+(o.m?' · '+o.m+'m':'')+' · '+(o.pool||25)+'m 레인';return (o.min!=null?o.min:e.dm)+'분'}
 
@@ -2691,6 +2700,13 @@ function recToState(r){const n=recToState0(r);n.items.forEach(it=>{const e=LX[it
   n.fl={ph:'ready'};return n}
 $('save').addEventListener('click',ev=>{if(FLV==='list'||S.hide||!S.items.length||!flUsed()||S._flok)return;const p=flPending();if(!p.length)return;
   ev.stopImmediatePropagation();ask(`아직 안 한 세트 ${p.length}개는 빼고 저장할까요?`,'체크하지 않은 세트는 건너뛴 것으로 저장돼요. 모두 기록하려면 "아니요"를 누르고 각 세트를 ✓로 체크해 주세요.','빼고 저장',()=>{p.forEach(x=>{flLog(x.i)[x.j]={st:'skip'}});S._flok=true;try{$('save').click()}finally{delete S._flok}})},true);
+
+/* v3.39: 무게 조절 화살표 3단계 — 작은 0.5kg · 중간 1kg · 큰 5kg */
+function wArrow(d,sz){const up=d>0;const w={s:[9,1.8],m:[13,2.4],l:[17,3]}[sz];const h=w[0];const pts=up?`${12-h/2},${12+h/2-h/4} 12,${12-h/2+h/4} ${12+h/2},${12+h/2-h/4}`:`${12-h/2},${12-h/2+h/4} 12,${12+h/2-h/4} ${12+h/2},${12-h/2+h/4}`;
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="${w[1]}" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+function stepper(i,j,f,val,step,unit,pre){pre=pre||'';if(f)return stepper0(i,j,f,val,step,unit,pre);
+  const b=(d,sz)=>`<button type="button" class="wa w${sz}" data-${pre}a="${i},${j},0,${d}" aria-label="${Math.abs(d)}kg ${d<0?'줄이기':'늘리기'}">${wArrow(d,sz)}<small>${Math.abs(d)===.5?'.5':Math.abs(d)}</small></button>`;
+  return `<div class="stp wstp">${b(-5,'l')}${b(-1,'m')}${b(-.5,'s')}<input inputmode="none" readonly class="wpk" data-wp="${pre||'t'},${i},${j}" data-${pre}i="${i},${j},0" value="${esc(val)}" aria-label="무게 (누르면 무게 고르기)">${b(.5,'s')}${b(1,'m')}${b(5,'l')}<span class="u">${unit.replace('/','<br>/')}</span></div>`}
 
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
