@@ -370,6 +370,15 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 .lockd{color:var(--mute);font-size:12px;white-space:nowrap}
 .xpt{line-height:1.5}
 .hav .hs.hx0{background-size:100% 500%,100% 100%;background-position:50% 0,0 0}
+.pet .stage{overflow:visible}
+.pbg{border-radius:14px}
+.pbgf{position:absolute;left:-20px;top:-20px;width:190px;height:170px;image-rendering:pixelated;pointer-events:none;z-index:3}
+.pet.sleep .pbgf{opacity:.45}
+.hav{overflow:visible;position:relative}
+.hav .pbg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:0;image-rendering:pixelated;pointer-events:none}
+.hav .mini-spr{position:relative;z-index:1;border-radius:50%;overflow:hidden}
+.hav .hs{background-image:var(--spr)}
+.hav .pbgf{left:-11px;top:-7.4px;width:70.2px;height:62.8px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -1137,7 +1146,7 @@ ${up?`<div class="lvup">${stgName(p.st)} · ${esc(HN)} 📜<br><small>🎨 새 �
 ${bgPickHtml(p)}${lbHtml(p.st)}
 ${petPick?pickHtml():''}`}
 function renderPet(){renderPet0.apply(this,arguments);renderPetPost()}
-function renderPetPost(){try{petPost()}catch(e){}}
+function renderPetPost(){try{petPost()}catch(e){}try{havPost()}catch(e){}}
 function pickHtml(){const ks=Object.keys(ANI).filter(k=>catOf(k)===pickCat);return `<div class="pick"><p class="sst" style="margin:0 0 6px">새 알을 받아요 · 지금 친구는 성장 그대로 보관돼요</p>${PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).length<2?'<div hidden>':'<div class="chips pcats">'}${PCATS.map(([c,n])=>`<button type="button" data-pcat="${c}" class="${c===pickCat?'on':''}">${n}</button>`).join('')}</div><div class="anis">${ks.map(k=>{const A=ANI[k];const u=unlockedVars(k);return A.vars.slice(0,u).map((v,i)=>`<button type="button" data-adopt="${k},${i}"><span class="mini-spr">${petImg(k,i,7+i,9,'happy')}</span><span>${A.n}<br><small>${v.n}</small></span></button>`).join('')}).join('')}</div></div>`}
 function dexHtml(){return PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).map(([c,cn])=>{const ks=Object.keys(ANI).filter(k=>catOf(k)===c);const tot=ks.reduce((a,k)=>a+ANI[k].vars.length,0);const got=new Set(PETD.dex.filter(d=>catOf(d.animal)===c).map(d=>d.animal+':'+d.variant)).size;return `<h4 class="dexcat">${cn} <small>${got}/${tot}</small></h4><div class="dexg">`+ks.map(k=>{const A=ANI[k];return A.vars.map((v,i)=>{const done=PETD.dex.filter(d=>d.animal===k&&d.variant===i);const open=i<unlockedVars(k);const lb=A.n===v.n||v.n.includes(A.n)?v.n:A.n+' · '+v.n;
   return done.length?`<div class="dx on" title="${esc(lb)}"><span class="mini-spr">${petImg(k,i,done[done.length-1].seed,+done[done.length-1].st||9,'happy')}</span><span>${esc(lb)}${done.length>1?' ×'+done.length:''}<br><small>${esc(done[done.length-1].name)} · ${esc(done[done.length-1].days)}일 · ${(+done[done.length-1].st||9)+1}단계</small></span></div>`
@@ -1149,7 +1158,7 @@ $('pet').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(b.id==='lbtog'){LBOPEN=!LBOPEN;renderPet();return}
   if(b.id==='petren'){const n=$('petname').value.trim();if(!n)return;PETD.cur.name=n.slice(0,10);renderPet();savePet();return}
   if(b.id==='bgtog'){bgEdit=!bgEdit;renderPet();return}
-  if(b.dataset.bg!=null){PETD.bg=b.dataset.bg;savePet();renderPet();return}
+  if(b.dataset.bg!=null){PETD.bg=b.dataset.bg;savePet();renderPet();try{havPost()}catch(e){}return}
   if(b.id==='nmtog'){nameEdit=!nameEdit;renderPet();if(nameEdit)$('petname2').focus();return}
   if(b.id==='petren2'){const n=$('petname2').value.trim();if(!n)return;PETD.cur.name=n.slice(0,10);nameEdit=false;renderPet();savePet();return}
   if(b.id==='petswap'){petPick=!petPick;pickCat=catOf(PETD.cur.animal);renderPet();return}
@@ -1461,7 +1470,9 @@ let bubOff=0;
 function myNick(){return (window.FB&&FB.me&&FB.me.nick)||''}
 function motLine(done){const sex='m';const L=MOT.all.concat(MYQ.map(q=>q.t+' — '+(q.by||'나')));const slot=Math.floor(new Date().getHours()/3);let h=0;for(const ch of today()+(FB.uid||''))h=(h*31+ch.charCodeAt(0))>>>0;
   return tpl(L[(h+slot*5+bubOff)%L.length],myNick()||(sex==='f'?'오늘의 나':'전사'))}
-function renderHeader(){const h=$('hav');if(h){let a='';try{a=avatarHtml(avatarPayload(),'havi')}catch(e){}h.innerHTML=a||'<span class="havi0">🙂</span>'}
+function renderHeader(){renderHeader0.apply(this,arguments);try{havPost()}catch(e){}}
+function havPost(){const h=$('hav');if(!h||!PETD.cur||!h.querySelector('.hs'))return;const v=pvSet(pvGet('hav'),petBgIx(petState()),2);h.prepend(v.back);h.appendChild(v.front)}
+function renderHeader0(){const h=$('hav');if(h){let a='';try{a=avatarHtml(avatarPayload(),'havi')}catch(e){}h.innerHTML=a||'<span class="havi0">🙂</span>'}
   const done=records.some(r=>r.date===today());const t=motLine(done);const b=$('hbub');if(!b)return;
   if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=bubHtml(t);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
   b.classList.toggle('done',done);b.title=done?'오늘 운동 기록 완료':'오늘 운동 기록 전 · 3시간마다 멘트가 바뀌어요'}
@@ -2356,12 +2367,48 @@ const BGT={
   X.rect(0,40,PBW,1,P.c,.5);X.rect(8,0,1,PBH,P.c,.5);let py=null;for(let x=0;x<PBW;x++){const y=24+10*Math.sin(x*.18-t*1.2);if(py!=null)X.line(x-1,py,x,y,P.c,.8);py=y}
   const hx=(t*12)%PBW;X.rect(hx-1,24+10*Math.sin(hx*.18-t*1.2)-1,3,3,P.c)}},
 };
-let PBGC=null,PBGX=null,PBGK='',PBGS=null,PBGRAF=0,PBGT0=0,PBGLAST=0;
-function pbgDraw(ts){PBGRAF=0;if(!PBGC||!PBGC.isConnected)return;PBGRAF=requestAnimationFrame(pbgDraw);if(document.hidden||ts-PBGLAST<83)return;PBGLAST=ts;
-  const b=PBGX&&PBGX.def;if(!b)return;try{b.d(PBGX,(ts-PBGT0)/1000,PBGS)}catch(e){}PBGX.ctx.globalAlpha=1}
-function pbgSet(ix){const H=HEROES[ix];if(!H||!H.bg)return;const key=ix+'';if(!PBGC){PBGC=document.createElement('canvas');PBGC.width=PBW;PBGC.height=PBH;PBGC.className='pbg';PBGC.setAttribute('aria-hidden','true');PBGT0=performance.now()}
-  if(PBGK!==key){PBGK=key;const [th,,a,b,c]=H.bg;const def=BGT[th]||BGT.sparkle;PBGX=bgCtx(PBGC.getContext('2d'),{a:bgRgb(a),b:bgRgb(b),c:bgRgb(c)});PBGX.def=def;PBGS=def.i();PBGLAST=0}
-  if(!PBGRAF)PBGRAF=requestAnimationFrame(pbgDraw);return PBGC}
+const PFM=8;
+const FG={sparkle:{k:'tw',n:5,g:'star'},mist:{k:'mist'},butterfly:{k:'fly',n:2},leaves:{k:'fall',n:5,g:'leaf',v:7},temple:{k:'tw',n:4,g:'dot',w:1},sea:{k:'splash',n:6},sand:{k:'drift',n:6,g:'dust',v:30},
+ rain:{k:'fall',n:6,g:'drop',v:55},snow:{k:'fall',n:6,g:'flake',v:8},grass:{k:'blades'},stars:{k:'shoot'},embers:{k:'rise',n:6,g:'spark',v:13},sun:{k:'tw',n:4,g:'star'},ecg:{k:'ecg'},
+ notes:{k:'rise',n:3,g:'note',v:6},storm:{k:'bolt'},candle:{k:'rise',n:4,g:'dot',v:4},gears:{k:'gear'},petals:{k:'fall',n:6,g:'petal',v:8},apples:{k:'fall',n:2,g:'apple',v:13},
+ track:{k:'drift',n:5,g:'speed',v:-55},bubbles:{k:'rise',n:5,g:'bubble',v:8},swirl:{k:'tw',n:5,g:'star'},dawn:{k:'drift',n:2,g:'bird',v:8},bamboo:{k:'fall',n:4,g:'leaf',v:5},grid:{k:'tw',n:4,g:'dot'}};
+function fgCtx(ctx,P,z){const F={ctx,P,z,
+  px(x,y,c,al){ctx.globalAlpha=al==null?1:Math.max(0,Math.min(1,al));ctx.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;ctx.fillRect(Math.round(x)+PFM,Math.round(y)+PFM,z,z)},
+  g(x,y,pts,c,al){for(const [dx,dy] of pts)F.px(x+dx*z,y+dy*z,c,al)},
+  line(x0,y0,x1,y1,c,al){const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))/z|0||1;for(let i=0;i<=n;i++)F.px(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,c,al)}};return F}
+const GLY={dot:[[0,0]],star:[[0,0],[1,0],[-1,0],[0,1],[0,-1]],leaf:[[0,0],[1,-1]],petal:[[0,0],[1,0]],flake:[[0,0],[1,0],[-1,0],[0,1],[0,-1]],drop:[[0,0],[0,1],[0,2]],
+  spark:[[0,0],[0,1]],note:[[0,0],[1,0],[0,1],[1,1],[1,-1],[1,-2],[1,-3],[2,-3]],bubble:[[0,-1],[1,0],[0,1],[-1,0]],apple:[[0,0],[1,0],[0,1],[1,1],[1,-1]],dust:[[0,0],[-1,0]],
+  speed:[[0,0],[1,0],[2,0],[3,0]],bird:[[0,0],[-1,-1],[1,-1],[-2,-1],[2,-1]]};
+function fgInit(th,seed){const d=FG[th]||{k:'tw',n:3,g:'dot'};const r=bgRng(seed||99);const W=PBW+2*PFM,H=PBH+2*PFM;
+  return {d,p:Array.from({length:d.n||6},()=>({x:r()*W-PFM,y:r()*H-PFM,ph:r()*7,v:(d.v||8)*(.7+r()*.6),e:r()<.5}))}}
+function fgDraw(F,t,S){const P=F.P,d=S.d,z=F.z,W=PBW,H=PBH,M=PFM,EW=W+2*M,EH=H+2*M;const c=d.w?W1:P.c;F.ctx.clearRect(0,0,EW,EH);
+  const gl=GLY[d.g]||GLY.dot;
+  if(d.k==='fall')for(const o of S.p){const y=((o.y+M+t*o.v)%EH+EH)%EH-M,x=o.x+3*Math.sin(t*1.3+o.ph);F.g(x,y,d.g==='leaf'&&Math.floor(t*3+o.ph)%2?[[0,0],[1,1]]:gl,d.g==='apple'?P.c:c,d.g==='drop'?.7:.95);if(d.g==='apple')F.px(x+z,y-2*z,[90,60,30])}
+  else if(d.k==='rise')for(const o of S.p){const y=H+M-((o.y+M+t*o.v)%EH+EH)%EH,x=o.x+2*Math.sin(t*2+o.ph);F.g(x,y,gl,c,d.g==='dot'?.5+.4*Math.sin(t*3+o.ph):.9)}
+  else if(d.k==='drift')for(const o of S.p){const x=((o.x+M+t*o.v)%EW+EW)%EW-M,y=o.y+2*Math.sin(t*2+o.ph);F.g(x,y,d.g==='bird'&&Math.floor(t*5+o.ph)%2?[[0,0],[-1,0],[1,0],[-2,-1],[2,-1]]:gl,d.g==='bird'?[60,50,60]:c,d.g==='dust'?.6:.9)}
+  else if(d.k==='tw')for(const o of S.p){const v=Math.sin(t*1.6+o.ph);if(v>.15)F.g(o.x,o.y,v>.7?gl:[[0,0]],c,v)}
+  else if(d.k==='mist')for(const [y,sp,o] of [[H-7,4,0],[H+1,6,30]]){for(let x=-M;x<W+M;x++){if(((x+t*sp+o)%50+50)%50<28){F.px(x,y,W1,.3);F.px(x,y+1,W1,.2)}}}
+  else if(d.k==='fly')for(const o of S.p){const x=W/2+(W/2+M-3)*Math.sin(t*.35+o.ph),y=H*.35+12*Math.sin(t*.8+o.ph*2),f=Math.floor(t*7+o.ph)%2;
+    F.px(x,y,[60,40,30]);F.g(x,y,f?[[-1,0],[1,0],[-1,-1],[1,-1],[-2,-1],[2,-1]]:[[-1,0],[1,0]],P.c)}
+  else if(d.k==='splash')for(const o of S.p){const T=2.2,ph=((t+o.ph)%T)/T,x=o.e?o.x%14-M+2:W+M-2-(o.x%14),y=H+M-2-Math.sin(ph*Math.PI)*(10+o.ph);F.g(x+(o.e?1:-1)*ph*6,y,[[0,0],[1,0]],W1,.85)}
+  else if(d.k==='blades'){for(let x=-M+1;x<W+M;x+=3){if(x>14&&x<W-14)continue;const h=5+((x*7)%5),s=Math.round(Math.sin(t*2.2+x*.3)*1.5);F.line(x,H+M-1,x+s,H+M-1-h,bgMix(P.c,K1,.15),1)}}
+  else if(d.k==='shoot'){const ph=t%6;if(ph<1.1){const x=W+M-ph*(W+2*M)*.9,y=-M+ph*30;for(let k=0;k<8;k++)F.px(x+k*z,y-k*z*.5,W1,1-k/8)}}
+  else if(d.k==='bolt'){const ph=t%4.5;if(ph<.3){let x=W*.75+((Math.floor(t/4.5)*13)%10),y=-M;while(y<H*.55){const nx=x+(Math.floor(y*5+t*3)%5)-2,ny=y+3;F.line(x,y,nx,ny,P.c,1-ph/.3);x=nx;y=ny}}}
+  else if(d.k==='ecg'){const yb=H-4,f=x=>{const p=((x%30)+30)%30;return p===12?-2:p===14?-10:p===15?5:0};const head=((t*22)%EW)-M;
+    for(let k=0;k<EW;k++){const x=head-k;if(x<-M)break;F.px(x,yb+f(Math.round(x)),P.c,(1-k/EW)*.9)}}
+  else if(d.k==='gear'){const cx=W,cy=H-2,r=8,a=t*.8;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const dd=Math.sqrt(x*x+y*y);if(dd<=r-2&&dd>=r*.4)F.px(cx+x,cy+y,P.c,.85)}
+    for(let i=0;i<8;i++){const an=a+i/8*Math.PI*2;F.px(cx+Math.cos(an)*(r-1),cy+Math.sin(an)*(r-1),P.c,.85);F.px(cx+Math.cos(an)*r,cy+Math.sin(an)*r,P.c,.85)}}
+  F.ctx.globalAlpha=1}
+const PV={};let PVRAF=0,PVT0=performance.now(),PVLAST=0;
+function pvMk(w,h,cls){const c=document.createElement('canvas');c.width=w;c.height=h;c.className=cls;c.setAttribute('aria-hidden','true');return c}
+function pvGet(id){return PV[id]||(PV[id]={id,back:pvMk(PBW,PBH,'pbg'),front:pvMk(PBW+2*PFM,PBH+2*PFM,'pbgf'),key:''})}
+function pvSet(v,ix,z){const H=HEROES[ix];if(!H||!H.bg)return v;const key=ix+':'+z;
+  if(v.key!==key){v.key=key;const [th,,a,b,c]=H.bg;const P={a:bgRgb(a),b:bgRgb(b),c:bgRgb(c)};const def=BGT[th]||BGT.sparkle;v.X=bgCtx(v.back.getContext('2d'),P);v.def=def;v.S=def.i();
+    v.F=fgCtx(v.front.getContext('2d'),P,z);v.FS=fgInit(th,ix*7+3)}
+  if(!PVRAF)PVRAF=requestAnimationFrame(pvLoop);return v}
+function pvLoop(ts){PVRAF=0;const live=Object.values(PV).filter(v=>v.back.isConnected);if(!live.length)return;PVRAF=requestAnimationFrame(pvLoop);if(document.hidden||ts-PVLAST<83)return;PVLAST=ts;const t=(ts-PVT0)/1000;
+  for(const v of live){try{v.def.d(v.X,t,v.S);v.X.ctx.globalAlpha=1;if(v.front.isConnected)fgDraw(v.F,t,v.FS)}catch(e){}}}
+function pbgSet(ix){return pvSet(pvGet('stage'),ix,1).back}
 let HROT=0,HDRAG=null,HROT_T=0,HLP=0,HSUP=false,HTALK_U=0,HPB_LAST='';
 function hsEl(){return document.querySelector('#petpoke .hs')}
 const HSEC=[[0,1],[3,1],[3,.55],[4,.8],[4,1],[4,-.8],[3,-.55],[3,-1]];
@@ -2375,7 +2422,7 @@ setInterval(()=>{const e=hsEl();if(!e||e.classList.contains('zz')||e.classList.c
 function petBgIx(p){const o=heroOrd(PETD.cur.seed).slice(0,Math.min(p.st,HMAX)+1);const k=PETD.bg||'';if(k.startsWith('h:')){const ix=o.find(i=>HEROES[i].n===k.slice(2));if(ix!=null)return ix}return o[o.length-1]}
 function bgPickHtml(p){if(!bgEdit)return '';const o=heroOrd(PETD.cur.seed).slice(0,Math.min(p.st,HMAX)+1);const cur=(PETD.bg||'').startsWith('h:')?PETD.bg:'';
   return `<div class="bgp"><button type="button" data-bg="" class="bgo${cur?'':' on'}"><i class="bga">자동</i><span>지금 인물의 배경<small>단계가 오르면 함께 바뀜</small></span></button>${o.map(ix=>{const h=HEROES[ix],k='h:'+h.n;return `<button type="button" data-bg="${esc(k)}" class="bgo${cur===k?' on':''}"><i style="background:linear-gradient(#${h.bg[2]},#${h.bg[3]})"></i><span>${esc(h.bg[1])}<small>${esc(h.n)}</small></span></button>`}).join('')}</div>`}
-function petPost(){const s=$('petpoke');if(!s||!PETD.cur)return;const p=petState();s.prepend(pbgSet(petBgIx(p)));
+function petPost(){const s=$('petpoke');if(!s||!PETD.cur)return;const p=petState();const v=pvSet(pvGet('stage'),petBgIx(p),1);s.prepend(v.back);s.appendChild(v.front);
   if(petBubble&&petBubble!==HPB_LAST&&p.mood!=='sleep')hsTalk(Math.min(3400,500+petBubble.length*55));HPB_LAST=petBubble;hsApply()}
 document.addEventListener('pointerdown',ev=>{const s=ev.target.closest&&ev.target.closest('#petpoke');if(!s)return;HDRAG={x:ev.clientX,a:HROT,moved:false};clearTimeout(HROT_T);
   clearTimeout(HLP);HLP=setTimeout(()=>{if(HDRAG&&!HDRAG.moved){HDRAG.lp=true;hsSpin()}},650)});
