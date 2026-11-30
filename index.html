@@ -384,6 +384,32 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 @keyframes hsact{0%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 3px)) translateY(-2px)}50%{transform:translateX(-50%)}75%{transform:translateX(calc(-50% + 3px)) translateY(-2px)}}
 #hbub{word-break:keep-all;overflow-wrap:anywhere}
 .hcw{border-top:1px solid var(--line);margin-top:12px}
+.rstbox{margin:12px 0 2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.rstbox.in{margin:10px 0 0}.rstbox .sst{margin:0 0 6px}
+.rstl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;font-size:14px}.rstl>span{flex:1;min-width:0;word-break:keep-all}.rstl>span small,.rstl>span .rstx{display:block}
+.rsts{display:flex;align-items:center;gap:6px}.rsts button{min-width:36px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:inherit;font-size:17px}
+.rsts{flex:none}.rsts b{min-width:48px;text-align:center;font-size:16px}.rstx{border:0;background:none;color:var(--steel);font-size:12px;padding:2px 0;text-decoration:underline;text-align:left}.rstd{font-size:12px;opacity:.55}
+.flv{display:flex;gap:6px;margin:0 0 10px}.flv button{flex:1;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;font-weight:600}.flv button.on{background:var(--ink);color:var(--bg);border-color:transparent}
+.flc{position:relative}.flh{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.75;gap:6px}.flh b{font-size:16px}.flh .flt{font-size:12px}
+.flnext{margin:8px 0 0;font-size:14px}
+.flclk{text-align:center;margin:8px 0 6px}.fll{display:block;font-size:13px;font-weight:700;letter-spacing:.02em;opacity:.7}
+#fl-clock{display:block;font-size:52px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.ph-rest #fl-clock{color:var(--steel)}.ph-work #fl-clock{color:var(--red)}.ph-rest .fll{color:var(--steel);opacity:1}.ph-work .fll{color:var(--red);opacity:1}
+.flbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 18px 0}.flbar i{display:block;height:100%;background:var(--steel);transition:width .25s linear}
+.fle{display:flex;align-items:center;gap:10px;margin:4px 0 6px}.fle .th{width:52px;height:52px}.fle b{display:block;font-size:18px}.fle small{opacity:.6}
+.flset{justify-content:center}.flx{border:0;padding:0;margin:0}
+.flb{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.flb button{flex:1;min-height:46px;white-space:nowrap;padding:0 8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font-weight:600;font-size:15px}
+.flb button.wide{flex:2}.flb button.pri{background:var(--ink);color:var(--bg);border-color:transparent;font-size:17px}
+.flb button.stop{background:var(--red);color:#fff}.flb.sub button{min-height:38px;font-size:13px;font-weight:500}
+.ph-ready .flb button.go{animation:flp 1.4s ease-in-out infinite}@keyframes flp{50%{transform:scale(1.03)}}
+.flc.st-done{opacity:.95}.flc.fin{text-align:center}.flbig{font-size:40px;margin:0}
+.flg{margin:6px 0;padding:4px 0}.flg.sup{border-left:3px solid var(--steel);padding-left:8px}.flsup{font-size:11px;color:var(--steel);font-weight:700}
+.flr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}.flrn{font-size:14px;flex:1;min-width:0;word-break:keep-all}
+.fld{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.fdot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:inherit;font-size:12px;font-weight:700;padding:0}
+.fdot.done{background:#1f9d55;border-color:transparent;color:#fff}.fdot.skip{opacity:.45;text-decoration:line-through}
+.fdot.cur{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -692,7 +718,7 @@ function cleanD(e,d){if(isSet(e))return Array.isArray(d)&&d.length?d.filter(Arra
   return {min:o.min!=null&&o.min!==''&&+o.min>=0?Math.min(600,+o.min):e.dm,lv:e.lv&&o.lv!=null&&+o.lv>=0&&+o.lv<e.lv.length?+o.lv:(e.dl||0),dr:cleanDr(e,o.dr)}}
 function cleanRoutines(list){return (Array.isArray(list)?list:[]).filter(r=>r&&r.id&&Array.isArray(r.items)).map(r=>{const seen=new Set();
   const items=r.items.filter(i=>i&&LX[i.ex]&&!seen.has(i.ex)&&seen.add(i.ex)).map(i=>({ex:i.ex,g:+i.g||1,d:cleanD(LX[i.ex],i.d)}));
-  return {id:String(r.id),name:String(r.name||'루틴').slice(0,20),items}})}
+  return {id:String(r.id),name:String(r.name||'루틴').slice(0,20),items,rest:cleanRest(r.rest)}})}
 const itemsOf=rid=>{const r=ROUTINES.find(x=>x.id===rid);if(!r)return [];return regroup(linkG(r.items.filter(i=>LX[i.ex]).map(i=>{const e=LX[i.ex];return isSet(e)?{ex:i.ex,g:i.g,sets:clone(cleanD(e,i.d))}:{ex:i.ex,g:i.g,c:cDef(e,i.d)}})))};
 const blankS=()=>({v:2,date:today(),rid:null,rname:'',items:[],recId:null,dirty:false});
 const fresh=rid=>{const r=ROUTINES.find(x=>x.id===rid);return {...blankS(),rid:r?rid:null,rname:r?r.name:'',items:itemsOf(rid)}};
@@ -789,7 +815,7 @@ function todayItem(it,i){const e=LX[it.ex];const c=it.c;
 <label>레인 길이<select data-c="${i},pool">${['25','50'].map(v=>`<option value="${v}" ${c.pool===v?'selected':''}>${v}m</option>`).join('')}</select></label><label>평균 심박수 (bpm)<input data-c="${i},hr" inputmode="numeric" value="${esc(c.hr)}" placeholder="140"></label>
 <p class="note" id="ci-${i}" style="grid-column:1/-1;margin:0"></p></div></div>`;
   return `<div class="ex">${head}${drOn(c)?'':lvChips(e,c,i,'')}${drUI(e,c,i,'')}<div class="set"${drOn(c)?' hidden':''}><span class="sl"></span><div class="stp"><button type="button" data-tm="${i},-5" aria-label="5분 줄이기">−</button><input inputmode="numeric" data-c="${i},min" value="${esc(c.min)}" aria-label="시간(분)"><button type="button" data-tm="${i},5" aria-label="5분 늘리기">+</button><span>분</span></div></div>${+c.min>0?'':'<p class="note" style="margin:2px 0 0">0분이면 오늘은 건너뛰어요</p>'}</div>`}
-function renderToday(){const L=$('lift');if(!L)return;if(S.hide&&S.items.length){L.innerHTML='';return}
+function renderToday0(){const L=$('lift');if(!L)return;if(S.hide&&S.items.length){L.innerHTML='';return}
   if(!S.items.length){
     L.innerHTML=!ROUTINES.length&&!S.recId?`<div class="ss emptyc"><p style="margin:0 0 4px"><b>아직 내 루틴이 없어요</b></p><p class="note" style="margin:0 0 10px">기본 루틴은 없어요. 루틴 설정에서 내 루틴을 만들고, 여기서 오늘 할 루틴을 골라 기록해요.</p><button type="button" class="save" id="go-new" style="margin:0">+ 내 루틴 추가하기</button></div>`
      :S.rid?`<div class="ss"><p class="note" style="margin:0">"${esc(S.rname)}" 루틴에 아직 운동이 없어요. <a href="#routine">루틴 설정</a>에서 운동을 넣어 주세요.</p></div>`
@@ -853,7 +879,7 @@ const RED={id:null,mode:false,open:{},cat:'chest',lib:null,newOpen:false,msg:'',
 function rtMsg(t,err){RED.msg=t||'';RED.err=!!err;const m=$('rt-msg');if(m){m.className='msg'+(err?' err':'');m.textContent=RED.msg}}
 let SAVED_RT='[]';
 function saveRoutines(note){if(RED.id&&!$('v-routine').hidden){RED.dirty=true;if(note)rtMsg(note);rtBar();return}persistRoutines(note)}
-function persistRoutines(note){RED.dirty=false;SAVED_RT=JSON.stringify(ROUTINES);rtBar();if(note)rtMsg(note);clearTimeout(rtSaveT);rtSaveT=setTimeout(async()=>{const list=ROUTINES.map(r=>({id:r.id,name:r.name,items:r.items.map(i=>({ex:i.ex,g:i.g,d:i.d}))}));
+function persistRoutines(note){RED.dirty=false;SAVED_RT=JSON.stringify(ROUTINES);rtBar();if(note)rtMsg(note);clearTimeout(rtSaveT);rtSaveT=setTimeout(async()=>{const list=ROUTINES.map(r=>({id:r.id,name:r.name,items:r.items.map(i=>({ex:i.ex,g:i.g,d:i.d})),rest:cleanRest(r.rest)}));
   try{if(db)await db.doc('config/routines').set({list,finMig:1});else localStorage.setItem('wk-routines',JSON.stringify(list))}catch(e){rtMsg('루틴을 저장하지 못했어요. 연결을 확인해 주세요.',1)}},300)}
 const curRT=()=>RED.id&&ROUTINES.find(x=>x.id===RED.id);
 function setRItems(r,a,note){regroup(a);r.items=a.map(i=>({ex:i.ex,g:i.g,d:i.d}));saveRoutines(note);if(S.rid===r.id&&!S.dirty&&!S.recId)S=Object.assign(fresh(r.id),{date:S.date});renderAll()}
@@ -861,23 +887,23 @@ function uniqName(n){let x=n,k=2;while(ROUTINES.some(r=>r.name===x))x=n+' ('+(k+
 function rSummary(r){const n=r.items.length;return n?`${n}개 · `+r.items.slice(0,3).map(i=>LX[i.ex].k).join(', ')+(n>3?' …':''):'운동 없음'}
 function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
-function rCode(r){return 'WK-'+b64e(JSON.stringify({v:1,n:r.name,i:r.items.map(i=>[i.ex,i.g,i.d])}))}
+function rCode(r){return 'WK-'+b64e(JSON.stringify({v:1,n:r.name,i:r.items.map(i=>[i.ex,i.g,i.d]),r:cleanRest(r.rest)}))}
 function rShareText(r){const gs={};r.items.forEach(i=>{(gs[i.g]=gs[i.g]||[]).push(i)});
   return `[운동 기록 루틴] ${r.name}\n`+Object.values(gs).map((g,gi)=>`${gi+1}. `+g.map(i=>LX[i.ex].k+' ('+dSum(LX[i.ex],i.d)+')').join(' + ')).join('\n')+`\n\n아래 코드를 통째로 복사해서 운동 기록 앱 → 운동 → 루틴 설정 → "루틴 코드로 가져오기"에 붙여넣어요.\n${rCode(r)}`}
 function parseCode(t){const m=String(t||'').replace(/\s+/g,'').match(/WK-([A-Za-z0-9_-]{8,})/);if(!m)throw '루틴 코드를 찾지 못했어요. WK-로 시작하는 코드를 붙여넣어 주세요.';
   let o;try{o=JSON.parse(b64d(m[1]))}catch(e){throw '코드가 잘렸거나 올바르지 않아요. 처음부터 끝까지 다시 복사해 주세요.'}
   if(!o||!Array.isArray(o.i))throw '올바른 루틴 코드가 아니에요.';
-  const r=cleanRoutines([{id:'x',name:String(o.n||'가져온 루틴'),items:o.i.map(a=>Array.isArray(a)?{ex:a[0],g:a[1],d:a[2]}:null)}])[0];
+  const r=cleanRoutines([{id:'x',name:String(o.n||'가져온 루틴'),rest:o.r,items:o.i.map(a=>Array.isArray(a)?{ex:a[0],g:a[1],d:a[2]}:null)}])[0];
   if(!r.items.length)throw '이 앱에서 쓸 수 있는 운동이 없는 코드예요.';return r}
 async function copyText(t,box){try{if(window.AndroidBridge&&AndroidBridge.copy){AndroidBridge.copy(t);return true}}catch(e){}
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
   if(box){box.hidden=false;box.value=t;box.select();try{if(document.execCommand('copy'))return true}catch(e){}}return false}
-function defEditor(e,it,i){const d=it.d;
+function defEditor0(e,it,i){const d=it.d;
   if(isSet(e))return `<div class="rdef"><p class="sst">기본 세트 · 오늘 기록의 시작값이 돼요</p>${d.map((s,j)=>`<div class="set"><span class="sl num">${j+1}</span>${stepper(i,j,0,s[0],e.st,e.x2?'kg/손':'kg','d')}${stepper(i,j,1,s[1],1,'회','d')}</div>`).join('')}<div class="mini"><button type="button" data-dadd="${i}">+ 세트</button><button type="button" data-ddel="${i}" ${d.length>1?'':'disabled'}>− 세트</button></div></div>`;
   if(e.t==='run')return `<div class="rdef"><p class="sst">런닝 종류 · 목표 거리</p>${runForm(d,i,'d')}<div class="runf"><label>목표 거리 (km, 선택)<input data-dc="${i},km" inputmode="decimal" value="${esc(d.km)}" placeholder="5"></label></div></div>`;
   if(e.t==='swim')return `<div class="rdef"><p class="sst">영법 · 목표 거리</p><div class="chips sc">${ST.map(([k,n])=>`<button type="button" class="chip sm${d.type===k?' on':''}" data-dst="${i},${k}">${n}</button>`).join('')}</div><div class="runf"><label>목표 거리 (m, 선택)<input data-dc="${i},m" inputmode="numeric" value="${esc(d.m)}" placeholder="1000"></label><label>레인 길이<select data-dc="${i},pool">${['25','50'].map(v=>`<option value="${v}" ${d.pool===v?'selected':''}>${v}m</option>`).join('')}</select></label></div></div>`;
   return `<div class="rdef"><p class="sst">${e.lv&&e.lv.length>1?'기본 강도 · 시간':'기본 시간'}</p>${drOn(d)?'':lvChips(e,d,i,'d')}${drUI(e,d,i,'d')}<div class="set"${drOn(d)?' hidden':''}><span class="sl"></span><div class="stp"><button type="button" data-dtm="${i},-5" aria-label="5분 줄이기">−</button><input inputmode="numeric" data-dc="${i},min" value="${esc(d.min)}" aria-label="기본 시간(분)"><button type="button" data-dtm="${i},5" aria-label="5분 늘리기">+</button><span>분</span></div></div></div>`}
-function rowHtml(it,i,a){const e=LX[it.ex];const lk=it.link,lkp=i>0&&a[i-1].link;const op=RED.open[it.ex];
+function rowHtml0(it,i,a){const e=LX[it.ex];const lk=it.link,lkp=i>0&&a[i-1].link;const op=RED.open[it.ex];
   return `<div class="rrow${lk?' lk':''}${lkp?' lkp':''}${op?' op':''}" data-lp="${i}"><button type="button" class="rr-main" data-rx="${esc(it.ex)}">${thumb2(e)}<span><b>${esc(e.n)}</b><small>${esc(e.k)} · ${esc(dSum(e,it.d))}${lk||lkp?' · <em>슈퍼세트</em>':''}</small></span></button><button type="button" class="x" data-rrm="${i}" aria-label="${esc(e.k)} 빼기">×</button></div>${op?defEditor(e,it,i):''}`}
 function modeRows(a){return a.map((it,i)=>{const e=LX[it.ex];return `<div class="erow${it.link?' lk':''}${i>0&&a[i-1].link?' lkp':''}"><span class="num eno">${i+1}</span><span class="en"><b>${esc(e.n)}</b><small>${esc(e.k)}</small></span><button type="button" class="ic" data-mup="${i}" ${i?'':'disabled'} aria-label="위로">↑</button><button type="button" class="ic" data-mdn="${i}" ${i<a.length-1?'':'disabled'} aria-label="아래로">↓</button><span></span></div>`
   +(i<a.length-1?(okLink(a,i)?`<button type="button" class="lnk${it.link?' on':''}" data-mlink="${i}">${it.link?'슈퍼세트로 묶임 · 눌러서 풀기':'＋ 다음 운동과 슈퍼세트로 묶기'}</button>`:'<div class="lnkgap"></div>'):'')}).join('')}
@@ -903,7 +929,7 @@ ${ROUTINES.length?'<p class="note" style="margin:6px 0 0">💡 루틴을 꾹 누
     if(RED.newOpen){const x=$('rnew-name');if(x&&!RED.nfoc){RED.nfoc=true;try{x.focus()}catch(e){}setTimeout(()=>{const y=$('rnew-name');if(y&&document.activeElement!==y)y.focus()},60)}}else RED.nfoc=false;return}
   const a=linkG(r.items.map(i=>({...i})));
   R.innerHTML=`<div class="rtbar"><button type="button" class="lnk back" id="rback">← 내 루틴 목록</button><button type="button" id="rsave" class="pri"${RED.dirty?"":" disabled"}>${RED.dirty?"저장하기":"저장됨 ✓"}</button></div>
-<div class="ss"><label class="sst" for="rname" style="display:block">루틴 이름</label><input id="rname" value="${esc(r.name)}" maxlength="20" style="width:100%">
+<div class="ss"><label class="sst" for="rname" style="display:block">루틴 이름</label><input id="rname" value="${esc(r.name)}" maxlength="20" style="width:100%">${rstHtml(r)}
 <p class="sst" style="margin-top:12px">운동 ${a.length}개${RED.mode?' · 순서·슈퍼세트 편집 중':''}</p>
 ${!a.length?'<p class="note">아래에서 운동을 골라 추가해요.</p>':RED.mode?modeRows(a):a.map((it,i)=>rowHtml(it,i,a)).join('')}
 ${a.length&&!RED.mode?'<p class="note">💡 운동을 <b>꾹 누르면</b> 순서 바꾸기·슈퍼세트 묶기를 할 수 있어요. 한 번 누르면 기본 세트·횟수를 정해요.</p>':''}
@@ -975,7 +1001,7 @@ $('rt-root').addEventListener('change',ev=>{const t=ev.target;if(t.id==='onlycan
   if(t.dataset.dc&&t.tagName==='SELECT'){const r=curRT();if(r){const[i,k]=t.dataset.dc.split(',');r.items[i].d[k]=t.value;saveRoutines()}}});
 
 /* ===== 기록 저장 ===== */
-function record(){
+function record0(){
   const c=calc(S);const r=ROUTINES.find(x=>x.id===S.rid);const rn=S.rname||(r?r.name:'운동');
   const ex=[],act=[];let run=null,swim=null;
   S.items.forEach((it,i)=>{const e=LX[it.ex];if(!e)return;const ci=c.it[i];
@@ -986,7 +1012,7 @@ function record(){
   return {id:S.recId||newRecId(S.date),date:S.date,routine:S.rid||'',rname:rn,v:2,ord:S.items.map(i=>[i.ex,i.g]),ex,act,fin:null,run,swim,
     kcal:{lift:Math.round(c.lift),run:Math.round(c.run),swim:Math.round(c.swim),act:Math.round(c.act),total:Math.round(c.total)},vol:Math.round(c.vol),sets:c.sets,min:Math.round(c.min),mus:Object.fromEntries(Object.entries(c.mus).map(([k,v])=>[k,r1(v)])),savedAt:new Date().toISOString()};
 }
-function validate(){if(S.date<today())return '날짜가 지난 기록은 고치거나 새로 저장할 수 없어요.';
+function validate0(){if(S.date<today())return '날짜가 지난 기록은 고치거나 새로 저장할 수 없어요.';
   if(!/^\d{4}-\d{2}-\d{2}$/.test(S.date))return '날짜를 선택해 주세요.';
   if(!S.items.length)return ROUTINES.length?'오늘 할 루틴을 먼저 골라 주세요.':'루틴 설정에서 내 루틴을 먼저 만들어 주세요.';
   for(const it of S.items){const e=LX[it.ex];if(!e)continue;const c=it.c||{};
@@ -997,7 +1023,7 @@ function validate(){if(S.date<today())return '날짜가 지난 기록은 고치�
   if(calc(S).total<=0)return '기록할 운동이 없어요. 세트나 거리·시간을 넣어 주세요.';
   return '';
 }
-function recToState(r){const n=blankS();n.date=r.date;n.recId=rid(r);n.rid=r.routine||null;n.rname=rname(r);n.dirty=true;n.fromHist=true;const it=[];
+function recToState0(r){const n=blankS();n.date=r.date;n.recId=rid(r);n.rid=r.routine||null;n.rname=rname(r);n.dirty=true;n.fromHist=true;const it=[];
   (Array.isArray(r.ex)?r.ex:[]).forEach(e=>{if(LX[e.id]&&isSet(LX[e.id])&&!it.some(x=>x.ex===e.id))it.push({ex:e.id,g:+e.g||100+it.length,sets:(Array.isArray(e.sets)?e.sets:[]).map(s=>[s[0],s[1]])})});
   if(r.fin&&typeof r.fin==='object'){SETFIN.forEach(id=>{if(Array.isArray(r.fin[id])&&!it.some(x=>x.ex===id))it.push({ex:id,g:200+it.length,sets:r.fin[id].map(s=>[s[0],s[1]])})});if(r.fin.abs10)it.push({ex:'abs10',g:300,c:{min:'10'}})}else if(r.abs)it.push({ex:'abs10',g:300,c:{min:'10'}});
   (Array.isArray(r.act)?r.act:[]).forEach(a=>{if(LX[a.id]&&!it.some(x=>x.ex===a.id))it.push({ex:a.id,g:400+it.length,c:{min:String(a.min),lv:a.lv,dr:Array.isArray(a.dr)?a.dr.map(x=>({k:x.k,min:+x.min||0})):undefined}})});
@@ -2440,8 +2466,8 @@ function hsUp(){if(!HDRAG)return;clearTimeout(HLP);if(HDRAG.moved||HDRAG.lp){HSU
 document.addEventListener('pointerup',hsUp);document.addEventListener('pointercancel',hsUp);
 
 /* v3.36: 이 앱의 운동·식단 → Health Connect → 삼성헬스 */
-let HCW={on:false,fm:{},fs:{},rs:{},test:null,busy:false,msg:'',err:false};try{Object.assign(HCW,JSON.parse(localStorage.getItem('wk-hcw')||'{}'));HCW.busy=false;HCW.msg='';}catch(e){}
-function saveHcw(){try{localStorage.setItem('wk-hcw',JSON.stringify({on:HCW.on,fm:HCW.fm,fs:HCW.fs,rs:HCW.rs,test:HCW.test}))}catch(e){}}
+let HCW={on:false,fm:{},fs:{},rs:{},rp:{},test:null,busy:false,msg:'',err:false};try{Object.assign(HCW,JSON.parse(localStorage.getItem('wk-hcw')||'{}'));HCW.busy=false;HCW.msg='';}catch(e){}
+function saveHcw(){try{localStorage.setItem('wk-hcw',JSON.stringify({on:HCW.on,fm:HCW.fm,fs:HCW.fs,rs:HCW.rs,rp:HCW.rp,test:HCW.test}))}catch(e){}}
 const HCW_CB={};let HCW_N=0;
 window.wkHcw=(rq,ok,res)=>{const f=HCW_CB[rq];delete HCW_CB[rq];if(f)f(ok,res)};
 window.wkHcwPerm=n=>{HCW.msg=n===0?'보내기 권한을 받았어요. 아래 테스트를 눌러 보세요.':n<0?'이 휴대폰에서는 쓸 수 없어요.':`권한 ${n}개가 아직 꺼져 있어요. Health Connect 설정에서 '쓰기'를 허용해 주세요.`;HCW.err=n!==0;renderHc()};
@@ -2449,14 +2475,28 @@ function hcwApi(){try{if(typeof AndroidBridge==='undefined'||!AndroidBridge.hcWr
 function hcwMiss(){try{return AndroidBridge.hcwMissing()}catch(e){return 4}}
 function hcwCall(fn,arr){return new Promise(res=>{if(!hcwApi()||!arr.length){res({ok:false,r:'skip'});return}const rq='w'+(++HCW_N);HCW_CB[rq]=(ok,r)=>res({ok,r});setTimeout(()=>{if(HCW_CB[rq]){delete HCW_CB[rq];res({ok:false,r:'timeout'})}},15000);
   try{AndroidBridge[fn](rq,JSON.stringify(arr))}catch(e){delete HCW_CB[rq];res({ok:false,r:String(e)})}})}
-const HCW_ACT={walk:53,hike:21,spin:5,ellip:60,rowm:61,pilates:27,reformer:27,barre:10,yoga:57,vinyasa:57,pyoga:57,stretch:46,zumba:10,climb:29,boxing:7,soccer:41,futsal:41,bball:3,tennis:51,tennis2:51,badm:1,ttennis:50,vball:52,squash:43,hball:19,baseball:2,golf:16,golfr:16,bwcirc:20,plank:8};
-function hcwType(r){if(r.run)return 33;if(r.swim)return 49;if((r.ex||[]).length)return 45;const a=(r.act||[])[0];return a&&HCW_ACT[a.id]||58}
+/* Health Connect 운동 종류(ExerciseSessionType)·세트 구간(ExerciseSegmentType) — android.jar 상수 그대로 */
+const HCW_ACT={walk:53,hike:21,spin:5,rope:8,ellip:60,rowm:61,pilates:27,reformer:27,barre:11,yoga:57,vinyasa:57,pyoga:57,stretch:46,zumba:10,climb:29,boxing:7,soccer:41,futsal:41,bball:3,tennis:51,tennis2:51,badm:1,ttennis:50,vball:52,squash:43,hball:19,baseball:2,golf:16,golfr:16,bwcirc:20,plank:8,abs10:8};
+const HCW_ASEG={rope:39,plank:49,bwcirc:62};
+const HCW_SEG={bench:29,dbbench:29,incl:29,inclbb:29,mpress:29,cgbench:29,pull:50,chin:50,latpd:42,row:34,dl:32,dbrdl:32,backext:27,superman:27,ohp:1,dbsp:52,arnold:52,lraise:8,clraise:41,fraise:7,bbcurl:26,dbcurl:26,hammer:26,preacher:26,conc:26,pushdown:33,skull:33,ohext:11,kick:53,bwsquat:55,goblet:55,dblunge:47,bwlunge:47,crunch:31,situp:54,legraise:46,burpee:30,mclimb:48,jjack:38,bridge:36};
+const HCW_SW={free:56,breast:58,back:57,fly:59,im:60,kick:61};
 function dAt(date,h,m){const [y,mo,d]=date.split('-').map(Number);return new Date(y,mo-1,d,h,m||0).getTime()}
-function hcwEx(r){const min=Math.max(1,Math.round(+r.min||+(r.run&&r.run.min)||((r.act||[]).reduce((a,x)=>a+(+x.min||0),0))||((r.sets||0)*2)||10));
-  let end=r.savedAt?new Date(r.savedAt).getTime():0;if(!end||new Date(end).toDateString()!==new Date(dAt(r.date,12)).toDateString())end=dAt(r.date,20);
-  const parts=[];(r.ex||[]).forEach(e=>{const s=(e.sets||[]).map(x=>(x[0]?x[0]+'kg×':'')+x[1]).join(', ');parts.push(`${e.k} ${s}`)});(r.act||[]).forEach(a=>parts.push(`${a.k} ${a.min}분`));
-  if(r.run)parts.push(`런닝 ${r.run.km}km`);if(r.swim)parts.push(`수영 ${r.swim.m}m`);
-  return {k:'ex',id:rid(r),type:hcwType(r),title:r.rname||'운동',notes:parts.join('\n'),start:end-min*60000,end,kcal:+(r.kcal&&r.kcal.total)||0,m:r.run?Math.round(r.run.km*1000):r.swim?+r.swim.m:0}}
+/* [시작,끝] 쌍. 시작 0 = 시간 안 재고 체크만(끝 시각만 앎) */
+function tlPairs(tl){const o=[];if(Array.isArray(tl))for(let k=0;k+1<tl.length;k+=2){const a=+tl[k],b=+tl[k+1];o.push(b>0&&(a===0||b>a)?[a>0?a:0,b]:null)}return o}
+/* 기록 1개 → 삼성헬스 운동 여러 개(웨이트·런닝·수영·활동을 각각 정확한 종류로) */
+function hcwParts(r){const id=rid(r);const P=[];const ord=Array.isArray(r.ord)?r.ord.map(q=>Array.isArray(q)?q[0]:q):[];const oi=x=>{const k=ord.indexOf(x);return k<0?99:k};const ex=Array.isArray(r.ex)?r.ex:[];const K=r.kcal||{};
+  if(ex.length){const seg=[];let a=Infinity,b=0;const bw=ex.every(x=>{const e=LX[x.id];return e&&(e.c==='bw'||e.c==='core'||(e.bw&&!(x.sets||[]).some(s=>+s[0]>0)))});
+    ex.forEach(x=>{tlPairs(x.tl).forEach((p,j)=>{if(!p)return;if(p[0])a=Math.min(a,p[0]);b=Math.max(b,p[1]);if(p[0])seg.push([p[0],p[1],HCW_SEG[x.id]||64,parseInt((x.sets[j]||[])[1])||0])})});
+    const ns=ex.reduce((t,x)=>t+(x.sets||[]).length,0);
+    P.push({sfx:'',type:bw?8:45,title:r.rname||'웨이트',notes:ex.map(x=>`${x.k} ${(x.sets||[]).map(q=>(+q[0]?q[0]+'kg×':'')+q[1]).join(', ')}`).join('\n'),kcal:+K.lift||0,m:0,dur:Math.max(5,ns*2.5),seg:seg.sort((p,q)=>p[0]-q[0]),t:b?[a<b?a:0,b]:null,o:oi(ex[0].id)})}
+  if(r.run&&+r.run.km>0){const q=r.run;P.push({sfx:'run',type:q.type==='treadmill'?34:33,title:'런닝 · '+rtName(q.type||'road'),notes:`${q.km}km`+(q.sec?` · ${fT(q.sec)}`:'')+(q.pace?` · 페이스 ${fT(q.pace)}/km`:'')+(q.hr?` · 심박 ${q.hr}`:''),kcal:+K.run||0,m:Math.round(q.km*1000),dur:+q.min||(q.sec?q.sec/60:30),seg:[],t:tlPairs(q.tl)[0]||null,o:oi('run')})}
+  if(r.swim&&+r.swim.m>0){const q=r.swim;P.push({sfx:'swim',type:49,title:'수영 · '+stName(q.type||'free'),notes:`${q.m}m · ${q.pool||25}m 레인`+(q.sec?` · ${fT(q.sec)}`:''),kcal:+K.swim||0,m:+q.m,dur:q.sec?q.sec/60:30,wseg:HCW_SW[q.type]||61,seg:[],t:tlPairs(q.tl)[0]||null,o:oi('swim')})}
+  (Array.isArray(r.act)?r.act:[]).forEach(x=>{if(!(+x.min>0))return;P.push({sfx:'a-'+x.id,type:HCW_ACT[x.id]||58,title:x.k||'운동',notes:[x.lvn?'강도: '+x.lvn:'',...(Array.isArray(x.dr)?x.dr.filter(d=>+d.min>0).map(d=>`${d.n||d.k} ${d.min}분`):[])].filter(Boolean).join('\n'),kcal:+x.kcal||0,m:0,dur:+x.min,wseg:HCW_ASEG[x.id]||0,seg:[],t:tlPairs(x.tl)[0]||null,o:oi(x.id)})});
+  const P0=P.slice();P.sort((p,q)=>p.o-q.o);
+  let cur=r.savedAt?new Date(r.savedAt).getTime():0;if(!cur||new Date(cur).toDateString()!==new Date(dAt(r.date,12)).toDateString())cur=dAt(r.date,20);
+  for(let k=P.length-1;k>=0;k--){const p=P[k];const ms=Math.max(1,Math.round(p.dur))*60000;if(p.t&&p.t[0]){p.start=p.t[0];p.end=p.t[1]}else if(p.t){p.end=Math.min(p.t[1],Math.max(cur,p.t[1]));p.start=p.end-ms}else{p.end=cur;p.start=cur-ms}cur=Math.min(cur,p.start)}
+  return P0.map((p,k)=>{const o={k:'ex',id:k?id+'~'+(p.sfx||'w'):id,type:p.type,title:p.title,notes:p.notes,start:p.start,end:p.end,kcal:p.kcal,m:p.m};
+    const sg=p.wseg?[[p.start,p.end,p.wseg,0]]:p.seg;if(sg.length)o.seg=sg;return o})}
 const HCW_MT={b:[1,8],l:[2,12],d:[3,19],s:[4,16]};
 function hcwFood(date){const it=(MEALS[date]&&MEALS[date].items)||[];const put=[],del=[];const prev=HCW.fm[date]||[];const now=[];
   for(const k of ['b','l','d','s']){const xs=it.filter(x=>x.meal===k);if(!xs.length){if(prev.includes(k))del.push({k:'food',id:date+'-'+k});continue}
@@ -2465,21 +2505,25 @@ function hcwFood(date){const it=(MEALS[date]&&MEALS[date].items)||[];const put=[
 function hcwSig(o){const t=JSON.stringify(o);let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h.toString(36)}
 function hcwFrom(n){const f=new Date(Date.now()-(n-1)*864e5);return `${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}`}
 function hcwOwn(r){return r&&r.src!=='hc'&&!r.hc}
-async function hcwSendRec(r){if(!HCW.on||!hcwOwn(r))return;const x=hcwEx(r);const q=await hcwCall('hcWrite',[x]);if(q.ok){HCW.rs[x.id]=hcwSig(x);saveHcw()}}
-async function hcwDelRec(id){if(!HCW.on)return;const q=await hcwCall('hcDelete',[{k:'ex',id}]);if(q.ok){delete HCW.rs[id];saveHcw()}}
+async function hcwPutRec(r){const id=rid(r);const P=hcwParts(r);if(!P.length){await hcwDelIds(HCW.rp[id]||[]);delete HCW.rp[id];HCW.rs[id]=hcwSig(P);return {ok:true,n:0}}
+  const q=await hcwCall('hcWrite',P);if(!q.ok)return {ok:false};
+  await hcwDelIds((HCW.rp[id]||[]).filter(x=>!P.some(p=>p.id===x)));HCW.rp[id]=P.map(p=>p.id);HCW.rs[id]=hcwSig(P);return {ok:true,n:1}}
+async function hcwDelIds(ids){for(const x of ids)await hcwCall('hcDelete',[{k:'ex',id:x}])}
+async function hcwSendRec(r){if(!HCW.on||!hcwOwn(r))return;const o=await hcwPutRec(r);if(o.ok)saveHcw()}
+async function hcwDelRec(id){if(!HCW.on)return;const r=records.find(x=>rid(x)===id);const ids=new Set([id,...(HCW.rp[id]||[]),...(r?hcwParts(r).map(p=>p.id):[])]);await hcwDelIds([...ids]);delete HCW.rp[id];delete HCW.rs[id];saveHcw()}
 async function hcwSendDay(date){if(!HCW.on||!hcwApi())return;const f=hcwFood(date);if(f.put.length){const q=await hcwCall('hcWrite',f.put);if(!q.ok)return}if(f.del.length)await hcwCall('hcDelete',f.del);HCW.fm[date]=f.now;HCW.fs[date]=hcwSig(f.put);saveHcw()}
 const HCW_ML={b:'아침',l:'점심',d:'저녁',s:'간식'};
 function hcwMD(d){const [,m,dd]=d.split('-');return `${+m}/${+dd}`}
 /* force=true: 이미 보낸 것도 다시 보내기(덮어쓰기라 중복 안 생김) */
 async function hcwSync(force){if(!hcwApi())return null;if(hcwMiss()>0)return {ex:0,days:[],fail:true,perm:true};if(HCW.syncing)return null;HCW.syncing=true;const fd=hcwFrom(7);const out={ex:0,days:[],fail:false};
-  try{const rs=records.filter(r=>r.date>=fd&&hcwOwn(r)).map(hcwEx).filter(x=>force||HCW.rs[x.id]!==hcwSig(x));
-    if(rs.length){const q=await hcwCall('hcWrite',rs);if(q.ok){rs.forEach(x=>HCW.rs[x.id]=hcwSig(x));out.ex=rs.length}else out.fail=true}
+  try{const rs=records.filter(r=>r.date>=fd&&hcwOwn(r)).filter(r=>force||HCW.rs[rid(r)]!==hcwSig(hcwParts(r)));
+    for(const r of rs){const o=await hcwPutRec(r);if(o.ok)out.ex+=o.n;else out.fail=true}
     for(const d of Object.keys(MEALS).sort()){if(d<fd)continue;const f=hcwFood(d);const sg=hcwSig(f.put);if(!force&&HCW.fs[d]===sg)continue;
       let ok=true;if(f.put.length){const q=await hcwCall('hcWrite',f.put);ok=q.ok}if(ok&&f.del.length)await hcwCall('hcDelete',f.del);
       if(ok){HCW.fm[d]=f.now;HCW.fs[d]=sg;if(f.now.length)out.days.push(hcwMD(d)+' '+f.now.map(k=>HCW_ML[k]).join('·'))}else out.fail=true}
     for(const k of Object.keys(HCW.fs))if(k<hcwFrom(30))delete HCW.fs[k];
     for(const k of Object.keys(HCW.fm))if(k<hcwFrom(30))delete HCW.fm[k];
-    const keep=new Set(records.map(rid));for(const k of Object.keys(HCW.rs))if(!keep.has(k))delete HCW.rs[k];
+    const keep=new Set(records.map(rid));for(const k of Object.keys(HCW.rs))if(!keep.has(k))delete HCW.rs[k];for(const k of Object.keys(HCW.rp))if(!keep.has(k))delete HCW.rp[k];
     saveHcw()}finally{HCW.syncing=false}return out}
 function hcwSay(o,lead){if(!o)return;if(!o.ex&&!o.days.length&&!o.fail)return;
   if(o.perm){HCW.msg='보내기 권한이 꺼져 있어요. 위의 권한 허용하기를 눌러 주세요.';HCW.err=true;renderHc();return}
@@ -2512,6 +2556,141 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('#hcw-ask,#hcw-
   if(b.id==='hcw-tdel'){hcwTestDel();return}
   if(b.id==='hcw-all'){hcwBackfill();return}});
 document.addEventListener('change',ev=>{if(ev.target.id!=='hcw-on')return;HCW.on=ev.target.checked;HCW.msg=HCW.on?'이제 저장할 때마다 보내요. 최근 7일 기록도 보내는 중…':'자동으로 보내기를 껐어요. 이미 보낸 기록은 삼성헬스에 남아 있어요.';HCW.err=false;saveHcw();renderHc();if(HCW.on)hcwSync(false).then(o=>{if(o&&(o.ex||o.days.length||o.fail))hcwSay(o,'');else{HCW.msg='이제 저장할 때마다 보내요.';renderHc()}})});
+
+/* v3.38: 쉬는 시간 설정 + 한 세트씩 기록(시작·종료·체크·건너뛰기·세트 추가) */
+const RST_D={s:90,x:120};
+function cleanRest(o){o=o&&typeof o==='object'?o:{};const n=(v,d)=>{v=+v;return v>=0&&v<=900?Math.round(v):d};const e={};
+  if(o.e&&typeof o.e==='object')for(const k in o.e){if(!LX[k])continue;const q=o.e[k]||{};const z={};if(q.s!=null&&q.s!=='')z.s=n(q.s,RST_D.s);if(q.x!=null&&q.x!=='')z.x=n(q.x,RST_D.x);if(Object.keys(z).length)e[k]=z}
+  return {s:n(o.s,RST_D.s),x:n(o.x,RST_D.x),e}}
+const fmS=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function restIn(r,ex,k){const R=cleanRest(r&&r.rest);const q=R.e[ex];return q&&q[k]!=null?q[k]:R[k]}
+const flRt=()=>ROUTINES.find(x=>x.id===S.rid);
+const restOf=(ex,k)=>restIn(flRt(),ex,k);
+
+/* ---- 루틴 설정: 쉬는 시간 ---- */
+function rstStp(k,ex,v,isDef){return `<div class="rsts"><button type="button" data-rst="${k},${ex},-15" aria-label="15초 줄이기">−</button><b class="num">${v?fmS(v):'안 쉼'}</b><button type="button" data-rst="${k},${ex},15" aria-label="15초 늘리기">+</button></div>`}
+function rstTag(k,ex,isDef){return isDef?'<small class="rstd">기본값 따름</small>':`<button type="button" class="rstx" data-rstx="${k},${ex}">기본값으로 되돌리기</button>`}
+function rstHtml(r){const R=cleanRest(r.rest);return `<div class="rstbox"><p class="sst">⏱ 쉬는 시간 기본값</p><div class="rstl"><span>세트 사이</span>${rstStp('s','',R.s)}</div><div class="rstl"><span>다음 운동으로 넘어갈 때</span>${rstStp('x','',R.x)}</div><p class="note" style="margin:4px 0 0">운동을 누르면 운동마다 따로 정할 수 있어요. 슈퍼세트로 묶인 운동끼리는 쉬지 않고 바로 이어서 해요.</p></div>`}
+function rstItemHtml(r,e,ex){const R=cleanRest(r.rest);const q=R.e[ex]||{};let h='<div class="rstbox in"><p class="sst">⏱ 이 운동 쉬는 시간</p>';
+  if(isSet(e))h+=`<div class="rstl"><span>세트 사이${rstTag('s',ex,q.s==null)}</span>${rstStp('s',ex,q.s!=null?q.s:R.s)}</div>`;
+  return h+`<div class="rstl"><span>끝나고 다음 운동 전${rstTag('x',ex,q.x==null)}</span>${rstStp('x',ex,q.x!=null?q.x:R.x)}</div></div>`}
+function defEditor(e,it,i){const h=defEditor0(e,it,i);const r=curRT();return r?h.replace(/<\/div>$/,rstItemHtml(r,e,it.ex)+'</div>'):h}
+function rowHtml(it,i,a){const h=rowHtml0(it,i,a);const r=curRT();const e=LX[it.ex];if(!r||!e)return h;
+  const t=isSet(e)?`⏱ 세트 사이 ${fmS(restIn(r,it.ex,'s'))}`:`⏱ 다음까지 ${fmS(restIn(r,it.ex,'x'))}`;return h.replace('</small></span></button>',` · ${t}</small></span></button>`)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rst],[data-rstx]');const R0=$('rt-root');if(!b||!R0||!R0.contains(b))return;const r=curRT();if(!r)return;ev.stopPropagation();ev.preventDefault();
+  const R=cleanRest(r.rest);
+  if(b.dataset.rstx){const[k,ex]=b.dataset.rstx.split(',');if(R.e[ex]){delete R.e[ex][k];if(!Object.keys(R.e[ex]).length)delete R.e[ex]}}
+  else{const[k,ex,dv]=b.dataset.rst.split(',');const cl=v=>Math.max(0,Math.min(900,v));if(ex){const q=R.e[ex]=R.e[ex]||{};q[k]=cl((q[k]!=null?q[k]:R[k])+(+dv))}else R[k]=cl(R[k]+(+dv))}
+  r.rest=R;saveRoutines();renderRoutine()},true);
+
+/* ---- 오늘 기록: 한 세트씩 ---- */
+let FLV=(()=>{try{return localStorage.getItem('wk-flv')||'step'}catch(e){return 'step'}})();
+function flSteps(){const st=[];const gs=[...new Set(S.items.map(i=>i.g))];
+  gs.forEach(g=>{const its=S.items.map((it,i)=>[it,i]).filter(([it])=>it.g===g);const n=Math.max(0,...its.map(([it])=>flCnt(it)));
+    for(let r=0;r<n;r++)its.forEach(([it,i])=>{if(r<flCnt(it))st.push({i,j:r,g})})});return st}
+function flCnt(it){const e=LX[it.ex];return e&&isSet(e)?it.sets.length:1}
+function flLog(i){const it=S.items[i];if(!Array.isArray(it.log))it.log=[];return it.log}
+function flStat(i,j){const it=S.items[i];const l=it&&Array.isArray(it.log)?it.log[j]:null;return l&&l.st||''}
+function flUsed(){return S.items.some(it=>Array.isArray(it.log)&&it.log.some(l=>l&&l.st))}
+function flPending(){return flSteps().filter(x=>!flStat(x.i,x.j))}
+function flFl(){if(!S.fl||typeof S.fl!=='object')S.fl={ph:'ready'};const F=S.fl;const st=flSteps();
+  if(!st.some(x=>x.i===F.i&&x.j===F.j)){const p=st.find(x=>!flStat(x.i,x.j))||st[st.length-1];if(p){F.i=p.i;F.j=p.j}F.ph='ready'}
+  F.fin=!st.some(x=>!flStat(x.i,x.j));return F}
+function flNextAfter(i,j){const st=flSteps();const k=st.findIndex(x=>x.i===i&&x.j===j);for(let q=1;q<=st.length;q++){const x=st[(k+q)%st.length];if(!(x.i===i&&x.j===j)&&!flStat(x.i,x.j))return x}return null}
+function flRest(c,n){if(!n)return 0;const a=S.items[c.i],b=S.items[n.i];if(a.g!==b.g)return restOf(a.ex,'x');if(n.i===c.i)return restOf(a.ex,'s');return n.j===c.j?0:restOf(a.ex,'s')}
+function flGo(c,useRest){const F=S.fl;const n=flNextAfter(c.i,c.j);F.pi=c.i;F.pj=c.j;
+  if(!n){F.fin=true;F.ph='ready';F.i=c.i;F.j=c.j;flWake(false);flBeep(1);return}
+  F.fin=false;F.i=n.i;F.j=n.j;const r=useRest?flRest(c,n):0;if(r>0){F.ph='rest';F.rDur=r;F.rEnd=Date.now()+r*1000;F.warn=0;flWake(true)}else F.ph='ready'}
+function flFillTime(it,e,sec){const c=it.c||{};if(!(sec>0))return;
+  if(e.t==='run'){if(!c.time&&!c.pace)c.time=fT(sec)}
+  else if(e.t==='swim'){if(!c.time)c.time=fT(sec)}
+  else if(!drOn(c))c.min=String(Math.max(1,Math.round(sec/60)))}
+function flAdd(i){const it=S.items[i];const e=LX[it.ex];if(!isSet(e))return -1;it.sets.push([...(it.sets[it.sets.length-1]||[e.dw,e.dr])]);return it.sets.length-1}
+function flAct(a,arg){const F=flFl();const now=Date.now();S.dirty=true;
+  if(a==='go'){const[i,j]=arg.split(',').map(Number);const L0=flLog(F.i);if(F.ph==='work'&&L0[F.j]&&!L0[F.j].b)L0[F.j]=null;F.i=i;F.j=j;F.ph='ready';F.fin=false}
+  else if(a==='rest-'){F.rEnd-=15000}
+  else if(a==='rest+'){F.rEnd+=15000;F.rDur+=15}
+  else if(a==='restx'){F.ph='ready'}
+  else{const i=F.i,j=F.j;const it=S.items[i];if(!it)return;const e=LX[it.ex];const L=flLog(i);
+    if(a==='start'){L[j]={a:now};F.ph='work';F.fin=false;flWake(true)}
+    else if(a==='end'||a==='check'){const l=a==='end'&&L[j]&&L[j].a?L[j]:{};l.b=now;l.st='done';L[j]=l;if(l.a&&!isSet(e))flFillTime(it,e,(l.b-l.a)/1000);flGo({i,j},true)}
+    else if(a==='skip'){L[j]={st:'skip'};flGo({i,j},false)}
+    else if(a==='redo'){L[j]=null;F.ph='ready';F.fin=false}
+    else if(a==='next'){flGo({i,j},false)}
+    else if(a==='add'){if(F.ph==='rest'&&F.pi!=null&&S.items[F.pi]){if(flAdd(F.pi)>=0)toast(`${LX[S.items[F.pi].ex].k} 세트를 하나 더 넣었어요`)}
+      else if(F.fin){const k=flAdd(i);if(k>=0){F.j=k;F.fin=false;F.ph='ready'}}
+      else flAdd(i)}}
+  renderToday();update()}
+let flWL=null;function flWake(on){try{if(on){if(!flWL&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{flWL=w;w.addEventListener('release',()=>{flWL=null})}).catch(()=>{})}else if(flWL){flWL.release();flWL=null}}catch(e){}}
+let flAC=null;function flBeep(kind){try{flAC=flAC||new (window.AudioContext||window.webkitAudioContext)();const t=flAC.currentTime;const one=(at,f,d)=>{const o=flAC.createOscillator(),g=flAC.createGain();o.frequency.value=f;o.connect(g);g.connect(flAC.destination);g.gain.setValueAtTime(.3,t+at);g.gain.exponentialRampToValueAtTime(.001,t+at+d);o.start(t+at);o.stop(t+at+d)};
+    if(kind===2)one(0,660,.15);else{one(0,880,.25);one(.32,880,.25);one(.64,1175,.45)}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(kind===2?80:[250,120,250,120,400])}catch(e){}}
+document.addEventListener('pointerdown',()=>{try{if(flAC&&flAC.state==='suspended')flAC.resume()}catch(e){}},{passive:true});
+
+function flSetLine(e,s){if(!s)return '';return (e.bw?(+s[0]?'+'+s[0]+'kg':'맨몸'):(s[0]+'kg'+(e.x2?'/손':'')))+' × '+s[1]+'회'}
+function flWhat(i,j){const it=S.items[i];const e=LX[it.ex];if(isSet(e))return `${e.k} ${j+1}세트 · ${flSetLine(e,it.sets[j])}`;return `${e.k} · ${dSum(e,it.c&&e.t==='time'?{min:it.c.min}:it.c)}`}
+function flToggle(){return `<div class="flv"><button type="button" data-flv="step" class="${FLV!=='list'?'on':''}">한 세트씩</button><button type="button" data-flv="list" class="${FLV==='list'?'on':''}">전체 보기</button></div>`}
+function flCard(){const F=flFl();const st=flSteps();if(!st.length)return '';
+  const pend=st.filter(x=>!flStat(x.i,x.j)).length,done=st.filter(x=>flStat(x.i,x.j)==='done').length;
+  const allA=S.items.flatMap(it=>(it.log||[]).filter(l=>l&&l.a).map(l=>l.a));const t0=allA.length?Math.min(...allA):0;
+  const gs=[...new Set(S.items.map(x=>x.g))];
+  if(F.fin)return `<div class="ss flc fin"><p class="flbig">🎉</p><p style="margin:0 0 4px"><b>오늘 루틴을 다 했어요</b></p><p class="note" style="margin:0 0 8px">완료 ${done}세트${st.length-done?` · 건너뜀 ${st.length-done}세트`:''}${t0?` · 총 ${fmS((Math.max(...S.items.flatMap(it=>(it.log||[]).filter(l=>l&&l.b).map(l=>l.b)))-t0)/1000)}`:''}</p><p class="note" style="margin:0">아래 <b>저장하기</b>를 누르면 기록돼요.</p><div class="flb"><button type="button" data-fl="add">+ 세트 추가</button></div></div>`;
+  const i=F.i,j=F.j;const it=S.items[i];const e=LX[it.ex];const gi=gs.indexOf(it.g);const ss=S.items.filter(x=>x.g===it.g).length>1;const n=flCnt(it);const stt=flStat(i,j);
+  const ph=F.ph;const L=(it.log||[])[j];
+  const lab=ph==='rest'?'쉬는 시간':ph==='work'?'운동 중':stt==='done'?'완료한 세트':stt==='skip'?'건너뛴 세트':'준비';
+  const clock=ph==='rest'?fmS((F.rEnd-Date.now())/1000):ph==='work'&&L&&L.a?fmS((Date.now()-L.a)/1000):stt==='done'&&L&&L.a&&L.b?fmS((L.b-L.a)/1000):'';
+  let body='';
+  if(isSet(e))body=`${e.x2?`<p class="perhand" style="margin:0 0 4px">무게는 <b>한 손 덤벨</b> 기준</p>`:''}<div class="set flset">${stepper(i,j,0,it.sets[j][0],e.st,e.x2?'kg/손':'kg')}${stepper(i,j,1,it.sets[j][1],1,'회')}</div>`;
+  else body=todayItem(it,i).replace(/^<div class="ex">/,'<div class="ex flx">');
+  let btn;
+  if(ph==='rest')btn=`<button type="button" data-fl="rest-">−15초</button><button type="button" data-fl="rest+">+15초</button><button type="button" class="pri wide" data-fl="start">▶ 시작</button><button type="button" data-fl="restx">쉬기 끝</button>`;
+  else if(ph==='work')btn=`<button type="button" class="pri wide stop" data-fl="end">■ 종료</button><button type="button" data-fl="skip">건너뛰기</button>`;
+  else if(stt)btn=`<button type="button" data-fl="redo">다시 하기</button><button type="button" class="pri wide" data-fl="next">다음 세트로 ›</button>`;
+  else btn=`<button type="button" class="pri wide go" data-fl="start">▶ 시작</button><button type="button" data-fl="check" aria-label="시간 안 재고 완료">✓ 완료</button><button type="button" data-fl="skip">건너뛰기</button>`;
+  const pv=F.pi!=null&&S.items[F.pi]?S.items[F.pi]:null;
+  const addB=ph==='rest'&&pv&&isSet(LX[pv.ex])?`<button type="button" data-fl="add">+ ${esc(LX[pv.ex].k)} 세트 추가</button>`:isSet(e)&&ph!=='rest'?`<button type="button" data-fl="add">+ 세트 추가</button>`:'';
+  return `<div class="ss flc ph-${ph}${stt?' st-'+stt:''}"><div class="flh"><span>${ss?'슈퍼세트':'운동'} ${gi+1}/${gs.length}</span><span>${isSet(e)?`세트 <b class="num">${j+1}</b>/${n}`:''}</span><span class="flt">${done}/${st.length} 완료</span></div>
+${ph==='rest'?`<p class="flnext">다음: <b>${esc(flWhat(i,j))}</b></p>`:''}
+<div class="flclk"><span class="fll">${lab}</span><b class="num" id="fl-clock">${clock||(ph==='ready'&&!stt?'0:00':'')}</b>${ph==='rest'?`<div class="flbar"><i id="fl-bar" style="width:${Math.max(0,Math.min(100,(F.rEnd-Date.now())/(F.rDur*10)))}%"></i></div>`:''}</div>
+<div class="fle">${isSet(e)?`${thumb2(e)}<div><b>${esc(e.k)}</b><small>${esc(e.n)}</small></div>`:''}</div>${body}
+<div class="flb">${btn}</div>${addB?`<div class="flb sub">${addB}</div>`:''}</div>`}
+function flProg(){const F=S.fl||{};const gs=[...new Set(S.items.map(x=>x.g))];
+  return `<div class="ss flp"><p class="sst">오늘 순서 · 눌러서 그 세트로 이동</p>`+gs.map((g,gi)=>{const its=S.items.map((it,i)=>[it,i]).filter(([it])=>it.g===g);
+    return `<div class="flg${its.length>1?' sup':''}">${its.length>1?'<span class="flsup">슈퍼세트</span>':''}`+its.map(([it,i])=>{const e=LX[it.ex];const n=flCnt(it);
+      return `<div class="flr"><span class="flrn">${esc(e.k)}</span><span class="fld">${Array.from({length:n},(_,j)=>{const s=flStat(i,j);const cur=!F.fin&&F.i===i&&F.j===j;return `<button type="button" class="fdot${s?' '+s:''}${cur?' cur':''}" data-flgo="${i},${j}" aria-label="${esc(e.k)} ${j+1}세트">${s==='done'?'✓':s==='skip'?'–':isSet(e)?j+1:'▶'}</button>`}).join('')}</span></div>`}).join('')+'</div>'}).join('')+`<p class="note" style="margin:6px 0 0">▶ 시작 → ■ 종료하면 쉬는 시간 타이머가 돌고, 끝나면 다음 세트로 넘어가요. ✓ 완료는 시간 없이 체크만 해요.</p></div>`}
+function renderToday(){const L=$('lift');if(!L)return;
+  if(S.hide&&S.items.length||!S.items.length||FLV==='list'){renderToday0();if(S.items.length&&!S.hide)L.insertAdjacentHTML('afterbegin',flToggle());return}
+  L.innerHTML=(S.fromHist?`<p class="note editing">✏️ ${esc(S.date)} "${esc(S.rname||'운동')}" 기록을 고치는 중이에요.</p>`:'')+flToggle()+flCard()+flProg()}
+$('lift').addEventListener('click',ev=>{const b=ev.target.closest('[data-fl],[data-flgo],[data-flv]');if(!b)return;ev.stopImmediatePropagation();
+  if(b.dataset.flv){FLV=b.dataset.flv;try{localStorage.setItem('wk-flv',FLV)}catch(e){}renderToday();update();return}
+  if(b.dataset.flgo){flAct('go',b.dataset.flgo);return}
+  flAct(b.dataset.fl)},true);
+setInterval(()=>{const F=S.fl;if(!F||FLV==='list'||S.hide||!S.items.length)return;const L=$('lift');if(!L||L.offsetParent===null&&F.ph!=='rest')return;
+  if(F.ph==='rest'){const left=(F.rEnd-Date.now())/1000;if(left<=0){F.ph='ready';flWake(false);flBeep(1);if(L.offsetParent!==null){renderToday();update()}else try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}return}
+    if(left<=3.05&&F.warn!==Math.ceil(left)){F.warn=Math.ceil(left);flBeep(2)}
+    const c=$('fl-clock');if(c)c.textContent=fmS(left);const br=$('fl-bar');if(br)br.style.width=Math.max(0,Math.min(100,left/F.rDur*100))+'%'}
+  else if(F.ph==='work'){const it=S.items[F.i];const l=it&&it.log&&it.log[F.j];const c=$('fl-clock');if(c&&l&&l.a)c.textContent=fmS((Date.now()-l.a)/1000)}},250);
+
+/* ---- 저장: 건너뛴 세트 빼고, 세트별 시간 함께 ---- */
+function flFilt(st){const o={...st,items:[]};(st.items||[]).forEach(it=>{const e=LX[it.ex];const L=Array.isArray(it.log)?it.log:[];
+  if(e&&isSet(e)){const keep=it.sets.map((s,j)=>j).filter(j=>!(L[j]&&L[j].st==='skip'));o.items.push({...it,sets:keep.map(j=>it.sets[j]),log:keep.map(j=>L[j]||null)})}
+  else if(!(L[0]&&L[0].st==='skip'))o.items.push(it)});return o}
+function validate(){const k=S;S=flFilt(S);try{return validate0()}finally{S=k}}
+function record(){const k=S;const F=flFilt(S);S=F;let rec;try{rec=record0()}finally{S=k}
+  const pr=l=>l&&l.b?[l.a&&l.b>l.a?l.a:0,l.b]:[0,0];const has=l=>!!(l&&l.b);let t0=Infinity,t1=0;
+  F.items.forEach(it=>{const e=LX[it.ex];if(!e)return;const L=it.log||[];L.forEach(l=>{if(has(l)){t0=Math.min(t0,l.a||l.b);t1=Math.max(t1,l.b)}});
+    if(isSet(e)){const x=rec.ex.find(q=>q.id===it.ex);if(x&&L.some(has))x.tl=it.sets.map((s,j)=>pr(L[j])).flat()}
+    else if(!has(L[0]))return;
+    else if(e.t==='run'){if(rec.run)rec.run.tl=pr(L[0])}
+    else if(e.t==='swim'){if(rec.swim)rec.swim.tl=pr(L[0])}
+    else{const x=rec.act.find(q=>q.id===it.ex);if(x)x.tl=pr(L[0])}});
+  if(t1){rec.t0=t0;rec.t1=t1}return rec}
+function recToState(r){const n=recToState0(r);n.items.forEach(it=>{const e=LX[it.ex];if(!e)return;let tl=null;
+    if(isSet(e)){const x=(r.ex||[]).find(q=>q.id===it.ex);tl=x&&x.tl}else if(e.t==='run')tl=r.run&&r.run.tl;else if(e.t==='swim')tl=r.swim&&r.swim.tl;else{const x=(r.act||[]).find(q=>q.id===it.ex);tl=x&&x.tl}
+    const p=tlPairs(tl);if(p.some(Boolean))it.log=p.map(q=>q?(q[0]?{a:q[0],b:q[1],st:'done'}:{b:q[1],st:'done'}):null)});
+  n.fl={ph:'ready'};return n}
+$('save').addEventListener('click',ev=>{if(FLV==='list'||S.hide||!S.items.length||!flUsed()||S._flok)return;const p=flPending();if(!p.length)return;
+  ev.stopImmediatePropagation();ask(`아직 안 한 세트 ${p.length}개는 빼고 저장할까요?`,'체크하지 않은 세트는 건너뛴 것으로 저장돼요. 모두 기록하려면 "아니요"를 누르고 각 세트를 ✓로 체크해 주세요.','빼고 저장',()=>{p.forEach(x=>{flLog(x.i)[x.j]={st:'skip'}});S._flok=true;try{$('save').click()}finally{delete S._flok}})},true);
 
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
