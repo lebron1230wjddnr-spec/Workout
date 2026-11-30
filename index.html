@@ -438,6 +438,18 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 .flb.sub .flrt{flex-basis:100%;color:var(--red);border-color:var(--red);font-weight:700}
 .drphint{margin:2px 0 6px;font-size:12.5px;color:var(--mute)}.drphint b{color:var(--red)}
 
+body.flfs-on{overflow:hidden}
+.flfs{position:fixed;inset:0;z-index:55;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(10px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
+.flfs .flc{border:0;padding:6px 2px;margin:0;background:none;box-shadow:none}
+.fsbar{display:flex;align-items:center;gap:8px;margin:0 0 6px}.fsbar b{flex:1;text-align:center;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsbar button{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;font-size:14px;flex:none}
+.fsbar .fssave{background:var(--ink);color:var(--bg);border-color:transparent;font-weight:700}
+.flfs .ph-rest{min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:center}
+.flfs .ph-rest #fl-clock{font-size:88px}.flfs .ph-rest .flclk{border:0}
+.fsfin{margin-top:14px}
+.fsopen{width:100%;height:40px;margin:0 0 10px;border-radius:10px;border:1px dashed var(--line);background:var(--bg);color:inherit;font-size:14px}
+.pfav .hs{background-image:var(--spr)!important}.pfav .mini-spr{background:none!important}
+
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -1617,11 +1629,13 @@ window.wkBack=function(){
   if(!$('rtdlg').hidden){$('rtdlg').hidden=true;return true}
   if(!$('wdlg').hidden){$('wdlg').hidden=true;return true}
   if(!$('sheet').hidden){closeSheet();return true}
+  if(typeof flFsOpen==='function'&&flFsOpen()){if((document.querySelector('.flfs')||{}).scrollTop>40){document.querySelector('.flfs').scrollTo({top:0,behavior:'smooth'});return true}flFsClose();return true}
+  if(scrollY>40){scrollTo({top:0,behavior:'smooth'});return true}
   const h=location.hash.replace('#','')||'log';
   if(h==='routine'){if(RED.mode){RED.mode=false;renderRoutine();return true}if(RED.id){rtLeave(()=>{RED.id=null;renderRoutine()});return true}navBack();return true}
   if(h==='friends'&&FB.view){FB.view=null;renderFriends();return true}
   if(h==='diet'){if(CCX!=null){CCX=null;ccOut();return true}if(DUI.cq){DUI.cq='';renderCC();return true}if(DUI.fq){DUI.fq='';renderFS();return true}}
-  if(h!=='log'&&NAV.length){navBack();return true}
+  if(NAV.length){navBack();return true}
   if(h!=='log'){go('log');return true}
   return false};
 function go(h){if(h!=='routine'&&RED.dirty&&!$('v-routine').hidden){rtLeave(()=>go(h));return}{const cur=location.hash.replace('#','')||'log';if(cur!==h&&!window.__navBack){NAV.push(cur);if(NAV.length>30)NAV.shift()}}try{history.replaceState(history.state,'','#'+h)}catch(e){location.hash=h}route();scrollTo(0,0)}
@@ -1634,7 +1648,7 @@ let askYes=null;function ask(t,d,yes,fn){$('ask-t').textContent=t;$('ask-d').tex
 $('ask-no').addEventListener('click',()=>{$('askdlg').hidden=true;askYes=null});$('ask-yes').addEventListener('click',()=>{$('askdlg').hidden=true;const f=askYes;askYes=null;if(f)f()});$('askdlg').addEventListener('click',ev=>{if(ev.target.id==='askdlg'){$('askdlg').hidden=true;askYes=null}});
 $('exit-yes').addEventListener('click',()=>{$('exitdlg').hidden=true;if(window.AndroidBridge&&AndroidBridge.exitApp){AndroidBridge.exitApp();return}try{window.close()}catch(e){}setTimeout(()=>toast('브라우저에서는 탭을 직접 닫아 주세요.'),200)});
 if(!window.AndroidBridge){let t=0;const arm=()=>{try{history.pushState({wkg:1},'',location.href)}catch(e){}};arm();
-  addEventListener('popstate',()=>{arm();if(!$('exitdlg').hidden){exitNo();return}const now=Date.now();webBackN=now-t<2500?webBackN+1:1;t=now;if(webBackN>=3){webBackN=0;$('exitdlg').hidden=false;return}wkBack();if(webBackN===2)toast('한 번 더 누르면 앱 종료를 물어봐요')})}
+  addEventListener('popstate',()=>{arm();if(!$('exitdlg').hidden){exitNo();return}const now=Date.now();webBackN=now-t<2500?webBackN+1:1;t=now;if(wkBack()){webBackN=0;return}if(webBackN>=2){webBackN=0;$('exitdlg').hidden=false;return}toast('한 번 더 누르면 앱 종료를 물어봐요')})}
 window.wkExitAsk=function(){$('exitdlg').hidden=false};
 /* ===== 삼성헬스 런닝 가져오기 (Health Connect) ===== */
 const HC={st:null,runs:null,busy:false,msg:'',err:false,auto:(()=>{try{return localStorage.getItem('wk-hc-auto')!=='0'}catch(e){return true}})(),autoDone:false};
@@ -1956,7 +1970,7 @@ document.addEventListener('compositionstart',()=>{window.__ime=true;window.__ime
 /* ===== v3.10 ===== */
 const BWONLY=['pushup','superman','bwsquat','abs10'];
 const NAV=[];
-function navBack(){const cur=location.hash.replace('#','')||'log';let p=NAV.pop();while(p===cur&&NAV.length)p=NAV.pop();if(!p||p===cur)p='log';if(p==='log')NAV.length=0;window.__navBack=1;try{go(p)}finally{window.__navBack=0}}
+function navBack(){const cur=location.hash.replace('#','')||'log';let p=NAV.pop();while(p===cur&&NAV.length)p=NAV.pop();if(!p||p===cur)p='log';window.__navBack=1;try{go(p)}finally{window.__navBack=0}}
 function finMig(){const has=r=>r.items.some(i=>BWONLY.includes(i.ex));const L=ROUTINES.filter(has);if(!L.length){return}
   ROUTINES.forEach(r=>{if(has(r)){const a=linkG(r.items.filter(i=>!BWONLY.includes(i.ex)).map(i=>({...i})));regroup(a);r.items=a.map(i=>({ex:i.ex,g:i.g,d:i.d}))}});
   const keepRED=RED.id;RED.id=null;persistRoutines();RED.id=keepRED;if(S.rid&&!S.dirty&&!S.recId&&ROUTINES.some(r=>r.id===S.rid))S=Object.assign(fresh(S.rid),{date:S.date,hide:S.hide});renderAll();
@@ -2667,15 +2681,24 @@ function flCard(){const F=flFl();const st=flSteps();if(!st.length)return '';
   const i=F.i,j=F.j;const it=S.items[i];const e=LX[it.ex];const gi=gs.indexOf(it.g);const ss=S.items.filter(x=>x.g===it.g).length>1;const n=flCnt(it);const ph=F.ph==='rest'?'rest':'ready';
   const head=isSet(e)?`<div class="fle"><div class="flen"><b>${esc(e.k)}</b><small>${esc(e.n)}</small></div><button type="button" class="flinfo" data-info="${i}" aria-expanded="${open[it.ex]?'true':'false'}">${open[it.ex]?'설명 접기 ▴':'설명 ▾'}</button></div>${open[it.ex]?infoBox(e):''}`:'';
   const body=isSet(e)?`<div class="set flset">${stepper(i,j,0,it.sets[j][0],e.st,e.x2?'kg/손':'kg')}${stepper(i,j,1,it.sets[j][1],1,'회')}</div>`:todayItem(it,i).replace(/^<div class="ex">/,'<div class="ex flx">');
-  const rest=ph==='rest'?`<div class="flclk"><span class="fll">쉬는 시간</span><b class="num" id="fl-clock">${fmS((F.rEnd-Date.now())/1000)}</b><div class="flbar"><i id="fl-bar" style="width:${Math.max(0,Math.min(100,(F.rEnd-Date.now())/(F.rDur*10)))}%"></i></div><div class="flb rb"><button type="button" data-fl="rest-">−15초</button><button type="button" data-fl="rest+">+15초</button><button type="button" data-fl="restx">쉬기 끝</button></div></div><p class="flnext">다음 세트</p>`:'';
+  const rest=ph==='rest'?`<div class="flclk"><span class="fll">쉬는 시간</span><b class="num" id="fl-clock">${fmS((F.rEnd-Date.now())/1000)}</b><div class="flbar"><i id="fl-bar" style="width:${Math.max(0,Math.min(100,(F.rEnd-Date.now())/(F.rDur*10)))}%"></i></div><div class="flb rb"><button type="button" data-fl="rest-">−15초</button><button type="button" data-fl="rest+">+15초</button><button type="button" data-fl="restx">쉬기 끝</button></div></div>`:'';
   const pv=F.pi!=null&&S.items[F.pi]?S.items[F.pi]:null;
   const addB=ph==='rest'&&pv&&isSet(LX[pv.ex])?`<button type="button" data-fl="add">+ ${esc(LX[pv.ex].k)} 세트 추가</button>`:isSet(e)&&ph!=='rest'?`<button type="button" data-fl="add">+ 세트 추가</button><button type="button" data-fldrop="1">+ 드롭 세트</button>${flRtDiff(it)?'<button type="button" data-flrt="1" class="flrt">↘ 지금 드롭 구성을 루틴에 저장</button>':''}`:'';
+  if(ph==='rest')return `<div class="ss flc ph-rest"><div class="flh"><span>${ss?'슈퍼세트':'운동'} ${gi+1}/${gs.length}</span><span class="flt">${done}/${st.length} 완료</span></div>${rest}${addB?`<div class="flb sub">${addB}</div>`:''}</div>`;
   return `<div class="ss flc ph-${ph}"><div class="flh"><span>${ss?'슈퍼세트':'운동'} ${gi+1}/${gs.length}</span><span class="flt">${done}/${st.length} 완료</span></div>
-${rest}<p class="flsn">${isSet(e)?(it.sets[j]&&it.sets[j][2]?`<b class="num">${flRound(i,j)+1}</b> / ${mainCnt(it.sets)} 세트 <span class="fldrop">↘ 드롭</span>`:`<b class="num">${flRound(i,j)+1}</b> / ${mainCnt(it.sets)} 세트`):esc(e.k)}</p>${head}${body}
+<p class="flsn">${isSet(e)?(it.sets[j]&&it.sets[j][2]?`<b class="num">${flRound(i,j)+1}</b> / ${mainCnt(it.sets)} 세트 <span class="fldrop">↘ 드롭</span>`:`<b class="num">${flRound(i,j)+1}</b> / ${mainCnt(it.sets)} 세트`):esc(e.k)}</p>${head}${body}
 <div class="flb"><button type="button" class="pri wide go" data-fl="check">✓ 완료</button><button type="button" data-fl="skip">넘어가기</button></div>${addB?`<div class="flb sub">${addB}</div>`:''}</div>`}
-function renderToday(){const L=$('lift');if(!L)return;
+function flFsOn(){return FLV!=='list'&&!S.hide&&S.items.length&&!S.fromHist&&S.fs!==false}
+function flFsOpen(){return document.body.classList.contains('flfs-on')}
+function flFsClose(){S.fs=false;renderToday();update();scrollTo(0,0)}
+function renderToday(){const L=$('lift');if(!L)return;const fs=!!flFsOn();document.body.classList.toggle('flfs-on',fs);
   if(S.hide&&S.items.length||!S.items.length||FLV==='list'){renderToday0();if(S.items.length&&!S.hide)L.insertAdjacentHTML('afterbegin',flToggle());flKeep();return}
-  L.innerHTML=(S.fromHist?`<p class="note editing">✏️ ${esc(S.date)} "${esc(S.rname||'운동')}" 기록을 고치는 중이에요.</p>`:'')+flToggle()+flCard();flKeep()}
+  if(fs){const st=flSteps();const done=st.filter(x=>flStat(x.i,x.j)==='done').length;
+    L.innerHTML=`<div class="flfs"><div class="fsbar"><button type="button" data-flfs="0" aria-label="작게 보기">⌄ 작게</button><b>${esc(S.rname||'운동')}</b><button type="button" class="fssave" data-flsave="1">기록 저장</button></div>${flCard()}${S.fl&&S.fl.fin?'<button type="button" class="save fsfin" data-flsave="1">기록 저장하기</button>':''}<p class="msg" id="fsmsg"></p></div>`;flKeep();return}
+  L.innerHTML=(S.fromHist?`<p class="note editing">✏️ ${esc(S.date)} "${esc(S.rname||'운동')}" 기록을 고치는 중이에요.</p>`:'')+flToggle()+(S.fromHist?'':'<button type="button" class="fsopen" data-flfs="1">⛶ 전체 화면으로 기록하기</button>')+flCard();flKeep()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-flfs],[data-flsave]');if(!b)return;ev.stopImmediatePropagation();
+  if(b.dataset.flsave){$('save').click();setTimeout(()=>{const m=$('msg'),f=$('fsmsg');if(m&&f&&m.classList.contains('err')){f.className='msg err';f.textContent=m.textContent}},50);return}
+  S.fs=b.dataset.flfs==='1';renderToday();update();if(!S.fs)scrollTo(0,0)},true);
 let flKeepV=null;function flKeep(){const F=S.fl;const on=!!(FLV!=='list'&&!S.hide&&S.items.length&&F&&(flUsed()||F.ph==='rest')&&!F.fin);if(on===flKeepV)return;flKeepV=on;try{if(typeof AndroidBridge!=='undefined'&&AndroidBridge.keepOn)AndroidBridge.keepOn(on)}catch(e){}}
 $('lift').addEventListener('click',ev=>{const b=ev.target.closest('[data-fl],[data-flgo],[data-flv]');if(!b){if(ev.target.closest('.flc'))flQuiet();return}ev.stopImmediatePropagation();
   if(b.dataset.flv){FLV=b.dataset.flv;try{localStorage.setItem('wk-flv',FLV)}catch(e){}renderToday();update();return}
