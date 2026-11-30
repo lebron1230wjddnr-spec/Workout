@@ -428,6 +428,14 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 .ph-rest .flnext{text-align:center;margin:6px 0 0;font-size:13px;color:var(--mute);font-weight:700}
 .flb button.go{animation:none}
 
+.set.drop .sl{color:var(--red)}.drl{font-size:11px;font-weight:800;color:var(--red);white-space:nowrap}
+.drpb{flex:none;height:34px;padding:0 9px;border-radius:9px;border:1px dashed var(--line);background:var(--bg);color:var(--mute);font-size:12px;margin-left:6px}.drpb.on{border-style:solid;border-color:var(--red);color:var(--red);font-weight:700}
+.fldrop{color:var(--red);font-weight:800;font-size:14px;margin-left:4px}
+.pfav{position:relative;width:150px;height:130px;margin:22px auto 8px}
+.pfav .pbg{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:18px;z-index:0;image-rendering:pixelated;pointer-events:none}
+.pfav .mini-spr{position:relative;z-index:1;width:100%;height:100%;display:block}
+.pfav .avhero{width:100%}
+
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -729,7 +737,7 @@ function cDef(e,d){d=d&&typeof d==='object'&&!Array.isArray(d)?d:{};
   if(e.t==='run')return {type:RT.some(x=>x[0]===d.type)?d.type:'road',km:d.km!=null?String(d.km):'',time:'',pace:'',hr:'',cad:''};
   if(e.t==='swim')return {type:ST.some(x=>x[0]===d.type)?d.type:'free',m:d.m!=null?String(d.m):'',time:'',pool:String(d.pool)==='50'?'50':'25',hr:''};
   return {min:String(d.min!=null&&+d.min>=0?+d.min:e.dm),lv:e.lv&&d.lv!=null&&+d.lv>=0&&+d.lv<e.lv.length?+d.lv:(e.dl||0),dr:cleanDr(e,d.dr)}}
-function cleanD(e,d){if(isSet(e))return Array.isArray(d)&&d.length?d.filter(Array.isArray).map(s=>[r1(+s[0]||0),parseInt(s[1])||0]):[[e.dw,e.dr],[e.dw,e.dr],[e.dw,e.dr]];
+function cleanD(e,d){if(isSet(e))return Array.isArray(d)&&d.length?d.filter(Array.isArray).map((s,j)=>s[2]&&j?[r1(+s[0]||0),parseInt(s[1])||0,1]:[r1(+s[0]||0),parseInt(s[1])||0]):[[e.dw,e.dr],[e.dw,e.dr],[e.dw,e.dr]];
   const o=d&&typeof d==='object'&&!Array.isArray(d)?d:{};
   if(e.t==='run')return {type:RT.some(x=>x[0]===o.type)?o.type:'road',km:o.km!=null&&o.km!==''&&+o.km>=0?String(o.km):''};
   if(e.t==='swim')return {type:ST.some(x=>x[0]===o.type)?o.type:'free',m:o.m!=null&&o.m!==''&&+o.m>=0?String(o.m):'',pool:String(o.pool)==='50'?'50':'25'};
@@ -811,7 +819,7 @@ function calc(st){const out={it:[],vol:0,sets:0,lift:0,run:0,swim:0,act:0,km:0,s
   out.total=out.lift+out.run+out.swim+out.act;return out}
 function unitOf(e){return e.bw?'추가 kg':e.x2?'덤벨 한 손 무게 kg':e.id==='ohext'||e.one?'덤벨 1개 무게 kg':'kg'}
 function stepper0(i,j,f,val,step,unit,pre){pre=pre||'';return `<div class="stp"><button type="button" aria-label="감소" data-${pre}a="${i},${j},${f},-${step}">−</button><input inputmode="${f?'numeric':'none'}" ${f?'':`readonly class="wpk" data-wp="${pre||'t'},${i},${j}"`} data-${pre}i="${i},${j},${f}" value="${esc(val)}" aria-label="${f?'횟수':'무게 (누르면 무게 고르기)'}"><button type="button" aria-label="증가" data-${pre}a="${i},${j},${f},${step}">+</button><span class="u">${unit.replace('/','<br>/')}</span></div>`}
-function dSum(e,d){if(!e)return '';if(isSet(e)){const a=Array.isArray(d)?d:[];if(!a.length)return '0세트';const w=a[0][0];return `${a.length}세트 · ${e.bw?(+w?'+'+w+'kg':'맨몸'):w+'kg'+(e.x2?'/손':'')} × ${a[0][1]}회${a.some(s=>s[0]!==a[0][0]||s[1]!==a[0][1])?' 외':''}`}
+function dSum(e,d){if(!e)return '';if(isSet(e)){const a=Array.isArray(d)?d:[];if(!a.length)return '0세트';const w=a[0][0];return `${mainCnt(a)}세트${a.length>mainCnt(a)?'+드롭'+(a.length-mainCnt(a)):''} · ${e.bw?(+w?'+'+w+'kg':'맨몸'):w+'kg'+(e.x2?'/손':'')} × ${a[0][1]}회${a.some(s=>s[0]!==a[0][0]||s[1]!==a[0][1])?' 외':''}`}
   const o=d||{};if(e.t==='run')return rtName(o.type)+(o.km?' · '+o.km+'km':'');if(e.t==='swim')return stName(o.type)+(o.m?' · '+o.m+'m':'')+' · '+(o.pool||25)+'m 레인';return (o.min!=null?o.min:e.dm)+'분'}
 
 /* ===== 오늘 기록 ===== */
@@ -823,7 +831,7 @@ function msIn(i,k,v,pm,ps){const t=pT(v);const m=v&&t?Math.floor(t/60):'',sc=v&&
 function todayItem(it,i){const e=LX[it.ex];const c=it.c;
   const head=`<div class="exh"><button type="button" class="exn" data-info="${i}"><span class="i">i</span>${isSet(e)?'':`<span aria-hidden="true">${e.ico}</span>`}${esc(e.n)}</button><span class="kc num" id="k-${i}"></span></div><p class="exk">${esc(e.k)}${isSet(e)?' · '+unitOf(e):e.t==='time'?` · MET ${metOf(e,c)}${e.est?' (추정)':''}`:''}</p>`+(open[it.ex]?infoBox(e):'');
   if(isSet(e))return `<div class="ex">${head}${e.x2?`<p class="perhand">무게는 <b>한 손 덤벨</b> 기준이에요${e.id==='row'||e.alt?' (한쪽씩)':''} · 볼륨·칼로리는 ${e.id==='row'||e.alt?'양쪽':'양손'} 합산</p>`:''}`
-    +it.sets.map((s,j)=>`<div class="set"><span class="sl num">${j+1}</span>${stepper(i,j,0,s[0],e.st,e.x2?'kg/손':'kg')}${stepper(i,j,1,s[1],1,'회')}</div>`).join('')
+    +it.sets.map((s,j)=>`<div class="set${s[2]?' drop':''}"><span class="sl num">${setLab(it.sets,j)}</span>${stepper(i,j,0,s[0],e.st,e.x2?'kg/손':'kg')}${stepper(i,j,1,s[1],1,'회')}</div>`).join('')
     +`<div class="mini"><button type="button" data-add="${i}">+ 세트</button><button type="button" data-del="${i}" ${it.sets.length?'':'disabled'}>− 세트</button>${it.sets.length?'':'<span class="note" style="margin:0;align-self:center">오늘은 건너뛰어요</span>'}</div></div>`;
   if(e.t==='run')return `<div class="ex">${head}${runForm(c,i)}<div class="runf"><label>거리 (km)<input data-c="${i},km" inputmode="decimal" value="${esc(c.km)}" placeholder="${esc(runEff(c).km)}"></label><label>시간${msIn(i,"time",c.time,phM(runEff(c).time),phS(runEff(c).time))}</label>
 <label>평균 페이스 (/km)${msIn(i,"pace",c.pace,phM(runEff(c).pace),phS(runEff(c).pace))}</label><label>평균 심박수 (bpm)<input data-c="${i},hr" inputmode="numeric" value="${esc(c.hr)}" placeholder="${esc(runEff(c).hr||'선택')}"></label>
@@ -917,7 +925,7 @@ async function copyText(t,box){try{if(window.AndroidBridge&&AndroidBridge.copy){
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
   if(box){box.hidden=false;box.value=t;box.select();try{if(document.execCommand('copy'))return true}catch(e){}}return false}
 function defEditor0(e,it,i){const d=it.d;
-  if(isSet(e))return `<div class="rdef"><p class="sst">기본 세트 · 오늘 기록의 시작값이 돼요</p>${d.map((s,j)=>`<div class="set"><span class="sl num">${j+1}</span>${stepper(i,j,0,s[0],e.st,e.x2?'kg/손':'kg','d')}${stepper(i,j,1,s[1],1,'회','d')}</div>`).join('')}<div class="mini"><button type="button" data-dadd="${i}">+ 세트</button><button type="button" data-ddel="${i}" ${d.length>1?'':'disabled'}>− 세트</button></div></div>`;
+  if(isSet(e))return `<div class="rdef"><p class="sst">기본 세트 · 오늘 기록의 시작값이 돼요</p>${d.map((s,j)=>`<div class="set${s[2]?' drop':''}"><span class="sl num">${setLab(d,j)}</span>${stepper(i,j,0,s[0],e.st,e.x2?'kg/손':'kg','d')}${stepper(i,j,1,s[1],1,'회','d')}${j?`<button type="button" class="drpb${s[2]?' on':''}" data-ddrop="${i},${j}">${s[2]?'↘ 드롭':'드롭으로'}</button>`:''}</div>`).join('')}<div class="mini"><button type="button" data-dadd="${i}">+ 세트</button><button type="button" data-ddadd="${i}">+ 드롭 세트</button><button type="button" data-ddel="${i}" ${d.length>1?'':'disabled'}>− 세트</button></div></div>`;
   if(e.t==='run')return `<div class="rdef"><p class="sst">런닝 종류 · 목표 거리</p>${runForm(d,i,'d')}<div class="runf"><label>목표 거리 (km, 선택)<input data-dc="${i},km" inputmode="decimal" value="${esc(d.km)}" placeholder="5"></label></div></div>`;
   if(e.t==='swim')return `<div class="rdef"><p class="sst">영법 · 목표 거리</p><div class="chips sc">${ST.map(([k,n])=>`<button type="button" class="chip sm${d.type===k?' on':''}" data-dst="${i},${k}">${n}</button>`).join('')}</div><div class="runf"><label>목표 거리 (m, 선택)<input data-dc="${i},m" inputmode="numeric" value="${esc(d.m)}" placeholder="1000"></label><label>레인 길이<select data-dc="${i},pool">${['25','50'].map(v=>`<option value="${v}" ${d.pool===v?'selected':''}>${v}m</option>`).join('')}</select></label></div></div>`;
   return `<div class="rdef"><p class="sst">${e.lv&&e.lv.length>1?'기본 강도 · 시간':'기본 시간'}</p>${drOn(d)?'':lvChips(e,d,i,'d')}${drUI(e,d,i,'d')}<div class="set"${drOn(d)?' hidden':''}><span class="sl"></span><div class="stp"><button type="button" data-dtm="${i},-5" aria-label="5분 줄이기">−</button><input inputmode="numeric" data-dc="${i},min" value="${esc(d.min)}" aria-label="기본 시간(분)"><button type="button" data-dtm="${i},5" aria-label="5분 늘리기">+</button><span>분</span></div></div></div>`}
@@ -1023,7 +1031,7 @@ function record0(){
   const c=calc(S);const r=ROUTINES.find(x=>x.id===S.rid);const rn=S.rname||(r?r.name:'운동');
   const ex=[],act=[];let run=null,swim=null;
   S.items.forEach((it,i)=>{const e=LX[it.ex];if(!e)return;const ci=c.it[i];
-    if(isSet(e)){if(it.sets.length)ex.push({id:it.ex,g:it.g,n:e.n,k:e.k,sets:it.sets.map(s=>[r1(parseFloat(s[0])||0),parseInt(s[1])||0]),kcal:Math.round(ci.kcal),vol:Math.round(ci.vol)})}
+    if(isSet(e)){if(it.sets.length)ex.push({id:it.ex,g:it.g,n:e.n,k:e.k,sets:it.sets.map(s=>s[2]?[r1(parseFloat(s[0])||0),parseInt(s[1])||0,1]:[r1(parseFloat(s[0])||0),parseInt(s[1])||0]),kcal:Math.round(ci.kcal),vol:Math.round(ci.vol)})}
     else if(e.t==='run'){const q=runStats(runEff(it.c));if(q.km)run={type:it.c.type||'road',km:r1(q.km),sec:Math.round(q.t),min:r1(q.t/60),pace:Math.round(q.p),hr:q.hr||null,cad:q.cad||null}}
     else if(e.t==='swim'){const w=swimStats(swimEff(it.c));if(w.m)swim={type:it.c.type||'free',m:Math.round(w.m),pool:+it.c.pool||25,sec:Math.round(w.t)||null,p100:w.t?Math.round(w.p):null,laps:w.laps||null,hr:w.hr||null}}
     else if(ci.min>0)act.push({id:it.ex,n:e.n,k:e.k,min:r1(ci.min),kcal:Math.round(ci.kcal),...(drOn(it.c)?{dr:it.c.dr.map(x=>({k:x.k,n:drName(e,x.k),min:+x.min||0}))}:e.lv?{lv:lvIdx(e,it.c),lvn:e.lv[lvIdx(e,it.c)][0]}:{})})});
@@ -1042,7 +1050,7 @@ function validate0(){if(S.date<today())return '날짜가 지난 기록은 고치
   return '';
 }
 function recToState0(r){const n=blankS();n.date=r.date;n.recId=rid(r);n.rid=r.routine||null;n.rname=rname(r);n.dirty=true;n.fromHist=true;const it=[];
-  (Array.isArray(r.ex)?r.ex:[]).forEach(e=>{if(LX[e.id]&&isSet(LX[e.id])&&!it.some(x=>x.ex===e.id))it.push({ex:e.id,g:+e.g||100+it.length,sets:(Array.isArray(e.sets)?e.sets:[]).map(s=>[s[0],s[1]])})});
+  (Array.isArray(r.ex)?r.ex:[]).forEach(e=>{if(LX[e.id]&&isSet(LX[e.id])&&!it.some(x=>x.ex===e.id))it.push({ex:e.id,g:+e.g||100+it.length,sets:(Array.isArray(e.sets)?e.sets:[]).map(s=>s[2]?[s[0],s[1],1]:[s[0],s[1]])})});
   if(r.fin&&typeof r.fin==='object'){SETFIN.forEach(id=>{if(Array.isArray(r.fin[id])&&!it.some(x=>x.ex===id))it.push({ex:id,g:200+it.length,sets:r.fin[id].map(s=>[s[0],s[1]])})});if(r.fin.abs10)it.push({ex:'abs10',g:300,c:{min:'10'}})}else if(r.abs)it.push({ex:'abs10',g:300,c:{min:'10'}});
   (Array.isArray(r.act)?r.act:[]).forEach(a=>{if(LX[a.id]&&!it.some(x=>x.ex===a.id))it.push({ex:a.id,g:400+it.length,c:{min:String(a.min),lv:a.lv,dr:Array.isArray(a.dr)?a.dr.map(x=>({k:x.k,min:+x.min||0})):undefined}})});
   if(r.run)it.push({ex:'run',g:500,c:{type:r.run.type||'road',km:String(r.run.km??''),time:r.run.sec?fT(r.run.sec):'',pace:r.run.pace&&!r.run.sec?fT(r.run.pace):'',hr:r.run.hr?String(r.run.hr):'',cad:r.run.cad?String(r.run.cad):''}});
@@ -2628,7 +2636,7 @@ function flFillTime(it,e,sec){const c=it.c||{};if(!(sec>0))return;
   if(e.t==='run'){if(!c.time&&!c.pace)c.time=fT(sec)}
   else if(e.t==='swim'){if(!c.time)c.time=fT(sec)}
   else if(!drOn(c))c.min=String(Math.max(1,Math.round(sec/60)))}
-function flAdd(i){const it=S.items[i];const e=LX[it.ex];if(!isSet(e))return -1;it.sets.push([...(it.sets[it.sets.length-1]||[e.dw,e.dr])]);return it.sets.length-1}
+function flAdd(i){const it=S.items[i];const e=LX[it.ex];if(!isSet(e))return -1;let k=it.sets.length-1;while(k>0&&it.sets[k]&&it.sets[k][2])k--;it.sets.push((it.sets[k]||[e.dw,e.dr]).slice(0,2));if(Array.isArray(it.log))it.log.length=Math.min(it.log.length,it.sets.length);return it.sets.length-1}
 function flAct(a,arg){const F=flFl();const now=Date.now();S.dirty=true;flQuiet();
   if(a==='rest-'){F.rEnd-=15000;if(F.rEnd<=now){F.ph='ready';F.rt=now}flAlarm()}
   else if(a==='rest+'){F.rEnd+=15000;F.rDur+=15;flAlarm()}
@@ -2655,13 +2663,13 @@ function flCard(){const F=flFl();const st=flSteps();if(!st.length)return '';
   if(F.fin){const bs=S.items.flatMap(it=>(it.log||[]).filter(l=>l&&l.b).map(l=>l.b));const as=S.items.flatMap(it=>(it.log||[]).filter(l=>l&&(l.a||l.b)).map(l=>l.a||l.b));
     return `<div class="ss flc fin"><p class="flbig">🎉</p><p style="margin:0 0 4px"><b>오늘 루틴을 다 했어요</b></p><p class="note" style="margin:0 0 8px">완료 ${done}세트${st.length-done?` · 넘어감 ${st.length-done}세트`:''}${bs.length>1?` · 총 ${fmS((Math.max(...bs)-Math.min(...as))/1000)}`:''}</p><p class="note" style="margin:0">아래 <b>저장하기</b>를 누르면 기록돼요.</p><div class="flb sub"><button type="button" data-fl="add">+ 세트 추가</button></div></div>`}
   const i=F.i,j=F.j;const it=S.items[i];const e=LX[it.ex];const gi=gs.indexOf(it.g);const ss=S.items.filter(x=>x.g===it.g).length>1;const n=flCnt(it);const ph=F.ph==='rest'?'rest':'ready';
-  const head=isSet(e)?`<div class="fle">${thumb2(e)}<div class="flen"><b>${esc(e.k)}</b><small>${esc(e.n)}</small></div><button type="button" class="flinfo" data-info="${i}" aria-expanded="${open[it.ex]?'true':'false'}">${open[it.ex]?'설명 접기 ▴':'설명 ▾'}</button></div>${open[it.ex]?infoBox(e):''}`:'';
+  const head=isSet(e)?`<div class="fle"><div class="flen"><b>${esc(e.k)}</b><small>${esc(e.n)}</small></div><button type="button" class="flinfo" data-info="${i}" aria-expanded="${open[it.ex]?'true':'false'}">${open[it.ex]?'설명 접기 ▴':'설명 ▾'}</button></div>${open[it.ex]?infoBox(e):''}`:'';
   const body=isSet(e)?`<div class="set flset">${stepper(i,j,0,it.sets[j][0],e.st,e.x2?'kg/손':'kg')}${stepper(i,j,1,it.sets[j][1],1,'회')}</div>`:todayItem(it,i).replace(/^<div class="ex">/,'<div class="ex flx">');
   const rest=ph==='rest'?`<div class="flclk"><span class="fll">쉬는 시간</span><b class="num" id="fl-clock">${fmS((F.rEnd-Date.now())/1000)}</b><div class="flbar"><i id="fl-bar" style="width:${Math.max(0,Math.min(100,(F.rEnd-Date.now())/(F.rDur*10)))}%"></i></div><div class="flb rb"><button type="button" data-fl="rest-">−15초</button><button type="button" data-fl="rest+">+15초</button><button type="button" data-fl="restx">쉬기 끝</button></div></div><p class="flnext">다음 세트</p>`:'';
   const pv=F.pi!=null&&S.items[F.pi]?S.items[F.pi]:null;
-  const addB=ph==='rest'&&pv&&isSet(LX[pv.ex])?`<button type="button" data-fl="add">+ ${esc(LX[pv.ex].k)} 세트 추가</button>`:isSet(e)&&ph!=='rest'?`<button type="button" data-fl="add">+ 세트 추가</button>`:'';
+  const addB=ph==='rest'&&pv&&isSet(LX[pv.ex])?`<button type="button" data-fl="add">+ ${esc(LX[pv.ex].k)} 세트 추가</button>`:isSet(e)&&ph!=='rest'?`<button type="button" data-fl="add">+ 세트 추가</button><button type="button" data-fldrop="1">+ 드롭 세트</button>`:'';
   return `<div class="ss flc ph-${ph}"><div class="flh"><span>${ss?'슈퍼세트':'운동'} ${gi+1}/${gs.length}</span><span class="flt">${done}/${st.length} 완료</span></div>
-${rest}<p class="flsn">${isSet(e)?`<b class="num">${j+1}</b> / ${n} 세트`:esc(e.k)}</p>${head}${body}
+${rest}<p class="flsn">${isSet(e)?(it.sets[j]&&it.sets[j][2]?`<b class="num">${flRound(i,j)+1}</b> / ${mainCnt(it.sets)} 세트 <span class="fldrop">↘ 드롭</span>`:`<b class="num">${flRound(i,j)+1}</b> / ${mainCnt(it.sets)} 세트`):esc(e.k)}</p>${head}${body}
 <div class="flb"><button type="button" class="pri wide go" data-fl="check">✓ 완료</button><button type="button" data-fl="skip">넘어가기</button></div>${addB?`<div class="flb sub">${addB}</div>`:''}</div>`}
 function renderToday(){const L=$('lift');if(!L)return;
   if(S.hide&&S.items.length||!S.items.length||FLV==='list'){renderToday0();if(S.items.length&&!S.hide)L.insertAdjacentHTML('afterbegin',flToggle());flKeep();return}
@@ -2738,6 +2746,28 @@ function recHtml(e){if(!e)return '';const L=[];
   if(!L.length)return '';
   return `<div class="recb"><p class="sst" style="margin:0 0 4px">📋 추천 횟수</p>${L.map(x=>`<p class="tx">${x}</p>`).join('')}<p class="tx rsrc">근거: ACSM Position Stand(2009) 저항운동 진행 모델 · Schoenfeld 외(2021) · WHO 신체활동 지침(2020)</p></div>`}
 function infoBox(e){return infoBox0(e).replace(/<\/div>$/,recHtml(e)+'</div>')}
+
+/* v3.41: 드롭 세트 + 프로필 배경 */
+const dropW=w=>Math.max(0,Math.round((parseFloat(w)||0)*0.8*2)/2);
+function setLab(a,j){const s=a[j];if(s&&s[2]){let k=0;for(let q=j;q>=0&&a[q]&&a[q][2];q--)k++;return `<span class="drl">↘${k}</span>`}let n=0;for(let q=0;q<=j;q++)if(!(a[q]&&a[q][2]))n++;return n}
+function mainCnt(a){return a.filter(s=>!(s&&s[2])).length}
+function flBlocks(it){const e=LX[it.ex];if(!e||!isSet(e))return [[0]];const B=[];it.sets.forEach((s,j)=>{if(s&&s[2]&&B.length)B[B.length-1].push(j);else B.push([j])});return B}
+function flRound(i,j){const B=flBlocks(S.items[i]);return B.findIndex(b=>b.includes(j))}
+function flSteps(){const st=[];const gs=[...new Set(S.items.map(i=>i.g))];
+  gs.forEach(g=>{const its=S.items.map((it,i)=>[it,i]).filter(([it])=>it.g===g);const BB=its.map(([it])=>flBlocks(it));const n=Math.max(0,...BB.map(b=>b.length));
+    for(let r=0;r<n;r++)its.forEach(([it,i],k)=>{const b=BB[k][r];if(b)b.forEach(j=>st.push({i,j,g}))})});return st}
+function flRest(c,n){if(!n)return 0;const a=S.items[c.i],b=S.items[n.i];const ns=b&&b.sets&&b.sets[n.j];if(n.i===c.i&&ns&&ns[2])return 0;
+  if(a.g!==b.g)return restOf(a.ex,'x');if(n.i===c.i)return restOf(a.ex,'s');return flRound(n.i,n.j)===flRound(c.i,c.j)?0:restOf(a.ex,'s')}
+function flAddDrop(){const F=flFl();const it=S.items[F.i];if(!it||!isSet(LX[it.ex]))return;const cur=it.sets[F.j];let k=F.j+1;while(it.sets[k]&&it.sets[k][2])k++;
+  it.sets.splice(k,0,[dropW(it.sets[k-1][0]),cur[1],1]);if(Array.isArray(it.log))it.log.splice(k,0,null);S.dirty=true;toast(`드롭 세트를 넣었어요 (${it.sets[k][0]}kg)`);renderToday();update()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fldrop]');if(!b)return;ev.stopImmediatePropagation();flAddDrop()},true);
+/* 루틴 설정: 드롭 표시·추가 */
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ddrop],[data-ddadd]');const R0=$('rt-root');if(!b||!R0||!R0.contains(b))return;const r=curRT();if(!r)return;ev.stopPropagation();ev.preventDefault();
+  if(b.dataset.ddrop){const[i,j]=b.dataset.ddrop.split(',').map(Number);const d=r.items[i].d;const s=d[j];if(!s||j<1)return;if(s[2])s.length=2;else{s[2]=1;if(+s[0]>=+d[j-1][0])s[0]=dropW(d[j-1][0])}}
+  else{const it=r.items[+b.dataset.ddadd];const d=it.d;const last=d[d.length-1]||[LX[it.ex].dw,LX[it.ex].dr];d.push([dropW(last[0]),last[1],1])}
+  saveRoutines();renderRoutine()},true);
+/* 프로필 탭: EGO 배경 + 오버프레임 */
+function renderProfile(){renderProfile0.apply(this,arguments);try{const h=document.querySelector('#pf-root .pfav');if(!h||!PETD.cur||!h.querySelector('.hs'))return;const v=pvSet(pvGet('prof'),petBgIx(petState()),1);h.prepend(v.back);h.appendChild(v.front)}catch(e){}}
 
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
@@ -2823,9 +2853,9 @@ ${reqHtml()}<h3 class="sst" style="margin:14px 0 4px">친구 (<span id="fr-n">�
     fs.filter(f=>f.ok===false&&!sent.some(x=>x.id===f.id)).forEach(f=>{fbSendReq(f.id,f.nick).then(r=>{if(r==='sent')FB.sent.push({id:f.id,nick:f.nick})}).catch(()=>{})});
     const ok=fs.filter(f=>f.ok!==false).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));const wait=[...sent,...fs.filter(f=>f.ok===false&&!sent.some(x=>x.id===f.id))];
     L.innerHTML=(ok.length?'<p class="note" style="margin:0 0 6px">친구 카드를 꾹 누르면 친구를 삭제할 수 있어요.</p>'+ok.map(friendCard).join(''):'')+(wait.length?`<h3 class="sst" style="margin:12px 0 4px">수락 기다리는 중 (${wait.length})</h3>`+wait.map(sentCard).join(''):'')+(!ok.length&&!wait.length?'<div class="empty">아직 친구가 없어요.<br>노란 버튼으로 내 코드를 카톡에 보내거나,<br>친구 코드를 넣어 친구 요청을 보내 주세요.<br>친구가 된 사람에게만 내 기록이 보여요.</div>':'');MEDIA_OVR=null}).catch(e=>{const L=$('fr-list');if(L)L.innerHTML='<p class="msg err">'+esc(fbErr(e))+'</p>'})}
-function renderProfile(){const R=$('pf-root');if(!R||!FB.on)return;const myAv=avatarPayload();const p=petState();const c=PETD.cur;
+function renderProfile0(){const R=$('pf-root');if(!R||!FB.on)return;const myAv=avatarPayload();const p=petState();const c=PETD.cur;
   const now=new Date(today());const wk=records.filter(r=>{const d=(now-new Date(r.date))/864e5;return d<7&&d>=0});
-  R.innerHTML=`<div class="rec" style="text-align:center">${avatarHtml(myAv,'avhero')}<div style="margin-top:6px"><b style="font-size:22px">${esc(FB.me.nick)}</b></div>
+  R.innerHTML=`<div class="rec" style="text-align:center"><div class="pfav">${avatarHtml(myAv,'avhero')}</div><div style="margin-top:6px"><b style="font-size:22px">${esc(FB.me.nick)}</b></div>
 <div class="frbar" style="justify-content:center"><button type="button" id="fr-nick">닉네임 바꾸기</button><button type="button" id="fr-av">${avPick?'프로필 고르기 닫기':'프로필 사진 고르기'}</button></div>${avPick?avPickHtml():''}</div>
 <div class="rec"><b>내 기록 요약</b><div class="kv" style="margin-top:6px"><span>EGO</span><b style="font-family:inherit;font-size:15px">${esc(heroNm(p.st))} · ${esc(stgName(p.st))}</b>
 <span>총 운동 기록</span><b>${p.total}회</b><span>연속 운동</span><b>${p.streak}일</b><span>이번 주</span><b>${wk.length}회 · ${wk.reduce((a,r)=>a+(r.kcal?.total||0),0).toLocaleString()} kcal</b></div></div>
