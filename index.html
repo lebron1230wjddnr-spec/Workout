@@ -545,7 +545,7 @@ const PDEF=BLANK?{sex:'m',by:'',h:'',w:'',bf:'',wc:'',act:1.55}:{sex:'m',by:2001
 let P={...PDEF};
 const MN={cu:'가슴 상부',cm:'가슴 중·하부',fd:'어깨 전면',sd:'어깨 측면',rd:'어깨 후면',ut:'상부 승모근',lat:'광배근',mb:'등 중부',er:'척추기립근',bi:'이두',fa:'전완',tri:'삼두',abs:'복근',glu:'둔근',ham:'햄스트링',qd:'대퇴사두근',obl:'복사근'};
 const CORE=['cu','cm','lat','mb','er','fd','sd','rd','ut','bi','tri'];
-const CATS=[['chest','가슴'],['back','등'],['sh','어깨'],['arm','팔'],['leg','하체'],['core','코어'],['bw','맨몸'],['cardio','유산소'],['ball','구기'],['hobby','취미·자기관리']];
+const CATS=[['chest','가슴'],['back','등'],['sh','어깨'],['arm','팔'],['leg','하체'],['bw','맨몸'],['cardio','유산소'],['ball','구기'],['hobby','취미·자기관리']];
 const L=(id,n,k,c,pose,st,dw,dr,m,tip,o={})=>({id,n,k,c,pose,st,dw,dr,m,tip,...o});
 const LIB=[
 L('bench','Barbell Bench Press','바벨 벤치 프레스','chest','bench',2.5,40,10,{cm:1,fd:.5,tri:.5},'바를 가슴 중앙까지 내리고, 팔꿈치는 몸통에서 45–75°.'),
@@ -882,7 +882,7 @@ function modeRows(a){return a.map((it,i)=>{const e=LX[it.ex];return `<div class=
   +(i<a.length-1?(okLink(a,i)?`<button type="button" class="lnk${it.link?' on':''}" data-mlink="${i}">${it.link?'슈퍼세트로 묶임 · 눌러서 풀기':'＋ 다음 운동과 슈퍼세트로 묶기'}</button>`:'<div class="lnkgap"></div>'):'')}).join('')}
 let onlyCan2=true;
 function libHtml(r){if(libClosed(r))return '<div class="ss" id="rlib"><button type="button" class="dhd" id="rlib-t">＋ 운동 추가<span>열기 ▾</span></button></div>';const inR=new Set(r.items.map(i=>i.ex));const W=true;
-  const all=ALLX.filter(e=>(RED.cat==='bw'?(e.c==='bw'||e.bw||e.id==='abs10'):e.c===RED.cat&&!BWONLY.includes(e.id))&&!inR.has(e.id));const list=all.filter(e=>EQS.on===false||canDo(e.id));const nNo=EQS.on===false?0:all.filter(e=>!canDo(e.id)).length;
+  const all=ALLX.filter(e=>(RED.cat==='bw'?(e.c==='bw'||e.c==='core'||e.bw||e.id==='abs10'):e.c===RED.cat&&!BWONLY.includes(e.id))&&!inR.has(e.id));const list=all.filter(e=>EQS.on===false||canDo(e.id));const nNo=EQS.on===false?0:all.filter(e=>!canDo(e.id)).length;
   return `<div class="ss" id="rlib"><button type="button" class="dhd" id="rlib-t">＋ 운동 추가<span>닫기 ✕</span></button><p class="note" style="margin:0 0 6px">추가한 운동은 목록에서 사라져요.</p>${W?eqBar():''}<div class="catw"><div class="cats" role="tablist">${CATS.map(([k,n])=>`<button type="button" data-cat="${k}" class="${RED.cat===k?'on':''}">${n}</button>`).join('')}</div><span class="cless" aria-hidden="true">‹</span><span class="cmore" aria-hidden="true">›</span></div>
 ${nNo?`<p class="note" style="margin:0 0 6px">📍 ${esc(curLoc().name)}에서 못 하는 운동 ${nNo}개는 숨겼어요.</p>`:''}
 ${list.map(e=>{const ms=EQS.on===false?[]:missing(e.id);const sub=isSet(e)?Object.keys(e.m).filter(k=>e.m[k]>=1).map(k=>MN[k]).join('·'):e.t==='time'?`기본 ${e.dm}분 · MET ${e.met}`:e.t==='run'?'거리·페이스·심박':'영법·거리·시간';
@@ -952,7 +952,7 @@ $('rt-root').addEventListener('click',async ev=>{const b=ev.target.closest('butt
   if(b.dataset.dlv){const[i,k]=b.dataset.dlv.split(',');r.items[i].d.lv=+k;saveRoutines();renderRoutine();return}
   if(b.dataset.dtm){const[i,dv]=b.dataset.dtm.split(',');const d=r.items[i].d;d.min=Math.max(0,Math.min(600,(+d.min||0)+(+dv)));saveRoutines();renderRoutine();return}
   if(b.id==='rlib-t'){RED.libX=!libClosed(r);renderRoutine();return}
-  if(b.dataset.cat){RED.cat=b.dataset.cat;RED.lib=null;renderRoutine();return}
+  if(b.dataset.cat){RED.cat=b.dataset.cat==='core'?'bw':b.dataset.cat;RED.lib=null;renderRoutine();return}
   if(b.dataset.lib){RED.lib=RED.lib===b.dataset.lib?null:b.dataset.lib;renderRoutine();return}
   if(b.dataset.addex){const id=b.dataset.addex;const e=LX[id];if(r.items.some(i=>i.ex===id))return;const g=Math.max(0,...r.items.map(i=>i.g))+1;r.items.push({ex:id,g,d:cleanD(e,null)});RED.lib=null;
     setRItems(r,linkG(r.items.map(i=>({...i}))),`${J(e.k,'을','를')} 추가했어요.${isSet(e)?' 눌러서 기본 세트를 정할 수 있어요.':''}`);return}
