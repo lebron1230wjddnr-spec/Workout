@@ -382,6 +382,7 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 .pact{font-style:italic;opacity:.95}
 .hs.actm{animation:hsact .9s steps(1) infinite}
 @keyframes hsact{0%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 3px)) translateY(-2px)}50%{transform:translateX(-50%)}75%{transform:translateX(calc(-50% + 3px)) translateY(-2px)}}
+#hbub{word-break:keep-all;overflow-wrap:anywhere}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -521,7 +522,7 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 <p class="sst">화면 테마</p><div class="thm"><button type="button" data-th="light">☀️ 라이트 (기본)</button><button type="button" data-th="dark">🌙 다크 모드</button><button type="button" data-th="system">📱 시스템 설정 따르기</button></div>
 <p class="note">시스템 설정 따르기를 고르면 휴대폰의 다크 모드 설정에 맞춰 바뀌어요.</p>
 <p class="sst" style="margin-top:16px">탭 설정</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-diet"> 식단 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 식단 탭이 사라져요. 저장된 식단은 지워지지 않고, 다시 켜면 그대로 보여요.</p>
-<div id="hcbox" class="hcset"></div><div id="myq-box" class="hcset"></div>
+<div id="hcbox" class="hcset"></div>
 <p class="sst" style="margin-top:16px">앱 정보</p><p class="note" id="sh-ver" style="margin:0"></p><p class="note" style="margin:4px 0 0"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
 <div id="exitdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ex-t"><b id="ex-t" style="font-size:18px">앱을 종료하시겠습니까?</b><p class="note">뒤로가기를 3번 눌렀어요.</p><div class="dlgb"><button type="button" id="exit-no">아니오</button><button type="button" id="exit-yes" class="pri">예</button></div></div></div>
 <div id="wdlg" class="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="wd-t"><div class="shh"><b id="wd-t">무게</b><button type="button" id="wd-x" aria-label="닫기">✕</button></div><div id="wd-body"></div></div></div>
@@ -1149,7 +1150,7 @@ ${up?`<div class="lvup">${stgName(p.st)} · ${esc(HN)} 📜<br><small>🎨 새 �
 ${bgPickHtml(p)}${lbHtml(p.st)}
 ${petPick?pickHtml():''}`}
 function renderPet(){renderPet0.apply(this,arguments);renderPetPost()}
-function renderPetPost(){try{petPost()}catch(e){}try{havPost()}catch(e){}}
+function renderPetPost(){try{petPost()}catch(e){}try{renderHeader()}catch(e){}}
 function pickHtml(){const ks=Object.keys(ANI).filter(k=>catOf(k)===pickCat);return `<div class="pick"><p class="sst" style="margin:0 0 6px">새 알을 받아요 · 지금 친구는 성장 그대로 보관돼요</p>${PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).length<2?'<div hidden>':'<div class="chips pcats">'}${PCATS.map(([c,n])=>`<button type="button" data-pcat="${c}" class="${c===pickCat?'on':''}">${n}</button>`).join('')}</div><div class="anis">${ks.map(k=>{const A=ANI[k];const u=unlockedVars(k);return A.vars.slice(0,u).map((v,i)=>`<button type="button" data-adopt="${k},${i}"><span class="mini-spr">${petImg(k,i,7+i,9,'happy')}</span><span>${A.n}<br><small>${v.n}</small></span></button>`).join('')}).join('')}</div></div>`}
 function dexHtml(){return PCATS.filter(([c])=>Object.keys(ANI).some(k=>catOf(k)===c)).map(([c,cn])=>{const ks=Object.keys(ANI).filter(k=>catOf(k)===c);const tot=ks.reduce((a,k)=>a+ANI[k].vars.length,0);const got=new Set(PETD.dex.filter(d=>catOf(d.animal)===c).map(d=>d.animal+':'+d.variant)).size;return `<h4 class="dexcat">${cn} <small>${got}/${tot}</small></h4><div class="dexg">`+ks.map(k=>{const A=ANI[k];return A.vars.map((v,i)=>{const done=PETD.dex.filter(d=>d.animal===k&&d.variant===i);const open=i<unlockedVars(k);const lb=A.n===v.n||v.n.includes(A.n)?v.n:A.n+' · '+v.n;
   return done.length?`<div class="dx on" title="${esc(lb)}"><span class="mini-spr">${petImg(k,i,done[done.length-1].seed,+done[done.length-1].st||9,'happy')}</span><span>${esc(lb)}${done.length>1?' ×'+done.length:''}<br><small>${esc(done[done.length-1].name)} · ${esc(done[done.length-1].days)}일 · ${(+done[done.length-1].st||9)+1}단계</small></span></div>`
@@ -1471,13 +1472,13 @@ const MOT={all:QALL.concat(QEXTRA).map(o=>o.q+' — '+o.n)};
 
 let bubOff=0;
 function myNick(){return (window.FB&&FB.me&&FB.me.nick)||''}
-function motLine(done){const sex='m';const L=MOT.all.concat(MYQ.map(q=>q.t+' — '+(q.by||'나')));const slot=Math.floor(new Date().getHours()/3);let h=0;for(const ch of today()+(FB.uid||''))h=(h*31+ch.charCodeAt(0))>>>0;
-  return tpl(L[(h+slot*5+bubOff)%L.length],myNick()||(sex==='f'?'오늘의 나':'전사'))}
+function motLine(done){let L=[];try{L=heroLines(petState().st)}catch(e){}if(!L.length)L=['(오늘도 함께 기록을 쌓아 간다.)'];const slot=Math.floor(new Date().getHours()/3);let h=0;for(const ch of today()+(FB.uid||''))h=(h*31+ch.charCodeAt(0))>>>0;
+  return L[(h+slot+bubOff)%L.length]}
 function renderHeader(){renderHeader0.apply(this,arguments);try{havPost()}catch(e){}}
 function havPost(){const h=$('hav');if(!h||!PETD.cur||!h.querySelector('.hs'))return;const v=pvSet(pvGet('hav'),petBgIx(petState()),2);h.prepend(v.back);h.appendChild(v.front)}
 function renderHeader0(){const h=$('hav');if(h){let a='';try{a=avatarHtml(avatarPayload(),'havi')}catch(e){}h.innerHTML=a||'<span class="havi0">🙂</span>'}
   const done=records.some(r=>r.date===today());const t=motLine(done);const b=$('hbub');if(!b)return;
-  if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=bubHtml(t);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+  if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=petBubHtml(t);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
   b.classList.toggle('done',done);b.title=done?'오늘 운동 기록 완료':'오늘 운동 기록 전 · 3시간마다 멘트가 바뀌어요'}
 $('hav').addEventListener('click',()=>{bubOff++;renderHeader()});$('hbub').addEventListener('click',()=>{bubOff++;renderHeader()});
 setInterval(renderHeader,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(S.date!==today()&&!S.dirty&&!S.recId){S.date=today();$('dt').value=S.date}renderHeader();wkStatus()}});
@@ -1497,7 +1498,7 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTh
 function openSheet(){$('sheet').hidden=false;applyTheme();try{renderHc()}catch(e){};$('sh-ver').textContent='버전 '+((window.AndroidBridge&&AndroidBridge.version&&AndroidBridge.version())||'웹')}
 function closeSheet(){$('sheet').hidden=true}
 $('gear').addEventListener('click',openSheet);$('gear').addEventListener('click',renderMyq);
-$('myq-box').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+($('myq-box')||document.createElement('div')).addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.myqd!=null){MYQ.splice(+b.dataset.myqd,1);saveMyq();renderMyq();renderHeader();return}
   if(b.id==='myq-add'){const t=$('myq-t').value.trim(),by=$('myq-b').value.trim();const m=$('myq-msg');if(!t){m.className='msg err';m.textContent='문장을 넣어 주세요.';$('myq-t').focus();return}MYQ.push({t:t.slice(0,80),by:by.slice(0,16)});MYQ=MYQ.slice(-50);saveMyq();renderMyq();renderHeader();toast('말풍선에 섞여 나와요 💬')}});$('sh-x').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',ev=>{if(ev.target.id==='sheet'){closeSheet();return}const b=ev.target.closest('[data-th]');if(!b)return;try{localStorage.setItem('wk-theme',b.dataset.th)}catch(e){}applyTheme()});
