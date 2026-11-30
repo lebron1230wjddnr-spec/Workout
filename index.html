@@ -419,6 +419,15 @@ small.by{display:block;margin-top:3px;font-size:12px;opacity:.85;font-weight:600
 .wa.ws svg{width:18px;height:18px}.wa.wl{background:var(--soft)}
 .flset{flex-direction:column;align-items:stretch}.flset .stp{width:100%!important;flex:none}.flset .stp:not(.wstp){justify-content:center}.flset .stp:not(.wstp) input{max-width:120px}
 
+.recb{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}.recb .tx{margin:3px 0;font-size:13.5px;line-height:1.5}.recb .rsrc{color:var(--mute);font-size:11.5px;margin-top:6px}
+.flsn{text-align:center;margin:6px 0 2px;font-size:15px;color:var(--mute)}.flsn b{font-size:30px;color:var(--ink)}
+.fle .flen{flex:1;min-width:0}.flinfo{flex:none;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:10px;height:34px;padding:0 10px;font-size:13px}
+.flc .info{margin:0 0 8px}
+.flb.rb{margin-top:8px}.flb.rb button{min-height:38px;font-size:14px}
+.ph-rest .flclk{padding:8px 0 10px;border-bottom:1px dashed var(--line);margin-bottom:4px}
+.ph-rest .flnext{text-align:center;margin:6px 0 0;font-size:13px;color:var(--mute);font-weight:700}
+.flb button.go{animation:none}
+
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -789,7 +798,7 @@ function runInfo(c){const r=runStats(runEff(c));const out=[];
   if(r.hr){const h=hrZone(r.hr);out.push(`심박 ${r.hr}bpm = 최대심박(220−나이 ≈ ${h.mx})의 ${Math.round(h.pc)}% · <b style="color:${h.z[1]}">${h.z[0]}</b>`)}
   if(r.cad)out.push(`케이던스 ${r.cad}spm · ${r.cad<160?'낮은 편':r.cad<170?'보통':'좋음'} (흔히 권장 170–180spm)`);
   return out.join('<br>')||'거리와 시간을 넣으면 페이스와 칼로리를 계산해요.'}
-function infoBox(e){const hasM=e.m&&Object.keys(e.m).length;return `<div class="info">${pose(e.id)}${skillHtml(e,e.t==='time'?metOf(e,null):0)}${hasM?`<div class="info2">${bodymap(e.m)}<p class="tx">${tags(e.m)}<br>${esc(e.tip)}</p></div>`:`<p class="tx">${esc(e.tip)}</p>`}${e.t==='time'?'':detHtml(e)}${detHtml(e)}${e.t==='time'?`<p class="tx" style="margin-top:6px;color:var(--mute)">칼로리 = MET ${e.lv?'(강도별 위 표)':e.met}${e.est?' (추정치)':''} × 체중 × 시간 · 2024 성인 신체활동 목록(Compendium of Physical Activities) 기준</p>`:''}${e.yt?`<p class="tx" style="margin-top:6px"><a href="${e.yt}" target="_blank" rel="noopener">영상 열기</a></p>`:''}</div>`}
+function infoBox0(e){const hasM=e.m&&Object.keys(e.m).length;return `<div class="info">${pose(e.id)}${skillHtml(e,e.t==='time'?metOf(e,null):0)}${hasM?`<div class="info2">${bodymap(e.m)}<p class="tx">${tags(e.m)}<br>${esc(e.tip)}</p></div>`:`<p class="tx">${esc(e.tip)}</p>`}${e.t==='time'?'':detHtml(e)}${detHtml(e)}${e.t==='time'?`<p class="tx" style="margin-top:6px;color:var(--mute)">칼로리 = MET ${e.lv?'(강도별 위 표)':e.met}${e.est?' (추정치)':''} × 체중 × 시간 · 2024 성인 신체활동 목록(Compendium of Physical Activities) 기준</p>`:''}${e.yt?`<p class="tx" style="margin-top:6px"><a href="${e.yt}" target="_blank" rel="noopener">영상 열기</a></p>`:''}</div>`}
 function itemCalc(it){const e=LX[it.ex];const z={kcal:0,vol:0,sets:0,km:0,sm:0,min:0,mus:{}};if(!e)return z;
   if(isSet(e)){let v=0,k=0;(it.sets||[]).forEach(s=>{const vv=effW(e,s[0])*(parseInt(s[1])||0);v+=vv;k+=4+vv*0.01});const mus={};for(const m in e.m)mus[m]=e.m[m]*(it.sets||[]).length;return {...z,kcal:k,vol:v,sets:(it.sets||[]).length,mus}}
   if(e.t==='run'){const r=runStats(runEff(it.c));const mus={};if(r.km)for(const m in e.m)mus[m]=Math.min(12,e.m[m]*r.km);return {...z,kcal:r.km*BW,km:r.km,mus}}
@@ -2485,9 +2494,10 @@ function hcwMiss(){try{return AndroidBridge.hcwMissing()}catch(e){return 4}}
 function hcwCall(fn,arr){return new Promise(res=>{if(!hcwApi()||!arr.length){res({ok:false,r:'skip'});return}const rq='w'+(++HCW_N);HCW_CB[rq]=(ok,r)=>res({ok,r});setTimeout(()=>{if(HCW_CB[rq]){delete HCW_CB[rq];res({ok:false,r:'timeout'})}},15000);
   try{AndroidBridge[fn](rq,JSON.stringify(arr))}catch(e){delete HCW_CB[rq];res({ok:false,r:String(e)})}})}
 /* Health Connect 운동 종류(ExerciseSessionType)·세트 구간(ExerciseSegmentType) — android.jar 상수 그대로 */
+/* 이름이 따로 없는 종목(족구·볼링·당구)은 '기타 운동' 종류 + 제목에 종목 이름 */
 const HCW_ACT={walk:53,hike:21,spin:5,rope:8,ellip:60,rowm:61,pilates:27,reformer:27,barre:11,yoga:57,vinyasa:57,pyoga:57,stretch:46,zumba:10,climb:29,boxing:7,soccer:41,futsal:41,bball:3,tennis:51,tennis2:51,badm:1,ttennis:50,vball:52,squash:43,hball:19,baseball:2,golf:16,golfr:16,bwcirc:20,plank:8,abs10:8};
 const HCW_ASEG={rope:39,plank:49,bwcirc:62};
-const HCW_SEG={bench:29,dbbench:29,incl:29,inclbb:29,mpress:29,cgbench:29,pull:50,chin:50,latpd:42,row:34,dl:32,dbrdl:32,backext:27,superman:27,ohp:1,dbsp:52,arnold:52,lraise:8,clraise:41,fraise:7,bbcurl:26,dbcurl:26,hammer:26,preacher:26,conc:26,pushdown:33,skull:33,ohext:11,kick:53,bwsquat:55,goblet:55,dblunge:47,bwlunge:47,crunch:31,situp:54,legraise:46,burpee:30,mclimb:48,jjack:38,bridge:36};
+const HCW_SEG={bench:29,dbbench:29,incl:29,inclbb:29,mpress:29,cgbench:29,pull:50,chin:50,latpd:42,row:34,dl:32,dbrdl:32,backext:27,superman:27,ohp:1,dbsp:52,arnold:52,lraise:8,clraise:41,fraise:7,bbcurl:26,dbcurl:26,hammer:26,preacher:26,conc:26,pushdown:33,skull:33,ohext:11,kick:53,srow:34,bbrow:34,tbar:34,pikepu:52,bwsquat:55,goblet:55,dblunge:47,bwlunge:47,crunch:31,situp:54,legraise:46,burpee:30,mclimb:48,jjack:38,bridge:36};
 const HCW_SW={free:56,breast:58,back:57,fly:59,im:60,kick:61};
 function dAt(date,h,m){const [y,mo,d]=date.split('-').map(Number);return new Date(y,mo-1,d,h,m||0).getTime()}
 /* [시작,끝] 쌍. 시작 0 = 시간 안 재고 체크만(끝 시각만 앎) */
@@ -2495,12 +2505,12 @@ function tlPairs(tl){const o=[];if(Array.isArray(tl))for(let k=0;k+1<tl.length;k
 /* 기록 1개 → 삼성헬스 운동 여러 개(웨이트·런닝·수영·활동을 각각 정확한 종류로) */
 function hcwParts(r){const id=rid(r);const P=[];const ord=Array.isArray(r.ord)?r.ord.map(q=>Array.isArray(q)?q[0]:q):[];const oi=x=>{const k=ord.indexOf(x);return k<0?99:k};const ex=Array.isArray(r.ex)?r.ex:[];const K=r.kcal||{};
   if(ex.length){const seg=[];let a=Infinity,b=0;const bw=ex.every(x=>{const e=LX[x.id];return e&&(e.c==='bw'||e.c==='core'||(e.bw&&!(x.sets||[]).some(s=>+s[0]>0)))});
-    ex.forEach(x=>{tlPairs(x.tl).forEach((p,j)=>{if(!p)return;if(p[0])a=Math.min(a,p[0]);b=Math.max(b,p[1]);if(p[0])seg.push([p[0],p[1],HCW_SEG[x.id]||64,parseInt((x.sets[j]||[])[1])||0])})});
+    ex.forEach(x=>{tlPairs(x.tl).forEach((p,j)=>{if(!p)return;if(p[0])a=Math.min(a,p[0]);b=Math.max(b,p[1]);if(p[0])seg.push([p[0],p[1],HCW_SEG[x.id]||63,parseInt((x.sets[j]||[])[1])||0])})});
     const ns=ex.reduce((t,x)=>t+(x.sets||[]).length,0);
-    P.push({sfx:'',type:bw?8:45,title:r.rname||'웨이트',notes:ex.map(x=>`${x.k} ${(x.sets||[]).map(q=>(+q[0]?q[0]+'kg×':'')+q[1]).join(', ')}`).join('\n'),kcal:+K.lift||0,m:0,dur:Math.max(5,ns*2.5),seg:seg.sort((p,q)=>p[0]-q[0]),t:b?[a<b?a:0,b]:null,o:oi(ex[0].id)})}
+    P.push({sfx:'',type:bw?8:45,title:r.rname||'웨이트',notes:ex.map(x=>`${x.k}: ${(x.sets||[]).map(q=>(+q[0]?q[0]+'kg×':'')+q[1]+'회').join(', ')}`).join('\n'),kcal:+K.lift||0,m:0,dur:Math.max(5,ns*2.5),seg:seg.sort((p,q)=>p[0]-q[0]),t:b?[a<b?a:0,b]:null,o:oi(ex[0].id)})}
   if(r.run&&+r.run.km>0){const q=r.run;P.push({sfx:'run',type:q.type==='treadmill'?34:33,title:'런닝 · '+rtName(q.type||'road'),notes:`${q.km}km`+(q.sec?` · ${fT(q.sec)}`:'')+(q.pace?` · 페이스 ${fT(q.pace)}/km`:'')+(q.hr?` · 심박 ${q.hr}`:''),kcal:+K.run||0,m:Math.round(q.km*1000),dur:+q.min||(q.sec?q.sec/60:30),seg:[],t:tlPairs(q.tl)[0]||null,o:oi('run')})}
   if(r.swim&&+r.swim.m>0){const q=r.swim;P.push({sfx:'swim',type:49,title:'수영 · '+stName(q.type||'free'),notes:`${q.m}m · ${q.pool||25}m 레인`+(q.sec?` · ${fT(q.sec)}`:''),kcal:+K.swim||0,m:+q.m,dur:q.sec?q.sec/60:30,wseg:HCW_SW[q.type]||61,seg:[],t:tlPairs(q.tl)[0]||null,o:oi('swim')})}
-  (Array.isArray(r.act)?r.act:[]).forEach(x=>{if(!(+x.min>0))return;P.push({sfx:'a-'+x.id,type:HCW_ACT[x.id]||58,title:x.k||'운동',notes:[x.lvn?'강도: '+x.lvn:'',...(Array.isArray(x.dr)?x.dr.filter(d=>+d.min>0).map(d=>`${d.n||d.k} ${d.min}분`):[])].filter(Boolean).join('\n'),kcal:+x.kcal||0,m:0,dur:+x.min,wseg:HCW_ASEG[x.id]||0,seg:[],t:tlPairs(x.tl)[0]||null,o:oi(x.id)})});
+  (Array.isArray(r.act)?r.act:[]).forEach(x=>{if(!(+x.min>0))return;P.push({sfx:'a-'+x.id,type:HCW_ACT[x.id]||58,title:x.k||'운동',notes:[`${x.k} ${x.min}분`,x.lvn?'강도: '+x.lvn:'',...(Array.isArray(x.dr)?x.dr.filter(d=>+d.min>0).map(d=>`${d.n||d.k} ${d.min}분`):[])].filter(Boolean).join('\n'),kcal:+x.kcal||0,m:0,dur:+x.min,wseg:HCW_ASEG[x.id]||0,seg:[],t:tlPairs(x.tl)[0]||null,o:oi(x.id)})});
   const P0=P.slice();P.sort((p,q)=>p.o-q.o);
   let cur=r.savedAt?new Date(r.savedAt).getTime():0;if(!cur||new Date(cur).toDateString()!==new Date(dAt(r.date,12)).toDateString())cur=dAt(r.date,20);
   for(let k=P.length-1;k>=0;k--){const p=P[k];const ms=Math.max(1,Math.round(p.dur))*60000;if(p.t&&p.t[0]){p.start=p.t[0];p.end=p.t[1]}else if(p.t){p.end=Math.min(p.t[1],Math.max(cur,p.t[1]));p.start=p.end-ms}else{p.end=cur;p.start=cur-ms}cur=Math.min(cur,p.start)}
@@ -2602,32 +2612,32 @@ function flLog(i){const it=S.items[i];if(!Array.isArray(it.log))it.log=[];return
 function flStat(i,j){const it=S.items[i];const l=it&&Array.isArray(it.log)?it.log[j]:null;return l&&l.st||''}
 function flUsed(){return S.items.some(it=>Array.isArray(it.log)&&it.log.some(l=>l&&l.st))}
 function flPending(){return flSteps().filter(x=>!flStat(x.i,x.j))}
-function flFl(){if(!S.fl||typeof S.fl!=='object')S.fl={ph:'ready'};const F=S.fl;const st=flSteps();
+function flFl(){if(!S.fl||typeof S.fl!=='object')S.fl={ph:'ready',rt:Date.now()};const F=S.fl;const st=flSteps();
   if(!st.some(x=>x.i===F.i&&x.j===F.j)){const p=st.find(x=>!flStat(x.i,x.j))||st[st.length-1];if(p){F.i=p.i;F.j=p.j}F.ph='ready'}
   F.fin=!st.some(x=>!flStat(x.i,x.j));return F}
 function flNextAfter(i,j){const st=flSteps();const k=st.findIndex(x=>x.i===i&&x.j===j);for(let q=1;q<=st.length;q++){const x=st[(k+q)%st.length];if(!(x.i===i&&x.j===j)&&!flStat(x.i,x.j))return x}return null}
 function flRest(c,n){if(!n)return 0;const a=S.items[c.i],b=S.items[n.i];if(a.g!==b.g)return restOf(a.ex,'x');if(n.i===c.i)return restOf(a.ex,'s');return n.j===c.j?0:restOf(a.ex,'s')}
 function flGo(c,useRest){const F=S.fl;const n=flNextAfter(c.i,c.j);F.pi=c.i;F.pj=c.j;
   if(!n){F.fin=true;F.ph='ready';F.i=c.i;F.j=c.j;flWake(false);flBeep(1);return}
-  F.fin=false;F.i=n.i;F.j=n.j;const r=useRest?flRest(c,n):0;if(r>0){F.ph='rest';F.rDur=r;F.rEnd=Date.now()+r*1000;F.warn=0;flWake(true)}else F.ph='ready'}
+  F.fin=false;F.i=n.i;F.j=n.j;const r=useRest?flRest(c,n):0;if(r>0){F.ph='rest';F.rDur=r;F.rEnd=Date.now()+r*1000;F.warn=0;flWake(true);flAlarm()}else{F.ph='ready';F.rt=Date.now()}}
+const flNat=()=>{try{return typeof AndroidBridge!=='undefined'&&!!AndroidBridge.restAlarm}catch(e){return false}};
+function flAlarm(){if(!flNat())return;try{const F=S.fl;if(F&&F.ph==='rest'&&F.rEnd>Date.now())AndroidBridge.restAlarm(Math.round(F.rEnd-Date.now()));else AndroidBridge.restCancel()}catch(e){}}
+function flQuiet(){if(flNat())try{AndroidBridge.restStop()}catch(e){}}
+window.wkRestRang=()=>{const F=S.fl;if(F&&F.ph==='rest'){F.ph='ready';F.rt=F.rEnd;flWake(false);const L=$('lift');if(L&&L.offsetParent!==null){renderToday();update()}else try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}}};
 function flFillTime(it,e,sec){const c=it.c||{};if(!(sec>0))return;
   if(e.t==='run'){if(!c.time&&!c.pace)c.time=fT(sec)}
   else if(e.t==='swim'){if(!c.time)c.time=fT(sec)}
   else if(!drOn(c))c.min=String(Math.max(1,Math.round(sec/60)))}
 function flAdd(i){const it=S.items[i];const e=LX[it.ex];if(!isSet(e))return -1;it.sets.push([...(it.sets[it.sets.length-1]||[e.dw,e.dr])]);return it.sets.length-1}
-function flAct(a,arg){const F=flFl();const now=Date.now();S.dirty=true;
-  if(a==='go'){const[i,j]=arg.split(',').map(Number);const L0=flLog(F.i);if(F.ph==='work'&&L0[F.j]&&!L0[F.j].b)L0[F.j]=null;F.i=i;F.j=j;F.ph='ready';F.fin=false}
-  else if(a==='rest-'){F.rEnd-=15000}
-  else if(a==='rest+'){F.rEnd+=15000;F.rDur+=15}
-  else if(a==='restx'){F.ph='ready'}
-  else{const i=F.i,j=F.j;const it=S.items[i];if(!it)return;const e=LX[it.ex];const L=flLog(i);
-    if(a==='start'){L[j]={a:now};F.ph='work';F.fin=false;flWake(true)}
-    else if(a==='end'||a==='check'){const l=a==='end'&&L[j]&&L[j].a?L[j]:{};l.b=now;l.st='done';L[j]=l;if(l.a&&!isSet(e))flFillTime(it,e,(l.b-l.a)/1000);flGo({i,j},true)}
-    else if(a==='skip'){L[j]={st:'skip'};flGo({i,j},false)}
-    else if(a==='redo'){L[j]=null;F.ph='ready';F.fin=false}
-    else if(a==='next'){flGo({i,j},false)}
+function flAct(a,arg){const F=flFl();const now=Date.now();S.dirty=true;flQuiet();
+  if(a==='rest-'){F.rEnd-=15000;if(F.rEnd<=now){F.ph='ready';F.rt=now}flAlarm()}
+  else if(a==='rest+'){F.rEnd+=15000;F.rDur+=15;flAlarm()}
+  else if(a==='restx'){F.ph='ready';F.rt=now;flAlarm()}
+  else{const i=F.i,j=F.j;const it=S.items[i];if(!it)return;const L=flLog(i);
+    if(a==='check'){if(F.ph==='rest'){F.rt=Math.min(now,F.rEnd)}const l={b:now,st:'done'};if(F.rt&&now-F.rt>=5000&&now-F.rt<=600000)l.a=F.rt;L[j]=l;F.ph='ready';flGo({i,j},true)}
+    else if(a==='skip'){L[j]={st:'skip'};F.ph='ready';flGo({i,j},false);flAlarm()}
     else if(a==='add'){if(F.ph==='rest'&&F.pi!=null&&S.items[F.pi]){if(flAdd(F.pi)>=0)toast(`${LX[S.items[F.pi].ex].k} 세트를 하나 더 넣었어요`)}
-      else if(F.fin){const k=flAdd(i);if(k>=0){F.j=k;F.fin=false;F.ph='ready'}}
+      else if(F.fin){const k=flAdd(i);if(k>=0){F.j=k;F.fin=false;F.ph='ready';F.rt=now}}
       else flAdd(i)}}
   renderToday();update()}
 let flWL=null;function flWake(on){try{if(on){if(!flWL&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{flWL=w;w.addEventListener('release',()=>{flWL=null})}).catch(()=>{})}else if(flWL){flWL.release();flWL=null}}catch(e){}}
@@ -2640,46 +2650,33 @@ function flSetLine(e,s){if(!s)return '';return (e.bw?(+s[0]?'+'+s[0]+'kg':'맨�
 function flWhat(i,j){const it=S.items[i];const e=LX[it.ex];if(isSet(e))return `${e.k} ${j+1}세트 · ${flSetLine(e,it.sets[j])}`;return `${e.k} · ${dSum(e,it.c&&e.t==='time'?{min:it.c.min}:it.c)}`}
 function flToggle(){return `<div class="flv"><button type="button" data-flv="step" class="${FLV!=='list'?'on':''}">한 세트씩</button><button type="button" data-flv="list" class="${FLV==='list'?'on':''}">전체 보기</button></div>`}
 function flCard(){const F=flFl();const st=flSteps();if(!st.length)return '';
-  const pend=st.filter(x=>!flStat(x.i,x.j)).length,done=st.filter(x=>flStat(x.i,x.j)==='done').length;
-  const allA=S.items.flatMap(it=>(it.log||[]).filter(l=>l&&l.a).map(l=>l.a));const t0=allA.length?Math.min(...allA):0;
+  const done=st.filter(x=>flStat(x.i,x.j)==='done').length;
   const gs=[...new Set(S.items.map(x=>x.g))];
-  if(F.fin)return `<div class="ss flc fin"><p class="flbig">🎉</p><p style="margin:0 0 4px"><b>오늘 루틴을 다 했어요</b></p><p class="note" style="margin:0 0 8px">완료 ${done}세트${st.length-done?` · 건너뜀 ${st.length-done}세트`:''}${t0?` · 총 ${fmS((Math.max(...S.items.flatMap(it=>(it.log||[]).filter(l=>l&&l.b).map(l=>l.b)))-t0)/1000)}`:''}</p><p class="note" style="margin:0">아래 <b>저장하기</b>를 누르면 기록돼요.</p><div class="flb"><button type="button" data-fl="add">+ 세트 추가</button></div></div>`;
-  const i=F.i,j=F.j;const it=S.items[i];const e=LX[it.ex];const gi=gs.indexOf(it.g);const ss=S.items.filter(x=>x.g===it.g).length>1;const n=flCnt(it);const stt=flStat(i,j);
-  const ph=F.ph;const L=(it.log||[])[j];
-  const lab=ph==='rest'?'쉬는 시간':ph==='work'?'운동 중':stt==='done'?'완료한 세트':stt==='skip'?'건너뛴 세트':'준비';
-  const clock=ph==='rest'?fmS((F.rEnd-Date.now())/1000):ph==='work'&&L&&L.a?fmS((Date.now()-L.a)/1000):stt==='done'&&L&&L.a&&L.b?fmS((L.b-L.a)/1000):'';
-  let body='';
-  if(isSet(e))body=`${e.x2?`<p class="perhand" style="margin:0 0 4px">무게는 <b>한 손 덤벨</b> 기준</p>`:''}<div class="set flset">${stepper(i,j,0,it.sets[j][0],e.st,e.x2?'kg/손':'kg')}${stepper(i,j,1,it.sets[j][1],1,'회')}</div>`;
-  else body=todayItem(it,i).replace(/^<div class="ex">/,'<div class="ex flx">');
-  let btn;
-  if(ph==='rest')btn=`<button type="button" data-fl="rest-">−15초</button><button type="button" data-fl="rest+">+15초</button><button type="button" class="pri wide" data-fl="start">▶ 시작</button><button type="button" data-fl="restx">쉬기 끝</button>`;
-  else if(ph==='work')btn=`<button type="button" class="pri wide stop" data-fl="end">■ 종료</button><button type="button" data-fl="skip">건너뛰기</button>`;
-  else if(stt)btn=`<button type="button" data-fl="redo">다시 하기</button><button type="button" class="pri wide" data-fl="next">다음 세트로 ›</button>`;
-  else btn=`<button type="button" class="pri wide go" data-fl="start">▶ 시작</button><button type="button" data-fl="check" aria-label="시간 안 재고 완료">✓ 완료</button><button type="button" data-fl="skip">건너뛰기</button>`;
+  if(F.fin){const bs=S.items.flatMap(it=>(it.log||[]).filter(l=>l&&l.b).map(l=>l.b));const as=S.items.flatMap(it=>(it.log||[]).filter(l=>l&&(l.a||l.b)).map(l=>l.a||l.b));
+    return `<div class="ss flc fin"><p class="flbig">🎉</p><p style="margin:0 0 4px"><b>오늘 루틴을 다 했어요</b></p><p class="note" style="margin:0 0 8px">완료 ${done}세트${st.length-done?` · 넘어감 ${st.length-done}세트`:''}${bs.length>1?` · 총 ${fmS((Math.max(...bs)-Math.min(...as))/1000)}`:''}</p><p class="note" style="margin:0">아래 <b>저장하기</b>를 누르면 기록돼요.</p><div class="flb sub"><button type="button" data-fl="add">+ 세트 추가</button></div></div>`}
+  const i=F.i,j=F.j;const it=S.items[i];const e=LX[it.ex];const gi=gs.indexOf(it.g);const ss=S.items.filter(x=>x.g===it.g).length>1;const n=flCnt(it);const ph=F.ph==='rest'?'rest':'ready';
+  const head=isSet(e)?`<div class="fle">${thumb2(e)}<div class="flen"><b>${esc(e.k)}</b><small>${esc(e.n)}</small></div><button type="button" class="flinfo" data-info="${i}" aria-expanded="${open[it.ex]?'true':'false'}">${open[it.ex]?'설명 접기 ▴':'설명 ▾'}</button></div>${open[it.ex]?infoBox(e):''}`:'';
+  const body=isSet(e)?`<div class="set flset">${stepper(i,j,0,it.sets[j][0],e.st,e.x2?'kg/손':'kg')}${stepper(i,j,1,it.sets[j][1],1,'회')}</div>`:todayItem(it,i).replace(/^<div class="ex">/,'<div class="ex flx">');
+  const rest=ph==='rest'?`<div class="flclk"><span class="fll">쉬는 시간</span><b class="num" id="fl-clock">${fmS((F.rEnd-Date.now())/1000)}</b><div class="flbar"><i id="fl-bar" style="width:${Math.max(0,Math.min(100,(F.rEnd-Date.now())/(F.rDur*10)))}%"></i></div><div class="flb rb"><button type="button" data-fl="rest-">−15초</button><button type="button" data-fl="rest+">+15초</button><button type="button" data-fl="restx">쉬기 끝</button></div></div><p class="flnext">다음 세트</p>`:'';
   const pv=F.pi!=null&&S.items[F.pi]?S.items[F.pi]:null;
   const addB=ph==='rest'&&pv&&isSet(LX[pv.ex])?`<button type="button" data-fl="add">+ ${esc(LX[pv.ex].k)} 세트 추가</button>`:isSet(e)&&ph!=='rest'?`<button type="button" data-fl="add">+ 세트 추가</button>`:'';
-  return `<div class="ss flc ph-${ph}${stt?' st-'+stt:''}"><div class="flh"><span>${ss?'슈퍼세트':'운동'} ${gi+1}/${gs.length}</span><span>${isSet(e)?`세트 <b class="num">${j+1}</b>/${n}`:''}</span><span class="flt">${done}/${st.length} 완료</span></div>
-${ph==='rest'?`<p class="flnext">다음: <b>${esc(flWhat(i,j))}</b></p>`:''}
-<div class="flclk"><span class="fll">${lab}</span><b class="num" id="fl-clock">${clock||(ph==='ready'&&!stt?'0:00':'')}</b>${ph==='rest'?`<div class="flbar"><i id="fl-bar" style="width:${Math.max(0,Math.min(100,(F.rEnd-Date.now())/(F.rDur*10)))}%"></i></div>`:''}</div>
-<div class="fle">${isSet(e)?`${thumb2(e)}<div><b>${esc(e.k)}</b><small>${esc(e.n)}</small></div>`:''}</div>${body}
-<div class="flb">${btn}</div>${addB?`<div class="flb sub">${addB}</div>`:''}</div>`}
-function flProg(){const F=S.fl||{};const gs=[...new Set(S.items.map(x=>x.g))];
-  return `<div class="ss flp"><p class="sst">오늘 순서 · 눌러서 그 세트로 이동</p>`+gs.map((g,gi)=>{const its=S.items.map((it,i)=>[it,i]).filter(([it])=>it.g===g);
-    return `<div class="flg${its.length>1?' sup':''}">${its.length>1?'<span class="flsup">슈퍼세트</span>':''}`+its.map(([it,i])=>{const e=LX[it.ex];const n=flCnt(it);
-      return `<div class="flr"><span class="flrn">${esc(e.k)}</span><span class="fld">${Array.from({length:n},(_,j)=>{const s=flStat(i,j);const cur=!F.fin&&F.i===i&&F.j===j;return `<button type="button" class="fdot${s?' '+s:''}${cur?' cur':''}" data-flgo="${i},${j}" aria-label="${esc(e.k)} ${j+1}세트">${s==='done'?'✓':s==='skip'?'–':isSet(e)?j+1:'▶'}</button>`}).join('')}</span></div>`}).join('')+'</div>'}).join('')+`<p class="note" style="margin:6px 0 0">▶ 시작 → ■ 종료하면 쉬는 시간 타이머가 돌고, 끝나면 다음 세트로 넘어가요. ✓ 완료는 시간 없이 체크만 해요.</p></div>`}
+  return `<div class="ss flc ph-${ph}"><div class="flh"><span>${ss?'슈퍼세트':'운동'} ${gi+1}/${gs.length}</span><span class="flt">${done}/${st.length} 완료</span></div>
+${rest}<p class="flsn">${isSet(e)?`<b class="num">${j+1}</b> / ${n} 세트`:esc(e.k)}</p>${head}${body}
+<div class="flb"><button type="button" class="pri wide go" data-fl="check">✓ 완료</button><button type="button" data-fl="skip">넘어가기</button></div>${addB?`<div class="flb sub">${addB}</div>`:''}</div>`}
 function renderToday(){const L=$('lift');if(!L)return;
-  if(S.hide&&S.items.length||!S.items.length||FLV==='list'){renderToday0();if(S.items.length&&!S.hide)L.insertAdjacentHTML('afterbegin',flToggle());return}
-  L.innerHTML=(S.fromHist?`<p class="note editing">✏️ ${esc(S.date)} "${esc(S.rname||'운동')}" 기록을 고치는 중이에요.</p>`:'')+flToggle()+flCard()+flProg()}
-$('lift').addEventListener('click',ev=>{const b=ev.target.closest('[data-fl],[data-flgo],[data-flv]');if(!b)return;ev.stopImmediatePropagation();
+  if(S.hide&&S.items.length||!S.items.length||FLV==='list'){renderToday0();if(S.items.length&&!S.hide)L.insertAdjacentHTML('afterbegin',flToggle());flKeep();return}
+  L.innerHTML=(S.fromHist?`<p class="note editing">✏️ ${esc(S.date)} "${esc(S.rname||'운동')}" 기록을 고치는 중이에요.</p>`:'')+flToggle()+flCard();flKeep()}
+let flKeepV=null;function flKeep(){const F=S.fl;const on=!!(FLV!=='list'&&!S.hide&&S.items.length&&F&&(flUsed()||F.ph==='rest')&&!F.fin);if(on===flKeepV)return;flKeepV=on;try{if(typeof AndroidBridge!=='undefined'&&AndroidBridge.keepOn)AndroidBridge.keepOn(on)}catch(e){}}
+$('lift').addEventListener('click',ev=>{const b=ev.target.closest('[data-fl],[data-flgo],[data-flv]');if(!b){if(ev.target.closest('.flc'))flQuiet();return}ev.stopImmediatePropagation();
   if(b.dataset.flv){FLV=b.dataset.flv;try{localStorage.setItem('wk-flv',FLV)}catch(e){}renderToday();update();return}
   if(b.dataset.flgo){flAct('go',b.dataset.flgo);return}
   flAct(b.dataset.fl)},true);
-setInterval(()=>{const F=S.fl;if(!F||FLV==='list'||S.hide||!S.items.length)return;const L=$('lift');if(!L||L.offsetParent===null&&F.ph!=='rest')return;
-  if(F.ph==='rest'){const left=(F.rEnd-Date.now())/1000;if(left<=0){F.ph='ready';flWake(false);flBeep(1);if(L.offsetParent!==null){renderToday();update()}else try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}return}
-    if(left<=3.05&&F.warn!==Math.ceil(left)){F.warn=Math.ceil(left);flBeep(2)}
-    const c=$('fl-clock');if(c)c.textContent=fmS(left);const br=$('fl-bar');if(br)br.style.width=Math.max(0,Math.min(100,left/F.rDur*100))+'%'}
-  else if(F.ph==='work'){const it=S.items[F.i];const l=it&&it.log&&it.log[F.j];const c=$('fl-clock');if(c&&l&&l.a)c.textContent=fmS((Date.now()-l.a)/1000)}},250);
-
+setInterval(()=>{const F=S.fl;if(!F||F.ph!=='rest')return;const L=$('lift');const vis=L&&L.offsetParent!==null&&FLV!=='list'&&!S.hide;
+  const left=(F.rEnd-Date.now())/1000;
+  if(left<=0){if(flNat()){if(left<-3)window.wkRestRang();return}F.ph='ready';F.rt=F.rEnd;flWake(false);flBeep(1);if(vis){renderToday();update()}else try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}return}
+  if(!flNat()&&left<=3.05&&F.warn!==Math.ceil(left)){F.warn=Math.ceil(left);flBeep(2)}
+  if(vis){const c=$('fl-clock');if(c)c.textContent=fmS(left);const br=$('fl-bar');if(br)br.style.width=Math.max(0,Math.min(100,left/F.rDur*100))+'%'}},250);
+setTimeout(()=>{try{flAlarm()}catch(e){}},1500);
 /* ---- 저장: 건너뛴 세트 빼고, 세트별 시간 함께 ---- */
 function flFilt(st){const o={...st,items:[]};(st.items||[]).forEach(it=>{const e=LX[it.ex];const L=Array.isArray(it.log)?it.log:[];
   if(e&&isSet(e)){const keep=it.sets.map((s,j)=>j).filter(j=>!(L[j]&&L[j].st==='skip'));o.items.push({...it,sets:keep.map(j=>it.sets[j]),log:keep.map(j=>L[j]||null)})}
@@ -2705,8 +2702,42 @@ $('save').addEventListener('click',ev=>{if(FLV==='list'||S.hide||!S.items.length
 function wArrow(d,sz){const up=d>0;const w={s:[9,1.8],m:[13,2.4],l:[17,3]}[sz];const h=w[0];const pts=up?`${12-h/2},${12+h/2-h/4} 12,${12-h/2+h/4} ${12+h/2},${12+h/2-h/4}`:`${12-h/2},${12-h/2+h/4} 12,${12+h/2-h/4} ${12+h/2},${12-h/2+h/4}`;
   return `<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="${w[1]}" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
 function stepper(i,j,f,val,step,unit,pre){pre=pre||'';if(f)return stepper0(i,j,f,val,step,unit,pre);
-  const b=(d,sz)=>`<button type="button" class="wa w${sz}" data-${pre}a="${i},${j},0,${d}" aria-label="${Math.abs(d)}kg ${d<0?'줄이기':'늘리기'}">${wArrow(d,sz)}<small>${Math.abs(d)===.5?'.5':Math.abs(d)}</small></button>`;
+  const b=(d,sz)=>`<button type="button" class="wa w${sz}" data-${pre}a="${i},${j},0,${d}" aria-label="${Math.abs(d)}kg ${d<0?'줄이기':'늘리기'}">${wArrow(d,sz)}</button>`;
   return `<div class="stp wstp">${b(-5,'l')}${b(-1,'m')}${b(-.5,'s')}<input inputmode="none" readonly class="wpk" data-wp="${pre||'t'},${i},${j}" data-${pre}i="${i},${j},0" value="${esc(val)}" aria-label="무게 (누르면 무게 고르기)">${b(.5,'s')}${b(1,'m')}${b(5,'l')}<span class="u">${unit.replace('/','<br>/')}</span></div>`}
+
+/* v3.40: 운동 설명에 추천 횟수 (ACSM 2009 저항운동 진행 모델 · Schoenfeld 2021 · WHO 2020) */
+const REC_C=['bench','inclbb','cgbench','dl','ohp','bbrow','tbar','dbbench','incl','dbsp','arnold','mpress','latpd','srow','row','dbrdl','goblet','dblunge'];
+const REC_BWC=['pull','chin','dip'];
+const REC_X={
+  dl:'허리 부담 때문에 10회가 넘는 고반복은 권하지 않아요. 자세가 무너지기 전에 세트를 끝내요.',
+  dbrdl:'햄스트링이 늘어나는 느낌이 날 때까지만 내려요. 8–12회가 무난해요.',
+  bench:'처음에는 바를 잡아 줄 사람(스포터)이나 세이프티 바를 두고 해요.',
+  ohp:'허리가 꺾일 만큼 무거우면 무게를 줄여요.',
+  lraise:'가벼운 무게로 12–20회가 잘 맞는 운동이에요. 반동은 쓰지 않아요.',clraise:'가벼운 무게로 12–20회가 잘 맞는 운동이에요.',
+  fpull:'12–20회, 가볍게 견갑골을 모으는 느낌으로 해요.',rpec:'12–20회, 가볍게 해요.',dbrfly:'12–20회, 가볍게 해요.',
+  shrug:'10–15회, 맨 위에서 1초 멈춰요.',dbshrug:'10–15회, 맨 위에서 1초 멈춰요.',
+  pull:'목표: 정자세로 할 수 있는 최대 횟수보다 1–2회 적게. 1회도 어렵다면 밴드 보조·내려오기(negative) 3–5회부터.',
+  chin:'목표: 정자세로 할 수 있는 최대 횟수보다 1–2회 적게. 1회도 어렵다면 밴드 보조·내려오기(negative)부터.',
+  dip:'어깨가 아프면 깊이를 줄여요. 맨몸 6–12회가 되면 추가 중량을 넣어요.',
+  pushup:'처음: 할 수 있는 만큼 × 3세트. 20회 이상 되면 발을 높이거나 추가 중량을 넣어요.',kneepu:'15회 × 3세트가 되면 일반 푸시업으로 넘어가요.',pikepu:'6–12회 × 3세트.',
+  crunch:'15–25회 × 3세트, 쉬는 시간 30–60초.',situp:'15–20회 × 3세트.',legraise:'10–15회 × 3세트, 허리를 바닥에 붙인 채.',
+  burpee:'8–15회 × 3세트 또는 30초 동작 / 30초 휴식.',mclimb:'20–40회(양쪽 합) × 3세트 또는 30초 동작.',jjack:'30–50회 × 3세트 또는 30–60초 동작.',
+  bridge:'12–20회 × 3세트, 맨 위에서 1–2초 멈춰요.',superman:'10–15회 × 3세트, 2–3초 버텨요.',bwsquat:'15–25회 × 3세트.',bwlunge:'한쪽 10–15회 × 3세트.',backext:'12–15회 × 3세트.',
+};
+function recHtml(e){if(!e)return '';const L=[];
+  if(e.t==='run')L.push('권장량: 중강도 유산소 주 150–300분 또는 고강도 75–150분 (WHO 2020).','처음이라면 대화가 가능한 속도로 20–30분, 주 3회부터. 주간 거리는 한 번에 10% 넘게 늘리지 않아요.');
+  else if(e.t==='swim')L.push('권장량: 중강도 유산소 주 150–300분 또는 고강도 75–150분 (WHO 2020).','처음이라면 25–50m씩 끊어 가며 총 20–30분부터.');
+  else if(e.t==='time'){if(e.id==='plank')L.push('20–60초 × 3세트, 허리가 처지기 전에 멈춰요.');else if(e.id==='bwcirc'||e.id==='abs10')L.push('주 2–3회, 사이에 하루는 쉬어요.');else if(e.id==='stretch'||/yoga|pilates|reformer|barre/.test(e.id))L.push('유연성 운동: 주 2–3회 이상, 한 동작 10–30초 유지 × 2–4회 (ACSM).');else L.push('권장량: 중강도 유산소 주 150–300분 또는 고강도 75–150분 (WHO 2020).')}
+  else if(isSet(e)){const iso=!REC_C.includes(e.id)&&!REC_BWC.includes(e.id);const bw=(e.c==='bw'||e.c==='core'||(e.bw&&e.dw===0&&!REC_BWC.includes(e.id)));
+    if(bw&&!REC_BWC.includes(e.id)){}
+    else if(REC_BWC.includes(e.id)){}
+    else if(iso)L.push(`<b>Hypertrophy(근비대)</b> 10–15회 × 3–4세트 · 쉬는 시간 60–90초`,`<b>Muscular endurance(근지구력)</b> 15–20회 × 2–3세트 · 30–60초`,`고립 운동은 무겁게 1–5회보다 8회 이상이 관절에 안전해요.`);
+    else L.push(`<b>Strength(근력)</b> 3–6회 × 3–5세트 · 쉬는 시간 2–5분`,`<b>Hypertrophy(근비대)</b> 6–12회 × 3–4세트 · 1–2분`,`<b>Muscular endurance(근지구력)</b> 15–20회 × 2–3세트 · 30–60초`);
+    if(REC_X[e.id])L.push(REC_X[e.id]);else if(bw)L.push('할 수 있는 만큼(마지막 1–2회가 힘들게) × 3세트.');
+    if(!bw&&!REC_BWC.includes(e.id))L.push('무게는 세트 마지막 1–3회가 힘든 정도(RIR 1–3, 남은 반복 수). 처음 4–6주는 가볍게 10–12회 × 2–3세트로 자세부터 익혀요.')}
+  if(!L.length)return '';
+  return `<div class="recb"><p class="sst" style="margin:0 0 4px">📋 추천 횟수</p>${L.map(x=>`<p class="tx">${x}</p>`).join('')}<p class="tx rsrc">근거: ACSM Position Stand(2009) 저항운동 진행 모델 · Schoenfeld 외(2021) · WHO 신체활동 지침(2020)</p></div>`}
+function infoBox(e){return infoBox0(e).replace(/<\/div>$/,recHtml(e)+'</div>')}
 
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
