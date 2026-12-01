@@ -450,6 +450,17 @@ body.flfs-on{overflow:hidden}
 .fsopen{width:100%;height:40px;margin:0 0 10px;border-radius:10px;border:1px dashed var(--line);background:var(--bg);color:inherit;font-size:14px}
 .pfav .hs{background-image:var(--spr)!important}.pfav .mini-spr{background:none!important}
 
+.mealh{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;padding:2px 0;color:inherit;min-height:34px;text-align:left}.mealh small{color:var(--mute);font-weight:400}.mfa{font-size:12px;color:var(--mute);margin-left:4px}
+.ss.mfold{padding-top:8px;padding-bottom:8px}
+#v-log>#pet{display:none}
+.petfs{position:fixed;inset:0;z-index:56;background:var(--bg);overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
+body.petfs-on{overflow:hidden}
+.petfs .pet{display:flex;flex-direction:column;align-items:stretch;border:0;background:none;padding:0}
+.petfs .pet .stage{transform:scale(1.75);transform-origin:50% 0;margin:24px auto 118px}
+.petfs .pet>*{width:100%}.petfs .pet .stage{width:150px}
+.hav{cursor:pointer}
+.hchd{display:flex;align-items:center;gap:10px}.hchd .dhd{flex:1 1 auto;min-width:0;width:auto}.hchd .tgl.hcsw{margin:0;flex:0 0 auto!important;width:auto!important}
+
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -458,7 +469,7 @@ body.flfs-on{overflow:hidden}
 <body>
 <div id="splash" aria-live="polite"><div class="spl"><img src="icon-192.png" alt=""><b>운동 기록</b><i class="spin" aria-hidden="true"></i><small id="spl-t">불러오는 중…</small></div></div>
 <div class="app">
-<header class="top"><button type="button" class="hav" id="hav" aria-label="프로필 · 멘트 바꾸기"></button><button type="button" class="hbub" id="hbub" aria-live="polite"></button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></header>
+<header class="top"><button type="button" class="hav" id="hav" aria-label="EGO 크게 보기"></button><button type="button" class="hbub" id="hbub" aria-live="polite"></button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></header>
 <div class="dtrow"><h1>운동 기록</h1><input type="date" id="dt" aria-label="날짜" style="width:auto"></div>
 <nav class="tabs"><a href="#log" id="t-log">운동</a><a href="#diet" id="t-diet">식단</a><a href="#history" id="t-history">누적기록</a><a href="#body" id="t-body">정보</a><a href="#friends" id="t-friends" hidden>친구<i class="bdg" id="fr-bdg" hidden></i></a><a href="#profile" id="t-profile" hidden>프로필</a></nav>
 
@@ -588,10 +599,10 @@ body.flfs-on{overflow:hidden}
 <div id="sheet" class="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="shh"><b id="sh-t">설정</b><button type="button" id="sh-x" aria-label="닫기">✕</button></div>
 <p class="sst">화면 테마</p><div class="thm"><button type="button" data-th="light">☀️ 라이트 (기본)</button><button type="button" data-th="dark">🌙 다크 모드</button><button type="button" data-th="system">📱 시스템 설정 따르기</button></div>
 <p class="note">시스템 설정 따르기를 고르면 휴대폰의 다크 모드 설정에 맞춰 바뀌어요.</p>
-<p class="sst" style="margin-top:16px">탭 설정</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-diet"> 식단 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 식단 탭이 사라져요. 저장된 식단은 지워지지 않고, 다시 켜면 그대로 보여요.</p>
+<p class="sst" style="margin-top:16px">탭 설정</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-diet"> 식단 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 식단 탭이 사라져요. 저장된 식단은 지워지지 않고, 다시 켜면 그대로 보여요.</p><label class="ckl" style="margin:10px 0 0"><input type="checkbox" id="opt-fr" checked> 친구 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 친구 탭이 사라져요. 친구 목록은 그대로 남아요. (로그인했을 때만 보여요)</p>
 <div id="hcbox" class="hcset"></div>
 <p class="sst" style="margin-top:16px">앱 정보</p><p class="note" id="sh-ver" style="margin:0"></p><p class="note" style="margin:4px 0 0"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
-<div id="exitdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ex-t"><b id="ex-t" style="font-size:18px">앱을 종료하시겠습니까?</b><p class="note">뒤로가기를 3번 눌렀어요.</p><div class="dlgb"><button type="button" id="exit-no">아니오</button><button type="button" id="exit-yes" class="pri">예</button></div></div></div>
+<div id="exitdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ex-t"><b id="ex-t" style="font-size:18px">앱을 종료하시겠습니까?</b><div class="dlgb"><button type="button" id="exit-no">아니오</button><button type="button" id="exit-yes" class="pri">예</button></div></div></div>
 <div id="wdlg" class="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="wd-t"><div class="shh"><b id="wd-t">무게</b><button type="button" id="wd-x" aria-label="닫기">✕</button></div><div id="wd-body"></div></div></div>
 <div id="rtdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="rt-t"><b id="rt-t" style="font-size:18px">루틴을 저장하시겠습니까?</b><p class="note" id="rt-d">바꾼 내용을 저장하지 않으면 원래대로 돌아가요.</p><div class="dlgb"><button type="button" id="rt-no">아니오</button><button type="button" id="rt-yes" class="pri">예</button></div></div></div>
 <div id="askdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ask-t"><b id="ask-t" style="font-size:18px"></b><p class="note" id="ask-d"></p><div class="dlgb"><button type="button" id="ask-no">아니오</button><button type="button" id="ask-yes" class="pri" style="background:var(--red);border-color:var(--red);color:#fff">예</button></div></div></div>
@@ -603,7 +614,7 @@ window.wkBackup=function(){var o={app:'운동기록',v:1,at:new Date().toISOStri
 window.wkRestore=function(file,cb){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!o.data)throw 0;K.forEach(function(k){if(typeof o.data[k]==='string')localStorage.setItem(k,o.data[k])});localStorage.setItem('wk-seeded','1');cb(true)}catch(e){cb(false)}};r.readAsText(file)};})();
 </script>
 <script>
-const FB={on:false,uid:null,me:null,fs:null,auth:null,friends:[],view:null,sub:'hist'};
+const FB={on:false,uid:null,me:null,fs:null,auth:null,friends:[],view:null,sub:'rout'};
 
 {
 let BW=window.FB_CONFIG?70:72;
@@ -964,7 +975,7 @@ function renderRoutine0(){setTimeout(catScroll,0);const R=$('rt-root');if(!R)ret
   if(!r){R.innerHTML=`<div class="ss"><p class="sst">내 루틴${ROUTINES.length?` (${ROUTINES.length})`:''}</p>
 ${ROUTINES.length?ROUTINES.map(x=>`<div class="rcard" data-lpr="${esc(x.id)}"><button type="button" class="rc-open" data-ropen="${esc(x.id)}"><b>${esc(x.name)}</b><small>${esc(rSummary(x))}</small></button><button type="button" class="rc-del" data-rdel="${esc(x.id)}">삭제</button></div>`).join(''):'<p class="note" style="margin:0 0 4px">아직 루틴이 없어요. 기본 루틴은 없으니 나만의 루틴을 만들어 보세요. 웨이트·런닝·수영·필라테스·요가 등을 한 루틴에 함께 넣을 수 있어요.</p>'}
 ${RED.newOpen?`<div class="newr" style="margin:10px 0 0"><input id="rnew-name" maxlength="20" value="${esc(RED.nname||'')}" enterkeyhint="done" autocomplete="off" placeholder="예: 가슴·등, 하체, 필라테스 데이" aria-label="새 루틴 이름"><button type="button" id="rnew-go" class="pri">만들기</button><button type="button" id="rnew-x">취소</button></div>`:`<button type="button" class="save" id="rnew" style="margin-top:10px">+ 내 루틴 추가하기</button>`}
-${ROUTINES.length?'<p class="note" style="margin:6px 0 0">💡 루틴을 꾹 누르면 바로 삭제할 수 있어요.</p>':''}<p class="msg${RED.err?' err':''}" id="rt-msg">${esc(RED.msg)}</p></div>
+${ROUTINES.length?'':''}<p class="msg${RED.err?' err':''}" id="rt-msg">${esc(RED.msg)}</p></div>
 <div class="ss"><p class="sst">루틴 코드로 가져오기 · 친구가 보낸 코드를 붙여넣어요</p><textarea id="rimp-code" rows="3" placeholder="WK-로 시작하는 루틴 코드 (카톡 메시지를 통째로 붙여넣어도 돼요)"></textarea><div class="mini"><button type="button" id="rpaste">붙여넣기</button><button type="button" id="rimp" class="pri">가져오기</button></div><p class="msg" id="rimp-msg"></p>${window.FB&&FB.on?'<p class="note">친구 탭 → 친구 이름 → 루틴에서도 친구 루틴을 바로 가져올 수 있어요.</p>':''}</div>`;
     if(RED.newOpen){const x=$('rnew-name');if(x&&!RED.nfoc){RED.nfoc=true;try{x.focus()}catch(e){}setTimeout(()=>{const y=$('rnew-name');if(y&&document.activeElement!==y)y.focus()},60)}}else RED.nfoc=false;return}
   const a=linkG(r.items.map(i=>({...i})));
@@ -982,7 +993,7 @@ function lpStart(ev){const row=ev.target.closest('[data-lp]');if(!row||RED.mode|
 function lpCancel(ev){if(ev&&ev.type==='pointermove'&&lpXY&&Math.hypot(ev.clientX-lpXY[0],ev.clientY-lpXY[1])<10)return;clearTimeout(lpT);if(lpFired&&ev&&ev.type==='pointerup')setTimeout(()=>{lpFired=false},450)}
 function delRoutineId(id){const x=ROUTINES.find(q=>q.id===id);if(!x)return;ROUTINES=ROUTINES.filter(q=>q.id!==id);if(RED.id===id)RED.id=null;if(S.rid===id&&!S.dirty)S=Object.assign(blankS(),{date:S.date});saveRoutines(`"${x.name}" 루틴을 삭제했어요. 저장된 운동 기록은 그대로 남아요.`);renderAll();toast(`"${x.name}" 루틴을 삭제했어요`)}
 let lprT=null,lprFired=false,lprXY=null;
-function lprStart(ev){const el=ev.target.closest('[data-lpr]');if(!el)return;lprFired=false;lprXY=[ev.clientX,ev.clientY];clearTimeout(lprT);
+function lprStart(ev){return;const el=ev.target.closest('[data-lpr]');if(!el)return;lprFired=false;lprXY=[ev.clientX,ev.clientY];clearTimeout(lprT);
   lprT=setTimeout(()=>{lprFired=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}const id=el.dataset.lpr;const x=ROUTINES.find(q=>q.id===id);if(!x)return;ask(`"${x.name}" 루틴을 삭제할까요?`,'저장된 운동 기록은 그대로 남아요.','삭제',()=>delRoutineId(id))},550)}
 function lprCancel(ev){if(ev&&ev.type==='pointermove'&&lprXY&&Math.hypot(ev.clientX-lprXY[0],ev.clientY-lprXY[1])<10)return;clearTimeout(lprT);if(lprFired&&ev&&ev.type==='pointerup')setTimeout(()=>{lprFired=false},450)}
 ['rt-root','chips'].forEach(id=>{const r=$(id);r.addEventListener('pointerdown',lprStart);['pointerup','pointercancel','pointerleave','pointermove'].forEach(t=>r.addEventListener(t,lprCancel));r.addEventListener('contextmenu',ev=>{if(ev.target.closest('[data-lpr]'))ev.preventDefault()});
@@ -1361,7 +1372,7 @@ function renderDiet(){
   $('d-avg').textContent=days.length?Math.round(days.reduce((a,m)=>a+m.items.reduce((x,y)=>x+(+y.kcal||0),0),0)/days.length).toLocaleString():'-';
   $('d-msg').textContent=!it.length?`${S.date} 식단이 아직 없어요.`:bal>300?`소모보다 ${bal.toLocaleString()}kcal 많이 먹었어요 (체중 증가 방향).`:bal<-500?`소모보다 ${(-bal).toLocaleString()}kcal 적어요. 근손실 막으려면 너무 큰 적자는 피해요.`:bal<0?`소모보다 ${(-bal).toLocaleString()}kcal 적어요 (감량 방향).`:'섭취와 소모가 비슷해요 (유지).';
   $('d-list').innerHTML=MEALS_N.map(([k,n])=>{const xs=it.map((x,i)=>[x,i]).filter(([x])=>x.meal===k);if(!xs.length)return '';const sum=Math.round(xs.reduce((a,[x])=>a+(+x.kcal||0),0));
-    return `<div class="ss"><div class="mealh"><p class="sst" style="margin:0">${n}</p><b class="num">${sum.toLocaleString()} kcal</b></div>`+xs.map(([x,i])=>`<div class="it"><span><b>${esc(x.name)}${x.src==='ai'?'<span class="src">추정</span>':x.src==='my'?'<span class="src">내 식사</span>':x.src==='recipe'?'<span class="src">내 식사</span>':''}</b><small>${esc(x.unit||'')}</small></span><span class="am"><span class="pl" style="font-size:12px;color:var(--mute);margin-right:6px">먹은 양</span>${fpick('it-'+i,x.amt??1)}</span><input inputmode="decimal" data-kc="${i}" value="${esc(Math.round(+x.kcal||0))}" aria-label="칼로리"><button type="button" class="star${isMyF(x.name)?' on':''}" data-mysave="${i}" aria-label="내 음식에 저장">${isMyF(x.name)?'★':'☆'}</button><button type="button" class="x" data-rmf="${i}" aria-label="삭제">×</button></div>`).join('')+'</div>'}).join('')||'<div class="ss"><p class="note" style="margin:0">아직 없어요. 위에서 ⭐ 내 음식을 누르거나 음식을 검색해 추가해 보세요.</p></div>';
+    const fo=!!MFOLD[k];return `<div class="ss${fo?' mfold':''}"><button type="button" class="mealh" data-mfold="${k}" aria-expanded="${!fo}"><p class="sst" style="margin:0">${n} <small>${xs.length}개</small></p><b class="num">${sum.toLocaleString()} kcal <span class="mfa">${fo?'▾':'▴'}</span></b></button>`+(fo?'':xs.map(([x,i])=>`<div class="it"><span><b>${esc(x.name)}${x.src==='ai'?'<span class="src">추정</span>':x.src==='my'?'<span class="src">내 식사</span>':x.src==='recipe'?'<span class="src">내 식사</span>':''}</b><small>${esc(x.unit||'')}</small></span><span class="am"><span class="pl" style="font-size:12px;color:var(--mute);margin-right:6px">먹은 양</span>${fpick('it-'+i,x.amt??1)}</span><input inputmode="decimal" data-kc="${i}" value="${esc(Math.round(+x.kcal||0))}" aria-label="칼로리"><button type="button" class="star${isMyF(x.name)?' on':''}" data-mysave="${i}" aria-label="내 음식에 저장">${isMyF(x.name)?'★':'☆'}</button><button type="button" class="x" data-rmf="${i}" aria-label="삭제">×</button></div>`).join(''))+'</div>'}).join('')||'<div class="ss"><p class="note" style="margin:0">아직 없어요. 위에서 ⭐ 내 음식을 누르거나 음식을 검색해 추가해 보세요.</p></div>';
 }
 let myEdit=false,myQ='';
 async function saveMyFoods(){try{if(db)await db.doc('config/foods').set({list:myFoods});else localStorage.setItem('wk-myfoods',JSON.stringify(myFoods))}catch(e){}}
@@ -1604,7 +1615,7 @@ async function loadRank(){const el=$('rank-list');if(!el||!FB.on)return;document
   el.innerHTML=(note?`<p class="note">${note}</p>`:'')+`<p class="note" style="margin:0 0 6px">내 순위 <b>${myI+1}위</b> / ${rows.length}명</p>`+rows.slice(0,50).map((r,i)=>`<div class="rkr${r.me?' me':''}"><span class="rk num">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="rkn"><b>${esc(r.nick||'친구')}</b>${r.me?' <small>(나)</small>':''}<br><small>지금 ${esc(r.st)}단계</small></span><b class="num rks">${esc(r.score)}<small> 단계</small></b>${r.me?'':(FB.friends||[]).some(f=>f.id===r.id&&f.ok!==false)?`<button type="button" class="rkb" data-fr="${esc(r.id)}">보기</button>`:`<button type="button" class="rkb" data-rqs="${esc(r.id)}" data-rqn="${esc(r.nick||'친구')}">친구 요청</button>`}</div>`).join('')
    +(myI>=50?`<div class="rkr me"><span class="rk num">${myI+1}</span><span class="rkn"><b>${esc(me.nick)}</b> <small>(나)</small></span><b class="num rks">${me.score}</b></div>`:'')
    +'<p class="note">총 단계 = 다 키운 EGO들의 단계 + 지금 키우는 EGO의 단계. 같으면 성장치가 높은 순이에요.</p>'}
-function rankHtml(){return `<div class="rec" id="rank"><div class="rech"><b>🏆 단계 랭킹</b><div class="seg2 sm" style="margin:0"><button type="button" data-rk="all" class="${RK==='all'?'on':''}">전체</button><button type="button" data-rk="srv" class="${RK==='srv'?'on':''}">서버</button><button type="button" data-rk="fr" class="${RK==='fr'?'on':''}">친구</button></div></div><div id="srv-bar" style="margin-top:8px">${srvBar()}</div><div id="rank-list" style="margin-top:8px"><p class="note">불러오는 중…</p></div></div>`}
+function rankHtml(){return '';return `<div class="rec" id="rank"><div class="rech"><b>🏆 단계 랭킹</b><div class="seg2 sm" style="margin:0"><button type="button" data-rk="all" class="${RK==='all'?'on':''}">전체</button><button type="button" data-rk="srv" class="${RK==='srv'?'on':''}">서버</button><button type="button" data-rk="fr" class="${RK==='fr'?'on':''}">친구</button></div></div><div id="srv-bar" style="margin-top:8px">${srvBar()}</div><div id="rank-list" style="margin-top:8px"><p class="note">불러오는 중…</p></div></div>`}
 function pushRank(){if(!FB.on||FB.deleting)return;try{const c=PETD.cur;FB.fs.doc('rank/'+FB.uid).set({nick:FB.me.nick,...myRank(),an:c.animal,srv:SRV,srvs:SRVS,updatedAt:new Date().toISOString()}).catch(()=>{})}catch(e){}}
 
 /* ===== 계정 삭제 (플레이스토어 정책) ===== */
@@ -1629,6 +1640,7 @@ window.wkBack=function(){
   if(!$('rtdlg').hidden){$('rtdlg').hidden=true;return true}
   if(!$('wdlg').hidden){$('wdlg').hidden=true;return true}
   if(!$('sheet').hidden){closeSheet();return true}
+  if(typeof petFsOpen==='function'&&petFsOpen()){petFs(false);return true}
   if(typeof flFsOpen==='function'&&flFsOpen()){if((document.querySelector('.flfs')||{}).scrollTop>40){document.querySelector('.flfs').scrollTo({top:0,behavior:'smooth'});return true}flFsClose();return true}
   if(scrollY>40){scrollTo({top:0,behavior:'smooth'});return true}
   const h=location.hash.replace('#','')||'log';
@@ -2057,10 +2069,11 @@ function shapeSvg(o){const up=Math.min(1,o.sum.up/120),lo=Math.min(1,(o.sum.lo+o
   det.push(ln(`M${X(lg-kw*.55)},${200} Q${X(lg)},${205} ${X(lg+kw*.55)},${200}`,.8),ln(`M${X(-lg+kw*.55)},${200} Q${X(-lg)},${205} ${X(-lg-kw*.55)},${200}`,.8));
   /* 머리: 얼굴 없이, 귀 + 머리카락 */
   const hw=fem?13.2:13.8,hh=fem?16.2:17;
-  const head=`<ellipse cx="${C}" cy="25" rx="${hw}" ry="${hh}" style="fill:var(--card,#fff)"/><ellipse cx="${C}" cy="25" rx="${hw}" ry="${hh}" ${st}/><ellipse cx="${C-hw-.8}" cy="27" rx="2.4" ry="4" ${st}/><ellipse cx="${C+hw+.8}" cy="27" rx="2.4" ry="4" ${st}/>`;
+  const head=`<ellipse cx="${C}" cy="25" rx="${hw}" ry="${hh}" style="fill:var(--card,#fff)"/><ellipse cx="${C}" cy="25" rx="${hw}" ry="${hh}" ${st}/>`;
   const hairTop=`<path d="M${C-hw},${22} C${C-hw+1},${5} ${C+hw-1},${5} ${C+hw},${22} Q${C+hw-3},${13} ${C},${12} Q${C-hw+3},${13} ${C-hw},${22} Z" fill="currentColor" fill-opacity=".42" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>`;
   const hairBack=fem?`<path d="M${C-hw-3.5},${44} C${C-hw-6},${20} ${C-hw-2},${4} ${C},${4} C${C+hw+2},${4} ${C+hw+6},${20} ${C+hw+3.5},${44} Q${C},${47} ${C-hw-3.5},${44} Z" fill="currentColor" fill-opacity=".42" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>`:'';
-  return `<svg viewBox="30 0 140 290" class="shape" aria-hidden="true"><path d="${armPath(-1)}" ${st}/><path d="${armPath(1)}" ${st}/><path d="${body}" style="fill:var(--card,#fff)"/><path d="${body}" ${st}/>${det.join('')}${hairBack}${head}${hairTop}</svg>`}
+  const PS=[armPath(-1),armPath(1),body];
+  return `<svg viewBox="30 0 140 290" class="shape" aria-hidden="true">${PS.map(d=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>`).join('')}${PS.map(d=>`<path d="${d}" style="fill:var(--card,#fff)"/>`).join('')}<g opacity=".16">${PS.map(d=>`<path d="${d}" fill="currentColor"/>`).join('')}</g>${det.join('')}${head}</svg>`}
 
 function renderShape(){const el=$('b-shape');if(!el)return;const o=bodyShape();
   if(!o){el.innerHTML='<p class="sst" style="margin:0">🧍 예상 신체 형태</p><p class="note" style="margin:4px 0 0">키·체중(가능하면 허리둘레도)을 저장하면 체형을 예상해 그려 줘요.</p>';return}
@@ -2125,11 +2138,11 @@ async function shareTodayImg(d,msgEl){d=d||S.date||today();const c=makeShareImg(
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();if(msgEl)msgEl.textContent='이미지를 저장했어요. 카톡에서 사진으로 보내 주세요.';else toast('이미지를 저장했어요. 카톡에서 사진으로 보내 주세요')}catch(e){if(e&&e.name==='AbortError')return;toast('공유하지 못했어요')}}
 
 /* ===== ⭐ 내 음식 ===== */
-const isMyF=n=>myFoods.some(f=>f.name===n);
-function toggleMyF(name,unit,kcal){if(isMyF(name)){myFoods=myFoods.filter(f=>f.name!==name);toast(`"${name}"을(를) 내 음식에서 뺐어요`)}else{myFoods=[{name:String(name).slice(0,40),unit:String(unit||'').slice(0,20),kcal:Math.round(+kcal||0)},...myFoods].slice(0,200);toast(`⭐ "${name}" 내 음식에 저장했어요`)}saveMyFoods();renderMy();try{renderDiet()}catch(e){}}
+const isMyF=n=>myFoods.some(f=>f.name===n)||myRecipes.some(r=>r.name===n);
+function toggleMyF(name,unit,kcal){if(isMyF(name)){myFoods=myFoods.filter(f=>f.name!==name);if(myRecipes.some(r=>r.name===name)){myRecipes=myRecipes.filter(r=>r.name!==name);saveRecipes('')}toast(`"${name}"을(를) 내 음식에서 뺐어요`)}else{myFoods=[{name:String(name).slice(0,40),unit:String(unit||'').slice(0,20),kcal:Math.round(+kcal||0)},...myFoods].slice(0,200);toast(`⭐ "${name}" 내 음식에 저장했어요`)}saveMyFoods();renderMy();try{renderDiet()}catch(e){}}
 let MYED=false,MYADD=false;
 function renderMy(){const B=$('my-box');if(!B)return;
-  const L=myFoods;B.innerHTML=dhd('my',`⭐ 내 음식 ${L.length?'('+L.length+')':''}`)+(DUI.my?(L.length?`<div class="myg2">${L.map((f,i)=>`<button type="button" class="myf${MYED?' ed':''}" data-myf="${i}"><b>${esc(f.name)}</b><small>${f.unit?esc(f.unit)+' · ':''}${esc(f.kcal)} kcal</small>${MYED?'<span class="del">✕</span>':''}</button>`).join('')}</div>`:'<p class="note" style="margin:0 0 6px">자주 먹는 음식을 저장해 두면 눌러서 바로 추가돼요. 검색 결과나 먹은 목록의 ☆을 누르거나 아래에서 직접 등록해요.</p>')
+  const L=myFoods;const NL=L.length+myRecipes.length;B.innerHTML=dhd('my',`⭐ 내 음식 ${NL?'('+NL+')':''}`)+(DUI.my?(NL?`<div class="myg2">${L.map((f,i)=>`<button type="button" class="myf${MYED?' ed':''}" data-myf="${i}"><b>${esc(f.name)}</b><small>${f.unit?esc(f.unit)+' · ':''}${esc(f.kcal)} kcal</small>${MYED?'<span class="del">✕</span>':''}</button>`).join('')}${myRecHtml()}</div>`:'<p class="note" style="margin:0 0 6px">자주 먹는 음식을 저장해 두면 눌러서 바로 추가돼요. 검색 결과나 먹은 목록의 ☆을 누르거나 아래에서 직접 등록해요.</p>')
    +(MYADD?`<div class="myadd"><input id="my-n" placeholder="음식 이름" aria-label="음식 이름"><input id="my-u" placeholder="양 (선택)" aria-label="양"><input id="my-k" inputmode="decimal" placeholder="kcal" aria-label="칼로리"><button type="button" class="pri" id="my-ok">저장</button><button type="button" id="my-x">취소</button></div>`:'')
    +`<div class="mini" style="margin-top:6px">${MYADD?'':'<button type="button" id="my-new">+ 직접 등록</button>'}${L.length?`<button type="button" id="my-ed">${MYED?'편집 끝':'편집'}</button>`:''}</div>`:'')}
 $('my-box').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
@@ -2139,7 +2152,7 @@ $('my-box').addEventListener('click',ev=>{const b=ev.target.closest('button');if
   if(b.id==='my-x'){MYADD=false;renderMy();return}
   if(b.id==='my-ok'){const n=$('my-n').value.trim(),u=$('my-u').value.trim(),k=parseFloat(String($('my-k').value).replace(',','.'));if(!n){$('my-n').focus();return}if(!(k>=0&&k<10000)){$('my-k').focus();toast('칼로리를 숫자로 넣어 주세요');return}
     myFoods=[{name:n.slice(0,40),unit:u.slice(0,20),kcal:Math.round(k)},...myFoods.filter(f=>f.name!==n)].slice(0,200);saveMyFoods();MYADD=false;renderMy();toast(`⭐ "${n}" 저장했어요`);return}
-  if(b.dataset.myf!=null){const f=myFoods[+b.dataset.myf];if(!f)return;if(MYED){if(!confirm(`"${f.name}"을(를) 내 음식에서 지울까요?`))return;myFoods.splice(+b.dataset.myf,1);saveMyFoods();renderMy();try{renderDiet()}catch(e){}return}
+  if(b.dataset.myf!=null){const f=myFoods[+b.dataset.myf];if(!f)return;if(MYED){if(!confirm(`"${f.name}"을(를) 내 음식에서 지울까요?`))return;const nm0=f.name;myFoods.splice(+b.dataset.myf,1);saveMyFoods();if(myRecipes.some(r=>r.name===nm0)){myRecipes=myRecipes.filter(r=>r.name!==nm0);saveRecipes('')}renderMy();try{renderDiet()}catch(e){}return}
     addFood(f.name,f.unit,f.kcal,'my');dAdded(f.name,f.kcal);b.classList.add('added');setTimeout(()=>b.classList.remove('added'),800)}});
 $('d-list').addEventListener('click',ev=>{const b=ev.target.closest('[data-mysave]');if(!b)return;ev.stopPropagation();const x=dItems()[+b.dataset.mysave];if(!x)return;const base=x.base||Math.round((+x.kcal||0)/(x.amt||1));toggleMyF(x.name,x.unit,base)});
 $('hcbox').addEventListener('click',ev=>{const b=ev.target.closest('#hc-sh');if(!b)return;try{if(AndroidBridge.openApp&&AndroidBridge.openApp('com.sec.android.app.shealth'))return}catch(e){}toast('삼성헬스를 열 수 없어요')});
@@ -2221,8 +2234,8 @@ document.addEventListener('scroll',ev=>{const t=ev.target;if(t&&t.classList&&t.c
 function catScroll(){const c=document.querySelector('#rlib .cats');if(!c)return;const a=c.querySelector('.on');if(a)c.scrollLeft=Math.max(0,a.offsetLeft-c.clientWidth/2+a.clientWidth/2);c.parentElement.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);c.parentElement.classList.toggle('start',c.scrollLeft<=4)}
 /* 삼성헬스 연동: 켜기·끄기 · 접기 */
 HC.on=localStorage.getItem('wk-hc-on')!=='0';HC.open=false;
-function hcHead(){return `<button type="button" class="dhd" id="hc-t">🏃 삼성헬스 연동<span>${HC.on?'켜짐':'꺼짐'} · ${HC.open?'닫기 ✕':'열기 ▾'}</span></button>`}
-function hcTog(){return `<label class="tgl"><input type="checkbox" id="hc-on" ${HC.on?'checked':''}><i aria-hidden="true"></i><b>삼성헬스 연동</b><span class="note">런닝·걷기를 자동으로 가져와요</span></label>`}
+function hcHead(){return `<div class="hchd"><label class="tgl hcsw" aria-label="삼성헬스 연동 ${HC.on?'끄기':'켜기'}"><input type="checkbox" id="hc-on" ${HC.on?'checked':''}><i aria-hidden="true"></i></label><button type="button" class="dhd" id="hc-t">🏃 삼성헬스 연동<span>${HC.open?'닫기 ✕':'열기 ▾'}</span></button></div>`}
+function hcTog(){return ''}
 $('hcbox').addEventListener('click',ev=>{const b=ev.target.closest('#hc-t');if(!b)return;ev.stopImmediatePropagation();HC.open=!HC.open;renderHc()},true);
 $('hcbox').addEventListener('change',ev=>{if(ev.target.id!=='hc-on')return;HC.on=ev.target.checked;try{localStorage.setItem('wk-hc-on',HC.on?'1':'0')}catch(e){}renderHc();if(HC.on)hcAuto()});
 /* 말풍선: 말한 사람 함께 */
@@ -2334,7 +2347,7 @@ let LASTV=null,TDOPEN=false;
 function foldAll(){LBOPEN=false;['fs','cc','my','day','pf'].forEach(k=>{DUI[k]=false});try{localStorage.setItem('wk-dui2',JSON.stringify(DUI))}catch(e){}
   try{CCX=null}catch(e){}RED.locOpen=false;RED.libX=null;RED.open={};RED.lib=null;open={};TDOPEN=false;HOPEN=new Set();if(!S.dirty)S.hide=true;
   document.querySelectorAll('details[open]').forEach(d=>{d.open=false});
-  try{FB.view=null;FB.sub='hist'}catch(e){}try{RK='all'}catch(e){}try{HV='list';SP='w';SPOFF=0}catch(e){}
+  try{FB.view=null;FB.sub='rout'}catch(e){}try{RK='all'}catch(e){}try{HV='list';SP='w';SPOFF=0}catch(e){}
   try{bgEdit=false;petPick=false;nameEdit=false;dexOpen=false;avPick=false;myEdit=false;MYED=false;eqEdit=false}catch(e){}
   try{if(typeof HC==='object'&&HC)HC.open=false}catch(e){}try{HROT=0;clearTimeout(HROT_T)}catch(e){}window.scrollTo(0,0)}
 /* 기록 모아보기: 이전·다음 주/달/년 */
@@ -2800,6 +2813,77 @@ function flRtDiff(it){const q=flRtItem(it);if(!q||!Array.isArray(q.d)||!it.sets.
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-flrt]');if(!b)return;ev.stopImmediatePropagation();const F=flFl();const it=S.items[F.i];const q=it&&flRtItem(it);if(!q)return;
   q.d=it.sets.map((s,j)=>{const w=r1(parseFloat(s[0])||0),n=parseInt(s[1])||0;return s[2]&&j?[w,n,1]:[w,n]});persistRoutines();toast(`"${flRt().name}" 루틴의 ${LX[it.ex].k}에 드롭 세트를 저장했어요`);renderToday();update()},true);
 
+/* v3.44 */
+/* ---- 식단: 끼니별 접기 ---- */
+let MFOLD=(()=>{try{return JSON.parse(localStorage.getItem('wk-mfold')||'{}')||{}}catch(e){return {}}})();
+$('d-list').addEventListener('click',ev=>{const b=ev.target.closest('[data-mfold]');if(!b)return;ev.stopImmediatePropagation();const k=b.dataset.mfold;MFOLD[k]=!MFOLD[k];try{localStorage.setItem('wk-mfold',JSON.stringify(MFOLD))}catch(e){}renderDiet()},true);
+/* ---- 내 음식: 만든 음식(레시피)도 보이고 지울 수 있게 ---- */
+$('my-box').addEventListener('click',ev=>{const b=ev.target.closest('[data-myr]');if(!b)return;ev.stopImmediatePropagation();const r=myRecipes[+b.dataset.myr];if(!r)return;
+  if(MYED){if(!confirm(`"${r.name}"을(를) 내 음식에서 지울까요?`))return;myRecipes=myRecipes.filter(x=>x!==r);saveRecipes('');renderMy();try{renderDiet()}catch(e){}return}
+  const per=Math.round((+r.kcal||0)/(+r.serv||1));addFood(r.name,'1인분',per,'recipe');dAdded(r.name,per);b.classList.add('added');setTimeout(()=>b.classList.remove('added'),600)},true);
+function myRecHtml(){return myRecipes.map((r,i)=>`<button type="button" class="myf${MYED?' ed':''}" data-myr="${i}"><b>${esc(r.name)}</b><small>1인분 · ${Math.round((+r.kcal||0)/(+r.serv||1))} kcal · 만든 음식</small>${MYED?'<span class="del">✕</span>':''}</button>`).join('')}
+
+/* ---- 메인: EGO는 왼쪽 위 프로필을 누르면 전체 화면으로 ---- */
+(function(){const pet=$('pet');if(!pet)return;const ov=document.createElement('div');ov.id='petfs';ov.className='petfs';ov.hidden=true;
+  ov.innerHTML='<div class="fsbar"><button type="button" id="petfs-x" aria-label="닫기">✕ 닫기</button><b>EGO</b><span style="width:64px"></span></div>';document.body.appendChild(ov);ov.appendChild(pet)})();
+function petFsOpen(){const o=$('petfs');return !!o&&!o.hidden}
+function petFs(on){const o=$('petfs');if(!o)return;o.hidden=!on;document.body.classList.toggle('petfs-on',!!on);if(on){try{renderPet()}catch(e){}o.scrollTop=0}}
+$('hav').addEventListener('click',ev=>{ev.stopImmediatePropagation();petFs(true)},true);
+document.addEventListener('click',ev=>{if(ev.target.closest('#petfs-x')){ev.preventDefault();petFs(false)}});
+
+/* ---- 설정: 친구 탭 켜기/끄기 ---- */
+let NOFR=(()=>{try{return localStorage.getItem('wk-nofr')==='1'}catch(e){return false}})();
+function applyFr(){const c=$('opt-fr');if(c)c.checked=!NOFR;const t=$('t-friends');if(t&&FB.on)t.hidden=NOFR;fixTabs();if(NOFR&&location.hash==='#friends')go('log')}
+document.addEventListener('change',ev=>{if(ev.target.id!=='opt-fr')return;NOFR=!ev.target.checked;try{localStorage.setItem('wk-nofr',NOFR?'1':'0')}catch(e){}applyFr();toast(NOFR?'친구 탭을 껐어요':'친구 탭을 켰어요')});
+applyFr();
+
+/* ---- EGO 3D: 그림을 입체(복셀) 모델로 만들어 돌리기 ---- */
+const VOX={};let HANI=0;const VW=80,VH=64;
+function voxUrl(e){const v=(e.style.getPropertyValue('--spr')||'').match(/url\(["']?([^"')]+)/);return v?v[1]:''}
+function voxLoad(url){if(!url)return {};if(VOX[url])return VOX[url];const m=VOX[url]={ready:false};const im=new Image();im.onload=()=>{try{voxBuild(m,im);m.ready=true}catch(e){m.err=1}if(HROT%360)hsApply()};im.src=url;return m}
+function voxBuild(m,im){const W=64,H=64;const c=document.createElement('canvas');c.width=W;c.height=H*5;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;x.drawImage(im,0,0,W,H*5);
+  const F=x.getImageData(0,0,W,H).data,B=x.getImageData(0,H*4,W,H).data;const on=(D,i)=>D[i*4+3]>40;
+  const mk=new Uint8Array(W*H);for(let i=0;i<W*H;i++)mk[i]=on(F,i)?1:0;
+  /* 가장자리까지 거리(chamfer) → 둥근 두께 */
+  const d=new Float32Array(W*H);for(let i=0;i<W*H;i++)d[i]=mk[i]?1e6:0;
+  const g=(xx,yy)=>yy<0?0:(xx<0||xx>=W||yy>=H)?(yy>=H?1e6:0):d[yy*W+xx];
+  for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const i=y*W+xx;if(mk[i])d[i]=Math.min(d[i],g(xx-1,y)+1,g(xx,y-1)+1,g(xx-1,y-1)+1.41,g(xx+1,y-1)+1.41)}
+  for(let y=H-1;y>=0;y--)for(let xx=W-1;xx>=0;xx--){const i=y*W+xx;if(mk[i])d[i]=Math.min(d[i],g(xx+1,y)+1,g(xx,y+1)+1,g(xx+1,y+1)+1.41,g(xx-1,y+1)+1.41)}
+  const R=12;const Dp=new Float32Array(W*H);for(let i=0;i<W*H;i++)if(mk[i]){const t=Math.min(d[i],R);Dp[i]=Math.max(1.2,Math.sqrt(R*R-(R-t)*(R-t))*.9)}
+  const Dv=(xx,yy)=>xx<0||yy<0||xx>=W||yy>=H?0:Dp[yy*W+xx];
+  const P=[];const push=(a,b,z,r,gg,bb,nx,ny,nz)=>{const l=Math.hypot(nx,ny,nz)||1;P.push(a,b,z,r,gg,bb,nx/l,ny/l,nz/l)};
+  for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const i=y*W+xx;if(!mk[i])continue;const z=Dp[i];
+    const fr=F[i*4],fg=F[i*4+1],fb=F[i*4+2];const j=y*W+(W-1-xx);const hb=on(B,j);const br=hb?B[j*4]:fr*.72,bg=hb?B[j*4+1]:fg*.72,bb=hb?B[j*4+2]:fb*.72;
+    const dx=(Dv(xx+1,y)-Dv(xx-1,y))/2,dy=(Dv(xx,y+1)-Dv(xx,y-1))/2;
+    push(xx,y,z,fr,fg,fb,-dx,-dy,1);push(xx,y,-z,br,bg,bb,-dx,-dy,-1);
+    const nmin=Math.min(Dv(xx-1,y),Dv(xx+1,y),Dv(xx,y-1),Dv(xx,y+1));
+    if(nmin<z-.6){let sx=-dx,sy=-dy;if(Math.abs(sx)+Math.abs(sy)<.05)sx=Dv(xx-1,y)<Dv(xx+1,y)?-1:1;
+      /* 옆면 색: 테두리선 대신 2–3칸 안쪽 색 */
+      const edge=[[1,0],[-1,0],[0,1],[0,-1]].some(([u,v])=>{const X2=xx+u,Y2=y+v;return X2>=0&&X2<W&&Y2>=0&&Y2<H&&!mk[Y2*W+X2]||Y2<0});const gl=Math.hypot(dx,dy)||1;let ix=xx,iy=y;if(edge){ix=Math.round(xx+dx/gl*2.5);iy=Math.round(y+dy/gl*2.5);if(ix<0||iy<0||ix>=W||iy>=H||!mk[iy*W+ix]){ix=xx;iy=y}}
+      const ii=iy*W+ix,jj=iy*W+(W-1-ix);const sf=[F[ii*4],F[ii*4+1],F[ii*4+2]],sb=on(B,jj)?[B[jj*4],B[jj*4+1],B[jj*4+2]]:[br,bg,bb];
+      for(let zz=Math.ceil(-z+.5);zz<=Math.floor(z-.5);zz++){if(Math.abs(zz)<nmin-.5)continue;const q=zz>=0?sf:sb;push(xx,y,zz,q[0]*.92,q[1]*.92,q[2]*.92,sx,sy,zz/z*.4)}}}
+  m.P=new Float32Array(P);m.n=P.length/9}
+function voxDraw(cv,m,deg){const ctx=cv.getContext('2d');const img=ctx.createImageData(VW,VH);const px=img.data;const zb=new Float32Array(VW*VH).fill(-1e9);
+  const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);const L0=-.42,L1=-.5,L2=.76;const P=m.P,cx=VW/2,yo=VH-64;
+  for(let k=0;k<m.n;k++){const o=k*9;const x0=P[o]-31.5,z0=P[o+2];const X=x0*c+z0*s,Z=-x0*s+z0*c;const qx=Math.floor(X+cx),qy=P[o+1]+yo;if(qx<0||qx>=VW||qy<0)continue;const q=qy*VW+qx;if(Z<=zb[q])continue;zb[q]=Z;
+    const nx=P[o+6]*c+P[o+8]*s,ny=P[o+7],nz=-P[o+6]*s+P[o+8]*c;const l=nx*L0+ny*L1+nz*L2;const sh=.58+.48*Math.max(0,l)+.12*Math.max(0,nz);
+    const p=q*4;px[p]=Math.min(255,P[o+3]*sh);px[p+1]=Math.min(255,P[o+4]*sh);px[p+2]=Math.min(255,P[o+5]*sh);px[p+3]=255}
+  for(let y=0;y<VH;y++)for(let xx=1;xx<VW-1;xx++){const p=(y*VW+xx)*4;if(px[p+3])continue;const l=p-4,r=p+4;if(px[l+3]&&px[r+3]){for(let k=0;k<3;k++)px[p+k]=(px[l+k]+px[r+k])>>1;px[p+3]=255}}
+  ctx.putImageData(img,0,0)}
+function hsApply(){const e=hsEl();if(!e)return;const par=e.parentNode;const a=((HROT%360)+360)%360;let cv=par&&par.querySelector(':scope>.hs3d');const url=voxUrl(e);
+  if(a<.5||a>359.5){if(cv)cv.style.display='none';e.style.visibility='';e.style.removeProperty('transform');e.style.removeProperty('background-position');if(url)voxLoad(url);if(Date.now()<HTALK_U&&!e.classList.contains('zz'))e.classList.add('talk');return}
+  const m=voxLoad(url);if(!m.ready){if(m.err){const sec=Math.round(a/45)%8;e.style.transform=`translateX(-50%) scaleX(${[1,1,.55,.8,1,-.8,-.55,-1][sec]})`}return}
+  e.classList.remove('talk','blink');
+  if(!cv){cv=document.createElement('canvas');cv.className='hs3d';cv.width=VW;cv.height=VH;e.after(cv)}
+  const pr=par.getBoundingClientRect(),r=e.getBoundingClientRect(),k=(pr.width/(par.offsetWidth||pr.width))||1;const h=r.height/k,left=(r.left-pr.left+r.width/2)/k,bottom=(pr.bottom-r.bottom)/k;
+  cv.style.cssText=`display:block;position:absolute;height:${h}px;width:${h*VW/VH}px;left:${left}px;bottom:${bottom}px;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;z-index:1;filter:${e.style.filter||'none'}`;
+  e.style.visibility='hidden';voxDraw(cv,m,a)}
+function hsHome(){clearTimeout(HROT_T);cancelAnimationFrame(HANI);const a=((HROT%360)+360)%360;if(a<.5||a>359.5){HROT=0;hsApply();return}const from=a>180?a-360:a;const t0=performance.now(),dur=280;
+  const step=ts=>{const k=Math.min(1,(ts-t0)/dur);const q=1-Math.pow(1-k,3);HROT=from*(1-q);hsApply();if(k<1)HANI=requestAnimationFrame(step);else{HROT=0;hsApply()}};HANI=requestAnimationFrame(step)}
+function hsSpin(){clearTimeout(HROT_T);cancelAnimationFrame(HANI);const t0=performance.now(),dur=1200;
+  const step=ts=>{const k=Math.min(1,(ts-t0)/dur);const q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;HROT=360*q;hsApply();if(k<1)HANI=requestAnimationFrame(step);else{HROT=0;hsApply()}};HANI=requestAnimationFrame(step)}
+document.addEventListener('pointerdown',ev=>{if(ev.target.closest&&ev.target.closest('#petpoke'))cancelAnimationFrame(HANI)},true);
+
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
 
@@ -2850,7 +2934,7 @@ async function fbStart(){if(!window.firebase||!window.FB_CONFIG)return null;
   const user=await new Promise(res=>{const un=FB.auth.onAuthStateChanged(u=>{un();res(u)})});
   if(!user)hideSplash();const u=user||await showLogin();if(!user)showSplash('내 기록 불러오는 중…');
   FB.on=true;FB.uid=u.uid;await fbEnsureMe(u);
-  $('t-friends').hidden=false;$('t-profile').hidden=false;fixTabs();fbWatchReq();if(!SRVS.length&&FB.me){const L0=Array.isArray(FB.me.srvs)?FB.me.srvs:(FB.me.srv?[FB.me.srv]:[]);SRVS=L0.map(srvNorm).filter(Boolean).slice(0,10);SRV=SRVS.includes(FB.me.srv)?FB.me.srv:(SRVS[0]||'');try{localStorage.setItem('wk-srvs',JSON.stringify(SRVS));localStorage.setItem('wk-srv',SRV)}catch(e){}}setTimeout(invCheck,700);const bk=$('bkbox');if(bk){bk.hidden=true;$('bk-msg').hidden=true}
+  $('t-friends').hidden=false;$('t-profile').hidden=false;try{applyFr()}catch(e){}fixTabs();fbWatchReq();if(!SRVS.length&&FB.me){const L0=Array.isArray(FB.me.srvs)?FB.me.srvs:(FB.me.srv?[FB.me.srv]:[]);SRVS=L0.map(srvNorm).filter(Boolean).slice(0,10);SRV=SRVS.includes(FB.me.srv)?FB.me.srv:(SRVS[0]||'');try{localStorage.setItem('wk-srvs',JSON.stringify(SRVS));localStorage.setItem('wk-srv',SRV)}catch(e){}}setTimeout(invCheck,700);const bk=$('bkbox');if(bk){bk.hidden=true;$('bk-msg').hidden=true}
   FB.auth.onAuthStateChanged(x=>{if(!x&&FB.on)location.reload()});
   const base='users/'+u.uid+'/';await fbMigrate(base);
   if(location.hash==='#friends'||location.hash==='#profile')route();
@@ -2900,10 +2984,10 @@ function frSum(rs){const now=new Date(today());const dow=(now.getDay()+6)%7;cons
   const W=ag(rs.filter(r=>r.date>=wk)),M=ag(rs.filter(r=>r.date.startsWith(mo)));
   const row=(t,x)=>`<div><small>${t}</small><b class="num">${x.n}회</b><small>${x.k.toLocaleString()} kcal${x.sets?' · '+x.sets+'세트':''}${x.km?' · '+x.km+'km':''}</small></div>`;
   return `<div class="rec frsum">${row('이번 주',W)}${row('이번 달',M)}</div>`}
-const FSUB=[['hist','운동 기록'],['rout','루틴'],['diet','식단'],['pet','다마고치']];
-async function renderFriend(fid){const R=$('fr-root');const f=FB.friends.find(x=>x.id===fid)||{id:fid,nick:'친구'};const pt=f.pet;
+const FSUB=[['rout','루틴'],['diet','식단']];
+async function renderFriend(fid){if(!FSUB.some(([k])=>k===FB.sub))FB.sub='rout';const R=$('fr-root');const f=FB.friends.find(x=>x.id===fid)||{id:fid,nick:'친구'};const pt=f.pet;
   MEDIA_OVR={};R.innerHTML=`<button type="button" class="lnk" id="fr-back" style="padding:0">← 친구 목록</button>
-<div class="rec" style="display:flex;gap:12px;align-items:center">${f.avatar&&(f.avatar.d||ANI[f.avatar.an])?avatarHtml(f.avatar,'avbig'):pt&&ANI[pt.animal]?spr(pt.animal,+pt.variant||0,(+pt.seed)>>>0,+pt.st||0,pt.mood||'happy'):''}<div><b style="font-size:20px">${esc(f.nick||'친구')}</b><br>${f.week?`<small>이번 주 ${esc(f.week.n)}회 · ${esc((+f.week.kcal||0).toLocaleString())} kcal</small><br>`:''}${f.total!=null?`<small>총 ${esc(f.total)}회 기록${+f.streak>1?' · 🔥'+esc(f.streak)+'일 연속':''}</small>`:''}</div></div>
+<div class="rec" style="display:flex;gap:12px;align-items:center">${f.avatar&&(f.avatar.d||ANI[f.avatar.an])?avatarHtml(f.avatar,'avbig'):pt&&ANI[pt.animal]?spr(pt.animal,+pt.variant||0,(+pt.seed)>>>0,+pt.st||0,pt.mood||'happy'):''}<div><b style="font-size:20px">${esc(f.nick||'친구')}</b></div></div>
 <div class="frsub">${FSUB.filter(([k])=>!(k==='diet'&&f.nodiet)).map(([k,n])=>`<button type="button" data-fsub="${k}" class="${FB.sub===k?'on':''}">${n}</button>`).join('')}</div><div id="fr-body"><p class="note">불러오는 중…</p></div>
 <p style="margin-top:20px"><button type="button" class="lnk" id="fr-rm" data-fid="${esc(fid)}">친구 끊기</button></p>`;
   MEDIA_OVR=null;const B=$('fr-body');const base='users/'+fid+'/';
@@ -2924,7 +3008,7 @@ async function frClick(ev){const b=ev.target.closest('button');if(!b)return;if(F
   if(b.dataset.srvp!=null){SRV=b.dataset.srvp;try{localStorage.setItem('wk-srv',SRV)}catch(e){}RK='srv';$('srv-bar').innerHTML=srvBar();loadRank();return}
   if(b.dataset.rk){RK=b.dataset.rk;loadRank();return}
   if(b.id==='fr-delacc'){if(!confirm('정말 계정을 삭제할까요?\n운동·식단 기록, 루틴, 다마고치, 친구 연결이 모두 지워지고 되돌릴 수 없어요.'))return;const pw=prompt('본인 확인을 위해 비밀번호를 입력해 주세요');if(!pw)return;b.disabled=true;b.textContent='삭제하는 중…';try{await fbDeleteAccount(pw)}catch(e){FB.deleting=false;alert(typeof e==='string'?e:fbErr(e));b.disabled=false;b.textContent='계정 삭제'}return}
-  if(b.dataset.fr){FB.view=b.dataset.fr;FB.sub='hist';renderFriends();scrollTo(0,0);return}
+  if(b.dataset.fr){FB.view=b.dataset.fr;FB.sub='rout';renderFriends();scrollTo(0,0);return}
   if(b.id==='fr-back'){FB.view=null;renderFriends();return}
   if(b.id==='fr-av'){avPick=!avPick;renderProfile();return}
   if(b.dataset.avi!=null){const i=+b.dataset.avi;const o=i>=0&&FB.avOpts?FB.avOpts[i]:null;AV=o?{an:o.an,vi:o.vi,seed:o.seed,st:o.st}:null;saveAvatar();avPick=false;renderProfile();return}
