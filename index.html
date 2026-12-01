@@ -560,6 +560,7 @@ body.study-on{overflow:hidden}
 .pgro{display:flex;flex-direction:column;gap:2px;padding:6px 0;font-size:13px;line-height:1.4}.pgro.w{grid-column:1/-1}.pgro small{color:#8b949e}.pgro ol{margin:2px 0 0;padding-left:20px}
 
 .pgchk{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:14px}.pgchk input{width:20px;height:20px}
+.hs.pghi,.pimg.pghi{image-rendering:auto!important}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -699,7 +700,7 @@ body.study-on{overflow:hidden}
 <p class="sst">화면 테마</p><div class="thm"><button type="button" data-th="light">☀️ 라이트 (기본)</button><button type="button" data-th="dark">🌙 다크 모드</button><button type="button" data-th="system">📱 시스템 설정 따르기</button></div>
 <p class="note">시스템 설정 따르기를 고르면 휴대폰의 다크 모드 설정에 맞춰 바뀌어요.</p>
 <p class="sst" style="margin-top:16px">탭 설정</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-diet"> 식단 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 식단 탭이 사라져요. 저장된 식단은 지워지지 않고, 다시 켜면 그대로 보여요.</p><label class="ckl" style="margin:10px 0 0"><input type="checkbox" id="opt-fr" checked> 친구 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 친구 탭이 사라져요. 친구 목록은 그대로 남아요. (로그인했을 때만 보여요)</p>
-<p class="sst" style="margin-top:16px">다마고치</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-pego"> 개인 다마고치 모드</label><p class="note" style="margin:2px 0 0">내가 고른 사진·대사로 만든 EGO와 함께해요. 끄면 기본 EGO로 돌아가요. 등록 칸은 10단계마다 하나씩 늘어나요.</p><button type="button" id="pego-go" style="margin-top:8px">EGO 만들기 · 관리 열기</button>
+<p class="sst" style="margin-top:16px">다마고치</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-pego"> 개인 다마고치 모드</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-pgimg"> 개인 EGO·배경을 도트 대신 원본 그림으로</label><p class="note" style="margin:2px 0 0">내가 고른 사진·대사로 만든 EGO와 함께해요. 끄면 기본 EGO로 돌아가요. 등록 칸은 10단계마다 하나씩 늘어나요.</p><button type="button" id="pego-go" style="margin-top:8px">EGO 만들기 · 관리 열기</button>
 <p class="sst" style="margin-top:16px">자습</p><label class="ckl" style="margin:0"><input type="checkbox" class="opt-stdim" checked> 자습 중 화면 밝기 자동으로 낮추기</label><p class="note" style="margin:2px 0 0">끄면 자습 화면이 평소 밝기 그대로예요. 켜 두면 화면을 만질 때만 10초 동안 밝아져요.</p>
 <div id="hcbox" class="hcset"></div>
 <p class="sst" style="margin-top:16px">앱 정보</p><p class="note" id="sh-ver" style="margin:0"></p><p class="note" style="margin:4px 0 0"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
@@ -3041,36 +3042,36 @@ setTimeout(heroMfxInit,2500);setTimeout(heroMfxInit,9000);
   setTimeout(()=>{try{foldAll()}catch(e){}try{route()}catch(e){}scrollTo(0,0)},0)})();
 
 /* v3.46~v3.50 개인 다마고치 모드 (v3.50: 96칸 도트 · 동작 10개 · 동작마다 32프레임 · 한 번에 붙여넣기) */
-let PEGO={on:false,cur:'',list:[]};const PG_MAX=40,PG_IX=-7,PG_F=96,PG_AMAX=10,PG_KEY=16,PG_TW=32,PG_IDX=10,PG_FMAX=64,PG_COLS=16,PG_ROT=11,PG_RN=32;const PG_FOPT=[8,16,32,48,64];
+let PEGO={on:false,cur:'',list:[]};const PG_MAX=40,PG_IX=-7,PG_F=96,PG_AMAX=10,PG_KEY=16,PG_TW=32,PG_IDX=10,PG_FMAX=64,PG_COLS=16,PG_ROT=11,PG_RN=32,PG_HC8=8;const PG_FOPT=[8,16,32,48,64];
 const PG_SLOTS=['정면','말하기','눈 감기','옆모습','뒷모습'];
 const PG_FX=[['','효과 없음'],['sparkle','반짝임'],['snow','눈'],['petals','꽃잎'],['leaves','낙엽'],['rain','비'],['embers','불씨'],['stars','별똥별'],['bubbles','물방울'],['notes','음표'],['dawn','새']];
 const PG_FXN=Object.fromEntries(PG_FX.map(([k,n])=>[n.replace(/\s/g,''),k]).concat([['없음',''],['효과없음','']]));
-const pgImgOk=(x,n)=>typeof x==='string'&&/^data:image\/png;base64,/.test(x)&&x.length<n?x:'';
+const pgImgOk=(x,n)=>typeof x==='string'&&/^data:image\/(png|webp);base64,/.test(x)&&x.length<n?x:'';
 function pgTq(t){t=t&&typeof t==='object'?t:{};const L=v=>(Array.isArray(v)?v:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,60)).slice(0,6);return {h:L(t.h),b:L(t.b),l:L(t.l),s:L(t.s),a:L(t.a)}}
 const pgClamp=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.max(a,Math.min(b,v)):d};
 function cleanPego(d){d=d||{};const hex=x=>/^[0-9a-fA-F]{6}$/.test(x||'')?x:'';const code=x=>/^[A-Z0-9]{6,12}$/.test(x||'')?x:'';
   const list=(Array.isArray(d.list)?d.list:[]).filter(e=>e&&typeof e==='object'&&(e.id||e.spr)).slice(0,PG_MAX).map(e=>({id:String(e.id||('p'+Math.random().toString(36).slice(2,9))).slice(0,16),
     n:String(e.n||'나의 EGO').slice(0,12),r:String(e.r||'').slice(0,16),i:String(e.i||'').slice(0,90),bgn:String(e.bgn||'').slice(0,14),
     q:(Array.isArray(e.q)?e.q:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,90)).slice(0,24),
-    th:pgImgOk(e.th,80000),spr:pgImgOk(e.spr,500000),act:pgImgOk(e.act,9000000),bg:pgImgOk(e.bg,700000),rot:pgImgOk(e.rot,4000000),rf:pgClamp(Math.round(+e.rf||0),0,PG_RN,0),bf:pgClamp(Math.round(+e.bf||1),1,16,1),bgr:pgClamp(e.bgr,1,24,6),pub:code(e.pub),src:code(e.src),
+    th:pgImgOk(e.th,80000),spr:pgImgOk(e.spr,500000),act:pgImgOk(e.act,9000000),bg:pgImgOk(e.bg,700000),rot:pgImgOk(e.rot,4000000),rf:pgClamp(Math.round(+e.rf||0),0,PG_RN,0),hspr:pgImgOk(e.hspr,4000000),hact:Array.isArray(e.hact)?e.hact.slice(0,PG_AMAX+1).map(x=>pgImgOk(x,6000000)):[],hrot:pgImgOk(e.hrot,6000000),hbg:pgImgOk(e.hbg,4000000),hfs:pgClamp(Math.round(+e.hfs||0),0,320,0),bf:pgClamp(Math.round(+e.bf||1),1,16,1),bgr:pgClamp(e.bgr,1,24,6),pub:code(e.pub),src:code(e.src),
     acts:(Array.isArray(e.acts)?e.acts:[]).filter(a=>a&&typeof a==='object').slice(0,PG_AMAX).map(a=>({n:String(a.n||'').slice(0,10),q:String(a.q||a.l||'').slice(0,60),f:pgClamp(a.f||(a.b?2:1),1,PG_FMAX,1),s:pgClamp(a.s,.4,4,1.2),r:pgClamp(a.r,0,60,0)})),idl:e.idl&&typeof e.idl==='object'?{n:String(e.idl.n||'').slice(0,10),f:pgClamp(e.idl.f,0,PG_FMAX,0),r:pgClamp(e.idl.r,2,60,8)}:{n:'',f:0,r:8},
     fs:[64,96,128].includes(+e.fs)?+e.fs:64,as:pgClamp(Math.round(+e.as||2),1,PG_FMAX,2),al:e.al===1?1:0,nf:PG_FOPT.includes(+e.nf)?+e.nf:16,ff:+e.ff>0&&+e.ff<=1?+e.ff:0,tq:pgTq(e.tq),
     bgc:(Array.isArray(e.bgc)?e.bgc:[]).map(hex).filter(Boolean).slice(0,3),fx:typeof e.fx==='string'&&(e.fx===''||FG[e.fx])?e.fx:'sparkle',at:String(e.at||'').slice(0,10),v:+e.v||0}));
-  return {on:!!d.on,cur:String(d.cur||''),list}}
+  return {on:!!d.on,img:!!d.img,cur:String(d.cur||''),list}}
 
 /* ---- 저장: 목록(가벼운 정보)은 config/pego, 그림은 EGO마다 따로(기기 IndexedDB + 서버 pego/{id}) ---- */
-const PG_BIG=['spr','act','bg','rot'],PGI={};let PGDB=null,pgSaveT=0;
+const PG_BIG=['spr','act','bg','rot','hspr','hact','hrot','hbg'],PGI={};let PGDB=null,pgSaveT=0;
 function pgIdb(){return PGDB||(PGDB=new Promise(res=>{try{const r=indexedDB.open('wk-pego',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}}))}
 async function pgIGet(id){const d=await pgIdb();if(!d){try{return JSON.parse(localStorage.getItem('wk-pegoi-'+id)||'null')}catch(e){return null}}return new Promise(res=>{try{const q=d.transaction('img').objectStore('img').get(id);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
 async function pgIPut(id,v){const d=await pgIdb();if(!d){try{localStorage.setItem('wk-pegoi-'+id,JSON.stringify(v))}catch(e){}return}return new Promise(res=>{try{const t=d.transaction('img','readwrite');t.objectStore('img').put(v,id);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}})}
 async function pgIDel(id){const d=await pgIdb();try{localStorage.removeItem('wk-pegoi-'+id)}catch(e){}if(!d)return;try{d.transaction('img','readwrite').objectStore('img').delete(id)}catch(e){}}
 function pgMeta(e){const o={...e};PG_BIG.forEach(k=>delete o[k]);return o}
-function savePego(){const M={on:PEGO.on,cur:PEGO.cur,list:PEGO.list.map(pgMeta)};try{localStorage.setItem('wk-pego',JSON.stringify(M))}catch(e){toast('기기 저장 공간이 부족해요')}
+function savePego(){const M={on:PEGO.on,img:!!PEGO.img,cur:PEGO.cur,list:PEGO.list.map(pgMeta)};try{localStorage.setItem('wk-pego',JSON.stringify(M))}catch(e){toast('기기 저장 공간이 부족해요')}
   clearTimeout(pgSaveT);pgSaveT=setTimeout(()=>{(async()=>{try{if(db)await db.doc('config/pego').set(M)}catch(e){toast('EGO 목록을 서버에 저장하지 못했어요')}})()},300)}
-async function pgImgSave(e){const I={v:e.v,spr:e.spr||'',act:e.act||'',bg:e.bg||'',rot:e.rot||''};PGI[e.id]=I;await pgIPut(e.id,I);
-  try{if(db){if(JSON.stringify(I).length>1000000){toast('EGO 그림이 너무 커서 이 기기에만 저장했어요');return}await db.doc('pego/'+e.id).set(I)}}catch(x){toast('EGO 그림을 서버에 저장하지 못했어요')}}
+async function pgImgSave(e){const I={v:e.v,spr:e.spr||'',act:e.act||'',bg:e.bg||'',rot:e.rot||'',hspr:e.hspr||'',hact:e.hact||[],hrot:e.hrot||'',hbg:e.hbg||''};PGI[e.id]=I;await pgIPut(e.id,I);
+  try{if(db){let J=I;if(JSON.stringify(J).length>1000000){J={...I,hspr:'',hact:[],hrot:'',hbg:''};/* 원본 그림은 커서 기기에만 */if(I.hspr)toast('원본 그림은 커서 이 기기에만 저장했어요(서버엔 도트만)')}if(JSON.stringify(J).length>1000000){toast('EGO 그림이 너무 커서 이 기기에만 저장했어요');return}await db.doc('pego/'+e.id).set(J)}}catch(x){toast('EGO 그림을 서버에 저장하지 못했어요')}}
 function pgImgDel(id){delete PGI[id];pgIDel(id);(async()=>{try{if(db)await db.doc('pego/'+id).delete()}catch(e){}})()}
-function pgAttach(e){const I=PGI[e.id];if(I)PG_BIG.forEach(k=>{if(I[k])e[k]=I[k]});return e}
+function pgAttach(e){const I=PGI[e.id];if(I)PG_BIG.forEach(k=>{if(I[k]&&(!Array.isArray(I[k])||I[k].length))e[k]=I[k]});return e}
 async function pgImgLoad(e){if(PGI[e.id]&&PGI[e.id].v===e.v){pgAttach(e);return true}let I=await pgIGet(e.id);
   if((!I||I.v!==e.v)&&db){try{const sn=await db.doc('pego/'+e.id).get();if(sn.exists){const x=sn.data();if(x&&x.spr){I=x;pgIPut(e.id,I)}}}catch(x){}}
   if(I&&I.spr){PGI[e.id]=I;pgAttach(e);return true}return false}
@@ -3091,20 +3092,25 @@ pegoLocal();
 /* ---- 칸 수: 1단계 1칸, 10단계 2칸, 20단계 3칸 … ---- */
 let PG_SC={t:0,v:1};
 function pegoSlots(){const now=Date.now();if(now-PG_SC.t<800)return PG_SC.v;let st=0;try{st=petState().st}catch(e){}PG_SC={t:now,v:1+Math.floor((Math.max(0,st)+1)/10)};return PG_SC.v}
-function pegoCur(){if(!PEGO.on||!PEGO.list.length)return null;const L=PEGO.list.slice(0,pegoSlots());return L.find(e=>e.id===PEGO.cur&&e.spr)||L.find(e=>e.spr)||null}
+function pegoCur(){if(!PEGO.on||!PEGO.list.length)return null;const L=PEGO.list.slice(0,pegoSlots());return pgV(L.find(e=>e.id===PEGO.cur&&e.spr)||L.find(e=>e.spr)||null)}
+/* 설정 "원본 그림으로": 도트 대신 원본 해상도 그림 묶음을 쓰는 보기 객체(캐시 키가 달라지도록 v에 h를 붙임) */
+const PG_VW={};
+function pgV(e){if(!e||!PEGO.img||!e.hspr||!e.hfs)return e;const k=e.id+':'+e.v;const o=PG_VW[k];if(o&&o._src===e)return o;
+  return PG_VW[k]={...e,_src:e,_hi:true,v:e.v+'h',spr:e.hspr,act:e.hact&&e.hact.length?'h':'',fs:e.hfs,rot:e.hrot||'',rc:PG_HC8,bg:e.hbg||e.bg,hbgi:!!e.hbg}}
 let PG_HC={};
 function pegoHero(seed){if(!PEGO.on)return null;try{if(seed!=null&&((+seed)>>>0)!==((+curSeed())>>>0))return null}catch(e){return null}const e=pegoCur();if(!e)return null;
   const k=e.id+':'+e.v;if(PG_HC.k===k)return PG_HC.h;const c=e.bgc.length===3?e.bgc:['2b2d42','5c6784','ffd166'];
   const h={n:e.n,r:e.r||'나의 EGO',y:'',i:e.i||'직접 만든 EGO',q:e.q.length?e.q:['(조용히 곁을 지킨다.)'],bg:[e.fx||'sparkle',e.bgn||'나만의 배경',c[0],c[1],c[2]],d:'',_pego:e};PG_HC={k,h};return h}
 const PG_BLOB=new Map();
-function pgUrl(d){if(!d)return '';let u=PG_BLOB.get(d);if(u)return u;try{const b=atob(d.split(',')[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);u=URL.createObjectURL(new Blob([a],{type:'image/png'}))}catch(e){u=d}PG_BLOB.set(d,u);return u}
+function pgUrl(d){if(!d)return '';let u=PG_BLOB.get(d);if(u)return u;try{const b=atob(d.split(',')[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);u=URL.createObjectURL(new Blob([a],{type:(d.match(/^data:([^;,]+)/)||[0,'image/png'])[1]}))}catch(e){u=d}PG_BLOB.set(d,u);return u}
 function petImg(an,vi,seed,stage,mood,extra){const h=pegoHero(seed);if(!h)return petImg0(an,vi,seed,stage,mood,extra);const mf=mood==='sad'?' saturate(.6) brightness(.92)':'';const f=(mf+(extra||'')).trim();
-  return `<span class="pimg hs pgo${mood==='sleep'?' zz':''}" style="--spr:url(${pgUrl(h._pego.spr)});--hb:linear-gradient(#${h.bg[2]},#${h.bg[3]});filter:${f||'none'}"></span>`}
+  return `<span class="pimg hs pgo${h._pego._hi?' pghi':''}${mood==='sleep'?' zz':''}" style="--spr:url(${pgUrl(h._pego.spr)});--hb:linear-gradient(#${h.bg[2]},#${h.bg[3]});filter:${f||'none'}"></span>`}
 function petBgIx(p){if(pegoCur()&&!(PETD.bg||'').startsWith('h:'))return PG_IX;return petBgIx0(p)}
 const PG_BGIM=new Map();
 function pvSet(v,ix,z){if(ix!==PG_IX)return pvSet0(v,ix,z);const e=pegoCur(),h=pegoHero();if(!e||!h)return pvSet0(v,0,z);const key='P:'+e.id+':'+e.v+':'+z;
   if(v.key!==key){v.key=key;const P={a:bgRgb(h.bg[2]),b:bgRgb(h.bg[3]),c:bgRgb(h.bg[4])};v.X=bgCtx(v.back.getContext('2d'),P);
-    if(e.bg){let im=PG_BGIM.get(e.bg);if(!im){im=new Image();im.src=pgUrl(e.bg);PG_BGIM.set(e.bg,im)}const n=e.bf||1,fps=e.bgr||6;v.def={i:()=>({}),d(X,t){X.ctx.globalAlpha=1;if(im.complete&&im.naturalWidth){X.ctx.imageSmoothingEnabled=false;const f=n>1?Math.floor(t*fps)%n:0;X.ctx.drawImage(im,0,f*PBH,PBW,PBH,0,0,PBW,PBH)}else X.sky()}}}
+    const hb=!!e.hbgi,bk=v.back;if(bk){const w=hb?PBW*4:PBW,hh=hb?PBH*4:PBH;if(bk.width!==w||bk.height!==hh){bk.width=w;bk.height=hh;v.X=bgCtx(bk.getContext('2d'),P)}bk.style.imageRendering=hb?'auto':''}
+    if(e.bg){let im=PG_BGIM.get(e.bg);if(!im){im=new Image();im.src=pgUrl(e.bg);PG_BGIM.set(e.bg,im)}const n=e.bf||1,fps=e.bgr||6;v.def={i:()=>({}),d(X,t){X.ctx.globalAlpha=1;if(im.complete&&im.naturalWidth){const f=n>1?Math.floor(t*fps)%n:0;if(hb){X.ctx.setTransform(1,0,0,1,0,0);X.ctx.imageSmoothingEnabled=true;const w=im.naturalWidth,h=im.naturalHeight/n;X.ctx.drawImage(im,0,f*h,w,h,0,0,X.ctx.canvas.width,X.ctx.canvas.height)}else{X.ctx.imageSmoothingEnabled=false;X.ctx.drawImage(im,0,f*PBH,PBW,PBH,0,0,PBW,PBH)}}else X.sky()}}}
     else v.def=BGT[e.fx]||BGT.sparkle;
     v.S=v.def.i();v.F=fgCtx(v.front.getContext('2d'),P,z);v.FS=e.fx?fgInit(e.fx,e.id.length*7+3):{d:{k:'none'},p:[]}}
   if(!PVRAF)PVRAF=requestAnimationFrame(pvLoop);return v}
@@ -3113,7 +3119,8 @@ function lbHtml(st){if(!pegoCur())return lbHtml0(st);if(!LBOPEN)return '';const 
     :`<div class="lbi"><img src="${pgUrl(e.th)}" alt=""><div><b>${esc(e.n)}</b><small>${esc(e.r||'나의 EGO')}</small><p>${esc(e.i)}</p>${e.q[0]?`<p class="lbq">${esc(e.q.find(x=>x[0]!=='(')||e.q[0])}</p>`:''}</div></div>`).join('')}</div>`}
 
 /* ---- 설정 ---- */
-function applyPegoOpt(){const c=$('opt-pego');if(c)c.checked=PEGO.on}
+function applyPegoOpt(){const c=$('opt-pego');if(c)c.checked=PEGO.on;const h=$('opt-pgimg');if(h)h.checked=!!PEGO.img}
+document.addEventListener('change',ev=>{if(ev.target.id!=='opt-pgimg')return;PEGO.img=ev.target.checked;PG_HC={};PG_ACT={};try{pgStop()}catch(e){}savePego();try{renderPet()}catch(e){}try{renderHeader()}catch(e){}toast(PEGO.img?'EGO·배경을 원본 그림으로 보여 줘요':'EGO·배경을 도트로 보여 줘요');try{pgWarm()}catch(e){}});
 document.addEventListener('change',ev=>{if(ev.target.id!=='opt-pego')return;PEGO.on=ev.target.checked;PG_HC={};savePego();try{renderPet()}catch(e){}try{renderHeader()}catch(e){}
   toast(PEGO.on?(PEGO.list.length?'개인 다마고치 모드를 켰어요':'개인 다마고치 모드를 켰어요. 아래 "EGO 만들기"로 시작해요'):'기본 EGO로 돌아왔어요')});
 document.addEventListener('click',ev=>{if(!ev.target.closest('#pego-go'))return;ev.preventDefault();if(!PEGO.on){PEGO.on=true;applyPegoOpt();PG_HC={};savePego()}
@@ -3301,11 +3308,11 @@ function pgBox(A,W,H){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;
 function pgMeasure(cut){const b=pgBox(cut.A,cut.W,cut.H);if(!b)return null;let sx=0,n=0;const y0=Math.floor(b.y1-b.h*.15);
   for(let y=Math.max(b.y0,y0);y<=b.y1;y++)for(let x=b.x0;x<=b.x1;x++)if(cut.A[y*cut.W+x]){sx+=x;n++}b.fx=n?sx/n:(b.x0+b.x1)/2;return b}
 /* F×F 칸에 발이 바닥·가운데에 오게 넓이 평균 축소 */
-function pgFitS(cut,b,s,F){const {A,D,W}=cut;const ow=Math.max(1,Math.round(b.w*s)),oh=Math.max(1,Math.round(b.h*s));let ox=Math.round(F/2-(b.fx-b.x0)*s);ox=Math.max(1,Math.min(F-1-ow,ox));const oy=F-1-oh;
+function pgFitS(cut,b,s,F,soft){const {A,D,W}=cut;const ow=Math.max(1,Math.round(b.w*s)),oh=Math.max(1,Math.round(b.h*s));let ox=Math.round(F/2-(b.fx-b.x0)*s);ox=Math.max(1,Math.min(F-1-ow,ox));const oy=F-1-oh;
   const out=new ImageData(F,F),o=out.data;
   for(let py=0;py<oh;py++){const sy0=b.y0+py/s,sy1=b.y0+(py+1)/s;for(let px=0;px<ow;px++){const sx0=b.x0+px/s,sx1=b.x0+(px+1)/s;let r=0,g=0,bb=0,n=0,t=0;
     for(let y=Math.floor(sy0);y<Math.max(Math.floor(sy0)+1,Math.ceil(sy1));y++)for(let x=Math.floor(sx0);x<Math.max(Math.floor(sx0)+1,Math.ceil(sx1));x++){if(x>=W||y>=cut.H)continue;const i=y*W+x;t++;if(A[i]){r+=D[i*4];g+=D[i*4+1];bb+=D[i*4+2];n++}}
-    if(n&&n>=t*.45){const X=ox+px,Y=oy+py;if(X<0||X>=F||Y<0||Y>=F)continue;const q=(Y*F+X)*4;o[q]=r/n;o[q+1]=g/n;o[q+2]=bb/n;o[q+3]=255}}}
+    if(n&&(soft||n>=t*.45)){const X=ox+px,Y=oy+py;if(X<0||X>=F||Y<0||Y>=F)continue;const q=(Y*F+X)*4;o[q]=r/n;o[q+1]=soft&&n<t?Math.min(g/n,Math.max(r,bb)/n):g/n;o[q+2]=bb/n;o[q+3]=soft?Math.round(255*n/t):255}}}/* 가장자리 초록 번짐 줄이기 */
   return {img:out,h:oh}}
 function pgPal(imgs,K){const P=[];for(const im of imgs){const d=im.data;for(let i=0;i<d.length;i+=4)if(d[i+3]>127)P.push([d[i],d[i+1],d[i+2]])}if(!P.length)return [];
   let boxes=[P];while(boxes.length<K){let bi=-1,bs=0,bc=0;boxes.forEach((bx,i)=>{if(bx.length<2)return;for(let c=0;c<3;c++){let lo=255,hi=0;for(const p of bx){if(p[c]<lo)lo=p[c];if(p[c]>hi)hi=p[c]}const sc=(hi-lo)*Math.sqrt(bx.length);if(sc>bs){bs=sc;bi=i;bc=c}}});
@@ -3325,6 +3332,7 @@ function pgBgPx(c){const tw=PBW,th=PBH,r=Math.max(tw/c.width,th/c.height),sw=tw/
     for(let yy=Math.floor(b0);yy<Math.max(Math.floor(b0)+1,Math.ceil(b1));yy++)for(let xx=Math.floor(a0);xx<Math.max(Math.floor(a0)+1,Math.ceil(a1));xx++){if(xx<0||yy<0||xx>=c.width||yy>=c.height)continue;const i=(yy*c.width+xx)*4;R+=D[i];G+=D[i+1];B+=D[i+2];n++}
     const q=(y*tw+x)*4;o[q]=R/(n||1);o[q+1]=G/(n||1);o[q+2]=B/(n||1);o[q+3]=255}
   return out}
+function pgBgHi(c){const tw=PBW*4,th=PBH*4,r=Math.max(tw/c.width,th/c.height),sw=tw/r,sh=th/r,sx=(c.width-sw)/2,sy=(c.height-sh)/2;const o=document.createElement('canvas');o.width=tw;o.height=th;const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,sx,sy,sw,sh,0,0,tw,th);return o}
 function pgBgAll(cs){const fr=cs.map(pgBgPx);const pal=pgPal(fr,32);fr.forEach(f=>pgMap(f,pal));return fr}
 const pgHex=c=>c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
 function pgAvg(im,y0,y1){const d=im.data,W=im.width;let r=0,g=0,b=0,n=0;for(let y=y0;y<y1;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(!d[i+3])continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}return n?[r/n,g/n,b/n]:[128,128,128]}
@@ -3373,8 +3381,9 @@ function pgGrid(c){const W=c.width,H=c.height;if(W<40||H<40)return null;const D=
         const cc=pgCrop(c,x0+ins,y0+ins,x1-ins,y1-ins);const w=cc.width,h=cc.height,cx=cc.getContext('2d',{willReadFrequently:true}),im=cx.getImageData(0,0,w,h),d=im.data;
         /* 칸 가장자리에 남은 선 조각은 칸 바탕색으로 */const bd=[];for(let x=0;x<w;x++)bd.push(x*4,((h-1)*w+x)*4);for(let y=0;y<h;y++)bd.push(y*w*4,(y*w+w-1)*4);
         const okb=bd.filter(i=>!(d[i]>150&&d[i+2]>150&&d[i+1]<120)&&!(d[i]+d[i+1]+d[i+2]<150));const md=k=>{const a=okb.map(i=>d[i+k]).sort((p,q)=>p-q);return a.length?a[a.length>>1]:k===1?255:0};const bg=[md(0),md(1),md(2)];
-        const ez=Math.max(2,Math.round(Math.min(w,h)*.07));let ink=0;
-        for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;const edge=x<ez||y<ez||x>=w-ez||y>=h-ez;const line=mode==='mag'?(d[i]>130&&d[i+2]>130&&d[i+1]<140):(d[i]+d[i+1]+d[i+2]<150);
+        const ez=Math.max(2,Math.round(Math.min(w,h)*.07));let ink=0;const LC=mode==='mag'?[253,2,253]:[10,10,10];const dv=[LC[0]-bg[0],LC[1]-bg[1],LC[2]-bg[2]],dl=dv[0]*dv[0]+dv[1]*dv[1]+dv[2]*dv[2]||1;
+        /* 선과 바탕이 섞인 테두리 색(안티에일리어싱) */const mix=i=>{const p0=d[i]-bg[0],p1=d[i+1]-bg[1],p2=d[i+2]-bg[2];const t=(p0*dv[0]+p1*dv[1]+p2*dv[2])/dl;if(t<.12||t>1.15)return false;const e0=p0-t*dv[0],e1=p1-t*dv[1],e2=p2-t*dv[2];return e0*e0+e1*e1+e2*e2<2200};
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;const edge=x<ez||y<ez||x>=w-ez||y>=h-ez;const line=mode==='mag'?(d[i]>130&&d[i+2]>130&&d[i+1]<140)||mix(i):(d[i]+d[i+1]+d[i+2]<150)||mix(i);
           if(edge&&line){d[i]=bg[0];d[i+1]=bg[1];d[i+2]=bg[2];d[i+3]=255;continue}if(!edge){const r=d[i]-bg[0],g=d[i+1]-bg[1],b=d[i+2]-bg[2];if(r*r+g*g+b*b>4000)ink++}}
         cx.putImageData(im,0,0);if(ink>w*h*.004)row.push(cc)}if(row.length)out.push(row)}
     if(out.flat().length>=2)return {rows:out,grid:mode}}
@@ -3409,9 +3418,14 @@ function pgTween(A,B,SA,SB,t){const F=A.width,N=F*F,out=new ImageData(F,F),o=out
     if(t<.5){if(SA.ins[i])src=a;else if(SB.ins[i])src=b;else{src=a;j=SA.near[i]}}else{if(SB.ins[i])src=b;else if(SA.ins[i])src=a;else{src=b;j=SB.near[i]}}
     if(j<0)continue;const q=i*4,p=j*4;o[q]=src[p];o[q+1]=src[p+1];o[q+2]=src[p+2];o[q+3]=255}return out}
 function pgTweenAll(keys,T){const K=keys.length;if(K<2)return keys.slice();const S=keys.map(pgSdf);const out=[];for(let j=0;j<T;j++){const p=j*K/T,a=Math.floor(p),t=p-a,b=(a+1)%K;out.push(t<1e-6?keys[a]:pgTween(keys[a],keys[b],S[a],S[b],t))}return out}
-function pgStripUrl(frames){const S=frames[0].width;const c=document.createElement('canvas');c.width=S;c.height=S*frames.length;const x=c.getContext('2d');frames.forEach((f,i)=>x.putImageData(f,0,i*S));return c.toDataURL('image/png')}
+function pgStripUrl(frames){const S0=frames[0].width,S=Math.min(S0,Math.floor(12000/frames.length));const c=document.createElement('canvas');c.width=S;c.height=S*frames.length;const x=c.getContext('2d');
+  if(S===S0)frames.forEach((f,i)=>x.putImageData(f,0,i*S));else{const t=document.createElement('canvas');t.width=S0;t.height=S0;const tx=t.getContext('2d');x.imageSmoothingQuality='high';frames.forEach((f,i)=>{tx.putImageData(f,0,0);x.drawImage(t,0,i*S,S,S)})}
+  return S0>140?c.toDataURL('image/webp',.9):c.toDataURL('image/png')}
 let PG_ACT={};const PG_KF={};
-function pgKeys(e){return new Promise(res=>{const k=e.id+':'+e.v;if(PG_KF[k])return res(PG_KF[k]);if(!e.act)return res(null);const im=new Image();im.onload=()=>{const S=e.fs,st=e.as,io=e.idl&&e.idl.f>0?1:0,c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+function pgKeysHi(e){const k=e.id+':'+e.v;const io=e.idl&&e.idl.f>0?1:0,S=e.fs;const ld=(u,f)=>new Promise(res=>{if(!u||!f)return res([]);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+    res(Array.from({length:f},(_,j)=>x.getImageData((j%PG_HC8)*S,Math.floor(j/PG_HC8)*S,S,S)))};im.onerror=()=>res([]);im.src=pgUrl(u)});
+  return Promise.all([io?ld(e.hact[0],e.idl.f):Promise.resolve([]),...e.acts.map((a,i)=>ld(e.hact[io+i],a.f))]).then(([idle,...acts])=>PG_KF[k]={idle,acts})}
+function pgKeys(e){if(e._hi){const k=e.id+':'+e.v;if(PG_KF[k])return Promise.resolve(PG_KF[k]);return pgKeysHi(e)}return new Promise(res=>{const k=e.id+':'+e.v;if(PG_KF[k])return res(PG_KF[k]);if(!e.act)return res(null);const im=new Image();im.onload=()=>{const S=e.fs,st=e.as,io=e.idl&&e.idl.f>0?1:0,c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
     if(e.al===1){/* 16칸 격자, 프레임 순서대로 */let o=0;const take=f=>{const r=Array.from({length:f},(_,j)=>{const t=o+j;return x.getImageData((t%PG_COLS)*S,Math.floor(t/PG_COLS)*S,S,S)});o+=f;return r};PG_KF[k]={idle:io?take(e.idl.f):[],acts:e.acts.map(a=>take(a.f))};return res(PG_KF[k])}
     const blk=(b,f)=>Array.from({length:Math.min(f,st)},(_,j)=>x.getImageData(0,(b*st+j)*S,S,S));PG_KF[k]={idle:io?blk(0,e.idl.f):[],acts:e.acts.map((a,i)=>blk(i+io,a.f))};res(PG_KF[k])};im.onerror=()=>res(null);im.src=pgUrl(e.act)})}
 async function pgActStrip(e,k){const key=e.id+':'+e.v+':'+k;if(PG_ACT[key])return PG_ACT[key];const K=await pgKeys(e);if(!K)return null;const fr0=k<0?K.idle:K.acts[k];if(!fr0||!fr0.length)return null;await pgTick();
@@ -3420,7 +3434,7 @@ async function pgActStrip(e,k){const key=e.id+':'+e.v+':'+k;if(PG_ACT[key])retur
 const PG_RFC={};
 function pgRotFrames(e){const k=e.id+':'+e.v;if(PG_RFC[k])return Promise.resolve(PG_RFC[k]);if(!e.rot||!e.rf)return Promise.resolve(null);
   return new Promise(res=>{const im=new Image();im.onload=()=>{const S=e.fs,c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
-    PG_RFC[k]=Array.from({length:e.rf},(_,j)=>x.getImageData((j%PG_COLS)*S,Math.floor(j/PG_COLS)*S,S,S));res(PG_RFC[k])};im.onerror=()=>res(null);im.src=pgUrl(e.rot)})}
+    const RC=e.rc||PG_COLS;PG_RFC[k]=Array.from({length:e.rf},(_,j)=>x.getImageData((j%RC)*S,Math.floor(j/RC)*S,S,S));res(PG_RFC[k])};im.onerror=()=>res(null);im.src=pgUrl(e.rot)})}
 /* 회전 그림이 있는 개인 EGO는 끄는 각도에 맞는 회전 프레임을 그대로 보여 줌(없으면 예전 3D) */
 function hsApply(){const el=hsEl();const e=PEGO.on?pegoCur():null;
   if(el&&e&&e.rot&&e.rf>=8&&el.classList.contains('pgo')){const R=PG_RFC[e.id+':'+e.v];
@@ -3428,9 +3442,11 @@ function hsApply(){const el=hsEl();const e=PEGO.on?pegoCur():null;
       if(a<.5||a>359.5){if(cv)cv.style.display='none';el.style.visibility='';return hsApply1()}
       el.classList.remove('talk','blink');const S=R[0].width;if(!cv){cv=document.createElement('canvas');cv.className='hs3d';el.after(cv)}if(cv.width!==S||cv.height!==S){cv.width=S;cv.height=S}
       const pr=par.getBoundingClientRect(),r=el.getBoundingClientRect(),kk=(pr.width/(par.offsetWidth||pr.width))||1;const h=r.height/kk,left=(r.left-pr.left+r.width/2)/kk,bottom=(pr.bottom-r.bottom)/kk;
-      cv.style.cssText=`display:block;position:absolute;height:${h}px;width:${h}px;left:${left}px;bottom:${bottom}px;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;z-index:1;filter:${el.style.filter||'none'}`;
+      cv.style.cssText=`display:block;position:absolute;height:${h}px;width:${h}px;left:${left}px;bottom:${bottom}px;transform:translateX(-50%);image-rendering:${e._hi?'auto':'pixelated'};pointer-events:none;z-index:1;filter:${el.style.filter||'none'}`;
       el.style.visibility='hidden';cv.getContext('2d').putImageData(R[Math.round(a/360*R.length)%R.length],0,0);return}
     pgRotFrames(e).then(()=>{if(HROT%360)hsApply()})}
+  if(el&&e&&e._hi&&!(e.rot&&e.rf>=8)&&el.classList.contains('pgo')){/* 원본 그림 + 회전 그림 없음: 납작하게 돌기(뒤쪽은 뒷모습) */const a=((HROT%360)+360)%360,cs=Math.cos(a*Math.PI/180);const cv=el.parentNode&&el.parentNode.querySelector(':scope>.hs3d');if(cv)cv.style.display='none';el.style.visibility='';
+    if(a<.5||a>359.5){el.style.removeProperty('transform');el.style.removeProperty('background-position');return}el.classList.remove('talk','blink');el.style.transform=`translateX(-50%) scaleX(${(cs<0?-1:1)*Math.max(.06,Math.abs(cs))})`;el.style.backgroundPosition=cs<0?'0 100%':'0 0';return}
   return hsApply1()}
 async function pgWarm(){const e=pegoCur();if(e&&e.rot)pgRotFrames(e);if(!e||!e.act)return;if(e.idl.f)await pgActStrip(e,-1);for(let k=0;k<e.acts.length;k++){await pgActStrip(e,k);await new Promise(r=>setTimeout(r,60))}}
 setTimeout(pgWarm,4000);
@@ -3441,7 +3457,7 @@ const pgNewAct=k=>({n:'',q:'',d:'',r:k===PG_IDX?8:12});
 function pgEdOpen(id){const e=id?PEGO.list.find(x=>x.id===id):null;const T=e&&e.tq||{};
   PG_ED={k:Math.random().toString(36).slice(2,8),id:e?e.id:'',F:e?e.fs:PG_F,con:'',n:e?e.n:'',r:e?e.r:'',i:e?e.i:'',bgn:e?e.bgn:'',qt:e?e.q.join('\n'):'',raw:e?pgToRaw(e):'',pbad:[],fx:e?e.fx:'sparkle',tol:2,src:[],bgsrc:[],bgfr:[],bgr:e?e.bgr:6,bgm:'',fr:[],bgpx:null,err:'',busy:'',msg:'',pmsg:'',
     nf:e?(e.nf||16):16,na:e?e.acts.length:4,ffrac:e?e.ff:0,acts:Array.from({length:PG_AMAX+1},(_,k)=>{if(k===PG_IDX)return e&&e.idl.f?{n:e.idl.n,q:'',d:'',r:e.idl.r}:pgNewAct(k);const a=e&&e.acts[k];return a?{n:a.n,q:a.q,d:'',r:a.r||Math.round(pgClamp(a.f/(a.s||1.2),2,60,12))}:pgNewAct(k)}),
-    rot:e?e.rf>0:true,apn:Array(PG_AMAX+2).fill(0),asrc:Array.from({length:PG_AMAX+2},()=>[]),afr:Array.from({length:PG_AMAX+2},()=>[])};
+    hfr:[],hafr:Array.from({length:PG_AMAX+2},()=>[]),hre:new Set(),hold:e||null,rot:e?e.rf>0:true,apn:Array(PG_AMAX+2).fill(0),asrc:Array.from({length:PG_AMAX+2},()=>[]),afr:Array.from({length:PG_AMAX+2},()=>[])};
   PG_TQ.forEach(([k])=>PG_ED[k]=(T[k.slice(1)]||[]).join('\n'));
   if(e){const D=PG_ED;const S=e.fs;const im=new Image();im.onload=()=>{if(PG_ED!==D)return;const c=document.createElement('canvas');c.width=S;c.height=S*5;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
       for(let i=0;i<5;i++)D.fr[i]=x.getImageData(0,i*S,S,S);pgPaint()};im.src=pgUrl(e.spr);
@@ -3502,19 +3518,20 @@ function pgPrevAct(k){const D=PG_ED;const sp=document.querySelector('#pego .pgsp
   const u=pgStripUrl(fr);const fps=k===PG_ROT?16:pgClamp(D.acts[k].r,2,60,12);const step=fr.length>1?1000/fps:400;
   clearInterval(PG_PV);sp.classList.remove('talk');sp.classList.add('pgpa');sp.style.setProperty('--act',`url(${u})`);sp.style.setProperty('--as',(fr.length*100)+'%');let n=0;const stop=Math.max(fr.length*step*2.2,1500);const t0=performance.now();
   const tick=()=>{const i=n%fr.length;sp.style.setProperty('--ap',fr.length>1?(i/(fr.length-1)*100)+'%':'0%');n++;if(performance.now()-t0>stop){clearInterval(PG_PV);sp.classList.remove('pgpa');sp.classList.add('talk')}};tick();PG_PV=setInterval(tick,step)}
-async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];let Ht=0;const auto=!D.src[0]&&(!D.fr[0]||D.fauto);const ms=c=>{const cut=pgCut(c,D.tol,true);return {cut,b:pgMeasure(cut)}};
+async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];let Ht=0;
+  const NT=D.src.filter(Boolean).length+D.asrc.reduce((a,x)=>a+(x?x.length:0),0);const HF=D.HF=NT<=120?256:NT<=300?192:144;const hi=(m,s)=>pgFitS(m.cut,m.b,s*HF/F,HF,true).img;D.hconv=true;const auto=!D.src[0]&&(!D.fr[0]||D.fauto);const ms=c=>{const cut=pgCut(c,D.tol,true);return {cut,b:pgMeasure(cut)}};
   D.busy='도트로 바꾸는 중…';renderPego(true);await pgTick();
-  try{if(D.src[0]){const m=ms(D.src[0]);if(!m.b)throw '정면 그림에서 캐릭터를 찾지 못했어요. 배경 지우기를 "약하게"로 바꾸거나 초록 단색 배경 그림을 넣어 주세요.';const s=Math.min((F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',0,pgFitS(m.cut,m.b,s,F)]);Ht=m.b.h*s;D.fauto=false;D.ffrac=m.b.h/m.cut.H}
+  try{if(D.src[0]){const m=ms(D.src[0]);if(!m.b)throw '정면 그림에서 캐릭터를 찾지 못했어요. 배경 지우기를 "약하게"로 바꾸거나 초록 단색 배경 그림을 넣어 주세요.';const s=Math.min((F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',0,pgFitS(m.cut,m.b,s,F),0,hi(m,s)]);Ht=m.b.h*s;D.fauto=false;D.ffrac=m.b.h/m.cut.H}
     else if(D.fr[0]&&!auto){const b=pgBox(D.fr[0].data.filter((_,i)=>i%4===3),F,F);Ht=b?Math.max(8,b.h-2):F-3}
-    for(let i=1;i<5;i++){if(!D.src[i])continue;await pgTick();const m=ms(D.src[i]);if(m.b)fit.push(['f',i,pgFitS(m.cut,m.b,Math.min(Ht/m.b.h,(F-3)/m.b.h,(F-3)/m.b.w),F)])}
+    for(let i=1;i<5;i++){if(!D.src[i])continue;await pgTick();const m=ms(D.src[i]);if(m.b){const s1=Math.min(Ht/m.b.h,(F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',i,pgFitS(m.cut,m.b,s1,F),0,hi(m,s1)])}}
     for(const k of [PG_IDX,...Array.from({length:PG_AMAX},(_,i)=>i),PG_ROT]){const S=D.asrc[k];if(!S||!S.length)continue;const M=[];for(const c of S){await pgTick();const m=ms(c);if(m.b)M.push(m)}if(!M.length)continue;
       let s=1e9;for(const m of M){const base=!Ht?1e9:D.ffrac?Ht/(D.ffrac*m.cut.H):Ht/m.b.h;s=Math.min(s,base,(F-3)/m.b.h,(F-3)/m.b.w)}
       if(!Ht){/* 기본 자세 그림이 없으면 기본 동작 크기를 기준으로 */const hs=M.map(m=>m.b.h).sort((p,q)=>p-q);Ht=hs[hs.length-1]*s;const ch=M.map(m=>m.cut.H).sort((p,q)=>p-q);D.ffrac=hs[hs.length-1]/ch[ch.length>>1]}
-      D.afr[k]=[];M.forEach((m,j)=>fit.push(['a',k,pgFitS(m.cut,m.b,s,F),j]))}
-    if(fit.length){const pal=pgPal(fit.map(x=>x[2].img),44);for(const x of fit){pgMap(x[2].img,pal);pgLine(x[2].img);if(x[0]==='f')D.fr[x[1]]=x[2].img;else D.afr[x[1]][x[3]]=x[2].img}}
-    if(!D.src[3]&&(D.afr[PG_ROT]||[])[8])D.fr[3]=D.afr[PG_ROT][8];if(!D.src[4]&&(D.afr[PG_ROT]||[])[16])D.fr[4]=D.afr[PG_ROT][16];/* 옆·뒷모습은 회전 그림에서 */
-    if(auto){const f0=(D.afr[PG_IDX]||[]).find(Boolean)||(D.afr.find(a=>a&&a.some(Boolean))||[]).find(Boolean);if(f0){D.fr[0]=f0;D.fauto=true}}
-    if(D.bgsrc.length){D.bgfr=pgBgAll(D.bgsrc);D.bgpx=D.bgfr[0]}D.err=''}catch(e){D.err=typeof e==='string'?e:'그림을 바꾸지 못했어요. 다른 그림으로 해 보세요.'}D.busy=''}
+      D.afr[k]=[];D.hafr[k]=[];D.hre.add(k);M.forEach((m,j)=>fit.push(['a',k,pgFitS(m.cut,m.b,s,F),j,hi(m,s)]))}
+    if(fit.length){const pal=pgPal(fit.map(x=>x[2].img),44);for(const x of fit){pgMap(x[2].img,pal);pgLine(x[2].img);if(x[0]==='f'){D.fr[x[1]]=x[2].img;D.hfr[x[1]]=x[4]}else{D.afr[x[1]][x[3]]=x[2].img;D.hafr[x[1]][x[3]]=x[4]}}}
+    if(!D.src[3]&&(D.afr[PG_ROT]||[])[8]){D.fr[3]=D.afr[PG_ROT][8];D.hfr[3]=(D.hafr[PG_ROT]||[])[8]}if(!D.src[4]&&(D.afr[PG_ROT]||[])[16]){D.fr[4]=D.afr[PG_ROT][16];D.hfr[4]=(D.hafr[PG_ROT]||[])[16]}/* 옆·뒷모습은 회전 그림에서 */
+    if(auto){const f0=(D.afr[PG_IDX]||[]).find(Boolean)||(D.afr.find(a=>a&&a.some(Boolean))||[]).find(Boolean);if(f0){D.fr[0]=f0;D.fauto=true;const kk=(D.afr[PG_IDX]||[]).find(Boolean)?PG_IDX:D.afr.findIndex(a=>a&&a.some(Boolean));const jj=(D.afr[kk]||[]).findIndex(Boolean);D.hfr[0]=(D.hafr[kk]||[])[jj]}}
+    if(D.bgsrc.length){D.bgfr=pgBgAll(D.bgsrc);D.bgpx=D.bgfr[0];D.hbg=D.bgsrc.map(pgBgHi)}D.err=''}catch(e){D.err=typeof e==='string'?e:'그림을 바꾸지 못했어요. 다른 그림으로 해 보세요.'}D.busy=''}
 async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;const notes=[],warn=[];D.busy='그림을 나누는 중…';D.err='';renderPego(true);
   let reset=false,base=false;const NA0=pgNA();const slots=[PG_IDX,...Array.from({length:NA0},(_,k)=>k),...(D.rot?[PG_ROT]:[]),...Array.from({length:PG_AMAX-NA0},(_,k)=>NA0+k)];const firstEmpty=()=>slots.find(k=>!D.asrc[k].length&&!(D.afr[k]||[]).filter(Boolean).length);
   const nm=k=>k===PG_IDX?'기본 동작':k===PG_ROT?'회전':'동작 '+(k+1);const NF=pgNF(),NP=Math.ceil(NF/PG_KEY);const parts=k=>k===PG_ROT?Math.ceil(PG_RN/PG_KEY):NP;const have=k=>D.asrc[k].length||(D.afr[k]||[]).filter(Boolean).length;const chk=(k,n)=>{const want=k===PG_ROT?PG_KEY:Math.min(PG_KEY,NF);if(n<want)warn.push(`${nm(k)}: 그림 한 장에서 ${n}장만 찾았어요(${want}장 필요)`)};const done=new Set();
@@ -3546,8 +3563,17 @@ async function pgSave(){const D=PG_ED;if(!D||D.busy)return;D.n=(D.n||'').trim()|
   /* 그림 띠: 16칸씩 가로로 놓고 줄을 바꿔 가며 [기본 동작 프레임들][동작1 프레임들]… 순서대로 (프레임이 많아도 캔버스가 너무 길어지지 않게) */
   const S=D.F;let act='';if(all.length){const c=document.createElement('canvas');c.width=S*PG_COLS;c.height=S*Math.ceil(all.length/PG_COLS);const x=c.getContext('2d');all.forEach((im,j)=>x.putImageData(im,(j%PG_COLS)*S,Math.floor(j/PG_COLS)*S));act=c.toDataURL('image/png')}
   const RF=D.rot?(D.afr[PG_ROT]||[]).filter(Boolean).slice(0,PG_RN):[];let rot='';if(RF.length){const S2=D.F,c=document.createElement('canvas');c.width=S2*PG_COLS;c.height=S2*Math.ceil(RF.length/PG_COLS);const x=c.getContext('2d');RF.forEach((im,j)=>x.putImageData(im,(j%PG_COLS)*S2,Math.floor(j/PG_COLS)*S2));rot=c.toDataURL('image/png')}
+  /* 원본 그림 묶음(설정에서 "원본 그림으로" 볼 때) — 새로 바꾼 칸은 새 그림, 안 바꾼 칸은 예전 원본을 그대로 */
+  const O=D.hold,HF=D.HF||(O&&O.hfs)||0,io0=O&&O.idl&&O.idl.f>0?1:0;const wp=c=>{const u=c.toDataURL('image/webp',.88);return u.startsWith('data:image/webp')?u:c.toDataURL('image/png')};
+  const grid=(fr,C)=>{const c=document.createElement('canvas');c.width=HF*C;c.height=HF*Math.ceil(fr.length/C);const x=c.getContext('2d');fr.forEach((im,j)=>x.putImageData(im,(j%C)*HF,Math.floor(j/C)*HF));return wp(c)};
+  const hblk=k=>{const f=(D.hafr[k]||[]).filter(Boolean).slice(0,PG_FMAX);if(D.hre.has(k))return f.length&&f[0].width===HF?grid(f,PG_HC8):'';if(!O||!O.hact||O.hfs!==HF)return '';return k===PG_IDX?(io0?O.hact[0]||'':''):(O.hact[io0+k]||'')};
+  let hspr='',hact=[],hrot='',hbg='';
+  if(HF){const H0=D.hfr[0];if(H0&&H0.width===HF){const H=[0,1,2,3,4].map(i=>D.hfr[i]&&D.hfr[i].width===HF?D.hfr[i]:H0);const c=document.createElement('canvas');c.width=HF;c.height=HF*5;const x=c.getContext('2d');H.forEach((f,i)=>x.putImageData(f,0,i*HF));hspr=wp(c)}else if(O&&O.hfs===HF)hspr=O.hspr||'';
+    if(hspr){if(IF.length)hact.push(hblk(PG_IDX));for(let k=0;k<pgNA();k++)if((D.afr[k]||[]).filter(Boolean).length)hact.push(hblk(k));if(hact.some(x=>!x))hact=[];
+      if(RF.length){const HR=(D.hafr[PG_ROT]||[]).filter(Boolean).slice(0,PG_RN);hrot=D.hre.has(PG_ROT)?(HR.length===RF.length&&HR[0].width===HF?grid(HR,PG_HC8):''):(O&&O.hfs===HF?O.hrot||'':'')}
+      if(D.hbg&&D.hbg.length){const c=document.createElement('canvas'),w=PBW*4,h=PBH*4;c.width=w;c.height=h*D.hbg.length;const x=c.getContext('2d');D.hbg.forEach((b,i)=>x.drawImage(b,0,i*h));hbg=wp(c)}else if(O&&D.bgfr&&O.bf===D.bgfr.length)hbg=O.hbg||''}}
   const spr=pgSprite(D);const th=pgCv(D.fr[0]).toDataURL('image/png');let bg='';if(D.bgfr.length){const c=document.createElement('canvas');c.width=PBW;c.height=PBH*D.bgfr.length;const x=c.getContext('2d');D.bgfr.forEach((f,i)=>x.putImageData(f,0,i*PBH));bg=c.toDataURL('image/png')}const tq={};PG_TQ.forEach(([k])=>tq[k.slice(1)]=pgLines(D[k]));
-  const e=cleanPego({list:[{id:old?old.id:'p'+Date.now().toString(36),n:D.n,r:(D.r||'').trim(),i:(D.i||'').trim(),bgn:(D.bgn||'').trim(),q:q.slice(0,24),spr,th,bg,act,acts:AL.map(m=>({n:m.n,q:m.q,f:m.f.length,r:m.r})),idl:{n:(D.acts[PG_IDX].n||'').trim(),f:IF.length,r:pgClamp(D.acts[PG_IDX].r,2,60,8)},as:PG_KEY,al:1,nf:pgNF(),rot,rf:RF.length,fs:S,ff:D.ffrac||0,bf:Math.max(1,D.bgfr.length),bgr:D.bgr,tq,bgc:pgColors(D),fx:D.fx,at:today(),v:(old?old.v:0)+1,pub:old?old.pub:'',src:old?old.src:''}]}).list[0];
+  const e=cleanPego({list:[{id:old?old.id:'p'+Date.now().toString(36),n:D.n,r:(D.r||'').trim(),i:(D.i||'').trim(),bgn:(D.bgn||'').trim(),q:q.slice(0,24),spr,th,bg,act,acts:AL.map(m=>({n:m.n,q:m.q,f:m.f.length,r:m.r})),idl:{n:(D.acts[PG_IDX].n||'').trim(),f:IF.length,r:pgClamp(D.acts[PG_IDX].r,2,60,8)},as:PG_KEY,al:1,nf:pgNF(),rot,rf:RF.length,hspr,hact,hrot,hbg,hfs:hspr?HF:0,fs:S,ff:D.ffrac||0,bf:Math.max(1,D.bgfr.length),bgr:D.bgr,tq,bgc:pgColors(D),fx:D.fx,at:today(),v:(old?old.v:0)+1,pub:old?old.pub:'',src:old?old.src:''}]}).list[0];
   if(!e||!e.spr){D.err='EGO를 만들지 못했어요. 그림이 너무 크면 동작 수를 줄여 보세요.';renderPego(true);return}
   if(old)PEGO.list[PEGO.list.indexOf(old)]=e;else PEGO.list.push(e);PEGO.cur=e.id;PEGO.on=true;PG_ED=null;PG_HC={};applyPegoOpt();savePego();pgImgSave(e);
   try{const l=e.q.find(x=>x[0]!=='(');petBubble=l?`"${l}" -${e.n}-`:''}catch(x){}renderPet();renderPego(true);toast(`${e.n} EGO가 형성됐어요!`);setTimeout(pgWarm,300);
