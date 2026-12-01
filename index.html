@@ -508,6 +508,34 @@ body.petfs-on{overflow:hidden}
 .pgafr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.pgafr canvas{width:100%;aspect-ratio:1/1;image-rendering:pixelated;border:1px dashed var(--line);border-radius:6px;background:repeating-conic-gradient(#0000 0 25%,#8881 0 50%) 0 0/8px 8px}.pgafr canvas.ok{border-style:solid;border-color:var(--ink)}
 .pgadd{flex:1 1 auto;min-height:40px;font-size:13px;font-weight:700}
 
+.stbtn{width:44px;padding:0;border-radius:50%;font-size:20px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+body.study-on{overflow:hidden}
+.study{position:fixed;inset:0;z-index:90;background:#000;color:#cfd3da;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-user-select:none;user-select:none}
+.study[hidden]{display:none}
+.study .stin{display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform 2s ease,opacity .6s;width:100%;max-width:420px;padding:0 16px}
+.study.dim .stin{opacity:.6}
+.stname{font-size:16px;color:#8b93a1}
+.sttime{font-size:80px;font-weight:200;letter-spacing:2px;color:#e8eaee;font-variant-numeric:tabular-nums;line-height:1}
+.stsub{font-size:13px;color:#6b7280}
+.stpet{width:100%;margin:8px 0 0}
+.study .pet{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;margin:0;color:#e8eaee;box-shadow:none}
+.study .pet>div:not(.bubble){display:none}
+.study .pet .stage{transform:scale(1.45);transform-origin:50% 0;margin:12px auto 84px;width:150px}
+.study .pet .bubble{max-width:92%}
+.stmus{display:flex;gap:10px;align-items:center;margin-top:2px}.stmus[hidden]{display:none}
+.stmus button{width:54px;height:54px;min-height:0;border-radius:50%;background:#15171b;border:1px solid #2a2d33;color:#e8eaee;font-size:20px;padding:0}
+.stmus span{font-size:12px;color:#6b7280;min-width:40px}
+.stend{margin-top:16px;background:transparent;border:1px solid #2a2d33;color:#8b93a1;min-height:42px;padding:0 18px;font-size:13px}
+.stchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.stchips button{min-height:36px;padding:0 12px;font-size:13px;border-radius:999px}
+.stgo{width:100%;min-height:52px;font-size:17px}
+.sttd{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}.sttd>b{font-size:18px;display:block}.sttd>span{font-size:12px;color:var(--mute)}
+.sttd ul,.stday ul{list-style:none;margin:8px 0 0;padding:0}.sttd li,.stday li{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:3px 0}.stday ul{padding:0 2px 8px}
+.stday{border-bottom:1px solid var(--line)}.stdh{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;padding:8px 2px;min-height:44px;font-size:14px;color:var(--ink);border-radius:0}.stdh b{margin-left:auto;font-weight:600}.stdh i{font-style:normal;color:var(--mute);width:14px}
+.pgtabs{margin:0 0 10px}.pgbs{margin:0 0 8px}
+.pgimp{display:flex;gap:6px;margin-bottom:8px}.pgimp input{flex:1 1 auto;min-width:0;text-transform:uppercase}.pgimp button{flex:0 0 auto;padding:0 14px}
+.pgheart{color:#e5484d;font-weight:700;font-size:13px;align-self:center;padding:0 4px;white-space:nowrap}
+.pgbc .pgi{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute);font-size:12px}
+
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -516,7 +544,7 @@ body.petfs-on{overflow:hidden}
 <body>
 <div id="splash" aria-live="polite"><div class="spl"><img src="icon-192.png" alt=""><b>운동 기록</b><i class="spin" aria-hidden="true"></i><small id="spl-t">불러오는 중…</small></div></div>
 <div class="app">
-<header class="top"><button type="button" class="hav" id="hav" aria-label="EGO 크게 보기"></button><button type="button" class="hbub" id="hbub" aria-live="polite"></button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></header>
+<header class="top"><button type="button" class="hav" id="hav" aria-label="EGO 크게 보기"></button><button type="button" class="hbub" id="hbub" aria-live="polite"></button><button type="button" class="stbtn" id="stbtn" aria-label="자습 모드">📖</button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></header>
 <div class="dtrow"><h1>운동 기록</h1><input type="date" id="dt" aria-label="날짜" style="width:auto"></div>
 <nav class="tabs"><a href="#log" id="t-log">운동</a><a href="#diet" id="t-diet">식단</a><a href="#history" id="t-history">누적기록</a><a href="#body" id="t-body">정보</a><a href="#friends" id="t-friends" hidden>친구<i class="bdg" id="fr-bdg" hidden></i></a><a href="#profile" id="t-profile" hidden>프로필</a></nav>
 
@@ -656,7 +684,7 @@ body.petfs-on{overflow:hidden}
 <div id="askdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ask-t"><b id="ask-t" style="font-size:18px"></b><p class="note" id="ask-d"></p><div class="dlgb"><button type="button" id="ask-no">아니오</button><button type="button" id="ask-yes" class="pri" style="background:var(--red);border-color:var(--red);color:#fff">예</button></div></div></div>
 <script src="firebase.js"></script><script>window.FB_CONFIG={"apiKey": "AIzaSyBiyLOeg7qBtxfPfEV4IP_ptnq7IYgWEi8", "authDomain": "workout-2a9ad.firebaseapp.com", "projectId": "workout-2a9ad", "storageBucket": "workout-2a9ad.firebasestorage.app", "messagingSenderId": "257274566873", "appId": "1:257274566873:web:803d87cadb3eb29c9446c8"}</script>
 <script>
-(function(){var K=['wk-records','wk-equip','wk-pet2','wk-profile','wk-routines','wk-meals','wk-myfoods','wk-recipes','wk-pego'];
+(function(){var K=['wk-records','wk-equip','wk-pet2','wk-profile','wk-routines','wk-meals','wk-myfoods','wk-recipes','wk-pego','wk-study'];
 window.wkBackup=function(){var o={app:'운동기록',v:1,at:new Date().toISOString(),data:{}};K.forEach(function(k){var v=localStorage.getItem(k);if(v!=null)o.data[k]=v});var d=new Date(),p=function(n){return(n<10?'0':'')+n};var name='운동기록_백업_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+'.json';var txt=JSON.stringify(o);
  if(window.AndroidBridge)return AndroidBridge.saveBackup(name,txt);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;a.click()};
 window.wkRestore=function(file,cb){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!o.data)throw 0;K.forEach(function(k){if(typeof o.data[k]==='string')localStorage.setItem(k,o.data[k])});localStorage.setItem('wk-seeded','1');cb(true)}catch(e){cb(false)}};r.readAsText(file)};})();
@@ -1198,7 +1226,7 @@ const newSeed=()=>Math.floor(Math.random()*2**31);
 function parkCur(){const c=PETD.cur;if(!c)return;const xp=Math.max(0,totalXP().xp-(+c.startXP||0)+(+c.bonus||0));if(xp<=0)return;PETD.kept=PETD.kept||[];PETD.kept.unshift({animal:c.animal,variant:c.variant,seed:c.seed,name:c.name,xp,startDate:c.startDate||today(),at:today()});PETD.kept=PETD.kept.slice(0,60)}
 function keptHtml(){const K=PETD.kept||[];if(!K.length)return '';return `<p class="sst" style="margin:12px 0 2px">키운 동물 ${K.length} · 다른 동물로 바꿔도 성장 그대로 보관돼요</p><div class="medg kept">${K.map((k,i)=>{const ok=!!ANI[k.animal];const st=stageOf(k.xp);return `<div>${ok?`<span class="mini-spr">${petImg(k.animal,k.variant,k.seed,st,'happy')}</span>`:'<span class="mini-spr" style="display:flex;align-items:center;justify-content:center;font-size:24px">📦</span>'}<b style="display:block;font-size:11px">${esc(k.name||'')}</b>${stgName(st)}${ok?`<button type="button" class="nmed" data-revive="${i}" style="margin-top:2px">키우기</button>`:'<small>업데이트 후 보여요</small>'}</div>`}).join('')}</div>`}
 const dkey=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
-function totalXP(){let xp=0;const recs=records.filter(r=>r&&r.date);
+function totalXP0(){let xp=0;const recs=records.filter(r=>r&&r.date);
   recs.forEach(r=>{xp+=20+Math.min(+r.sets||0,30)*0.5+(+r.kcal?.total||0)/25+(r.run?(+r.run.km||0)*3:0)+(r.swim?(+r.swim.m||0)/1000*4:0)});
   xp+=Object.values(MEALS).filter(m=>m.items?.length).length*6;
   const ds=new Set(recs.map(r=>r.date));let st=0;const d=new Date(today());if(!ds.has(today()))d.setDate(d.getDate()-1);while(ds.has(dkey(d))){st++;d.setDate(d.getDate()-1)}
@@ -2996,7 +3024,7 @@ function cleanPego(d){d=d||{};const hex=x=>/^[0-9a-fA-F]{6}$/.test(x||'')?x:'';c
   const list=(Array.isArray(d.list)?d.list:[]).filter(e=>e&&typeof e==='object'&&img(e.spr,200000)).slice(0,PG_MAX).map(e=>({id:String(e.id||('p'+Math.random().toString(36).slice(2,9))).slice(0,16),
     n:String(e.n||'나의 EGO').slice(0,12),r:String(e.r||'').slice(0,16),i:String(e.i||'').slice(0,90),bgn:String(e.bgn||'').slice(0,14),
     q:(Array.isArray(e.q)?e.q:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,90)).slice(0,24),
-    spr:e.spr,th:img(e.th,60000),bg:img(e.bg,120000),act:img(e.act,400000),acts:img(e.act,400000)&&Array.isArray(e.acts)?e.acts.filter(a=>a&&typeof a==='object').slice(0,6).map(a=>({n:String(a.n||'').slice(0,10),q:String(a.q||a.l||'').slice(0,60),f:Math.max(1,Math.min(4,+a.f||(a.b?2:1)))})):[],as:+e.as===4?4:2,rows:Math.max(1,Math.min(24,+e.rows||8)),ff:+e.ff>0&&+e.ff<=1?+e.ff:0,tq:pgTq(e.tq),bgc:(Array.isArray(e.bgc)?e.bgc:[]).map(hex).filter(Boolean).slice(0,3),fx:typeof e.fx==='string'&&(e.fx===''||FG[e.fx])?e.fx:'sparkle',at:String(e.at||'').slice(0,10),v:+e.v||0}));
+    pub:/^[A-Z0-9]{6,12}$/.test(e.pub||'')?e.pub:'',src:/^[A-Z0-9]{6,12}$/.test(e.src||'')?e.src:'',spr:e.spr,th:img(e.th,60000),bg:img(e.bg,120000),act:img(e.act,400000),acts:img(e.act,400000)&&Array.isArray(e.acts)?e.acts.filter(a=>a&&typeof a==='object').slice(0,6).map(a=>({n:String(a.n||'').slice(0,10),q:String(a.q||a.l||'').slice(0,60),f:Math.max(1,Math.min(4,+a.f||(a.b?2:1)))})):[],as:+e.as===4?4:2,rows:Math.max(1,Math.min(24,+e.rows||8)),ff:+e.ff>0&&+e.ff<=1?+e.ff:0,tq:pgTq(e.tq),bgc:(Array.isArray(e.bgc)?e.bgc:[]).map(hex).filter(Boolean).slice(0,3),fx:typeof e.fx==='string'&&(e.fx===''||FG[e.fx])?e.fx:'sparkle',at:String(e.at||'').slice(0,10),v:+e.v||0}));
   return {on:!!d.on,cur:String(d.cur||''),list}}
 function pgTq(t){t=t&&typeof t==='object'?t:{};const L=v=>(Array.isArray(v)?v:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,60)).slice(0,6);return {h:L(t.h),b:L(t.b),l:L(t.l),s:L(t.s),a:L(t.a)}}
 let pgSaveT=0;
@@ -3048,8 +3076,8 @@ function renderPet(){renderPet0.apply(this,arguments);renderPetPost();try{render
 function renderPego(force){const o=$('petfs');if(!o)return;let box=$('pego');if(!box){box=document.createElement('div');box.id='pego';box.className='pego';o.appendChild(box)}
   if(!PEGO.on){box.hidden=true;if(box.innerHTML)box.innerHTML='';PG_SIG='';return}box.hidden=false;
   const n=pegoSlots(),cur=pegoCur();const sig=[n,cur&&cur.id,PEGO.list.map(e=>e.id+e.v).join(','),PG_ED?PG_ED.k:''].join('|');if(!force&&sig===PG_SIG)return;PG_SIG=sig;
-  box.innerHTML=pgListHtml(n,cur)+(PG_ED?pgEdHtml():'');if(PG_ED)pgPaint()}
-function pgListHtml(n,cur){let D=1;try{D=petState().st+1}catch(e){}const nx=(Math.floor(D/10)+1)*10;const used=Math.min(PEGO.list.length,n);
+  box.innerHTML=(typeof pgListHtml==='function'?pgListHtml:pgListHtml0)(n,cur)+(PG_ED?pgEdHtml():'');if(PG_ED)pgPaint()}
+function pgListHtml0(n,cur){let D=1;try{D=petState().st+1}catch(e){}const nx=(Math.floor(D/10)+1)*10;const used=Math.min(PEGO.list.length,n);
   return `<div class="pgh"><b>개인 EGO</b><span class="pgcnt">${used}/${n}칸</span></div><p class="note" style="margin:2px 0 8px">10단계마다 칸이 하나씩 늘어요 · 다음 칸은 <b>${nx}단계</b>에서 열려요 (지금 ${D}단계)</p>
   <div class="pgl">${PEGO.list.map((e,i)=>{const lk=i>=n,on=cur&&cur.id===e.id;return `<div class="pgc${on?' on':''}${lk?' lk':''}"><img src="${pgUrl(e.th)}" alt=""><div class="pgt"><b>${esc(e.n)}</b><small>${lk?`🔒 ${i*10}단계에서 열려요`:esc(e.r||'나의 EGO')}</small></div>
     <div class="pgb">${lk?'':on?'<span class="pgnow">함께하는 중</span>':`<button type="button" data-pgsel="${e.id}">함께하기</button>`}<button type="button" data-pged="${e.id}">수정</button><button type="button" class="pgx" data-pgdel="${e.id}">삭제</button></div></div>`}).join('')}</div>
@@ -3371,6 +3399,144 @@ document.addEventListener('pointermove',()=>{if(!PG_SP)return;PG_SP.acc+=Math.ab
 document.addEventListener('pointerup',()=>{const s=PG_SP;PG_SP=null;if(!s||!pegoCur())return;const dt=Math.max(1,Date.now()-s.t);if(s.acc>=300&&s.acc/dt>=.45)setTimeout(pgDizzy,350)});
 function pgDizzy(){const e=pegoCur();if(!e)return;const T=e.tq||{};pgSay(T.s&&T.s.length?pick(T.s):'(눈이 빙글빙글 돈다.)');const st=$('petpoke');if(st){st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake');setTimeout(()=>st.classList.remove('shake'),900)}}
 
+/* v3.49 */
+/* ---- 처음 열면 기본 화면: 진행 중 루틴도 접어서 시작(입력 내용은 그대로) ---- */
+(function(){const f=()=>{try{if(S&&S.items&&S.items.length){S.hide=true;S.fs=false;try{renderChips();renderToday();update()}catch(e){}}}catch(e){}try{if(typeof flFsOpen==='function'&&flFsOpen())flFsClose()}catch(e){}};setTimeout(f,0);setTimeout(f,1200);setTimeout(f,3500)})();
+
+/* ---- 자습 모드 ---- */
+let STUDY={d:{},last:[]};let SRUN=null;let STDB=false;
+function cleanStudy(x){x=x||{};const d={};const ks=Object.keys(x.d||{}).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-400);
+  for(const k of ks){const o={};for(const [n,m] of Object.entries(x.d[k]||{})){const nm=String(n).trim().slice(0,20);const v=Math.max(0,Math.min(1440,Math.round(+m||0)));if(nm&&v)o[nm]=(o[nm]||0)+v}if(Object.keys(o).length)d[k]=o}
+  return {d,last:(Array.isArray(x.last)?x.last:[]).map(s=>String(s).trim().slice(0,20)).filter(Boolean).slice(0,8)}}
+try{STUDY=cleanStudy(JSON.parse(localStorage.getItem('wk-study')||'null'))}catch(e){}
+function saveStudy(){try{localStorage.setItem('wk-study',JSON.stringify(STUDY))}catch(e){}(async()=>{try{if(db)await db.doc('config/study').set(STUDY)}catch(e){}})()}
+function studyListen(){try{db.doc('config/study').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d){const L=cleanStudy(d);/* 기기에만 있던 날짜는 합침 */
+    for(const k in STUDY.d)if(!L.d[k])L.d[k]=STUDY.d[k];STUDY=L;try{localStorage.setItem('wk-study',JSON.stringify(STUDY))}catch(e){}}else if(Object.keys(STUDY.d).length)saveStudy();
+    try{renderPet()}catch(e){}if($('stsheet')&&!$('stsheet').hidden)renderStudySheet()},()=>{})}catch(e){}}
+const stSum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
+const stFmt=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?(r?`${h}시간 ${r}분`:`${h}시간`):`${r}분`};
+/* 하루 합계 1시간 이상 → 30, 1시간 더할 때마다 +10, 최대 60 */
+const stXPday=t=>t>=60?Math.min(60,30+10*Math.floor((t-60)/60)):0;
+function studyXP(){let x=0;for(const k in STUDY.d)x+=stXPday(stSum(STUDY.d[k]));return x}
+function totalXP(){const T=totalXP0();const s=studyXP();T.xp+=s;T.sxp=s;return T}
+
+/* 시작 화면 */
+function openStudySheet(){let o=$('stsheet');if(!o){o=document.createElement('div');o.id='stsheet';o.className='sheet';o.hidden=true;document.body.appendChild(o)}o.hidden=false;renderStudySheet();setTimeout(()=>{const i=$('st-name');if(i&&!i.value)try{i.focus()}catch(e){}},80)}
+function closeStudySheet(){const o=$('stsheet');if(o)o.hidden=true}
+let STOPEN='';
+function renderStudySheet(){const o=$('stsheet');if(!o)return;const td=today();const T=STUDY.d[td]||{};const tot=stSum(T);const prev=($('st-name')||{}).value||'';
+  const days=Object.keys(STUDY.d).sort().reverse().slice(0,14);const nx=tot<60?`1시간까지 ${stFmt(60-tot)} 남았어요`:tot<240?`다음 경험치까지 ${stFmt(60-(tot%60))}`:'오늘 경험치는 다 받았어요';
+  o.innerHTML=`<div class="shbox" role="dialog" aria-modal="true" aria-labelledby="st-t"><div class="shh"><b id="st-t">📖 자습 모드</b><button type="button" id="st-x" aria-label="닫기">✕</button></div>
+<label class="pgf"><span>무엇을 공부할까요?</span><input id="st-name" maxlength="20" placeholder="예) 해부학, 영어 단어" value="${esc(prev)}" enterkeyhint="go"></label>
+${STUDY.last.length?`<div class="stchips">${STUDY.last.map(n=>`<button type="button" data-stn="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
+<button type="button" class="pri stgo" id="st-go">▶ 자습 시작</button>
+<p class="note">시작하면 화면이 꺼지지 않는 어두운 화면(시계 + 내 EGO)으로 바뀌어요. 앱을 나가면(홈 화면·다른 앱·화면 끄기) 바로 끝나고 기록돼요. 시간은 분 단위로만 재요.</p>
+<div class="sttd"><b>오늘 ${stFmt(tot)}</b><span>${tot>=60?`경험치 +${stXPday(tot)}`:'1시간 넘기면 경험치 +30'} · ${nx}</span>${tot?`<ul>${Object.entries(T).sort((a,b)=>b[1]-a[1]).map(([n,m])=>`<li><span>${esc(n)}</span><b>${stFmt(m)}</b></li>`).join('')}</ul>`:''}</div>
+<p class="note" style="margin:6px 0 0">경험치: 하루 합계 1시간 이상 +30, 1시간 더할 때마다 +10 (하루 최대 +60). 같은 날 같은 이름은 하나로 합쳐져요. 삼성헬스로는 보내지 않아요.</p>
+${days.filter(k=>k!==td).length?`<p class="sst" style="margin:14px 0 4px">지난 기록</p>${days.filter(k=>k!==td).map(k=>{const D=STUDY.d[k],t=stSum(D),op=STOPEN===k;return `<div class="stday"><button type="button" class="stdh" data-std="${k}"><span>${k.slice(5).replace('-','/')} (${'일월화수목금토'[new Date(k).getDay()]})</span><b>${stFmt(t)}${stXPday(t)?` · +${stXPday(t)}`:''}</b><i>${op?'▴':'▾'}</i></button>${op?`<ul>${Object.entries(D).sort((a,b)=>b[1]-a[1]).map(([n,m])=>`<li><span>${esc(n)}</span><b>${stFmt(m)}</b></li>`).join('')}</ul>`:''}</div>`}).join('')}`:''}
+</div>`}
+document.addEventListener('click',ev=>{const t=ev.target;
+  if(t.closest('#stbtn')){ev.preventDefault();openStudySheet();return}
+  if(!t.closest('#stsheet'))return;
+  if(t.closest('#st-x')||t.id==='stsheet'){closeStudySheet();return}
+  const c=t.closest('[data-stn]');if(c){$('st-name').value=c.dataset.stn;return}
+  const d=t.closest('[data-std]');if(d){STOPEN=STOPEN===d.dataset.std?'':d.dataset.std;renderStudySheet();return}
+  if(t.closest('#st-go')){const n=($('st-name').value||'').trim().slice(0,20);if(!n){toast('공부할 항목 이름을 적어 주세요');try{$('st-name').focus()}catch(e){}return}studyStart(n)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target&&ev.target.id==='st-name'){ev.preventDefault();const b=$('st-go');if(b)b.click()}});
+
+/* 자습 화면 (항상 켜진 어두운 화면) */
+const stBr=()=>typeof AndroidBridge!=='undefined'?AndroidBridge:null;
+function stCall(f,...a){try{const B=stBr();if(B&&B[f])return B[f](...a)}catch(e){}}
+let STWL=null,STT=0,STDIM=0,STSHIFT=0,STMUS=false;
+function studyStart(name){if(SRUN)return;closeStudySheet();try{petFs(false)}catch(e){}
+  STUDY.last=[name,...STUDY.last.filter(x=>x!==name)].slice(0,8);saveStudy();
+  SRUN={name,t0:Date.now(),date:today(),hb:Date.now()};try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}
+  let o=$('study');if(!o){o=document.createElement('div');o.id='study';o.className='study';document.body.appendChild(o)}
+  o.innerHTML=`<div class="stin"><div class="sttop"><span class="stname">📖 ${esc(name)}</span></div><div class="sttime" id="st-time">0:00</div><div class="stsub" id="st-sub">0분째 · 오늘 합계 ${stFmt(stSum(STUDY.d[today()]))}</div>
+<div class="stpet" id="st-pet"></div>
+<div class="stmus" id="st-mus" hidden><button type="button" data-stm="88" aria-label="이전 곡">⏮</button><button type="button" data-stm="85" aria-label="재생·일시정지" id="st-pp">⏯</button><button type="button" data-stm="87" aria-label="다음 곡">⏭</button><span id="st-ms">재생 중</span></div>
+<button type="button" class="stend" id="st-end">자습 끝내기</button></div>`;
+  o.hidden=false;document.body.classList.add('study-on');const pet=$('pet');if(pet)$('st-pet').appendChild(pet);try{renderPet()}catch(e){}
+  stCall('keepOn',true);if(!stBr()&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>STWL=w).catch(()=>{});stDim();
+  STMUS=false;stTick();clearInterval(STT);STT=setInterval(stTick,5000);clearInterval(STSHIFT);STSHIFT=setInterval(stShift,60000);
+  try{if(document.documentElement.requestFullscreen&&!stBr())document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+function stDim(){clearTimeout(STDIM);stCall('dim',.12);$('study')&&$('study').classList.add('dim')}
+function stWake(){stCall('dim',-1);const o=$('study');if(o)o.classList.remove('dim');clearTimeout(STDIM);STDIM=setTimeout(stDim,10000)}
+function stShift(){const i=document.querySelector('#study .stin');if(i)i.style.transform=`translate(${Math.round(Math.random()*24-12)}px,${Math.round(Math.random()*24-12)}px)`}
+function stTick(){if(!SRUN)return;const m=Math.floor((Date.now()-SRUN.t0)/60000);const e=$('st-time');if(e)e.textContent=`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+  const s=$('st-sub');if(s)s.textContent=`${stFmt(m)}째 · 오늘 합계 ${stFmt(stSum(STUDY.d[SRUN.date])+m)}`;
+  SRUN.hb=Date.now();try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}
+  const act=!!stCall('musicActive');if(act)STMUS=true;const mb=$('st-mus');if(mb){mb.hidden=!STMUS;const ms=$('st-ms');if(ms)ms.textContent=act?'재생 중':'멈춤'}}
+function stRecord(r,endT){const m=Math.floor((endT-r.t0)/60000);if(m<1)return 0;const before=stSum(STUDY.d[r.date]);STUDY.d[r.date]=STUDY.d[r.date]||{};STUDY.d[r.date][r.name]=(STUDY.d[r.date][r.name]||0)+Math.min(1440,m);saveStudy();
+  const after=stSum(STUDY.d[r.date]);const gx=stXPday(after)-stXPday(before);return {m,gx,after}}
+function studyEnd(why){if(!SRUN)return;const r=SRUN;SRUN=null;try{localStorage.removeItem('wk-srun')}catch(e){}clearInterval(STT);clearInterval(STSHIFT);clearTimeout(STDIM);
+  const res=stRecord(r,Date.now());stCall('keepOn',false);stCall('dim',-1);try{if(STWL)STWL.release()}catch(e){}STWL=null;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+  const o=$('study');const pet=$('pet');const fs=$('petfs');if(pet&&fs){const pg=$('pego');if(pg)fs.insertBefore(pet,pg);else fs.appendChild(pet)}if(o){o.hidden=true;o.innerHTML=''}document.body.classList.remove('study-on');
+  try{renderPet();renderHeader()}catch(e){}
+  const msg=res?`📖 ${r.name} ${stFmt(res.m)} 기록했어요${res.gx?` · 경험치 +${res.gx}`:''}`:`📖 1분이 안 돼서 기록하지 않았어요`;STLAST=msg;if(why!=='bg')toast(msg)}
+let STLAST='';
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&SRUN)studyEnd('bg');else if(!document.hidden&&STLAST){toast(STLAST);STLAST=''}});
+window.addEventListener('pagehide',()=>{if(SRUN)studyEnd('bg')});
+document.addEventListener('click',ev=>{if(!SRUN)return;const t=ev.target;if(t.closest('#st-end')){studyEnd('btn');return}
+  const m=t.closest('[data-stm]');if(m){stCall('mediaKey',+m.dataset.stm);STMUS=true;setTimeout(stTick,600);stWake();return}});
+document.addEventListener('pointerdown',ev=>{if(SRUN&&ev.target.closest&&ev.target.closest('#study'))stWake()},true);
+/* 앱이 강제로 꺼졌던 경우: 마지막으로 살아 있던 시각까지 기록 */
+(function(){try{const r=JSON.parse(localStorage.getItem('wk-srun')||'null');if(r&&r.t0&&r.name){localStorage.removeItem('wk-srun');const res=stRecord(r,Math.min(Date.now(),r.hb||r.t0));if(res)setTimeout(()=>toast(`📖 지난 자습 ${r.name} ${stFmt(res.m)}을 기록했어요`),1500)}}catch(e){}})();
+const _wkB349=window.wkBack;
+window.wkBack=function(){if(SRUN){if(confirm('자습을 끝내고 기록할까요?'))studyEnd('btn');return true}const o=$('stsheet');if(o&&!o.hidden){closeStudySheet();return true}if(pgBoardOpen()){PG_TAB='me';renderPego(true);return true}return _wkB349?_wkB349.apply(this,arguments):false};
+
+/* ---- EGO 게시판: 올리기 · 코드로 가져오기 · 가져간 사람 수 = 하트 ---- */
+let PG_TAB='me',PG_BS='dl',PG_BL=null,PG_BERR='',PG_MYDL={},PG_MYT=0;
+const pgBoardOpen=()=>PG_TAB==='bd'&&PEGO.on&&petFsOpen&&petFsOpen();
+const pgFsOk=()=>!!(FB&&FB.on&&FB.fs&&FB.uid);
+function pgCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<8;i++)c+=A[Math.floor(Math.random()*A.length)];return c}
+const pgErr=e=>String(e&&e.code||e||'').includes('permission')?'게시판 권한이 아직 없어요. (Firebase 규칙 업데이트가 필요해요)':'연결을 확인해 주세요.';
+function pgPack(e){const o={...e};delete o.id;delete o.pub;delete o.src;delete o.at;return o}
+async function pgPost(id){if(!pgFsOk()){toast('로그인하면 게시판을 쓸 수 있어요');return}const e=PEGO.list.find(x=>x.id===id);if(!e)return;
+  if(!e.pub&&!confirm('직접 만든 EGO만 올려 주세요.\n다른 작품의 캐릭터·그림·대사가 들어 있지 않은 내 창작물인가요?\n\n올리면 로그인한 모든 사용자가 보고 코드로 가져갈 수 있어요.'))return;
+  let code=e.pub||'';const nick=(FB.me&&FB.me.nick)||'익명';
+  try{if(!code){for(let i=0;i<5;i++){const c=pgCode();const sn=await FB.fs.doc('egos/'+c).get();if(!sn.exists){code=c;break}}if(!code)throw 'code';
+      await FB.fs.doc('egos/'+code).set({uid:FB.uid,nick,n:e.n,r:e.r,i:e.i,th:e.th,e:pgPack(e),dl:0,at:Date.now()})}
+    else await FB.fs.doc('egos/'+code).update({nick,n:e.n,r:e.r,i:e.i,th:e.th,e:pgPack(e),up:Date.now()});
+    e.pub=code;savePego();PG_BL=null;renderPego(true);const ok=await copyText(code);toast(`게시판에 올렸어요 · 코드 ${code}${ok?' (복사됨)':''}`)}catch(x){toast('올리지 못했어요. '+pgErr(x))}}
+async function pgUnpost(id){const e=PEGO.list.find(x=>x.id===id);if(!e||!e.pub||!pgFsOk())return;if(!confirm('게시판에서 내릴까요? 하트 수도 사라져요. (이미 가져간 사람의 EGO는 그대로 남아요)'))return;
+  try{await FB.fs.doc('egos/'+e.pub).delete();e.pub='';savePego();PG_BL=null;renderPego(true);toast('게시판에서 내렸어요')}catch(x){toast('내리지 못했어요. '+pgErr(x))}}
+async function pgImport(code){code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<6){toast('코드를 확인해 주세요');return}if(!pgFsOk()){toast('로그인하면 코드로 가져올 수 있어요');return}
+  if(PEGO.list.length>=pegoSlots()){toast(`칸이 모두 찼어요. EGO 하나를 지우거나 ${(Math.floor((petState().st+1)/10)+1)*10}단계가 되면 가져올 수 있어요`);return}
+  try{const ref=FB.fs.doc('egos/'+code);const sn=await ref.get();if(!sn.exists){toast('그런 코드의 EGO가 없어요');return}const d=sn.data();
+    const e=cleanPego({list:[{...(d.e||{}),id:'p'+Date.now().toString(36),src:code,at:today(),v:1}]}).list[0];if(!e){toast('EGO 내용을 읽지 못했어요');return}
+    PEGO.list.push(e);PEGO.cur=e.id;PEGO.on=true;PG_HC={};applyPegoOpt();savePego();PG_TAB='me';renderPet();renderPego(true);toast(`${e.n} EGO를 가져왔어요!`);
+    if(d.uid!==FB.uid){const dr=FB.fs.doc(`egos/${code}/dl/${FB.uid}`);const ds=await dr.get().catch(()=>null);if(ds&&!ds.exists){const b=FB.fs.batch();b.set(dr,{at:Date.now()});b.update(ref,{dl:firebase.firestore.FieldValue.increment(1)});await b.commit().catch(()=>{});PG_BL=null}}}
+  catch(x){toast('가져오지 못했어요. '+pgErr(x))}}
+async function pgLoadBoard(){if(!pgFsOk()){PG_BERR='로그인하면 게시판을 볼 수 있어요.';PG_BL=[];renderPego(true);return}PG_BERR='';
+  try{const q=await FB.fs.collection('egos').orderBy(PG_BS==='dl'?'dl':'at','desc').limit(40).get();PG_BL=q.docs.map(x=>({code:x.id,...x.data()}))}catch(x){PG_BL=[];PG_BERR=pgErr(x)}renderPego(true)}
+async function pgMyHearts(){if(!pgFsOk()||Date.now()-PG_MYT<60000)return;PG_MYT=Date.now();const L=PEGO.list.filter(e=>e.pub);let ch=false;
+  for(const e of L){try{const sn=await FB.fs.doc('egos/'+e.pub).get();const v=sn.exists?(+sn.data().dl||0):-1;if(PG_MYDL[e.pub]!==v){PG_MYDL[e.pub]=v;ch=true}}catch(x){}}if(ch)renderPego(true)}
+function pgBoardHtml(){if(PG_BL===null){setTimeout(pgLoadBoard,0);return '<p class="note">불러오는 중…</p>'}
+  return `<div class="pgimp"><input id="pg-code" maxlength="12" placeholder="코드 붙여넣기 (예: AB12CD34)" autocapitalize="characters"><button type="button" class="pri" data-pgimp>가져오기</button></div>
+<div class="chips pgbs"><button type="button" data-pgbs="dl" class="${PG_BS==='dl'?'on':''}">♥ 인기순</button><button type="button" data-pgbs="at" class="${PG_BS==='at'?'on':''}">최신순</button><button type="button" data-pgbr>새로고침</button></div>
+${PG_BERR?`<p class="msg err">${esc(PG_BERR)}</p>`:''}${!PG_BL.length&&!PG_BERR?'<p class="note">아직 올라온 EGO가 없어요. 내 EGO에서 "게시판에 올리기"를 눌러 첫 번째로 올려 보세요.</p>':''}
+<div class="pgl">${PG_BL.map(b=>{const mine=b.uid===FB.uid;const have=PEGO.list.some(e=>e.src===b.code||e.pub===b.code);return `<div class="pgc pgbc"><img src="${typeof b.th==='string'&&b.th.startsWith('data:image/png')?pgUrl(b.th):''}" alt=""><div class="pgt"><b>${esc(b.n||'EGO')}</b><small>${esc(b.r||'')}${b.r?' · ':''}by ${esc(b.nick||'익명')}${mine?' (나)':''}</small><small class="pgi">${esc(b.i||'')}</small></div>
+<div class="pgb"><span class="pgheart">♥ ${+b.dl||0}</span><button type="button" data-pgcc="${b.code}">코드 복사</button>${mine||have?'':`<button type="button" class="pri" data-pgget="${b.code}">가져오기</button>`}</div></div>`}).join('')}</div>
+<p class="note">가져간 사람 수만큼 하트가 쌓여요(한 사람당 1번). 직접 만든 EGO만 올려 주세요.</p>`}
+/* 관리 화면에 탭·게시 버튼 넣기 */
+function pgListHtml(n,cur){const tabs=`<div class="chips pgtabs"><button type="button" data-pgtab="me" class="${PG_TAB==='me'?'on':''}">내 EGO</button><button type="button" data-pgtab="bd" class="${PG_TAB==='bd'?'on':''}">🌐 EGO 게시판</button></div>`;
+  if(PG_TAB==='bd')return tabs+pgBoardHtml();setTimeout(pgMyHearts,0);
+  let h=pgListHtml0(n,cur);
+  h=h.replace(/<button type="button" class="pgx" data-pgdel="([^"]+)">삭제<\/button>/g,(m,id)=>{const e=PEGO.list.find(x=>x.id===id);if(!e)return m;
+    const pub=e.pub?`<span class="pgheart" title="가져간 사람">♥ ${PG_MYDL[e.pub]>=0?PG_MYDL[e.pub]:'…'}</span><button type="button" data-pgcc="${e.pub}">코드 ${e.pub}</button><button type="button" data-pgpost="${id}">새로 올리기</button><button type="button" data-pgunpost="${id}">내리기</button>`:e.src?'':`<button type="button" data-pgpost="${id}">게시판에 올리기</button>`;
+    return pub+m});
+  return tabs+h}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('#pego button');if(!b)return;const ds=b.dataset;
+  if(ds.pgtab){PG_TAB=ds.pgtab;if(PG_TAB==='bd')PG_BL=null;PG_ED=null;renderPego(true);return}
+  if(ds.pgbs){PG_BS=ds.pgbs;PG_BL=null;renderPego(true);return}
+  if(ds.pgbr!=null){PG_BL=null;renderPego(true);return}
+  if(ds.pgcc){const ok=await copyText(ds.pgcc);toast(ok?`코드 ${ds.pgcc} 복사했어요`:`코드: ${ds.pgcc}`);return}
+  if(ds.pgget){pgImport(ds.pgget);return}
+  if(ds.pgimp!=null){pgImport(($('pg-code')||{}).value);return}
+  if(ds.pgpost){pgPost(ds.pgpost);return}
+  if(ds.pgunpost){pgUnpost(ds.pgunpost);return}});
+
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
 
@@ -3524,7 +3690,7 @@ $('fr-root').addEventListener('click',frClick);$('pf-root').addEventListener('cl
   db.collection('media').onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.k&&okData(v.d))m[v.k]={d:v.d,t:v.t==='gif'?'gif':'img'}});MEDIA=m;renderPet();if(FB.on&&!$('v-friends').hidden&&!FB.view)renderFriends();if(FB.on&&!$('v-profile').hidden)renderProfile()},()=>{});
   db.doc('config/avatar').onSnapshot(snap=>{const d=snap.exists?snap.data():null;AV=d&&d.av&&ANI[d.av.an]?{an:d.av.an,vi:+d.av.vi||0,seed:(+d.av.seed)>>>0,st:+d.av.st||0}:null;fbPushAvatar()},()=>{});
   db.doc('config/pet').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&d.cur){PETD=cleanPet(d);renderPet()}else if(!d){ensurePet();savePet();renderPet()}else if(d&&d.name){PETD={cur:{animal:ANI[d.animal]?d.animal:'cat',variant:0,seed:newSeed(),name:String(d.name).slice(0,10),startXP:0,startDate:(records.map(r=>r.date).sort()[0])||today()},dex:[]};renderPet();savePet()}},()=>{});
-  pegoListen();
+  pegoListen();studyListen();
   db.doc('config/quotes').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&Array.isArray(d.q)){MYQ=d.q.filter(q=>q&&typeof q.t==='string').map(q=>({t:q.t.slice(0,80),by:String(q.by||'').slice(0,16)})).slice(-50);try{localStorage.setItem('wk-myq',JSON.stringify(MYQ))}catch(e){}if($('myq-box')&&!$('sheet').hidden)renderMyq();renderHeader()}},()=>{});
   db.doc('config/equip').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d&&Array.isArray(d.locs)&&d.locs.length){const locs=d.locs.filter(l=>l&&l.id).map(l=>({id:String(l.id),name:String(l.name||'장소').slice(0,12),have:Array.isArray(l.have)?l.have.filter(k=>EQN.some(x=>x[0]===k)):[]}));if(locs.length){EQS={cur:locs.some(l=>l.id===d.cur)?String(d.cur):locs[0].id,locs,on:d.on!==false,v:+d.v||1};{const ae=document.activeElement;const typing=ae&&ae.closest&&ae.closest('#rt-root')&&/INPUT|TEXTAREA/.test(ae.tagName);renderLift();if(!typing)renderLib();update()}}}},()=>{});
   db.doc('config/recipes').onSnapshot(snap=>{const d=snap.exists?snap.data():null;myRecipes=Array.isArray(d?.list)?d.list.filter(r=>r&&r.name&&Array.isArray(r.ings)).map(r=>({id:String(r.id||''),name:String(r.name),serv:+r.serv||1,kcal:+r.kcal||0,ings:r.ings.filter(g=>g&&g.name).map(g=>({name:String(g.name),k100:+g.k100||0,ul:String(g.ul||''),ug:+g.ug||0,unit:g.unit==='u'?'u':'g',amt:+g.amt||0}))})):[];if(!$('v-diet').hidden){renderDiet();renderRecipe()}},()=>{});
