@@ -3279,6 +3279,7 @@ function pgApplyParse(o){const D=PG_ED;if(!D)return '';
   return `${o.n?`이름 "${o.n}"`:'이름 없음'} · 대사 ${o.q.length}개 · 동작 ${o.m.length}개 · 터치 반응 ${tc}개${o.idle?` · 기본 동작 ${o.idle.r}fps`:''}${o.fx!=null?` · 배경 효과 ${(PG_FX.find(x=>x[0]===o.fx)||[0,'?'])[1]}`:''}`}
 
 /* ---- 사진 → 도트 ---- */
+function pgShrink(c,M){const r=M/Math.max(c.width,c.height);if(r>=1)return c;const o=document.createElement('canvas');o.width=Math.max(1,Math.round(c.width*r));o.height=Math.max(1,Math.round(c.height*r));const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,o.width,o.height);return o}
 function pgLoadFile(f){return new Promise((res,rej)=>{if(f.type&&!/^image\//.test(f.type))return rej('사진 파일만 넣을 수 있어요.');const u=URL.createObjectURL(f);const im=new Image();
   im.onload=()=>{const M=1800,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
     const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c)};
@@ -3457,7 +3458,7 @@ const pgNewAct=k=>({n:'',q:'',d:'',r:k===PG_IDX?8:12});
 function pgEdOpen(id){const e=id?PEGO.list.find(x=>x.id===id):null;const T=e&&e.tq||{};
   PG_ED={k:Math.random().toString(36).slice(2,8),id:e?e.id:'',F:e?e.fs:PG_F,con:'',n:e?e.n:'',r:e?e.r:'',i:e?e.i:'',bgn:e?e.bgn:'',qt:e?e.q.join('\n'):'',raw:e?pgToRaw(e):'',pbad:[],fx:e?e.fx:'sparkle',tol:2,src:[],bgsrc:[],bgfr:[],bgr:e?e.bgr:6,bgm:'',fr:[],bgpx:null,err:'',busy:'',msg:'',pmsg:'',
     nf:e?(e.nf||16):16,na:e?e.acts.length:4,ffrac:e?e.ff:0,acts:Array.from({length:PG_AMAX+1},(_,k)=>{if(k===PG_IDX)return e&&e.idl.f?{n:e.idl.n,q:'',d:'',r:e.idl.r}:pgNewAct(k);const a=e&&e.acts[k];return a?{n:a.n,q:a.q,d:'',r:a.r||Math.round(pgClamp(a.f/(a.s||1.2),2,60,12))}:pgNewAct(k)}),
-    hfr:[],hafr:Array.from({length:PG_AMAX+2},()=>[]),hre:new Set(),hold:e||null,rot:e?e.rf>0:true,apn:Array(PG_AMAX+2).fill(0),asrc:Array.from({length:PG_AMAX+2},()=>[]),afr:Array.from({length:PG_AMAX+2},()=>[])};
+    alast:Array(PG_AMAX+2).fill(0),hfr:[],hafr:Array.from({length:PG_AMAX+2},()=>[]),hre:new Set(),hold:e||null,rot:e?e.rf>0:true,apn:Array(PG_AMAX+2).fill(0),asrc:Array.from({length:PG_AMAX+2},()=>[]),afr:Array.from({length:PG_AMAX+2},()=>[])};
   PG_TQ.forEach(([k])=>PG_ED[k]=(T[k.slice(1)]||[]).join('\n'));
   if(e){const D=PG_ED;const S=e.fs;const im=new Image();im.onload=()=>{if(PG_ED!==D)return;const c=document.createElement('canvas');c.width=S;c.height=S*5;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
       for(let i=0;i<5;i++)D.fr[i]=x.getImageData(0,i*S,S,S);pgPaint()};im.src=pgUrl(e.spr);
@@ -3469,7 +3470,7 @@ function pgRowsHtml(){const D=PG_ED,N=pgNA(),F=D.F,a=v=>esc(v||'');return `<p cl
 <div class="pgarb"><button type="button" class="pgadd" data-pgup="a${k}">＋ ${idl?'기본 동작':'이 동작'} 그림</button><button type="button" class="pgpl" data-pgplay="${k}">▶ 보기</button></div>
 ${idl?'':`<p class="pgaq${(A.q||'').trim()?'':' no'}">💬 ${a((A.q||'').trim()||'동작 대사는 AI 답으로만 넣을 수 있어요')}</p>`}</div>`}).join('')}${D.rot?`<div class="pgar"><div class="pgarh"><b>360°</b><span class="pganm">회전 (끌어서 돌릴 때)</span><small class="pgfc">${(D.afr[PG_ROT]||[]).filter(Boolean).length}/${PG_RN}장</small><button type="button" class="pgx" data-pgaclr="${PG_ROT}">비우기</button></div>
 <div class="pgafr">${Array.from({length:PG_RN},(_,j)=>`<canvas data-pgcv="a${PG_ROT}_${j}" width="${F}" height="${F}"></canvas>`).join('')}</div>
-<div class="pgarb"><button type="button" class="pgadd" data-pgup="a${PG_ROT}">＋ 회전 그림 (2장)</button><button type="button" class="pgpl" data-pgplay="${PG_ROT}">▶ 보기</button></div></div>`:''}</div>`}
+<div class="pgarb"><button type="button" class="pgadd" data-pgup="a${PG_ROT}">＋ 회전 그림 (시트 2장 또는 사진 32장)</button><button type="button" class="pgpl" data-pgplay="${PG_ROT}">▶ 보기</button></div></div>`:''}</div>`}
 function pgStat(){const D=PG_ED;const nb=D.fr.filter(Boolean).length,N=pgNA();const c=k=>(D.afr[k]||[]).filter(Boolean).length;const na=Array.from({length:N},(_,k)=>k).filter(k=>c(k)).length;
   return `기본 자세 ${D.fauto?'자동(기본 동작 1번)':nb+'/5'} · 배경 ${D.bgfr.length>1?D.bgfr.length+'장':D.bgpx?'✓':'–'} · 기본 동작 ${c(PG_IDX)}/${pgNF()}${N?` · 동작 ${na}/${N}`:''}${D.rot?` · 회전 ${c(PG_ROT)}/${PG_RN}`:''}`}
 function pgEdHtml(){const D=PG_ED;const N=pgNA();const a=v=>esc(v||'');const F=D.F;
@@ -3534,7 +3535,7 @@ async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];l
     if(D.bgsrc.length){D.bgfr=pgBgAll(D.bgsrc);D.bgpx=D.bgfr[0];D.hbg=D.bgsrc.map(pgBgHi)}D.err=''}catch(e){D.err=typeof e==='string'?e:'그림을 바꾸지 못했어요. 다른 그림으로 해 보세요.'}D.busy=''}
 async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;const notes=[],warn=[];D.busy='그림을 나누는 중…';D.err='';renderPego(true);
   let reset=false,base=false;const NA0=pgNA();const slots=[PG_IDX,...Array.from({length:NA0},(_,k)=>k),...(D.rot?[PG_ROT]:[]),...Array.from({length:PG_AMAX-NA0},(_,k)=>NA0+k)];const firstEmpty=()=>slots.find(k=>!D.asrc[k].length&&!(D.afr[k]||[]).filter(Boolean).length);
-  const nm=k=>k===PG_IDX?'기본 동작':k===PG_ROT?'회전':'동작 '+(k+1);const NF=pgNF(),NP=Math.ceil(NF/PG_KEY);const parts=k=>k===PG_ROT?Math.ceil(PG_RN/PG_KEY):NP;const have=k=>D.asrc[k].length||(D.afr[k]||[]).filter(Boolean).length;const chk=(k,n)=>{const want=k===PG_ROT?PG_KEY:Math.min(PG_KEY,NF);if(n<want)warn.push(`${nm(k)}: 그림 한 장에서 ${n}장만 찾았어요(${want}장 필요)`)};const done=new Set();
+  const nm=k=>k===PG_IDX?'기본 동작':k===PG_ROT?'회전':'동작 '+(k+1);const NF=pgNF(),NP=Math.ceil(NF/PG_KEY);const parts=k=>k===PG_ROT?Math.ceil(PG_RN/PG_KEY):NP;const have=k=>D.asrc[k].length||(D.afr[k]||[]).filter(Boolean).length;const cap=k=>k===PG_ROT?PG_RN:PG_FMAX,goal=k=>k===PG_ROT?PG_RN:NF;const chk=(k,n)=>{const want=k===PG_ROT?PG_KEY:Math.min(PG_KEY,NF);if(n>1&&n<want)warn.push(`${nm(k)}: 그림 한 장에서 ${n}장만 찾았어요(${want}장 필요)`)};const done=new Set(),tally=new Map();
   for(const f of files){try{const c=await pgLoadFile(f);await pgTick();
       if(U==='bg'){const S0=pgIsBg(c)?{bg:1}:pgSheet(c,D.tol);D.bgsrc=S0.bgs||[c];notes.push(S0.bgs?`움직이는 배경 ${S0.bgs.length}장`:'배경');continue}
       if(typeof U==='number'&&U>0){D.src[U]=c;notes.push(PG_SLOTS[U]);continue}
@@ -3542,14 +3543,15 @@ async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;con
       const S=pgSheet(c,D.tol,explicit);
       if(S.bg){D.bgsrc=[c];notes.push('배경');continue}
       if(S.bgs){D.bgsrc=S.bgs;notes.push(`움직이는 배경 ${S.bgs.length}장${explicit?' (배경 그림이라 배경 칸으로 옮겼어요)':''}`);continue}
-      const rows=(S.rows||[]).filter(r=>r.length);const cells=rows.flat().slice(0,PG_KEY);/* 그림 한 장 = 최대 16프레임 */if(!cells.length){warn.push('캐릭터를 못 찾은 그림 1장 (배경 지우기를 "약하게"로 바꿔 보세요)');continue}
-      if(explicit==='act'){const k=+U.slice(1);/* 한 번에 고른 여러 장 = 같은 동작의 1·2·3…번째 그림 */const prev=done.has(k)?D.asrc[k]:[];if(!done.has(k))D.apn[k]=0;done.add(k);D.apn[k]++;D.asrc[k]=prev.concat(cells).slice(0,PG_FMAX);D.afr[k]=[];notes.push(`${nm(k)} ${D.asrc[k].length}장`);chk(k,cells.length);if(k<PG_AMAX)D.na=Math.max(+D.na||0,k+1);continue}
+      const rows=(S.rows||[]).filter(r=>r.length);const cells=rows.flat().slice(0,PG_KEY).map(x=>pgShrink(x,560));/* 사진 여러 장을 넣어도 메모리가 넘치지 않게 칸 그림은 560px 이하로 *//* 그림 한 장 = 최대 16프레임 */if(!cells.length){warn.push('캐릭터를 못 찾은 그림 1장 (배경 지우기를 "약하게"로 바꿔 보세요)');continue}
+      if(explicit==='act'){const k=+U.slice(1);/* 한 번에 고른 여러 장 = 같은 동작의 1·2·3…번째 그림 */const prev=done.has(k)?D.asrc[k]:[];if(!done.has(k))D.apn[k]=0;done.add(k);D.apn[k]++;D.alast[k]=cells.length;D.asrc[k]=prev.concat(cells).slice(0,cap(k));D.afr[k]=[];tally.set(k,D.asrc[k].length);chk(k,cells.length);if(k<PG_AMAX)D.na=Math.max(+D.na||0,k+1);continue}
       if(U===0&&rows.length>1&&cells.length>=8){const k=PG_IDX;D.apn[k]=1;D.asrc[k]=cells.slice(0,PG_FMAX);D.afr[k]=[];notes.push(`정면 칸의 4×4 그림 → 기본 동작 ${D.asrc[k].length}장`);chk(k,D.asrc[k].length);continue}
       if(U===0||(!base&&rows.length===1&&cells.length>=4&&cells.length<=6)){if(cells.length>=2)cells.slice(0,5).forEach((p,j)=>D.src[j]=p);else D.src[0]=cells[0];base=true;notes.push('기본 자세');
-        if(!reset&&U==='multi'){for(let k=0;k<=PG_ROT;k++){D.asrc[k]=[];D.afr[k]=[];D.apn[k]=0}reset=true}continue}
-      /* 아직 프레임이 덜 찬 칸이 있으면 이어서(2번째·3번째 그림), 아니면 빈 칸에 */const k=slots.find(k=>D.apn[k]>0&&D.apn[k]<parts(k))??firstEmpty();if(k==null){warn.push('남는 그림 1장(동작 칸이 다 찼어요)');continue}
-      D.apn[k]=(D.apn[k]||0)+1;D.asrc[k]=D.asrc[k].concat(cells).slice(0,PG_FMAX);D.afr[k]=[];notes.push(`${nm(k)} ${D.asrc[k].length}장`);chk(k,D.asrc[k].length);if(k<PG_AMAX)D.na=Math.max(+D.na||0,k+1)}
+        if(!reset&&U==='multi'){for(let k=0;k<=PG_ROT;k++){D.asrc[k]=[];D.afr[k]=[];D.apn[k]=0;D.alast[k]=0}reset=true}continue}
+      /* 아직 프레임이 덜 찬 칸이 있으면 이어서(2번째·3번째 그림), 아니면 빈 칸에 *//* 시트(여러 칸)는 장수로, 낱장 사진(1칸)은 필요한 프레임 수가 찰 때까지 같은 칸에 이어 넣음 */const k=slots.find(k=>D.apn[k]>0&&((D.alast[k]>=4&&D.apn[k]<parts(k))||(D.alast[k]<4&&D.asrc[k].length<goal(k))))??firstEmpty();if(k==null){warn.push('남는 그림 1장(동작 칸이 다 찼어요)');continue}
+      D.apn[k]=(D.apn[k]||0)+1;D.alast[k]=cells.length;D.asrc[k]=D.asrc[k].concat(cells).slice(0,cap(k));D.afr[k]=[];tally.set(k,D.asrc[k].length);chk(k,cells.length);if(k<PG_AMAX)D.na=Math.max(+D.na||0,k+1)}
     catch(e){warn.push((f&&f.name?f.name+': ':'')+(typeof e==='string'?e:'열지 못했어요'))}}
+  tally.forEach((n,k)=>notes.push(`${nm(k)} ${n}장`));const wu=[...new Set(warn)];warn.length=0;warn.push(...wu);
   D.msg=(notes.length?'넣은 그림: '+notes.join(', '):'')+(warn.length?(notes.length?' · ':'')+'⚠ '+warn.join(' / '):'');
   try{await pgConvAll()}catch(e){D.err='그림을 도트로 바꾸지 못했어요. 다른 그림으로 해 보세요.';D.busy=''}renderPego(true)}
 const pgFile=(()=>{let i=null;return ()=>{if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.hidden=true;document.body.appendChild(i);
@@ -3597,7 +3599,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('#pego bu
   if(ds.pgpaste!=null){pgPasteNow();return}
   if(ds.pgup!=null){if(PG_ED.busy)return;const u=ds.pgup;PG_UP=u==='bg'||u==='multi'||u[0]==='a'?u:+u;pgFile().click();return}
   if(ds.pgplay!=null){pgPrevAct(+ds.pgplay);return}
-  if(ds.pgaclr!=null){const k=+ds.pgaclr;PG_ED.asrc[k]=[];PG_ED.apn[k]=0;PG_ED.afr[k]=[];renderPego(true);return}
+  if(ds.pgaclr!=null){const k=+ds.pgaclr;PG_ED.asrc[k]=[];PG_ED.apn[k]=0;PG_ED.alast[k]=0;PG_ED.afr[k]=[];renderPego(true);return}
   if(ds.pgcp){const k=ds.pgcp;const t=k==='t'?pgTxtPrompt():k==='img'?pgImgPrompt():k==='fix'?pgFixPrompt():pgAllPrompt();const ok=await copyText(t);toast(ok?'복사했어요. AI 대화창에 붙여넣으세요':'복사하지 못했어요');return}});
 let pgRawT=0;
 document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!PG_ED)return;
