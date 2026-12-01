@@ -3279,6 +3279,8 @@ function pgApplyParse(o){const D=PG_ED;if(!D)return '';
   return `${o.n?`이름 "${o.n}"`:'이름 없음'} · 대사 ${o.q.length}개 · 동작 ${o.m.length}개 · 터치 반응 ${tc}개${o.idle?` · 기본 동작 ${o.idle.r}fps`:''}${o.fx!=null?` · 배경 효과 ${(PG_FX.find(x=>x[0]===o.fx)||[0,'?'])[1]}`:''}`}
 
 /* ---- 사진 → 도트 ---- */
+/* 사진 1장 = 프레임 1개(기본 켬): 격자선이 없는 그림은 나누지 않고 통째로 한 프레임 */
+function pgOne(){try{return localStorage.getItem('wk-pgone')!=='0'}catch(e){return true}}
 function pgShrink(c,M){const r=M/Math.max(c.width,c.height);if(r>=1)return c;const o=document.createElement('canvas');o.width=Math.max(1,Math.round(c.width*r));o.height=Math.max(1,Math.round(c.height*r));const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,o.width,o.height);return o}
 function pgLoadFile(f){return new Promise((res,rej)=>{if(f.type&&!/^image\//.test(f.type))return rej('사진 파일만 넣을 수 있어요.');const u=URL.createObjectURL(f);const im=new Image();
   im.onload=()=>{const M=1800,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
@@ -3491,7 +3493,7 @@ function pgEdHtml(){const D=PG_ED;const N=pgNA();const a=v=>esc(v||'');const F=D
 ${D.pmsg?`<p class="pgok">✓ ${esc(D.pmsg)}</p>`:''}${(D.pbad||[]).length?`<div class="pgbad"><b>⚠ 형식 문제 ${D.pbad.length}개</b><ul>${D.pbad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button type="button" data-pgcp="fix">📋 AI에게 고쳐 달라는 말 복사</button></div>`:''}
 <p class="note" style="margin:4px 0 0">이름·대사·동작 이름·동작 대사·터치 반응은 AI 답으로만 들어가요. 바꾸려면 AI에게 다시 받거나 "직접 붙여넣기·고치기"에서 답을 고치세요.</p></div>
 <div class="pgf"><span>④ AI가 만든 그림 넣기 <small>받은 순서대로 여러 장을 한 번에 골라도 돼요</small></span><button type="button" class="pgbig" data-pgup="multi">🖼 그림 고르기</button>
-<p class="pgok${D.fr[0]?'':' no'}">${esc(pgStat())}</p><p class="note" style="margin:2px 0 0">그림은 내용을 보고 알아서 나눠 넣어요: 4×4 캐릭터 → 기본 동작·동작 순서대로, 초록 줄로 나뉜 4×4 풍경 → 배경, 5자세 한 줄 → 기본 자세. 기본 자세 그림이 없으면 기본 동작 1번 그림을 써요(있으면 말하기·눈 깜빡임이 생겨요).</p>${D.msg?`<p class="note" style="margin:2px 0 0">${esc(D.msg)}</p>`:''}${D.busy?`<p class="note pgbusy">${esc(D.busy)}</p>`:''}
+<p class="pgok${D.fr[0]?'':' no'}">${esc(pgStat())}</p><label class="pgchk"><input type="checkbox" data-pgone${pgOne()?' checked':''}> 사진 1장 = 프레임 1개 (자홍 격자선이 있는 시트만 칸으로 나눔)</label><p class="note" style="margin:2px 0 0">그림은 내용을 보고 알아서 나눠 넣어요: 4×4 캐릭터 → 기본 동작·동작 순서대로, 초록 줄로 나뉜 4×4 풍경 → 배경, 5자세 한 줄 → 기본 자세. 기본 자세 그림이 없으면 기본 동작 1번 그림을 써요(있으면 말하기·눈 깜빡임이 생겨요).</p>${D.msg?`<p class="note" style="margin:2px 0 0">${esc(D.msg)}</p>`:''}${D.busy?`<p class="note pgbusy">${esc(D.busy)}</p>`:''}
 ${pgRowsHtml()}<div class="pgrow"><label>배경 지우기 <select data-pgk="tol"><option value="1"${D.tol==1?' selected':''}>약하게</option><option value="2"${D.tol==2?' selected':''}>보통</option><option value="3"${D.tol==3?' selected':''}>강하게</option></select></label></div></div>
 <div class="pgpv"><div class="pgst"><canvas class="pgbg" width="${PBW}" height="${PBH}"></canvas><span class="pgsp"></span></div>
 <div class="pgplays"><button type="button" data-pgplay="${PG_IDX}">▶ 기본 동작</button>${Array.from({length:N},(_,k)=>`<button type="button" data-pgplay="${k}">▶ ${esc((D.acts[k].n||'').trim()||'동작 '+(k+1))}</button>`).join('')}</div></div>
@@ -3545,7 +3547,7 @@ async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;con
       if(S.bgs){D.bgsrc=S.bgs;notes.push(`움직이는 배경 ${S.bgs.length}장${explicit?' (배경 그림이라 배경 칸으로 옮겼어요)':''}`);continue}
       let rows=(S.rows||[]).filter(r=>r.length);
       /* 격자선 없는 그림에서 칸이 3개 이하로 나뉘면 = 프레임 사진 한 장(칼·머리카락 사이 틈 때문에 갈라진 것) → 사진 1장 = 프레임 1개로 고정 */
-      const one=!S.grid&&rows.flat().length>=1&&rows.flat().length<=3;if(one){const o=pgShrink(c,560);o._one=1;rows=[[o]]}
+      const nc=rows.flat().length;const one=!S.grid&&nc>=1&&(pgOne()||nc<=3);if(one&&nc>=8&&rows.length>=2&&rows.every(r=>r.length===rows[0].length&&r.length>=3)&&(()=>{const a=rows.flat().map(x=>x.width*x.height);return Math.max(...a)<Math.min(...a)*2.2})())warn.push('격자선 없는 시트를 사진 1장으로 넣었어요. 칸으로 나누려면 "사진 1장 = 프레임 1개"를 끄세요');if(one){const o=pgShrink(c,560);o._one=1;rows=[[o]]}
       const cells=one?rows[0]:rows.flat().slice(0,PG_KEY).map(x=>pgShrink(x,560));/* 사진 여러 장을 넣어도 메모리가 넘치지 않게 칸 그림은 560px 이하로 *//* 그림 한 장 = 최대 16프레임 */if(!cells.length){warn.push('캐릭터를 못 찾은 그림 1장 (배경 지우기를 "약하게"로 바꿔 보세요)');continue}
       if(explicit==='act'){const k=+U.slice(1);/* 한 번에 고른 여러 장 = 같은 동작의 1·2·3…번째 그림 */const prev=done.has(k)?D.asrc[k]:[];if(!done.has(k))D.apn[k]=0;done.add(k);D.apn[k]++;D.alast[k]=cells.length;D.asrc[k]=prev.concat(cells).slice(0,cap(k));D.afr[k]=[];tally.set(k,D.asrc[k].length);chk(k,cells.length);if(k<PG_AMAX)D.na=Math.max(+D.na||0,k+1);continue}
       if(U===0&&rows.length>1&&cells.length>=8){const k=PG_IDX;D.apn[k]=1;D.asrc[k]=cells.slice(0,PG_FMAX);D.afr[k]=[];notes.push(`정면 칸의 4×4 그림 → 기본 동작 ${D.asrc[k].length}장`);chk(k,D.asrc[k].length);continue}
@@ -3611,7 +3613,7 @@ document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!PG_ED)r
   if(t.dataset.pgk==='bgr'){PG_ED.bgr=pgClamp(Math.round(t.value),1,12,6);return}
   if(!t.dataset.pgk)return;const k=t.dataset.pgk;PG_ED[k]=t.value;
   if(k==='raw'){clearTimeout(pgRawT);pgRawT=setTimeout(()=>{if(PG_ED&&PG_ED.raw.trim())pgUseRaw(PG_ED.raw)},900)}});
-document.addEventListener('change',async ev=>{const t=ev.target;if(!t.dataset||!PG_ED)return;if(t.dataset.pgrot!=null){PG_ED.rot=t.checked;renderPego(true);return}const k=t.dataset.pgk;
+document.addEventListener('change',async ev=>{const t=ev.target;if(!t.dataset||!PG_ED)return;if(t.dataset.pgrot!=null){PG_ED.rot=t.checked;renderPego(true);return}if(t.dataset.pgone!=null){try{localStorage.setItem('wk-pgone',t.checked?'1':'0')}catch(e){}toast(t.checked?'격자선 없는 그림은 통째로 한 프레임이에요':'격자선 없는 그림도 빈 틈으로 칸을 나눠요');return}const k=t.dataset.pgk;
   if(k==='fx'){PG_ED.fx=t.value;return}
   if(k==='bgr'){PG_ED.bgr=pgClamp(Math.round(t.value),1,12,6);pgPaint();return}
   if(k==='tol'){PG_ED.tol=+t.value;
