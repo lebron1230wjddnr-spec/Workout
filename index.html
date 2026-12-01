@@ -3158,6 +3158,7 @@ function pgNA(){return PG_ED?Math.max(0,Math.min(PG_AMAX,+PG_ED.na||0)):4}
 const PG_TK=[['머리','th',3],['몸','tb',3],['다리','tl',3],['회전','ts',2],['두드림','ta',2]];
 function pgTxtBody(){const N=pgNA(),FR=pgNF();const rg=(s1,s2)=>{const x=pgFps(FR,s1),y=pgFps(FR,s2);return x===y?`${x}`:`${x}~${y}`};const fast=rg(1,.7),mid=rg(1.6,1.1),slow=rg(2.6,1.8);const L=(k,n)=>Array.from({length:n},(_,i)=>`${k}${i+1}=`).join('\n');
   return `규칙 (반드시 지켜)
+- 오래 걸려도 괜찮으니 최고 품질로, 꼼꼼히 다듬어서 답해. 다 쓴 뒤 규칙에 맞는지 한 번 더 확인해.
 - 답 전체를 코드 블록(\`\`\`) 하나에 넣어. 코드 블록 밖에는 인사·설명을 포함해 아무것도 쓰지 마.
 - 아래 [형식]을 줄 하나도 빼거나 더하지 말고 그대로 복사한 뒤, 각 줄의 '=' 뒤만 채워. '=' 앞의 이름과 번호, 줄 순서는 절대 바꾸지 마.
 - 첫 줄은 @EGO, 마지막 줄은 @END 그대로.
@@ -3195,8 +3196,11 @@ function pgTxtPrompt(){return `너는 운동 기록 앱 속 다마고치 캐릭�
 
 ${pgTxtBody()}`}
 function pgImgRules(){return `How to make the images:
+- QUALITY FIRST: take as much time as you need. I want the highest-quality, carefully finished result, not a fast one. Check every image against these rules before you send it and redraw it if anything is off.
 - Make every image in the list, in order. If you can only make one image per reply, keep going one by one; I will just say "next".
-- DELIVERY (very important): save every image as a PNG file with EXACTLY the file name written for it below. When all images are done, put ALL of them (base poses, background, idle loop, every action, turnaround) into ONE single ZIP file named ego_images.zip, in the numbered order of the list, and give me that one download link. Only if one ZIP is truly impossible, split it into ego_images_1.zip, ego_images_2.zip and so on. The file names decide where each image goes, so never rename or renumber them, and never merge two images into one file.
+- DELIVERY (very important): give me everything in ONE single ZIP file named ego_images.zip, with one folder per part, exactly as in "ZIP CONTENTS" at the end (base poses, background, idle loop, every action in order, turnaround). Only if one ZIP is truly impossible, split it into ego_images_1.zip, ego_images_2.zip and so on, keeping the same folders.
+- Inside each folder, put the frames in playing order as separate PNG files named 001.png, 002.png, 003.png … Every file: exactly ONE character (never two copies, never part of a neighbouring frame), the same square size, the character drawn at the SAME scale and standing on the SAME spot as in 01_base/001.png, no grid lines or borders, pure green background. Before zipping, check every file for these points and fix any that fail. If you drew a 4 x 4 sheet with magenta lines instead, you may put the sheet(s) in the folder as part1.png, part2.png … — never mix the two in one folder.
+- ZIP rules: a real .zip archive (not a link to a gallery), PNG only, folder names exactly as listed (lowercase, number first), no other files. After making the ZIP, list its folders and how many files each has so I can check. The file names decide where each image goes, so never rename or renumber them, and never merge two images into one file.
 - Character images: one solid, flat, pure green background (#00FF00). No floor, no shadow, no gradient, no text, no frame numbers.
 - GRID LINES (very important): put every figure in its own cell of a grid drawn with THICK, solid, perfectly straight MAGENTA (#FF00FF) lines. Lines run all the way from edge to edge of the image, including a magenta border around the outside. Each line is at least 1/60 of the image width thick. All cells are the same size. Inside each cell the background is pure green and the figure never touches or crosses the magenta lines.
 - Do not use magenta or pink on the character.
@@ -3219,18 +3223,19 @@ function pgImgList(fromStep1){const L=[`Image 1 - BASE POSES: one row of 5 cells
     L.push(`Image ${no} - ${t}${P>1?` (part ${p+1} of ${P})`:''}: ${what}. The whole motion is ONE seamless loop of ${F} frames${P>1?`, split over ${P} images of ${PG_KEY} frames each; this image holds frames ${a}-${b} only`:''}. Draw these ${n} frames in a ${rows} x 4 grid (${rows} rows, 4 columns). Reading order: ${ord}. The ${F} frames are evenly spaced moments of the loop: frame 1 = start pose, frame ${F} = almost back to frame 1, so frame ${F} flows naturally into frame 1.${p>0?` Frame ${a} continues smoothly from frame ${a-1}, the last frame of the previous image.`:''}`);no++}});
   if(!PG_ED||PG_ED.rot){const P2=Math.ceil(PG_RN/PG_KEY);for(let p=0;p<P2;p++){const a=p*PG_KEY+1,b=a+PG_KEY-1;
     L.push(`Image ${no} - 360 TURNAROUND (part ${p+1} of ${P2}): the character stands still in the relaxed front pose and turns in place one full circle, ${PG_RN} frames, ${360/PG_RN} degrees per frame: frame 1 = front view, frame 9 = side view facing the RIGHT side of the image, frame 17 = back view, frame 25 = side view facing the LEFT side of the image, frame ${PG_RN} = almost back to the front. Only the viewing angle changes: same pose, same size, feet on the same spot in every frame. This image holds frames ${a}-${b} in a 4 x 4 grid; reading order: row 1 left to right = frames ${a}-${a+3}, row 2 = ${a+4}-${a+7}, row 3 = ${a+8}-${a+11}, row 4 = ${a+12}-${b}.`);no++}}
-  L.total=no-1;
+  L.total=no-1;L.files=[];
   /* 파일 이름: ZIP으로 받을 때 앱이 이름으로 자리를 찾음 */const pad=n=>String(n).padStart(2,'0');
   for(let i=0;i<L.length;i++){const m=L[i].match(/^Image (\d+) - (BASE POSES|ANIMATED BACKGROUND|IDLE LOOP|ACTION (\d+)|360 TURNAROUND)(?: \(part (\d+) of)?/);if(!m)continue;
-    const no2=pad(+m[1]),pt=m[4]?`_p${m[4]}`:'';const fn=m[2]==='BASE POSES'?`${no2}_base.png`:m[2]==='ANIMATED BACKGROUND'?`${no2}_background.png`:m[2]==='IDLE LOOP'?`${no2}_idle${pt}.png`:m[3]?`${no2}_action${pad(+m[3])}${pt}.png`:`${no2}_rotation${pt}.png`;L[i]+=` File name: ${fn}`}
+    const key=m[2]==='BASE POSES'?'base':m[2]==='ANIMATED BACKGROUND'?'background':m[2]==='IDLE LOOP'?'idle':m[3]?`action${pad(+m[3])}`:'rotation';const pn=+(m[4]||1);if(!L._d)L._d=[];let d=L._d.find(x=>x.key===key);if(!d){d={key,n:0,dir:`${pad(L._d.length+1)}_${key}`};L._d.push(d)}d.n+=key==='base'?5:16;L[i]+=` Folder: ${d.dir}/ (part ${pn})`}
+  L.files=(L._d||[]).map(d=>`${d.dir}/  →  ${d.key==='base'?'001-005 (front, talking, eyes closed, side facing right, back)':`001.png … ${String(d.n).padStart(3,'0')}.png  (${d.n} frames${d.key==='background'?' of the moving background':''})`}`);
   return L}
-function pgImgPrompt(){const L=pgImgList(false);return `I need ${L.total} images of ONE original character. Start with image 1 now, then continue in order. At the end give me ALL images together in ONE ZIP file (ego_images.zip) with the exact file names.
+function pgImgPrompt(){const L=pgImgList(false);const ZC=`\n\nZIP CONTENTS (one folder per part, exact folder names, in this order):\n${L.files.join('\n')}`;return `I need ${L.total} images of ONE original character. Start with image 1 now, then continue in order. At the end give me ALL images together in ONE ZIP file (ego_images.zip) with the exact file names.
 Character: ${pgCon()}
 
 ${pgImgRules()}
 
-${L.join('\n\n')}`}
-function pgAllPrompt(){const L=pgImgList(true);return `운동 기록 앱의 도트 다마고치 캐릭터를 만들려고 해. 아래 1단계(글)와 2단계(그림)를 순서대로 해 줘.
+${L.join('\n\n')}${ZC}`}
+function pgAllPrompt(){const L=pgImgList(true);const ZC=`\n\nZIP CONTENTS (one folder per part, exact folder names, in this order):\n${L.files.join('\n')}`;return `운동 기록 앱의 도트 다마고치 캐릭터를 만들려고 해. 아래 1단계(글)와 2단계(그림)를 순서대로 해 줘.
 캐릭터: ${pgCon()}
 
 [1단계 · 글] 먼저 아래 규칙대로 글만 답해 줘.
@@ -3239,7 +3244,7 @@ ${pgTxtBody()}
 [STEP 2 · IMAGES] After the text, make the ${L.total} images below in order (one per reply is fine; I will say "next"), using the idle motion and the action list from step 1 in the same order. At the end give me ALL images together in ONE ZIP file (ego_images.zip) with the exact file names.
 ${pgImgRules()}
 
-${L.join('\n\n')}`}
+${L.join('\n\n')}${ZC}`}
 /* ---- 답 읽기 ---- */
 const pgClean=s=>String(s||'').trim().replace(/^["“”'‘’「『]+|["“”'‘’」』]+$/g,'').replace(/^\((.*)\)$/,'$1').replace(/^\[(.*)\]$/,'$1').trim();
 const PG_SEC={'이름':'n','name':'n','칭호':'r','title':'r','소개':'i','intro':'i','배경':'bgn','배경이름':'bgn','background':'bgn','배경효과':'fx','effect':'fx','기본동작':'idle','idle':'idle','배경움직임':'bgm','대사':'q','lines':'q','행동':'a','actions':'a','동작':'m','motions':'m',
@@ -3298,7 +3303,15 @@ function pgApplyParse(o){const D=PG_ED;if(!D)return '';
 
 /* ---- 사진 → 도트 ---- */
 /* 사진 1장 = 프레임 1개(기본 켬): 격자선이 없는 그림은 나누지 않고 통째로 한 프레임 */
-function pgOne(){try{return localStorage.getItem('wk-pgone')!=='0'}catch(e){return true}}
+let PG_FORCE1=false;function pgOne(){if(PG_FORCE1)return true;try{return localStorage.getItem('wk-pgone')!=='0'}catch(e){return true}}
+/* 칸 그림 보관: 내용 둘레만 잘라(여백 6%) 360px 이하로 줄인 뒤 PNG 묶음으로 — 수백 장이어도 메모리가 넘치지 않게 */
+function pgCrop1(c){const W=c.width,H=c.height;if(W<8||H<8)return c;const sc=Math.min(1,160/Math.max(W,H)),w=Math.max(4,Math.round(W*sc)),h=Math.max(4,Math.round(H*sc));const t=document.createElement('canvas');t.width=w;t.height=h;const x=t.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
+  const P=[0,(w-1)*4,(h-1)*w*4,((h-1)*w+w-1)*4].map(i=>[d[i],d[i+1],d[i+2]]);const bg=[0,1,2].map(k=>P.map(p=>p[k]).sort((a,b)=>a-b)[1]);let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=(y*w+X)*4;if(d[i+3]<20)continue;const r=d[i]-bg[0],g=d[i+1]-bg[1],b=d[i+2]-bg[2];if(r*r+g*g+b*b>2500){if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0)return c;const pad=Math.round(Math.max(x1-x0,y1-y0)*.06)+2;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);
+  const X0=Math.floor(x0/sc),Y0=Math.floor(y0/sc),X1=Math.min(W,Math.ceil((x1+1)/sc)),Y1=Math.min(H,Math.ceil((y1+1)/sc));if(X1-X0>=W*.95&&Y1-Y0>=H*.95)return c;const o=document.createElement('canvas');o.width=X1-X0;o.height=Y1-Y0;o.getContext('2d').drawImage(c,X0,Y0,o.width,o.height,0,0,o.width,o.height);return o}
+async function pgCellPack(c){const one=c._one;const s=pgShrink(c,400);/* 잘라 내지 않음: 칸 크기가 같아야 동작마다 몸 크기가 같게 맞춰짐 */const blob=await new Promise(r=>s.toBlob(r,'image/png'));return blob?{blob,width:s.width,height:s.height,_one:one}:s}
+async function pgUnpack(c){if(!c||!c.blob)return c;const bm=await createImageBitmap(c.blob);const o=document.createElement('canvas');o.width=bm.width;o.height=bm.height;o.getContext('2d').drawImage(bm,0,0);try{bm.close()}catch(e){}o._one=c._one;return o}
 function pgShrink(c,M){const r=M/Math.max(c.width,c.height);if(r>=1)return c;const o=document.createElement('canvas');o.width=Math.max(1,Math.round(c.width*r));o.height=Math.max(1,Math.round(c.height*r));const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,o.width,o.height);return o}
 function pgLoadFile(f){return new Promise((res,rej)=>{if(f.type&&!/^image\//.test(f.type))return rej('사진 파일만 넣을 수 있어요.');const u=URL.createObjectURL(f);const im=new Image();
   im.onload=()=>{const M=1800,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
@@ -3320,9 +3333,10 @@ function pgCut(c,tol,main){const W=c.width,H=c.height,N=W*H;const D=c.getContext
     if(sat>110){const dom=med.indexOf(Math.max(...med));for(let i=0;i<N;i++){if(!A[i])continue;const x=i%W,y=(i/W)|0;let near=false;
       for(let dy=-2;dy<=2&&!near;dy++)for(let dx=-2;dx<=2;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H||!A[yy*W+xx]){near=true;break}}
       if(near){const o=i*4;let mx=0;for(let k=0;k<3;k++)if(k!==dom)mx=Math.max(mx,D[o+k]);if(D[o+dom]>mx+16)D[o+dom]=mx+16}}}}
-  const lab=new Int32Array(N).fill(-1);const sz=[],cx=[];for(let i=0;i<N;i++){if(!A[i]||lab[i]>=0)continue;const id=sz.length;let n=0,sx=0;const s2=[i];lab[i]=id;
-    while(s2.length){const p=s2.pop();n++;const x=p%W,y=(p/W)|0;sx+=x;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const q=yy*W+xx;if(A[q]&&lab[q]<0){lab[q]=id;s2.push(q)}}}sz.push(n);cx.push(sx/n)}
-  const big=Math.max(0,...sz);const keep=sz.map((n,i)=>n>=big*(main?.04:.015)&&(!main||n===big||(cx[i]>W*.12&&cx[i]<W*.88)));
+  const lab=new Int32Array(N).fill(-1);const sz=[],cx=[],bb=[];for(let i=0;i<N;i++){if(!A[i]||lab[i]>=0)continue;const id=sz.length;let n=0,sx=0,bx0=W,bx1=0,by0=H,by1=0;const s2=[i];lab[i]=id;
+    while(s2.length){const p=s2.pop();n++;const x=p%W,y=(p/W)|0;sx+=x;if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const q=yy*W+xx;if(A[q]&&lab[q]<0){lab[q]=id;s2.push(q)}}}sz.push(n);cx.push(sx/n);bb.push([bx0,by0,bx1,by1])}
+  const big=Math.max(0,...sz);/* 낱장(main 아님)에서는 가장자리에 붙은 가늘고 긴 조각(격자선 찌꺼기)도 버림 */const th=Math.max(3,Math.min(W,H)*.02),eg=Math.min(W,H)*.05;const junk=i=>{const [a,b2,c2,d2]=bb[i],w=c2-a+1,h=d2-b2+1;const thin=Math.min(w,h)<=th&&Math.max(w,h)>=Math.min(W,H)*.12;const edge=a<eg||b2<eg||c2>W-1-eg||d2>H-1-eg;return thin&&edge&&sz[i]!==big};
+  const keep=sz.map((n,i)=>n>=big*(main?.04:.015)&&(!main||n===big||(cx[i]>W*.12&&cx[i]<W*.88))&&(main||!junk(i)));
   for(let i=0;i<N;i++)if(A[i]&&!keep[lab[i]])A[i]=0;
   return {A,D,W,H,sat,trans}}
 function pgBox(A,W,H){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A[y*W+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return x1<0?null:{x0,y0,x1,y1,w:x1-x0+1,h:y1-y0+1}}
@@ -3546,7 +3560,7 @@ async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];l
   try{if(D.src[0]){const m=ms(D.src[0]);if(!m.b)throw '정면 그림에서 캐릭터를 찾지 못했어요. 배경 지우기를 "약하게"로 바꾸거나 초록 단색 배경 그림을 넣어 주세요.';const s=Math.min((F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',0,pgFitS(m.cut,m.b,s,F),0,hi(m,s)]);Ht=m.b.h*s;D.fauto=false;D.ffrac=m.b.h/m.cut.H}
     else if(D.fr[0]&&!auto){const b=pgBox(D.fr[0].data.filter((_,i)=>i%4===3),F,F);Ht=b?Math.max(8,b.h-2):F-3}
     for(let i=1;i<5;i++){if(!D.src[i])continue;await pgTick();const m=ms(D.src[i]);if(m.b){const s1=Math.min(Ht/m.b.h,(F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',i,pgFitS(m.cut,m.b,s1,F),0,hi(m,s1)])}}
-    for(const k of [PG_IDX,...Array.from({length:PG_AMAX},(_,i)=>i),PG_ROT]){const S=D.asrc[k];if(!S||!S.length)continue;const M=[];for(const c of S){await pgTick();const m=ms(c);if(m.b)M.push(m)}if(!M.length)continue;
+    for(const k of [PG_IDX,...Array.from({length:PG_AMAX},(_,i)=>i),PG_ROT]){const S=D.asrc[k];if(!S||!S.length)continue;const M=[];for(const c0 of S){await pgTick();const c=await pgUnpack(c0);const m=ms(c);if(m.b)M.push(m)}if(!M.length)continue;
       let s=1e9;for(const m of M){const base=!Ht?1e9:D.ffrac?Ht/(D.ffrac*m.cut.H):Ht/m.b.h;s=Math.min(s,base)}if(!Ht||k===PG_ROT)for(const m of M)s=Math.min(s,(F-3)/m.b.h,(F-3)/m.b.w);
       /* 캐릭터는 줄이지 않고, 칼·효과가 칸을 넘으면 그 동작의 캔버스를 넓힘(최대 2.5배) */let kk=1;if(k!==PG_ROT){const need=Math.max(...M.map(m=>Math.max(m.b.h,m.b.w)*s))/(F-3);if(need>1){kk=Math.min(2.5,Math.ceil(need*4)/4);if(need>kk)s*=kk/need}}D.ak[k]=kk;const AF=Math.round(F*kk);
       if(!Ht){/* 기본 자세 그림이 없으면 기본 동작 크기를 기준으로 */const hs=M.map(m=>m.b.h).sort((p,q)=>p-q);Ht=hs[hs.length-1]*s;const ch=M.map(m=>m.cut.H).sort((p,q)=>p-q);D.ffrac=hs[hs.length-1]/ch[ch.length>>1]}
@@ -3561,27 +3575,47 @@ async function pgUnzip(f,depth=0){const b=new Uint8Array(await f.arrayBuffer()),
   for(let i=0;i<n;i++){if(p+46>b.length||dv.getUint32(p,true)!==0x02014b50)break;const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
     const name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;if(name.endsWith('/')||/(^|\/)(__MACOSX|\._)/.test(name))continue;
     const ln=dv.getUint16(lo+26,true),lx=dv.getUint16(lo+28,true),st=lo+30+ln+lx;const data=b.subarray(st,st+csz);let raw;
-    if(meth===0)raw=data;else if(meth===8)raw=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else continue;
+    if(meth===8&&typeof DecompressionStream==='undefined')throw new Error('이 기기에서 ZIP 압축을 풀 수 없어요(앱 업데이트 필요)');if(meth===0)raw=data;else if(meth===8)raw=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else continue;
     const ext=(name.match(/\.([a-z0-9]+)$/i)||[0,''])[1].toLowerCase(),nm=name.replace(/\//g,'_');
-    if(ext==='zip'&&depth<2){out.push(...await pgUnzip(new File([raw],nm),depth+1));continue}if(TY[ext])out.push(new File([raw],nm,{type:TY[ext]}))}
+    if(ext==='zip'&&depth<2){out.push(...await pgUnzip(new File([raw],nm),depth+1));continue}if(TY[ext]){const F=new File([raw],nm,{type:TY[ext]});F._z=1;const sp=name.split('/');F._dir=sp.slice(0,-1).join('/');out.push(F)}}
   return out}
 const pgIsZip=f=>/\.zip$/i.test(f.name||'')||/zip/.test(f.type||'');
+/* 이름·형식이 zip이 아니어도 내용 첫 4바이트가 PK\3\4면 ZIP */async function pgSniffZip(f){if(pgIsZip(f))return true;if(/^image\//.test(f.type||'')&&!/octet/.test(f.type))return false;try{const b=new Uint8Array(await f.slice(0,4).arrayBuffer());return b[0]===0x50&&b[1]===0x4b&&b[2]===3&&b[3]===4}catch(e){return false}}
 /* 파일 이름으로 자리 찾기: 01_base / 02_background / 03_idle_p1 / 04_action01_p1 / 20_rotation_p1 */
-function pgSlotOf(n){/* 명령문이 정한 이름 형식만(예: 03_idle_p1.png) — 아무 사진 이름에 idle·bg가 들어가도 잘못 가지 않게 */
-  const m=String(n||'').toLowerCase().match(/(?:^|[_\/])\d{1,3}_(base|background|idle|action(\d{1,2})|rotation)(?:_p\d+)?\.(?:png|jpe?g|webp)$/);if(!m)return null;
-  if(m[1]==='base')return 0;if(m[1]==='background')return 'bg';if(m[1]==='idle')return 'a'+PG_IDX;if(m[1]==='rotation')return 'a'+PG_ROT;const k=+m[2];return k>=1&&k<=PG_AMAX?'a'+(k-1):null}
+/* 그림 번호 → 칸 (지금 명령문의 그림 목록 기준) */
+function pgNoMap(){const M=new Map();try{pgImgList(true).forEach(x=>{const m=x.match(/^Image (\d+) - (BASE POSES|ANIMATED BACKGROUND|IDLE LOOP|ACTION (\d+)|360 TURNAROUND)/);if(!m)return;M.set(+m[1],m[2]==='BASE POSES'?0:m[2]==='ANIMATED BACKGROUND'?'bg':m[2]==='IDLE LOOP'?'a'+PG_IDX:m[3]?'a'+(+m[3]-1):'a'+PG_ROT)})}catch(e){}return M}
+/* 파일 이름으로 자리 찾기: 정해진 이름(03_idle_p1.png) → 비슷한 이름(idle_loop_part2, action-3, 배경, 회전…) → 그림 번호(image_05, 05.png) */
+function pgSlotOf(n,NM){const f=String(n||'').toLowerCase().split(/[\/]/).pop().replace(/\.(png|jpe?g|webp|gif|bmp)$/,'');
+  let m=f.match(/(?:^|_)\d{1,3}_(base|background|idle|action(\d{1,2})|rotation)(?:_p\d+)?$/);
+  if(m){if(m[1]==='base')return 0;if(m[1]==='background')return 'bg';if(m[1]==='idle')return 'a'+PG_IDX;if(m[1]==='rotation')return 'a'+PG_ROT;const k=+m[2];return k>=1&&k<=PG_AMAX?'a'+(k-1):null}
+  if(/rotat|turn|spin|회전/.test(f))return 'a'+PG_ROT;if(/background|(^|[^a-z])bg([^a-z]|$)|배경/.test(f))return 'bg';if(/idle|기본\s*동작|대기/.test(f))return 'a'+PG_IDX;
+  m=f.match(/(?:action|act|motion|move|동작)[ _\-]*0*(\d{1,2})/);if(m&&+m[1]>=1&&+m[1]<=PG_AMAX)return 'a'+(+m[1]-1);if(/base|기본\s*자세|pose/.test(f))return 0;
+  m=f.match(/(?:^|[^0-9])0*(\d{1,3})(?:[^0-9]|$)/)||f.match(/^0*(\d{1,3})/);if(m&&NM&&NM.has(+m[1]))return NM.get(+m[1]);return null}
 async function pgAddIn(files,U){const D=PG_ED;if(!D||!files.length)return;let L=[];
-  if(files.some(pgIsZip)){D.busy='ZIP 푸는 중…';renderPego(true);for(const f of files){if(!pgIsZip(f)){L.push(f);continue}try{L.push(...await pgUnzip(f))}catch(e){toast(`${f.name}: ${e.message||'ZIP을 열지 못했어요'}`)}}
+  const zf=[];for(const f of files)zf.push(await pgSniffZip(f));
+  if(zf.some(Boolean)){D.busy='ZIP 푸는 중…';renderPego(true);for(let i=0;i<files.length;i++){const f=files[i];if(!zf[i]){L.push(f);continue}try{L.push(...await pgUnzip(f))}catch(e){toast(`${f.name}: ${e.message||'ZIP을 열지 못했어요'}`)}}
     D.busy='';if(!L.length){renderPego(true);toast('ZIP 안에서 그림을 찾지 못했어요');return}L.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))}else L=files.slice();
-  const tag=U==='multi'?L.map(f=>pgSlotOf(f.name)):[];
+  /* ZIP 안이 폴더별(01_base/001.png, 04_hat_tip/001.png …)이면 폴더 = 한 칸, 폴더 안 그림 = 프레임 순서 */
+  const dirs=[...new Set(L.filter(f=>f._z&&f._dir).map(f=>f._dir))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  if(U==='multi'&&dirs.length>=2){const kw=d=>{const f=d.toLowerCase().split('/').pop();if(/rotat|turn|spin|회전/.test(f))return 'a'+PG_ROT;if(/background|(^|[^a-z])bg([^a-z]|$)|배경/.test(f))return 'bg';if(/idle|기본\s*동작|대기/.test(f))return 'a'+PG_IDX;if(/study[ _-]*(start|begin|ready)|자습\s*시작/.test(f))return 'a8';if(/study[ _-]*(loop|ing)?$|study[ _-]*loop|자습\s*(반복|중)/.test(f))return 'a9';
+      const m=f.match(/(?:action|act|motion|동작)[ _\-]*0*(\d{1,2})/);if(m&&+m[1]>=1&&+m[1]<=PG_AMAX)return 'a'+(+m[1]-1);if(/base|pose|기본\s*자세/.test(f))return 0;return null};
+    const map=new Map();dirs.forEach(d=>map.set(d,kw(d)));const used=new Set([...map.values()].filter(v=>v!=null));let nx=0;const nextA=()=>{while(nx<PG_AMAX&&used.has('a'+nx))nx++;const v=nx<PG_AMAX?'a'+nx:null;if(v){used.add(v);nx++}return v};
+    dirs.forEach(d=>{if(map.get(d)==null)map.set(d,nextA())});
+    const loose=L.filter(f=>!f._dir||map.get(f._dir)==null);let mx=0;const msgs=[];PG_FORCE1=true;
+    try{for(const d of dirs){const t=map.get(d);if(t==null)continue;const fs=L.filter(f=>f._dir===d).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(t[0]==='a'&&t!=='a'+PG_ROT&&t!=='a'+PG_IDX)D.na=Math.max(+D.na||0,+t.slice(1)+1);if(t==='a'+PG_ROT)D.rot=true;if(typeof t==='string'&&t[0]==='a'&&t!=='a'+PG_ROT)mx=Math.max(mx,fs.length);
+        await pgAddFiles(fs,t);if(D.msg)msgs.push(D.msg.replace(/^넣은 그림: /,''))}}finally{PG_FORCE1=false}
+    if(mx){const o=PG_FOPT.find(v=>v>=mx)||PG_FOPT[PG_FOPT.length-1];D.nf=o}if(loose.length){await pgAddFiles(loose,'multi');if(D.msg)msgs.push(D.msg.replace(/^넣은 그림: /,''))}
+    D.msg=msgs.length?'넣은 그림: '+msgs.join(', '):'';renderPego(true);return}
+  const NM=pgNoMap();const tag=U==='multi'?L.map(f=>pgSlotOf(f.name,f._z?NM:null)):[];/* 번호만으로 찾기는 ZIP에서 나온 그림만(사진첩 IMG_0003 같은 이름이 잘못 가지 않게) */
   if(!tag.some(x=>x!=null))return pgAddFiles(L,U);
   /* 이름에 자리가 적힌 그림은 그 칸으로, 나머지는 예전처럼 순서대로 */const G=new Map(),rest=[];L.forEach((f,i)=>{const t=tag[i];if(t==null){rest.push(f);return}if(!G.has(t))G.set(t,[]);G.get(t).push(f)});
   if(G.has('a'+PG_ROT))D.rot=true;const msgs=[];for(const [t,fs] of G){await pgAddFiles(fs,t);if(D.msg)msgs.push(D.msg.replace(/^넣은 그림: /,''))}if(rest.length){await pgAddFiles(rest,'multi');if(D.msg)msgs.push(D.msg.replace(/^넣은 그림: /,''))}
   D.msg=msgs.length?'넣은 그림: '+msgs.join(', '):'';renderPego(true)}
 async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;const notes=[],warn=[];D.busy='그림을 나누는 중…';D.err='';renderPego(true);
   let reset=false,base=false;const NA0=pgNA();const slots=[PG_IDX,...Array.from({length:NA0},(_,k)=>k),...(D.rot?[PG_ROT]:[]),...Array.from({length:PG_AMAX-NA0},(_,k)=>NA0+k)];const firstEmpty=()=>slots.find(k=>!D.asrc[k].length&&!(D.afr[k]||[]).filter(Boolean).length);
-  const nm=k=>k===PG_IDX?'기본 동작':k===PG_ROT?'회전':'동작 '+(k+1);const NF=pgNF(),NP=Math.ceil(NF/PG_KEY);const parts=k=>k===PG_ROT?Math.ceil(PG_RN/PG_KEY):NP;const have=k=>D.asrc[k].length||(D.afr[k]||[]).filter(Boolean).length;const cap=k=>k===PG_ROT?PG_RN:PG_FMAX,goal=k=>k===PG_ROT?PG_RN:NF;const chk=(k,n)=>{const want=k===PG_ROT?PG_KEY:Math.min(PG_KEY,NF);if(n>1&&n<want)warn.push(`${nm(k)}: 그림 한 장에서 ${n}장만 찾았어요(${want}장 필요)`)};const done=new Set(),tally=new Map();
-  for(const f of files){try{const c=await pgLoadFile(f);await pgTick();
+  const nm=k=>k===PG_IDX?'기본 동작':k===PG_ROT?'회전':'동작 '+(k+1);const NF=pgNF(),NP=Math.ceil(NF/PG_KEY);const parts=k=>k===PG_ROT?Math.ceil(PG_RN/PG_KEY):NP;const have=k=>D.asrc[k].length||(D.afr[k]||[]).filter(Boolean).length;const cap=k=>k===PG_ROT?PG_RN:PG_FMAX,goal=k=>k===PG_ROT?PG_RN:NF;const chk=(k,n)=>{const want=k===PG_ROT?PG_KEY:Math.min(PG_KEY,NF);if(n>1&&n<want)warn.push(`${nm(k)}: 그림 한 장에서 ${n}장만 찾았어요(${want}장 필요)`)};const done=new Set(),tally=new Map();let bi=0,bgAcc=0,fi=0;
+  for(const f of files){fi++;if(files.length>3){const pb=document.querySelector('#pego .pgbusy');if(pb)pb.textContent=`그림 나누는 중… ${fi}/${files.length}`}try{const c=await pgLoadFile(f);await pgTick();
+      if(U==='bg'&&files.length>1){/* 배경 프레임을 한 장씩 여러 장 */if(!bgAcc){D.bgsrc=[];bgAcc=1}if(D.bgsrc.length<32)D.bgsrc.push(pgShrink(c,480));continue}
       if(U==='bg'){const S0=pgIsBg(c)?{bg:1}:pgSheet(c,D.tol);D.bgsrc=S0.bgs||[c];notes.push(S0.bgs?`움직이는 배경 ${S0.bgs.length}장`:'배경');continue}
       if(typeof U==='number'&&U>0){D.src[U]=c;notes.push(PG_SLOTS[U]);continue}
       const explicit=typeof U==='string'&&U[0]==='a'?'act':U===0?'base':'';
@@ -3592,14 +3626,15 @@ async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;con
       /* 격자선 없는 그림에서 칸이 3개 이하로 나뉘면 = 프레임 사진 한 장(칼·머리카락 사이 틈 때문에 갈라진 것) → 사진 1장 = 프레임 1개로 고정 */
       const nc=rows.flat().length;const one=!S.grid&&nc>=1&&(pgOne()||nc<=3);if(one&&nc>=8&&rows.length>=2&&rows.every(r=>r.length===rows[0].length&&r.length>=3)&&(()=>{const a=rows.flat().map(x=>x.width*x.height);return Math.max(...a)<Math.min(...a)*2.2})())warn.push('격자선 없는 시트를 사진 1장으로 넣었어요. 칸으로 나누려면 "사진 1장 = 프레임 1개"를 끄세요');if(one){const o=pgShrink(c,560);o._one=1;rows=[[o]]}
       const cells=one?rows[0]:rows.flat().slice(0,PG_KEY).map(x=>pgShrink(x,560));/* 사진 여러 장을 넣어도 메모리가 넘치지 않게 칸 그림은 560px 이하로 *//* 그림 한 장 = 최대 16프레임 */if(!cells.length){warn.push('캐릭터를 못 찾은 그림 1장 (배경 지우기를 "약하게"로 바꿔 보세요)');continue}
+      for(let j=0;j<cells.length;j++){const o=cells[j]._one;cells[j]=await pgCellPack(cells[j]);if(o)cells[j]._one=o}
       if(explicit==='act'){const k=+U.slice(1);/* 한 번에 고른 여러 장 = 같은 동작의 1·2·3…번째 그림 */const prev=done.has(k)?D.asrc[k]:[];if(!done.has(k))D.apn[k]=0;done.add(k);D.apn[k]++;D.alast[k]=cells.length;D.asrc[k]=prev.concat(cells).slice(0,cap(k));D.afr[k]=[];tally.set(k,D.asrc[k].length);chk(k,cells.length);if(k<PG_AMAX)D.na=Math.max(+D.na||0,k+1);continue}
       if(U===0&&rows.length>1&&cells.length>=8){const k=PG_IDX;D.apn[k]=1;D.asrc[k]=cells.slice(0,PG_FMAX);D.afr[k]=[];notes.push(`정면 칸의 4×4 그림 → 기본 동작 ${D.asrc[k].length}장`);chk(k,D.asrc[k].length);continue}
-      if(U===0||(!base&&rows.length===1&&cells.length>=4&&cells.length<=6)){if(cells.length>=2)cells.slice(0,5).forEach((p,j)=>D.src[j]=p);else D.src[0]=cells[0];base=true;notes.push('기본 자세');
+      if(U===0||(!base&&rows.length===1&&cells.length>=4&&cells.length<=6)){const cc=await Promise.all(cells.map(pgUnpack));if(U===0&&files.length>1&&cc.length===1){if(bi<5)D.src[bi++]=cc[0];if(!base)notes.push('기본 자세');base=true;continue}if(cc.length>=2)cc.slice(0,5).forEach((p,j)=>D.src[j]=p);else D.src[0]=cc[0];base=true;notes.push('기본 자세');
         if(!reset&&U==='multi'){for(let k=0;k<=PG_ROT;k++){D.asrc[k]=[];D.afr[k]=[];D.apn[k]=0;D.alast[k]=0}reset=true}continue}
       /* 아직 프레임이 덜 찬 칸이 있으면 이어서(2번째·3번째 그림), 아니면 빈 칸에 *//* 시트(여러 칸)는 장수로, 낱장 사진(1칸)은 필요한 프레임 수가 찰 때까지 같은 칸에 이어 넣음 */const k=slots.find(k=>D.apn[k]>0&&((D.alast[k]>=4&&D.apn[k]<parts(k))||(D.alast[k]<4&&D.asrc[k].length<goal(k))))??firstEmpty();if(k==null){warn.push('남는 그림 1장(동작 칸이 다 찼어요)');continue}
       D.apn[k]=(D.apn[k]||0)+1;D.alast[k]=cells.length;D.asrc[k]=D.asrc[k].concat(cells).slice(0,cap(k));D.afr[k]=[];tally.set(k,D.asrc[k].length);chk(k,cells.length);if(k<PG_AMAX)D.na=Math.max(+D.na||0,k+1)}
     catch(e){warn.push((f&&f.name?f.name+': ':'')+(typeof e==='string'?e:'열지 못했어요'))}}
-  tally.forEach((n,k)=>notes.push(`${nm(k)} ${n}장`));const wu=[...new Set(warn)];warn.length=0;warn.push(...wu);
+  if(bgAcc)notes.push(`움직이는 배경 ${D.bgsrc.length}장`);tally.forEach((n,k)=>notes.push(`${nm(k)} ${n}장`));const wu=[...new Set(warn)];warn.length=0;warn.push(...wu);
   D.msg=(notes.length?'넣은 그림: '+notes.join(', '):'')+(warn.length?(notes.length?' · ':'')+'⚠ '+warn.join(' / '):'');
   try{await pgConvAll()}catch(e){D.err='그림을 도트로 바꾸지 못했어요. 다른 그림으로 해 보세요.';D.busy=''}renderPego(true)}
 const pgFile=(()=>{let i=null;return ()=>{if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.hidden=true;document.body.appendChild(i);
