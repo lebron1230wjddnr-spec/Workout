@@ -566,6 +566,10 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 .stbtn{color:var(--mute)}
 .stmb button{display:flex;align-items:center;justify-content:center;line-height:0}
 .pgstb{font-style:normal;font-size:11px;padding:2px 6px;border-radius:8px;background:rgba(88,166,255,.15);color:#58a6ff;white-space:nowrap}
+.stmus button,.stmus button:focus,.stmus button:active,.stmus button:hover{background:#15171b!important;color:#e8eaee!important;border:1px solid #2a2d33!important;-webkit-tap-highlight-color:transparent;outline:none;box-shadow:none}
+.pgup2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stfavh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px;font-size:13px;color:var(--mute)}.stfavh button{min-height:34px;font-size:13px;padding:0 10px}
+.stfc{display:inline-flex;align-items:stretch}.stfc>button:first-child{border-radius:10px 0 0 10px}.stfc .stfx{border-radius:0 10px 10px 0;border-left:0;padding:0 10px;color:var(--mute);min-width:36px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -3167,7 +3171,8 @@ function pgTxtBody(){const N=pgNA(),FR=pgNF();const rg=(s1,s2)=>{const x=pgFps(F
 ${N?`- 동작1~${N}=이름|동작 대사|숫자|영어 한 문장  (꼭 ${N}개. 성격·직업·소지품·버릇에 어울리게 네가 정하고, 서로 겹치지 않게, 1개 이상은 운동·몸풀기 동작)
 `:''}${N>=9?`  · 동작9는 꼭 "책상과 의자를 꺼내 공부할 준비를 하는 동작"(자습을 시작할 때 한 번 나옴, 16번 끝에 책상 앞에 앉은 자세로 끝나게).
 `:''}${N>=10?`  · 동작10은 꼭 "책상에 앉아 공부하는 동작"(자습 중 계속 반복, 동작9가 끝난 자세에서 이어지고 16번이 1번으로 자연스럽게 이어지게).
-`:''}  · 이름 6자 이내, 동작 대사 25자 이내
+`:''}  · 다마고치처럼 작고 귀여운 생활 동작(인사·기지개·하품·간식·운동·춤 등) 위주로, 한눈에 알아보는 몸짓 하나에 부드럽게 시작하고 끝나게. 영어 설명에 그 흐름(준비→동작→돌아오기)을 담아.
+  · 이름 6자 이내, 동작 대사 25자 이내
   · 숫자: ${FR}장짜리 동작을 1초에 몇 장 넘길지(2~60). 빠른 동작 ${fast}, 보통 ${mid}, 느긋한 동작 ${slow}. 숫자만 써.
   · 영어 한 문장: 그림 AI에게 줄 설명. 전신이 보이는 움직임, 배경·다른 사람 없이.
 - 머리·몸·다리: 그 부위를 건드렸을 때 반응, 회전: 빠르게 빙글빙글 돌렸을 때, 두드림: 너무 많이 두드렸을 때. 각 25자 이내, 몸짓이면 (괄호)로.
@@ -3190,7 +3195,8 @@ function pgTxtPrompt(){return `너는 운동 기록 앱 속 다마고치 캐릭�
 
 ${pgTxtBody()}`}
 function pgImgRules(){return `How to make the images:
-- Make ONLY ONE image per reply. After each image, stop and wait. When I say "next", make the next image in the list.
+- Make every image in the list, in order. If you can only make one image per reply, keep going one by one; I will just say "next".
+- DELIVERY (very important): save every image as a PNG file with EXACTLY the file name written for it below. When all images are done, put ALL of them (base poses, background, idle loop, every action, turnaround) into ONE single ZIP file named ego_images.zip, in the numbered order of the list, and give me that one download link. Only if one ZIP is truly impossible, split it into ego_images_1.zip, ego_images_2.zip and so on. The file names decide where each image goes, so never rename or renumber them, and never merge two images into one file.
 - Character images: one solid, flat, pure green background (#00FF00). No floor, no shadow, no gradient, no text, no frame numbers.
 - GRID LINES (very important): put every figure in its own cell of a grid drawn with THICK, solid, perfectly straight MAGENTA (#FF00FF) lines. Lines run all the way from edge to edge of the image, including a magenta border around the outside. Each line is at least 1/60 of the image width thick. All cells are the same size. Inside each cell the background is pure green and the figure never touches or crosses the magenta lines.
 - Do not use magenta or pink on the character.
@@ -3199,6 +3205,7 @@ function pgImgRules(){return `How to make the images:
 - Each figure is centered in its cell, all figures the same size, feet on the same height in every cell.
 - Square image, as large as possible (at least 1536 x 1536).
 - Do not use bright green on the character.
+- NATURAL TAMAGOTCHI ANIMATION (very important): small, cute, easy-to-read motions for a tiny pet character. Keep the design, proportions, colors, outfit and size exactly the same in every frame. Change only a little between neighbouring frames, never a sudden jump. Use smooth timing: slow in and slow out, a little anticipation before a big move, and a little follow-through on hair, clothes, ears or tail after it. Light squash and stretch is good. Feet stay planted on the same spot unless the motion is a jump or a step. The camera never moves or zooms. Each loop ends exactly where it starts.
 - Clean pixel-art-friendly illustration: bold flat colors, clear dark outlines, simple shapes (it will be shrunk to 96-pixel pixel art).
 - Same design, colors and proportions in every image. Original design only, not any existing character.`}
 function pgAnims(fromStep1){const N=pgNA();const I=PG_ED&&PG_ED.acts[PG_IDX]||{};const idl=(I.d||'').trim()||(I.n||'').trim();
@@ -3212,8 +3219,12 @@ function pgImgList(fromStep1){const L=[`Image 1 - BASE POSES: one row of 5 cells
     L.push(`Image ${no} - ${t}${P>1?` (part ${p+1} of ${P})`:''}: ${what}. The whole motion is ONE seamless loop of ${F} frames${P>1?`, split over ${P} images of ${PG_KEY} frames each; this image holds frames ${a}-${b} only`:''}. Draw these ${n} frames in a ${rows} x 4 grid (${rows} rows, 4 columns). Reading order: ${ord}. The ${F} frames are evenly spaced moments of the loop: frame 1 = start pose, frame ${F} = almost back to frame 1, so frame ${F} flows naturally into frame 1.${p>0?` Frame ${a} continues smoothly from frame ${a-1}, the last frame of the previous image.`:''}`);no++}});
   if(!PG_ED||PG_ED.rot){const P2=Math.ceil(PG_RN/PG_KEY);for(let p=0;p<P2;p++){const a=p*PG_KEY+1,b=a+PG_KEY-1;
     L.push(`Image ${no} - 360 TURNAROUND (part ${p+1} of ${P2}): the character stands still in the relaxed front pose and turns in place one full circle, ${PG_RN} frames, ${360/PG_RN} degrees per frame: frame 1 = front view, frame 9 = side view facing the RIGHT side of the image, frame 17 = back view, frame 25 = side view facing the LEFT side of the image, frame ${PG_RN} = almost back to the front. Only the viewing angle changes: same pose, same size, feet on the same spot in every frame. This image holds frames ${a}-${b} in a 4 x 4 grid; reading order: row 1 left to right = frames ${a}-${a+3}, row 2 = ${a+4}-${a+7}, row 3 = ${a+8}-${a+11}, row 4 = ${a+12}-${b}.`);no++}}
-  L.total=no-1;return L}
-function pgImgPrompt(){const L=pgImgList(false);return `I will ask you for ${L.total} images of ONE original character. Make image 1 now.
+  L.total=no-1;
+  /* 파일 이름: ZIP으로 받을 때 앱이 이름으로 자리를 찾음 */const pad=n=>String(n).padStart(2,'0');
+  for(let i=0;i<L.length;i++){const m=L[i].match(/^Image (\d+) - (BASE POSES|ANIMATED BACKGROUND|IDLE LOOP|ACTION (\d+)|360 TURNAROUND)(?: \(part (\d+) of)?/);if(!m)continue;
+    const no2=pad(+m[1]),pt=m[4]?`_p${m[4]}`:'';const fn=m[2]==='BASE POSES'?`${no2}_base.png`:m[2]==='ANIMATED BACKGROUND'?`${no2}_background.png`:m[2]==='IDLE LOOP'?`${no2}_idle${pt}.png`:m[3]?`${no2}_action${pad(+m[3])}${pt}.png`:`${no2}_rotation${pt}.png`;L[i]+=` File name: ${fn}`}
+  return L}
+function pgImgPrompt(){const L=pgImgList(false);return `I need ${L.total} images of ONE original character. Start with image 1 now, then continue in order. At the end give me ALL images together in ONE ZIP file (ego_images.zip) with the exact file names.
 Character: ${pgCon()}
 
 ${pgImgRules()}
@@ -3225,7 +3236,7 @@ function pgAllPrompt(){const L=pgImgList(true);return `운동 기록 앱의 도�
 [1단계 · 글] 먼저 아래 규칙대로 글만 답해 줘.
 ${pgTxtBody()}
 
-[STEP 2 · IMAGES] After the text, make image 1 below. Then make the remaining ${L.total-1} images one by one, each time I say "next". Use the idle motion and the action list from step 1, in the same order.
+[STEP 2 · IMAGES] After the text, make the ${L.total} images below in order (one per reply is fine; I will say "next"), using the idle motion and the action list from step 1 in the same order. At the end give me ALL images together in ONE ZIP file (ego_images.zip) with the exact file names.
 ${pgImgRules()}
 
 ${L.join('\n\n')}`}
@@ -3500,7 +3511,7 @@ function pgEdHtml(){const D=PG_ED;const N=pgNA();const a=v=>esc(v||'');const F=D
 <details class="pgd" data-pgdk="raw"><summary>직접 붙여넣기·고치기</summary><textarea data-pgk="raw" rows="5" placeholder="=== EGO === 로 시작하는 답">${a(D.raw)}</textarea></details>
 ${D.pmsg?`<p class="pgok">✓ ${esc(D.pmsg)}</p>`:''}${(D.pbad||[]).length?`<div class="pgbad"><b>⚠ 형식 문제 ${D.pbad.length}개</b><ul>${D.pbad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button type="button" data-pgcp="fix">📋 AI에게 고쳐 달라는 말 복사</button></div>`:''}
 <p class="note" style="margin:4px 0 0">이름·대사·동작 이름·동작 대사·터치 반응은 AI 답으로만 들어가요. 바꾸려면 AI에게 다시 받거나 "직접 붙여넣기·고치기"에서 답을 고치세요.</p></div>
-<div class="pgf"><span>④ AI가 만든 그림 넣기 <small>받은 순서대로 여러 장을 한 번에 골라도 돼요</small></span><button type="button" class="pgbig" data-pgup="multi">🖼 그림 고르기</button>
+<div class="pgf"><span>④ AI가 만든 그림 넣기 <small>받은 순서대로 여러 장을 한 번에 골라도 돼요</small></span><div class="pgup2"><button type="button" class="pgbig" data-pgup="multi">🖼 그림 고르기</button><button type="button" class="pgbig" data-pgup="zip">📦 ZIP 넣기</button></div><p class="note" style="margin:2px 0 0">AI가 준 ZIP 파일을 여러 개 한 번에 골라도 돼요. 파일 이름(01_base, 03_idle_p1, 04_action01_p1…)을 보고 알아서 제자리에 넣어요.</p>
 <p class="pgok${D.fr[0]?'':' no'}">${esc(pgStat())}</p><label class="pgchk"><input type="checkbox" data-pgone${pgOne()?' checked':''}> 사진 1장 = 프레임 1개 (자홍 격자선이 있는 시트만 칸으로 나눔)</label><p class="note" style="margin:2px 0 0">그림은 내용을 보고 알아서 나눠 넣어요: 4×4 캐릭터 → 기본 동작·동작 순서대로, 초록 줄로 나뉜 4×4 풍경 → 배경, 5자세 한 줄 → 기본 자세. 기본 자세 그림이 없으면 기본 동작 1번 그림을 써요(있으면 말하기·눈 깜빡임이 생겨요).</p>${D.msg?`<p class="note" style="margin:2px 0 0">${esc(D.msg)}</p>`:''}${D.busy?`<p class="note pgbusy">${esc(D.busy)}</p>`:''}
 ${pgRowsHtml()}<div class="pgrow"><label>배경 지우기 <select data-pgk="tol"><option value="1"${D.tol==1?' selected':''}>약하게</option><option value="2"${D.tol==2?' selected':''}>보통</option><option value="3"${D.tol==3?' selected':''}>강하게</option></select></label></div></div>
 <div class="pgpv"><div class="pgst"><canvas class="pgbg" width="${PBW}" height="${PBH}"></canvas><span class="pgsp"></span></div>
@@ -3544,6 +3555,29 @@ async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];l
     if(!D.src[3]&&(D.afr[PG_ROT]||[])[8]){D.fr[3]=D.afr[PG_ROT][8];D.hfr[3]=(D.hafr[PG_ROT]||[])[8]}if(!D.src[4]&&(D.afr[PG_ROT]||[])[16]){D.fr[4]=D.afr[PG_ROT][16];D.hfr[4]=(D.hafr[PG_ROT]||[])[16]}/* 옆·뒷모습은 회전 그림에서 */
     if(auto){const f0=(D.afr[PG_IDX]||[]).find(Boolean)||(D.afr.find(a=>a&&a.some(Boolean))||[]).find(Boolean);if(f0){D.fr[0]=f0;D.fauto=true;const kk=(D.afr[PG_IDX]||[]).find(Boolean)?PG_IDX:D.afr.findIndex(a=>a&&a.some(Boolean));const jj=(D.afr[kk]||[]).findIndex(Boolean);D.hfr[0]=(D.hafr[kk]||[])[jj]}}
     if(D.bgsrc.length){D.bgfr=pgBgAll(D.bgsrc);D.bgpx=D.bgfr[0];D.hbg=D.bgsrc.map(pgBgHi)}D.err=''}catch(e){D.err=typeof e==='string'?e:'그림을 바꾸지 못했어요. 다른 그림으로 해 보세요.'}D.busy=''}
+/* ZIP 풀기(저장·deflate). ZIP 안의 ZIP도 2단계까지 */
+async function pgUnzip(f,depth=0){const b=new Uint8Array(await f.arrayBuffer()),dv=new DataView(b.buffer,b.byteOffset,b.byteLength);let e=-1;for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('ZIP 파일이 아니에요');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out=[];const TY={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',bmp:'image/bmp'};
+  for(let i=0;i<n;i++){if(p+46>b.length||dv.getUint32(p,true)!==0x02014b50)break;const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;if(name.endsWith('/')||/(^|\/)(__MACOSX|\._)/.test(name))continue;
+    const ln=dv.getUint16(lo+26,true),lx=dv.getUint16(lo+28,true),st=lo+30+ln+lx;const data=b.subarray(st,st+csz);let raw;
+    if(meth===0)raw=data;else if(meth===8)raw=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else continue;
+    const ext=(name.match(/\.([a-z0-9]+)$/i)||[0,''])[1].toLowerCase(),nm=name.replace(/\//g,'_');
+    if(ext==='zip'&&depth<2){out.push(...await pgUnzip(new File([raw],nm),depth+1));continue}if(TY[ext])out.push(new File([raw],nm,{type:TY[ext]}))}
+  return out}
+const pgIsZip=f=>/\.zip$/i.test(f.name||'')||/zip/.test(f.type||'');
+/* 파일 이름으로 자리 찾기: 01_base / 02_background / 03_idle_p1 / 04_action01_p1 / 20_rotation_p1 */
+function pgSlotOf(n){/* 명령문이 정한 이름 형식만(예: 03_idle_p1.png) — 아무 사진 이름에 idle·bg가 들어가도 잘못 가지 않게 */
+  const m=String(n||'').toLowerCase().match(/(?:^|[_\/])\d{1,3}_(base|background|idle|action(\d{1,2})|rotation)(?:_p\d+)?\.(?:png|jpe?g|webp)$/);if(!m)return null;
+  if(m[1]==='base')return 0;if(m[1]==='background')return 'bg';if(m[1]==='idle')return 'a'+PG_IDX;if(m[1]==='rotation')return 'a'+PG_ROT;const k=+m[2];return k>=1&&k<=PG_AMAX?'a'+(k-1):null}
+async function pgAddIn(files,U){const D=PG_ED;if(!D||!files.length)return;let L=[];
+  if(files.some(pgIsZip)){D.busy='ZIP 푸는 중…';renderPego(true);for(const f of files){if(!pgIsZip(f)){L.push(f);continue}try{L.push(...await pgUnzip(f))}catch(e){toast(`${f.name}: ${e.message||'ZIP을 열지 못했어요'}`)}}
+    D.busy='';if(!L.length){renderPego(true);toast('ZIP 안에서 그림을 찾지 못했어요');return}L.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))}else L=files.slice();
+  const tag=U==='multi'?L.map(f=>pgSlotOf(f.name)):[];
+  if(!tag.some(x=>x!=null))return pgAddFiles(L,U);
+  /* 이름에 자리가 적힌 그림은 그 칸으로, 나머지는 예전처럼 순서대로 */const G=new Map(),rest=[];L.forEach((f,i)=>{const t=tag[i];if(t==null){rest.push(f);return}if(!G.has(t))G.set(t,[]);G.get(t).push(f)});
+  if(G.has('a'+PG_ROT))D.rot=true;const msgs=[];for(const [t,fs] of G){await pgAddFiles(fs,t);if(D.msg)msgs.push(D.msg.replace(/^넣은 그림: /,''))}if(rest.length){await pgAddFiles(rest,'multi');if(D.msg)msgs.push(D.msg.replace(/^넣은 그림: /,''))}
+  D.msg=msgs.length?'넣은 그림: '+msgs.join(', '):'';renderPego(true)}
 async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;const notes=[],warn=[];D.busy='그림을 나누는 중…';D.err='';renderPego(true);
   let reset=false,base=false;const NA0=pgNA();const slots=[PG_IDX,...Array.from({length:NA0},(_,k)=>k),...(D.rot?[PG_ROT]:[]),...Array.from({length:PG_AMAX-NA0},(_,k)=>NA0+k)];const firstEmpty=()=>slots.find(k=>!D.asrc[k].length&&!(D.afr[k]||[]).filter(Boolean).length);
   const nm=k=>k===PG_IDX?'기본 동작':k===PG_ROT?'회전':'동작 '+(k+1);const NF=pgNF(),NP=Math.ceil(NF/PG_KEY);const parts=k=>k===PG_ROT?Math.ceil(PG_RN/PG_KEY):NP;const have=k=>D.asrc[k].length||(D.afr[k]||[]).filter(Boolean).length;const cap=k=>k===PG_ROT?PG_RN:PG_FMAX,goal=k=>k===PG_ROT?PG_RN:NF;const chk=(k,n)=>{const want=k===PG_ROT?PG_KEY:Math.min(PG_KEY,NF);if(n>1&&n<want)warn.push(`${nm(k)}: 그림 한 장에서 ${n}장만 찾았어요(${want}장 필요)`)};const done=new Set(),tally=new Map();
@@ -3569,7 +3603,7 @@ async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;con
   D.msg=(notes.length?'넣은 그림: '+notes.join(', '):'')+(warn.length?(notes.length?' · ':'')+'⚠ '+warn.join(' / '):'');
   try{await pgConvAll()}catch(e){D.err='그림을 도트로 바꾸지 못했어요. 다른 그림으로 해 보세요.';D.busy=''}renderPego(true)}
 const pgFile=(()=>{let i=null;return ()=>{if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.hidden=true;document.body.appendChild(i);
-  i.addEventListener('change',()=>{const fs=[...i.files];i.value='';if(PG_ED&&fs.length)pgAddFiles(fs,PG_UP)})}i.multiple=PG_UP==='multi'||String(PG_UP)[0]==='a';return i}})();
+  i.addEventListener('change',()=>{const fs=[...i.files];i.value='';if(PG_ED&&fs.length)pgAddIn(fs,PG_UP==='zip'?'multi':PG_UP)})}i.multiple=PG_UP==='multi'||PG_UP==='zip'||String(PG_UP)[0]==='a';i.accept=PG_UP==='zip'?'.zip,application/zip,application/x-zip-compressed':'image/*';return i}})();
 const pgLines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>s.slice(0,60)).slice(0,6);
 async function pgSave(){const D=PG_ED;if(!D||D.busy)return;D.n=(D.n||'').trim()||'나의 EGO';const q=pgQ(D.qt);
   if(!D.fr[0]){D.err='캐릭터 그림이 없어요. 기본 동작(4×4) 그림이나 기본 자세(5자세 한 줄) 그림을 넣어 주세요.';renderPego(true);const e=document.querySelector('.pgerr');if(e)e.scrollIntoView({block:'center'});return}
@@ -3614,7 +3648,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('#pego bu
   if(ds.pgna!=null){PG_ED.na=+ds.pgna;renderPego(true);return}
   if(ds.pgnf!=null){PG_ED.nf=+ds.pgnf;renderPego(true);return}
   if(ds.pgpaste!=null){pgPasteNow();return}
-  if(ds.pgup!=null){if(PG_ED.busy)return;const u=ds.pgup;PG_UP=u==='bg'||u==='multi'||u[0]==='a'?u:+u;pgFile().click();return}
+  if(ds.pgup!=null){if(PG_ED.busy)return;const u=ds.pgup;PG_UP=u==='bg'||u==='multi'||u==='zip'||u[0]==='a'?u:+u;pgFile().click();return}
   if(ds.pgplay!=null){pgPrevAct(+ds.pgplay);return}
   if(ds.pgaclr!=null){const k=+ds.pgaclr;PG_ED.asrc[k]=[];PG_ED.apn[k]=0;PG_ED.alast[k]=0;PG_ED.afr[k]=[];renderPego(true);return}
   if(ds.pgcp){const k=ds.pgcp;const t=k==='t'?pgTxtPrompt():k==='img'?pgImgPrompt():k==='fix'?pgFixPrompt():pgAllPrompt();const ok=await copyText(t);toast(ok?'복사했어요. AI 대화창에 붙여넣으세요':'복사하지 못했어요');return}});
@@ -3712,10 +3746,11 @@ function voxDraw(cv,m,deg){if(m.ver!==3)return;if(cv.width!==m.VW||cv.height!==m
 (function(){const f=()=>{try{if(S&&S.items&&S.items.length){S.hide=true;S.fs=false;try{renderChips();renderToday();update()}catch(e){}}}catch(e){}try{if(typeof flFsOpen==='function'&&flFsOpen())flFsClose()}catch(e){}};setTimeout(f,0);setTimeout(f,1200);setTimeout(f,3500)})();
 
 /* ---- 자습 모드 ---- */
-let STUDY={d:{},last:[]};let SRUN=null;let STDB=false;
+let STUDY={d:{},fav:[]};let SRUN=null;let STDB=false;
 function cleanStudy(x){x=x||{};const d={};const ks=Object.keys(x.d||{}).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-400);
   for(const k of ks){const o={};for(const [n,m] of Object.entries(x.d[k]||{})){const nm=String(n).trim().slice(0,20);const v=Math.max(0,Math.min(1440,Math.round(+m||0)));if(nm&&v)o[nm]=(o[nm]||0)+v}if(Object.keys(o).length)d[k]=o}
-  return {d,last:(Array.isArray(x.last)?x.last:[]).map(s=>String(s).trim().slice(0,20)).filter(Boolean).slice(0,8)}}
+  /* 즐겨찾기 과목(직접 등록·삭제). 최근 기록 목록은 남기지 않음 */
+  const fav=[];(Array.isArray(x.fav)?x.fav:[]).forEach(v=>{v=String(v).trim().slice(0,20);if(v&&!fav.includes(v))fav.push(v)});return {d,fav:fav.slice(0,30)}}
 try{STUDY=cleanStudy(JSON.parse(localStorage.getItem('wk-study')||'null'))}catch(e){}
 function saveStudy(){try{localStorage.setItem('wk-study',JSON.stringify(STUDY))}catch(e){}(async()=>{try{if(db)await db.doc('config/study').set(STUDY)}catch(e){}})()}
 function studyListen(){try{db.doc('config/study').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d){const L=cleanStudy(d);/* 기기에만 있던 날짜는 합침 */
@@ -3736,10 +3771,11 @@ function renderStudySheet(){const o=$('stsheet');if(!o)return;const td=today();c
   const days=Object.keys(STUDY.d).sort().reverse().slice(0,14);const nx=tot<60?`1시간까지 ${stFmt(60-tot)} 남았어요`:tot<240?`다음 경험치까지 ${stFmt(60-(tot%60))}`:'오늘 경험치는 다 받았어요';
   o.innerHTML=`<div class="shbox" role="dialog" aria-modal="true" aria-labelledby="st-t"><div class="shh"><b id="st-t">📖 자습 모드</b><button type="button" id="st-x" aria-label="닫기">✕</button></div>
 <label class="pgf"><span>무엇을 공부할까요?</span><input id="st-name" maxlength="20" placeholder="예) 해부학, 영어 단어" value="${esc(prev)}" enterkeyhint="go"></label>
-${STUDY.last.length?`<div class="stchips">${STUDY.last.map(n=>`<button type="button" data-stn="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
+<div class="stfavh"><span>⭐ 즐겨찾는 과목</span><button type="button" id="st-fav">＋ 지금 이름 등록</button></div>
+${STUDY.fav.length?`<div class="stchips">${STUDY.fav.map(n=>`<span class="stfc"><button type="button" data-stn="${esc(n)}">${esc(n)}</button><button type="button" class="stfx" data-stfx="${esc(n)}" aria-label="${esc(n)} 지우기">✕</button></span>`).join('')}</div>`:'<p class="note" style="margin:0 0 10px">과목 이름을 적고 "＋ 지금 이름 등록"을 누르면 여기에 저장돼요. 누르면 바로 골라져요.</p>'}
 <button type="button" class="pri stgo" id="st-go">▶ 자습 시작</button>
 <label class="ckl" style="margin:10px 0 0"><input type="checkbox" class="opt-stdim"${STDIMON?' checked':''}> 자습 중 화면 밝기 자동으로 낮추기</label>
-<p class="note">시작하면 화면이 꺼지지 않는 어두운 화면(스톱워치 + 내 EGO)으로 바뀌어요. 앱을 나가면(홈 화면·다른 앱·화면 끄기) 바로 끝나고 기록돼요. 기록은 분 단위로 쌓여요.</p>
+<p class="note">시작하면 화면이 꺼지지 않는 어두운 화면(스톱워치 + 내 EGO)으로 바뀌어요. 앱을 나가도(홈 화면·다른 앱·화면 끄기) 자습은 계속되고, "자습 끝내기"를 누르면 기록돼요. 기록은 분 단위로 쌓여요.</p>
 <div class="sttd"><b>오늘 ${stFmt(tot)}</b><span>${tot>=60?`경험치 +${stXPday(tot)}`:'1시간 넘기면 경험치 +30'} · ${nx}</span>${tot?`<ul>${Object.entries(T).sort((a,b)=>b[1]-a[1]).map(([n,m])=>`<li><span>${esc(n)}</span><b>${stFmt(m)}</b></li>`).join('')}</ul>`:''}</div>
 <p class="note" style="margin:6px 0 0">경험치: 하루 합계 1시간 이상 +30, 1시간 더할 때마다 +10 (하루 최대 +60). 같은 날 같은 이름은 하나로 합쳐져요. 삼성헬스로는 보내지 않아요.</p>
 ${days.filter(k=>k!==td).length?`<p class="sst" style="margin:14px 0 4px">지난 기록</p>${days.filter(k=>k!==td).map(k=>{const D=STUDY.d[k],t=stSum(D),op=STOPEN===k;return `<div class="stday"><button type="button" class="stdh" data-std="${k}"><span>${k.slice(5).replace('-','/')} (${'일월화수목금토'[new Date(k).getDay()]})</span><b>${stFmt(t)}${stXPday(t)?` · +${stXPday(t)}`:''}</b><i>${op?'▴':'▾'}</i></button>${op?`<ul>${Object.entries(D).sort((a,b)=>b[1]-a[1]).map(([n,m])=>`<li><span>${esc(n)}</span><b>${stFmt(m)}</b></li>`).join('')}</ul>`:''}</div>`}).join('')}`:''}
@@ -3748,6 +3784,8 @@ document.addEventListener('click',ev=>{const t=ev.target;
   if(t.closest('#stbtn')){ev.preventDefault();openStudySheet();return}
   if(!t.closest('#stsheet'))return;
   if(t.closest('#st-x')||t.id==='stsheet'){closeStudySheet();return}
+  const fx=t.closest('[data-stfx]');if(fx){const n=fx.dataset.stfx;STUDY.fav=STUDY.fav.filter(x=>x!==n);saveStudy();renderStudySheet();toast(`⭐ ${n} 지웠어요`);return}
+  if(t.closest('#st-fav')){const n=($('st-name').value||'').trim().slice(0,20);if(!n){toast('과목 이름을 먼저 적어 주세요');try{$('st-name').focus()}catch(e){}return}if(STUDY.fav.includes(n)){toast('이미 등록된 과목이에요');return}if(STUDY.fav.length>=30){toast('즐겨찾기는 30개까지예요');return}STUDY.fav.push(n);saveStudy();renderStudySheet();toast(`⭐ ${n} 등록했어요`);return}
   const c=t.closest('[data-stn]');if(c){$('st-name').value=c.dataset.stn;return}
   const d=t.closest('[data-std]');if(d){STOPEN=STOPEN===d.dataset.std?'':d.dataset.std;renderStudySheet();return}
   if(t.closest('#st-go')){const n=($('st-name').value||'').trim().slice(0,20);if(!n){toast('공부할 항목 이름을 적어 주세요');try{$('st-name').focus()}catch(e){}return}studyStart(n)}});
@@ -3763,7 +3801,6 @@ document.addEventListener('change',ev=>{if(!ev.target.classList||!ev.target.clas
 setTimeout(applyStDim,0);
 const STIC={prev:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg>',next:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M15.6 5H18v14h-2.4zM4 5v14l10.5-7z"/></svg>',play:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M7 5v14l12-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>'};
 function studyStart(name,R){if(SRUN)return;closeStudySheet();try{petFs(false)}catch(e){}
-  if(!R){STUDY.last=[name,...STUDY.last.filter(x=>x!==name)].slice(0,8);saveStudy()}
   SRUN=R?{...R,hb:Date.now()}:{name,t0:Date.now(),date:today(),hb:Date.now()};try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}
   let o=$('study');if(!o){o=document.createElement('div');o.id='study';o.className='study';document.body.appendChild(o)}
   o.innerHTML=`<div class="stin"><div class="sttop"><span class="stname">📖 ${esc(name)}</span></div><div class="sttime" id="st-time">0:00:00</div><div class="stsub" id="st-sub">0분째 · 오늘 합계 ${stFmt(stSum(STUDY.d[today()]))}</div>
