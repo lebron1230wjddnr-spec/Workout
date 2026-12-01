@@ -562,6 +562,10 @@ body.study-on{overflow:hidden}
 .pgchk{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:14px}.pgchk input{width:20px;height:20px}
 .hs.pghi,.pimg.pghi{image-rendering:auto!important}
 .hs.pgact,.pgsp.pgpa{transform:translateX(-50%) scale(var(--ak,1));transform-origin:50% 100%}
+header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
+.stbtn{color:var(--mute)}
+.stmb button{display:flex;align-items:center;justify-content:center;line-height:0}
+.pgstb{font-style:normal;font-size:11px;padding:2px 6px;border-radius:8px;background:rgba(88,166,255,.15);color:#58a6ff;white-space:nowrap}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -570,7 +574,7 @@ body.study-on{overflow:hidden}
 <body>
 <div id="splash" aria-live="polite"><div class="spl"><img src="icon-192.png" alt=""><b>운동 기록</b><i class="spin" aria-hidden="true"></i><small id="spl-t">불러오는 중…</small></div></div>
 <div class="app">
-<header class="top"><button type="button" class="hav" id="hav" aria-label="EGO 크게 보기"></button><button type="button" class="hbub" id="hbub" aria-live="polite"></button><button type="button" class="stbtn" id="stbtn" aria-label="자습 모드">📖</button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></header>
+<header class="top"><button type="button" class="hav" id="hav" aria-label="EGO 크게 보기"></button><button type="button" class="hbub" id="hbub" aria-live="polite"></button><button type="button" class="stbtn" id="stbtn" aria-label="자습 모드"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 6.2C10.3 4.9 7.9 4.3 4.5 4.3H3v13.5h1.5c3 0 5.2.5 6.7 1.6l.8.6.8-.6c1.5-1.1 3.7-1.6 6.7-1.6H21V4.3h-1.5c-3.4 0-5.8.6-7.5 1.9zM5 6.3c2.6.1 4.5.6 6 1.6v9.4c-1.6-.8-3.6-1.3-6-1.4zm14 9.6c-2.4.1-4.4.6-6 1.4V7.9c1.5-1 3.4-1.5 6-1.6z"/></svg></button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></header>
 <div class="dtrow"><h1>운동 기록</h1><input type="date" id="dt" aria-label="날짜" style="width:auto"></div>
 <nav class="tabs"><a href="#log" id="t-log">운동</a><a href="#diet" id="t-diet">식단</a><a href="#history" id="t-history">누적기록</a><a href="#body" id="t-body">정보</a><a href="#friends" id="t-friends" hidden>친구<i class="bdg" id="fr-bdg" hidden></i></a><a href="#profile" id="t-profile" hidden>프로필</a></nav>
 
@@ -3043,7 +3047,7 @@ setTimeout(heroMfxInit,2500);setTimeout(heroMfxInit,9000);
   setTimeout(()=>{try{foldAll()}catch(e){}try{route()}catch(e){}scrollTo(0,0)},0)})();
 
 /* v3.46~v3.50 개인 다마고치 모드 (v3.50: 96칸 도트 · 동작 10개 · 동작마다 32프레임 · 한 번에 붙여넣기) */
-let PEGO={on:false,cur:'',list:[]};const PG_MAX=40,PG_IX=-7,PG_F=96,PG_AMAX=10,PG_KEY=16,PG_TW=32,PG_IDX=10,PG_FMAX=64,PG_COLS=16,PG_ROT=11,PG_RN=32,PG_HC8=8;const PG_FOPT=[8,16,32,48,64];
+let PEGO={on:false,cur:'',list:[]};const PG_MAX=40,PG_IX=-7,PG_F=96,PG_AMAX=10,PG_KEY=16,PG_TW=32,PG_IDX=10,PG_FMAX=64,PG_COLS=16,PG_ROT=11,PG_RN=32,PG_HC8=8;const PG_ST={8:1,9:2};/* 9번째 동작 = 자습 시작 때 한 번, 10번째 = 자습 중 계속 반복 */const PG_FOPT=[8,16,32,48,64];
 const PG_SLOTS=['정면','말하기','눈 감기','옆모습','뒷모습'];
 const PG_FX=[['','효과 없음'],['sparkle','반짝임'],['snow','눈'],['petals','꽃잎'],['leaves','낙엽'],['rain','비'],['embers','불씨'],['stars','별똥별'],['bubbles','물방울'],['notes','음표'],['dawn','새']];
 const PG_FXN=Object.fromEntries(PG_FX.map(([k,n])=>[n.replace(/\s/g,''),k]).concat([['없음',''],['효과없음','']]));
@@ -3055,7 +3059,7 @@ function cleanPego(d){d=d||{};const hex=x=>/^[0-9a-fA-F]{6}$/.test(x||'')?x:'';c
     n:String(e.n||'나의 EGO').slice(0,12),r:String(e.r||'').slice(0,16),i:String(e.i||'').slice(0,90),bgn:String(e.bgn||'').slice(0,14),
     q:(Array.isArray(e.q)?e.q:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,90)).slice(0,24),
     th:pgImgOk(e.th,80000),spr:pgImgOk(e.spr,500000),act:pgImgOk(e.act,9000000),bg:pgImgOk(e.bg,700000),rot:pgImgOk(e.rot,4000000),rf:pgClamp(Math.round(+e.rf||0),0,PG_RN,0),hspr:pgImgOk(e.hspr,4000000),hact:Array.isArray(e.hact)?e.hact.slice(0,PG_AMAX+1).map(x=>pgImgOk(x,6000000)):[],hrot:pgImgOk(e.hrot,6000000),hbg:pgImgOk(e.hbg,4000000),hfs:pgClamp(Math.round(+e.hfs||0),0,320,0),bf:pgClamp(Math.round(+e.bf||1),1,16,1),bgr:pgClamp(e.bgr,1,24,6),pub:code(e.pub),src:code(e.src),
-    acts:(Array.isArray(e.acts)?e.acts:[]).filter(a=>a&&typeof a==='object').slice(0,PG_AMAX).map(a=>({n:String(a.n||'').slice(0,10),q:String(a.q||a.l||'').slice(0,60),f:pgClamp(a.f||(a.b?2:1),1,PG_FMAX,1),s:pgClamp(a.s,.4,4,1.2),r:pgClamp(a.r,0,60,0),k:pgClamp(+a.k||1,1,2.5,1)})),idl:e.idl&&typeof e.idl==='object'?{n:String(e.idl.n||'').slice(0,10),f:pgClamp(e.idl.f,0,PG_FMAX,0),r:pgClamp(e.idl.r,2,60,8),k:pgClamp(+e.idl.k||1,1,2.5,1)}:{n:'',f:0,r:8},
+    acts:(Array.isArray(e.acts)?e.acts:[]).filter(a=>a&&typeof a==='object').slice(0,PG_AMAX).map(a=>({n:String(a.n||'').slice(0,10),q:String(a.q||a.l||'').slice(0,60),f:pgClamp(a.f||(a.b?2:1),1,PG_FMAX,1),s:pgClamp(a.s,.4,4,1.2),r:pgClamp(a.r,0,60,0),k:pgClamp(+a.k||1,1,2.5,1),st:[1,2].includes(+a.st)?+a.st:0})),idl:e.idl&&typeof e.idl==='object'?{n:String(e.idl.n||'').slice(0,10),f:pgClamp(e.idl.f,0,PG_FMAX,0),r:pgClamp(e.idl.r,2,60,8),k:pgClamp(+e.idl.k||1,1,2.5,1)}:{n:'',f:0,r:8},
     fs:[64,96,128].includes(+e.fs)?+e.fs:64,as:pgClamp(Math.round(+e.as||2),1,PG_FMAX,2),al:e.al===1||e.al===3?e.al:0,nf:PG_FOPT.includes(+e.nf)?+e.nf:16,ff:+e.ff>0&&+e.ff<=1?+e.ff:0,tq:pgTq(e.tq),
     bgc:(Array.isArray(e.bgc)?e.bgc:[]).map(hex).filter(Boolean).slice(0,3),fx:typeof e.fx==='string'&&(e.fx===''||FG[e.fx])?e.fx:'sparkle',at:String(e.at||'').slice(0,10),v:+e.v||0}));
   return {on:!!d.on,img:!!d.img,cur:String(d.cur||''),list}}
@@ -3161,6 +3165,8 @@ function pgTxtBody(){const N=pgNA(),FR=pgNF();const rg=(s1,s2)=>{const x=pgFps(F
 - 대사1~12: 각 40자 이내. 운동하는 사용자를 응원하거나 휴식·꾸준함·식단·기록 이야기.
 - 기본동작=이름|숫자|영어 한 문장  (가만히 있을 때 계속 반복하는 은은한 동작. 숫자는 초당 프레임 ${slow})
 ${N?`- 동작1~${N}=이름|동작 대사|숫자|영어 한 문장  (꼭 ${N}개. 성격·직업·소지품·버릇에 어울리게 네가 정하고, 서로 겹치지 않게, 1개 이상은 운동·몸풀기 동작)
+`:''}${N>=9?`  · 동작9는 꼭 "책상과 의자를 꺼내 공부할 준비를 하는 동작"(자습을 시작할 때 한 번 나옴, 16번 끝에 책상 앞에 앉은 자세로 끝나게).
+`:''}${N>=10?`  · 동작10은 꼭 "책상에 앉아 공부하는 동작"(자습 중 계속 반복, 동작9가 끝난 자세에서 이어지고 16번이 1번으로 자연스럽게 이어지게).
 `:''}  · 이름 6자 이내, 동작 대사 25자 이내
   · 숫자: ${FR}장짜리 동작을 1초에 몇 장 넘길지(2~60). 빠른 동작 ${fast}, 보통 ${mid}, 느긋한 동작 ${slow}. 숫자만 써.
   · 영어 한 문장: 그림 AI에게 줄 설명. 전신이 보이는 움직임, 배경·다른 사람 없이.
@@ -3197,7 +3203,7 @@ function pgImgRules(){return `How to make the images:
 - Same design, colors and proportions in every image. Original design only, not any existing character.`}
 function pgAnims(fromStep1){const N=pgNA();const I=PG_ED&&PG_ED.acts[PG_IDX]||{};const idl=(I.d||'').trim()||(I.n||'').trim();
   const A=[['IDLE LOOP',idl||(fromStep1?'the idle motion from your list':'a gentle idle motion such as breathing or slightly swaying')+', front view']];
-  for(let k=0;k<N;k++){const B=PG_ED&&PG_ED.acts[k]||{};const nm=(B.n||'').trim(),ds=(B.d||'').trim();A.push([`ACTION ${k+1}`,ds||nm?`${ds||nm}${ds&&nm?` (${nm})`:''}`:fromStep1?`action ${k+1} from your list`:'a natural action for this character that you choose, different from the others'])}return A}
+  for(let k=0;k<N;k++){const B=PG_ED&&PG_ED.acts[k]||{};const nm=(B.n||'').trim(),ds=(B.d||'').trim();const fx=k===8?' This is the STUDY START motion: the character brings out a desk and a chair and sits down to study; the last frame ends seated at the desk (play once, does not need to loop).':k===9?' This is the STUDY LOOP motion: the character sits at the desk from the previous action and studies (reading, writing, turning pages), looping seamlessly; keep the same desk and chair in every frame.':'';const base0=ds||nm?`${ds||nm}${ds&&nm?` (${nm})`:''}`:(k===8||k===9)?'':fromStep1?`action ${k+1} from your list`:'a natural action for this character that you choose, different from the others';A.push([`ACTION ${k+1}`,(base0+fx).trim()])}return A}
 function pgImgList(fromStep1){const L=[`Image 1 - BASE POSES: one row of 5 cells (a 1 x 5 grid with magenta lines), left to right: (1) front view, eyes open, mouth closed, relaxed standing pose with the arms slightly away from the body; (2) the same pose with the mouth open as if talking; (3) the same pose with both eyes closed; (4) full-body side view facing right; (5) back view. (Wide image, 5 figures in one row.)`,
     `Image 2 - ANIMATED BACKGROUND: a place that suits this character${PG_ED&&PG_ED.bgn?` (${PG_ED.bgn})`:''}, drawn as 16 panels in a 4 x 4 grid. Separate the panels with THICK solid pure green (#00FF00) gutters (each gutter at least 1/8 of a panel wide) and a green margin around the outside. Reading order: row 1 left to right = frames 1-4, row 2 = 5-8, row 3 = 9-12, row 4 = 13-16. The 16 panels are evenly spaced moments of one seamless looping background animation: ${(PG_ED&&PG_ED.bgm||'').trim()||(fromStep1?'the background motion from your text':'gentle natural motion such as drifting clouds, moving water, swaying leaves or twinkling lights')}. Same scene and same camera in every panel; only the moving parts change. No characters or people. Simple, large shapes, few small details. Each panel landscape 4:3, full color inside the panels.`];
   const F=pgNF(),P=Math.ceil(F/PG_KEY);let no=3;
@@ -3469,7 +3475,7 @@ function pgEdOpen(id){const e=id?PEGO.list.find(x=>x.id===id):null;const T=e&&e.
     if(e.rot)pgRotFrames(e).then(R=>{if(PG_ED!==D||!R)return;D.afr[PG_ROT]=R.slice();pgPaint()});
     if(e.act)pgKeys(e).then(K=>{if(PG_ED!==D||!K)return;K.acts.forEach((f,k)=>D.afr[k]=f.slice());D.afr[PG_IDX]=K.idle.slice();pgPaint()});
     if(e.bg){const ib=new Image();ib.onload=()=>{if(PG_ED!==D)return;const n=e.bf||1;const c=document.createElement('canvas');c.width=PBW;c.height=PBH*n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(ib,0,0);D.bgfr=Array.from({length:n},(_,i)=>x.getImageData(0,i*PBH,PBW,PBH));D.bgpx=D.bgfr[0];pgPaint()};ib.src=pgUrl(e.bg)}}}
-function pgRowsHtml(){const D=PG_ED,N=pgNA(),F=D.F,a=v=>esc(v||'');return `<p class="sst" style="margin:12px 0 4px">기본 동작 · 동작별 그림 <small>동작마다 ${pgNF()}프레임${pgNF()>PG_KEY?` = 그림 ${Math.ceil(pgNF()/PG_KEY)}장(순서대로 한 번에 골라 넣기)`:''} · 눌러서 따로 넣거나 바꾸기</small></p><div class="pgas">${[PG_IDX,...Array.from({length:N},(_,k)=>k)].map(k=>{const A=D.acts[k],idl=k===PG_IDX;return `<div class="pgar"><div class="pgarh"><b>${idl?'기본':k+1}</b><span class="pganm${(A.n||'').trim()?'':' no'}">${a((A.n||'').trim()||'AI 답으로 채워져요')}</span><label class="pgspd">🎞<input data-pga="${k}" data-pgf="r" type="number" min="2" max="60" step="1" value="${A.r}">fps</label><small class="pgfc">${(D.afr[k]||[]).filter(Boolean).length}/${pgNF()}장</small><button type="button" class="pgx" data-pgaclr="${k}">비우기</button></div>
+function pgRowsHtml(){const D=PG_ED,N=pgNA(),F=D.F,a=v=>esc(v||'');return `<p class="sst" style="margin:12px 0 4px">기본 동작 · 동작별 그림 <small>동작마다 ${pgNF()}프레임${pgNF()>PG_KEY?` = 그림 ${Math.ceil(pgNF()/PG_KEY)}장(순서대로 한 번에 골라 넣기)`:''} · 눌러서 따로 넣거나 바꾸기</small></p><div class="pgas">${[PG_IDX,...Array.from({length:N},(_,k)=>k)].map(k=>{const A=D.acts[k],idl=k===PG_IDX;return `<div class="pgar"><div class="pgarh"><b>${idl?'기본':k+1}</b>${PG_ST[k]?`<i class="pgstb">${PG_ST[k]===1?'자습 시작':'자습 반복'}</i>`:''}<span class="pganm${(A.n||'').trim()?'':' no'}">${a((A.n||'').trim()||'AI 답으로 채워져요')}</span><label class="pgspd">🎞<input data-pga="${k}" data-pgf="r" type="number" min="2" max="60" step="1" value="${A.r}">fps</label><small class="pgfc">${(D.afr[k]||[]).filter(Boolean).length}/${pgNF()}장</small><button type="button" class="pgx" data-pgaclr="${k}">비우기</button></div>
 <div class="pgafr">${Array.from({length:Math.max(pgNF(),(D.afr[k]||[]).length,(D.asrc[k]||[]).length)},(_,j)=>`<canvas data-pgcv="a${k}_${j}" width="${F}" height="${F}"></canvas>`).join('')}</div>
 <div class="pgarb"><button type="button" class="pgadd" data-pgup="a${k}">＋ ${idl?'기본 동작':'이 동작'} 그림</button><button type="button" class="pgpl" data-pgplay="${k}">▶ 보기</button></div>
 ${idl?'':`<p class="pgaq${(A.q||'').trim()?'':' no'}">💬 ${a((A.q||'').trim()||'동작 대사는 AI 답으로만 넣을 수 있어요')}</p>`}</div>`}).join('')}${D.rot?`<div class="pgar"><div class="pgarh"><b>360°</b><span class="pganm">회전 (끌어서 돌릴 때)</span><small class="pgfc">${(D.afr[PG_ROT]||[]).filter(Boolean).length}/${PG_RN}장</small><button type="button" class="pgx" data-pgaclr="${PG_ROT}">비우기</button></div>
@@ -3484,7 +3490,7 @@ function pgEdHtml(){const D=PG_ED;const N=pgNA();const a=v=>esc(v||'');const F=D
 <div class="pgf"><span>① 동작 개수</span><div class="pgna">${Array.from({length:PG_AMAX+1},(_,i)=>`<button type="button" data-pgna="${i}" class="${i===N?'on':''}">${i}</button>`).join('')}</div>
 <label class="pgchk"><input type="checkbox" data-pgrot${D.rot?' checked':''}> 360° 회전도 그림으로 (32프레임 · 그림 2장 추가)</label>
 <span style="margin-top:8px">동작당 프레임</span><div class="pgna">${PG_FOPT.map(v=>`<button type="button" data-pgnf="${v}" class="${v===pgNF()?'on':''}">${v}</button>`).join('')}</div>
-<p class="note" style="margin:4px 0 0">기본 동작과 각 동작이 ${pgNF()}프레임으로 움직여요. 그림 한 장에 최대 16프레임(4×4)이라 ${pgNF()>PG_KEY?`동작마다 그림 ${Math.ceil(pgNF()/PG_KEY)}장`:'동작마다 그림 1장'}이에요. 프레임이 많을수록 부드럽지만 AI에게 받을 그림이 늘어요. 빠르기(초당 프레임)는 AI가 동작마다 정해요.</p></div>
+<p class="note" style="margin:4px 0 0">기본 동작과 각 동작이 ${pgNF()}프레임으로 움직여요. 그림 한 장에 최대 16프레임(4×4)이라 ${pgNF()>PG_KEY?`동작마다 그림 ${Math.ceil(pgNF()/PG_KEY)}장`:'동작마다 그림 1장'}이에요. 프레임이 많을수록 부드럽지만 AI에게 받을 그림이 늘어요. 동작을 9개 이상 고르면 9번째는 자습을 시작할 때 한 번(책상·의자 준비), 10번째는 자습 중 계속 반복(공부하기)돼요. 빠르기(초당 프레임)는 AI가 동작마다 정해요.</p></div>
 <label class="pgf"><span>캐릭터 설명 <small>비워 두면 AI가 알아서 만들어요</small></span><textarea data-pgk="con" rows="2" placeholder="예) 새벽 공원을 달리는 은발의 기사. 차분하지만 지는 건 싫어함">${a(D.con)}</textarea></label>
 <div class="pgf"><span>② AI 명령문 복사</span><button type="button" class="pgbig pri" data-pgcp="all">📋 명령문 한 번에 복사 (글 + 그림)</button>
 <p class="note" style="margin:4px 0 0">ChatGPT·Gemini처럼 글과 그림을 함께 만드는 AI에 붙여넣으세요. 그림은 한 장씩(총 ${pgImgList(true).total}장) 나와요. 한 장이 나오면 "next"라고 보내 다음 장을 받으세요.</p>
@@ -3568,7 +3574,7 @@ const pgLines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean).map(
 async function pgSave(){const D=PG_ED;if(!D||D.busy)return;D.n=(D.n||'').trim()||'나의 EGO';const q=pgQ(D.qt);
   if(!D.fr[0]){D.err='캐릭터 그림이 없어요. 기본 동작(4×4) 그림이나 기본 자세(5자세 한 줄) 그림을 넣어 주세요.';renderPego(true);const e=document.querySelector('.pgerr');if(e)e.scrollIntoView({block:'center'});return}
   const old=D.id?PEGO.list.find(x=>x.id===D.id):null;if(!old&&PEGO.list.length>=pegoSlots()){D.err='칸이 모두 찼어요.';renderPego(true);return}
-  const AL=[];for(let k=0;k<pgNA();k++){const f=(D.afr[k]||[]).filter(Boolean).slice(0,PG_FMAX);if(f.length)AL.push({f,n:(D.acts[k].n||'').trim()||('동작 '+(k+1)),q:(D.acts[k].q||'').trim(),r:pgClamp(D.acts[k].r,2,60,12),k:f[0].width/D.F})}
+  const AL=[];for(let k=0;k<pgNA();k++){const f=(D.afr[k]||[]).filter(Boolean).slice(0,PG_FMAX);if(f.length)AL.push({f,n:(D.acts[k].n||'').trim()||('동작 '+(k+1)),q:(D.acts[k].q||'').trim(),r:pgClamp(D.acts[k].r,2,60,12),k:f[0].width/D.F,st:PG_ST[k]||0})}
   const IF=(D.afr[PG_IDX]||[]).filter(Boolean).slice(0,PG_FMAX);const all=IF.concat(...AL.map(m=>m.f));
   /* 그림 띠: 16칸씩 가로로 놓고 줄을 바꿔 가며 [기본 동작 프레임들][동작1 프레임들]… 순서대로 (프레임이 많아도 캔버스가 너무 길어지지 않게) */
   /* 그림 띠(al:3): 동작마다 [16칸 × 줄] 덩어리를 위에서 아래로 쌓음. 덩어리마다 칸 크기가 다를 수 있음(넓힌 캔버스) */
@@ -3586,7 +3592,7 @@ async function pgSave(){const D=PG_ED;if(!D||D.busy)return;D.n=(D.n||'').trim()|
 }}
   if(D.hbg&&D.hbg.length){const c=document.createElement('canvas'),w=PBW*4,h=PBH*4;c.width=w;c.height=h*D.hbg.length;const x=c.getContext('2d');D.hbg.forEach((b,i)=>x.drawImage(b,0,i*h));hbg=wp(c)}else if(O&&D.bgfr&&O.bf===D.bgfr.length)hbg=O.hbg||'';
   const spr=pgSprite(D);const th=pgCv(D.fr[0]).toDataURL('image/png');let bg='';if(D.bgfr.length){const c=document.createElement('canvas');c.width=PBW;c.height=PBH*D.bgfr.length;const x=c.getContext('2d');D.bgfr.forEach((f,i)=>x.putImageData(f,0,i*PBH));bg=c.toDataURL('image/png')}const tq={};PG_TQ.forEach(([k])=>tq[k.slice(1)]=pgLines(D[k]));
-  const e=cleanPego({list:[{id:old?old.id:'p'+Date.now().toString(36),n:D.n,r:(D.r||'').trim(),i:(D.i||'').trim(),bgn:(D.bgn||'').trim(),q:q.slice(0,24),spr,th,bg,act,acts:AL.map(m=>({n:m.n,q:m.q,f:m.f.length,r:m.r,k:m.k})),idl:{n:(D.acts[PG_IDX].n||'').trim(),f:IF.length,k:IF.length?IF[0].width/D.F:1,r:pgClamp(D.acts[PG_IDX].r,2,60,8)},as:PG_KEY,al:3,nf:pgNF(),rot,rf:RF.length,hspr,hact,hrot,hbg,hfs:hspr?HF:0,fs:S,ff:D.ffrac||0,bf:Math.max(1,D.bgfr.length),bgr:D.bgr,tq,bgc:pgColors(D),fx:D.fx,at:today(),v:(old?old.v:0)+1,pub:old?old.pub:'',src:old?old.src:''}]}).list[0];
+  const e=cleanPego({list:[{id:old?old.id:'p'+Date.now().toString(36),n:D.n,r:(D.r||'').trim(),i:(D.i||'').trim(),bgn:(D.bgn||'').trim(),q:q.slice(0,24),spr,th,bg,act,acts:AL.map(m=>({n:m.n,q:m.q,f:m.f.length,r:m.r,k:m.k,st:m.st})),idl:{n:(D.acts[PG_IDX].n||'').trim(),f:IF.length,k:IF.length?IF[0].width/D.F:1,r:pgClamp(D.acts[PG_IDX].r,2,60,8)},as:PG_KEY,al:3,nf:pgNF(),rot,rf:RF.length,hspr,hact,hrot,hbg,hfs:hspr?HF:0,fs:S,ff:D.ffrac||0,bf:Math.max(1,D.bgfr.length),bgr:D.bgr,tq,bgc:pgColors(D),fx:D.fx,at:today(),v:(old?old.v:0)+1,pub:old?old.pub:'',src:old?old.src:''}]}).list[0];
   if(!e||!e.spr){D.err='EGO를 만들지 못했어요. 그림이 너무 크면 동작 수를 줄여 보세요.';renderPego(true);return}
   if(old)PEGO.list[PEGO.list.indexOf(old)]=e;else PEGO.list.push(e);PEGO.cur=e.id;PEGO.on=true;PG_ED=null;PG_HC={};applyPegoOpt();savePego();pgImgSave(e);
   try{const l=e.q.find(x=>x[0]!=='(');petBubble=l?`"${l}" -${e.n}-`:''}catch(x){}renderPet();renderPego(true);toast(`${e.n} EGO가 형성됐어요!`);setTimeout(pgWarm,300);
@@ -3628,22 +3634,27 @@ document.addEventListener('change',async ev=>{const t=ev.target;if(!t.dataset||!
 let PG_A={k:null},PG_PN=0;
 function pgClear(){const el=hsEl();if(el){el.classList.remove('pgact','actm');el.style.removeProperty('--ak')}}
 function pgStop(){clearInterval(PG_A.tm);PG_A={k:null};pgClear()}
-function pgStart(k,S,ms,force,eid){clearInterval(PG_A.tm);PG_A={k,S,f:0,until:ms?Date.now()+ms:0,force,eid};
+function pgStart(k,S,ms,force,eid,loop){clearInterval(PG_A.tm);PG_A={k,S,f:0,until:ms?Date.now()+ms:0,force,eid,loop:!!loop};
   const step=()=>{const A=PG_A;if(A.until&&Date.now()>A.until){pgStop();return}const el=hsEl();
-    const busy=!el||HROT%360||el.classList.contains('zz')||(!A.force&&HTALK_U>Date.now())||document.hidden||!el.getClientRects().length;
-    if(busy){if(A.k!==-1){pgStop();return}pgClear();return}
+    const busy=!el||HROT%360||(el.classList.contains('zz')&&!(typeof SRUN!=='undefined'&&SRUN))||(!A.force&&HTALK_U>Date.now())||document.hidden||!el.getClientRects().length;
+    if(busy){if(A.k!==-1&&!A.loop){pgStop();return}pgClear();return}
     el.classList.remove('talk','blink');el.classList.add('pgact');el.classList.toggle('actm',S.n<=1);el.style.setProperty('--act',`url(${S.url})`);el.style.setProperty('--as',(S.n*100)+'%');el.style.setProperty('--ak',S.k||1);
     el.style.setProperty('--ap',(S.n>1?(A.f%S.n)/(S.n-1)*100:0)+'%');A.f++};
   step();PG_A.tm=setInterval(step,S.n>1?1000/S.fps:420)}
 function pgPlay(k,ms,force){const e=pegoCur();if(!e||!e.act||!e.acts[k]||HROT%360)return false;const my=++PG_PN;HACT_U=Date.now()+ms;if(!force)HTALK_U=0;
   pgActStrip(e,k).then(S=>{if(!S||my!==PG_PN)return;pgStart(k,S,Math.max(ms,S.n/S.fps*1000),force,e.id)});return true}
-function hsAct(ms){const e=pegoCur();if(e&&e.acts.length&&e.act&&pgPlay(Math.floor(Math.random()*e.acts.length),Math.max(1800,ms)))return;hsAct0(ms)}
+const pgRandK=e=>{const L=e.acts.map((a,i)=>a.st?-1:i).filter(i=>i>=0);return L.length?L[Math.floor(Math.random()*L.length)]:-1};const pgStK=(e,st)=>e?e.acts.findIndex(a=>a.st===st):-1;
+function hsAct(ms){const e=pegoCur();const k=e&&e.act?pgRandK(e):-1;if(k>=0&&pgPlay(k,Math.max(1800,ms)))return;hsAct0(ms)}
 const pgLoopMs=(e,k)=>{const a=e.acts[k];return a?Math.max(2400,a.f/(a.r||12)*1000*2):2400};
 setInterval(()=>{const e=pegoCur();if(!e||!e.acts.length||!e.act||document.hidden||Date.now()<HACT_U||Date.now()<HTALK_U||HROT%360||(PG_A.k!=null&&PG_A.k!==-1))return;const el=hsEl();if(!el||el.classList.contains('zz')||!el.getClientRects().length)return;
-  if(Math.random()<.3){const k=Math.floor(Math.random()*e.acts.length);pgPlay(k,pgLoopMs(e,k))}},9000);
+  if(typeof SRUN!=='undefined'&&SRUN)return;if(Math.random()<.3){const k=pgRandK(e);if(k>=0)pgPlay(k,pgLoopMs(e,k))}},9000);
 /* 기본 동작: 다른 동작이 없을 때 계속 */
-setInterval(()=>{const e=pegoCur();if(PG_A.k===-1&&(!e||PG_A.eid!==e.id||!e.idl.f)){pgStop();return}if(PG_A.k!=null||!e||!e.act||!e.idl.f)return;const el=hsEl();if(!el||!el.getClientRects().length)return;
-  const my=PG_PN;pgActStrip(e,-1).then(S=>{if(S&&PG_A.k==null&&my===PG_PN)pgStart(-1,S,0,false,e.id)})},700);
+setInterval(()=>{const e=pegoCur();const study=typeof SRUN!=='undefined'&&!!SRUN;const sk=study?pgStK(e,2):-1;
+  if(PG_A.loop&&(!e||PG_A.eid!==e.id||PG_A.k!==sk)){pgStop();return}if(PG_A.k===-1&&(!e||PG_A.eid!==e.id||!e.idl.f||sk>=0)){pgStop();return}
+  if(PG_A.k!=null||!e||!e.act)return;const el=hsEl();if(!el||!el.getClientRects().length)return;const my=PG_PN;
+  if(sk>=0){if(Date.now()<HACT_U)return;pgActStrip(e,sk).then(S=>{if(S&&PG_A.k==null&&my===PG_PN)pgStart(sk,S,0,false,e.id,true)});return}
+  if(!e.idl.f)return;pgActStrip(e,-1).then(S=>{if(S&&PG_A.k==null&&my===PG_PN)pgStart(-1,S,0,false,e.id)})},700);
+function pgStudyIntro(){const e=pegoCur();const k=pgStK(e,1);if(!e||k<0||!e.act)return;const a=e.acts[k];pgStop();pgPlay(k,Math.max(1200,a.f/(a.r||12)*1000),true)}
 function pgSay(t,acting){const e=pegoCur();if(!e||!t)return;t=String(t).trim();petBubble=t[0]==='('?pgAct(t):`"${t.replace(/^["“]|["”]$/g,'')}" -${e.n}-`;HPB_LAST=petBubble;renderPet();
   clearTimeout(petTimer);petTimer=setTimeout(()=>{petBubble='';renderPet()},Math.min(7000,2200+petBubble.length*70));if(!acting&&petBubble[0]!=='(')hsTalk(Math.min(3000,500+petBubble.length*55))}
 let PG_ZY=.5;
@@ -3651,7 +3662,7 @@ document.addEventListener('pointerdown',ev=>{const s=ev.target.closest&&ev.targe
 function petTap(){const e=pegoCur();petTap0();if(!e)return;const c=PETD.cur,now=Date.now(),T=e.tq||{};let mood='';try{mood=petState().mood}catch(x){}
   if((+c.su||0)>now){if(!tapTimes.length&&T.a&&T.a.length)pgSay(pick(T.a));return}
   if(!tapTimes.length||mood==='sleep')return;
-  const z=PG_ZY<.34?'h':PG_ZY<.67?'b':'l';const pool=T[z]||[];const k=e.acts.length&&e.act?Math.floor(Math.random()*e.acts.length):-1;const al=k>=0?e.acts[k].q:'';
+  const z=PG_ZY<.34?'h':PG_ZY<.67?'b':'l';const pool=T[z]||[];const k=e.act?pgRandK(e):-1;const al=k>=0?e.acts[k].q:'';
   const line=pool.length&&(!al||Math.random()<.5)?pick(pool):al;const acting=k>=0&&pgPlay(k,pgLoopMs(e,k),true);if(line)pgSay(line,acting)}
 let PG_SP=null;
 document.addEventListener('pointerdown',ev=>{if(ev.target.closest&&ev.target.closest('#petpoke'))PG_SP={t:Date.now(),last:HROT,acc:0}});
@@ -3750,18 +3761,20 @@ let STDIMON=(()=>{try{return localStorage.getItem('wk-stdim')!=='0'}catch(e){ret
 function applyStDim(){document.querySelectorAll('.opt-stdim').forEach(c=>c.checked=STDIMON)}
 document.addEventListener('change',ev=>{if(!ev.target.classList||!ev.target.classList.contains('opt-stdim'))return;STDIMON=ev.target.checked;try{localStorage.setItem('wk-stdim',STDIMON?'1':'0')}catch(e){}applyStDim();if(SRUN){if(STDIMON)stDim();else{stCall('dim',-1);clearTimeout(STDIM);const o=$('study');if(o)o.classList.remove('dim')}}toast(STDIMON?'자습 중 화면을 어둡게 해요':'자습 중 화면 밝기를 그대로 둬요')});
 setTimeout(applyStDim,0);
-function studyStart(name){if(SRUN)return;closeStudySheet();try{petFs(false)}catch(e){}
-  STUDY.last=[name,...STUDY.last.filter(x=>x!==name)].slice(0,8);saveStudy();
-  SRUN={name,t0:Date.now(),date:today(),hb:Date.now()};try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}
+const STIC={prev:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg>',next:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M15.6 5H18v14h-2.4zM4 5v14l10.5-7z"/></svg>',play:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M7 5v14l12-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>'};
+function studyStart(name,R){if(SRUN)return;closeStudySheet();try{petFs(false)}catch(e){}
+  if(!R){STUDY.last=[name,...STUDY.last.filter(x=>x!==name)].slice(0,8);saveStudy()}
+  SRUN=R?{...R,hb:Date.now()}:{name,t0:Date.now(),date:today(),hb:Date.now()};try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}
   let o=$('study');if(!o){o=document.createElement('div');o.id='study';o.className='study';document.body.appendChild(o)}
   o.innerHTML=`<div class="stin"><div class="sttop"><span class="stname">📖 ${esc(name)}</span></div><div class="sttime" id="st-time">0:00:00</div><div class="stsub" id="st-sub">0분째 · 오늘 합계 ${stFmt(stSum(STUDY.d[today()]))}</div>
 <div class="stpet" id="st-pet"></div>
-<div class="stmus" id="st-mus" hidden><div class="stmi"><img id="st-art" alt="" hidden><div class="stmt"><b id="st-mt">음악</b><small id="st-ma"></small></div></div><div class="stmb"><button type="button" data-stm="88" aria-label="이전 곡">⏮</button><button type="button" data-stm="85" aria-label="재생·일시정지" id="st-pp">⏯</button><button type="button" data-stm="87" aria-label="다음 곡">⏭</button></div><button type="button" class="stperm" id="st-perm" hidden>🎵 곡 제목·앨범 그림 보기 허용</button></div>
+<div class="stmus" id="st-mus" hidden><div class="stmi"><img id="st-art" alt="" hidden><div class="stmt"><b id="st-mt">음악</b><small id="st-ma"></small></div></div><div class="stmb"><button type="button" data-stm="88" aria-label="이전 곡">${STIC.prev}</button><button type="button" data-stm="85" aria-label="재생·일시정지" id="st-pp">${STIC.pause}</button><button type="button" data-stm="87" aria-label="다음 곡">${STIC.next}</button></div><button type="button" class="stperm" id="st-perm" hidden>🎵 곡 제목·앨범 그림 보기 허용</button></div>
 <button type="button" class="stend" id="st-end">자습 끝내기</button></div>`;
   o.hidden=false;document.body.classList.add('study-on');const pet=$('pet');if(pet)$('st-pet').appendChild(pet);try{renderPet()}catch(e){}
   stCall('keepOn',true);if(!stBr()&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>STWL=w).catch(()=>{});stDim();
   STMUS=false;START='';stTick();stMedia();clearInterval(STT);STT=setInterval(stTick,1000);clearInterval(STMI);STMI=setInterval(stMedia,2000);clearInterval(STSHIFT);STSHIFT=setInterval(stShift,60000);
-  try{if(document.documentElement.requestFullscreen&&!stBr())document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+  try{if(document.documentElement.requestFullscreen&&!stBr())document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+  if(!R)setTimeout(()=>{try{pgStudyIntro()}catch(e){}},500)}
 function stDim(){clearTimeout(STDIM);if(!STDIMON)return;stCall('dim',.12);$('study')&&$('study').classList.add('dim')}
 function stWake(){if(!STDIMON)return;stCall('dim',-1);const o=$('study');if(o)o.classList.remove('dim');clearTimeout(STDIM);STDIM=setTimeout(stDim,10000)}
 function stShift(){const i=document.querySelector('#study .stin');if(i)i.style.transform=`translate(${Math.round(Math.random()*24-12)}px,${Math.round(Math.random()*24-12)}px)`}
@@ -3775,7 +3788,7 @@ function stMedia(){if(!SRUN)return;let info=null;try{const j=stCall('mediaInfo')
   const t=$('st-mt'),a=$('st-ma'),im=$('st-art'),pp=$('st-pp');
   if(info&&info.title){if(t)t.textContent=info.title;if(a)a.textContent=[info.artist,info.app].filter(Boolean).join(' · ');if(im){if(info.art&&info.art!==START){START=info.art;im.src=info.art}im.hidden=!info.art}}
   else{if(t)t.textContent=act?'음악 재생 중':'음악 멈춤';if(a)a.textContent='';if(im)im.hidden=true}
-  if(pp)pp.textContent=(info&&info.title?info.playing:act)?'⏸':'▶'}
+  if(pp){const k=(info&&info.title?info.playing:act)?'pause':'play';if(pp.dataset.ic!==k){pp.dataset.ic=k;pp.innerHTML=STIC[k]}}}
 function stRecord(r,endT){const m=Math.floor((endT-r.t0)/60000);if(m<1)return 0;const before=stSum(STUDY.d[r.date]);STUDY.d[r.date]=STUDY.d[r.date]||{};STUDY.d[r.date][r.name]=(STUDY.d[r.date][r.name]||0)+Math.min(1440,m);saveStudy();
   const after=stSum(STUDY.d[r.date]);const gx=stXPday(after)-stXPday(before);return {m,gx,after}}
 function studyEnd(why){if(!SRUN)return;const r=SRUN;SRUN=null;try{localStorage.removeItem('wk-srun')}catch(e){}clearInterval(STT);clearInterval(STMI);clearInterval(STSHIFT);clearTimeout(STDIM);
@@ -3784,14 +3797,18 @@ function studyEnd(why){if(!SRUN)return;const r=SRUN;SRUN=null;try{localStorage.r
   try{renderPet();renderHeader()}catch(e){}
   const msg=res?`📖 ${r.name} ${stFmt(res.m)} 기록했어요${res.gx?` · 경험치 +${res.gx}`:''}`:`📖 1분이 안 돼서 기록하지 않았어요`;STLAST=msg;if(why!=='bg')toast(msg)}
 let STLAST='';
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&SRUN)studyEnd('bg');else if(!document.hidden&&STLAST){toast(STLAST);STLAST=''}});
-window.addEventListener('pagehide',()=>{if(SRUN)studyEnd('bg')});
+/* 자습은 앱을 나가도(백그라운드·화면 끄기) 계속: 시간은 시작 시각 기준이라 돌아오면 그대로 이어짐 */
+function stSaveHb(){if(!SRUN)return;SRUN.hb=Date.now();try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stSaveHb();return}if(SRUN){stCall('keepOn',true);stTick();stMedia();stDim()}else if(STLAST){toast(STLAST);STLAST=''}});
+window.addEventListener('pagehide',stSaveHb);
 document.addEventListener('click',ev=>{if(!SRUN)return;const t=ev.target;if(t.closest('#st-end')){studyEnd('btn');return}
   const m=t.closest('[data-stm]');if(m){const c=+m.dataset.stm;const B=stBr();if(B&&B.mediaCmd)stCall('mediaCmd',c===85?'toggle':c===87?'next':'prev');else stCall('mediaKey',c);STMUS=true;setTimeout(stMedia,500);setTimeout(stMedia,1500);stWake();return}
   if(t.closest('#st-perm')){stCall('mediaPermOpen');toast('목록에서 "운동 기록"을 찾아 허용해 주세요');return}});
 document.addEventListener('pointerdown',ev=>{if(SRUN&&ev.target.closest&&ev.target.closest('#study'))stWake()},true);
 /* 앱이 강제로 꺼졌던 경우: 마지막으로 살아 있던 시각까지 기록 */
-(function(){try{const r=JSON.parse(localStorage.getItem('wk-srun')||'null');if(r&&r.t0&&r.name){localStorage.removeItem('wk-srun');const res=stRecord(r,Math.min(Date.now(),r.hb||r.t0));if(res)setTimeout(()=>toast(`📖 지난 자습 ${r.name} ${stFmt(res.m)}을 기록했어요`),1500)}}catch(e){}})();
+/* 앱이 꺼졌다 다시 켜져도 자습 중이었으면 그대로 이어서(24시간 넘으면 마지막으로 살아 있던 시각까지만 기록) */
+(function(){try{const r=JSON.parse(localStorage.getItem('wk-srun')||'null');if(r&&r.t0&&r.name){if(Date.now()-r.t0<864e5){setTimeout(()=>{if(!SRUN)studyStart(r.name,r)},1300);return}
+  localStorage.removeItem('wk-srun');const res=stRecord(r,Math.min(Date.now(),r.hb||r.t0));if(res)setTimeout(()=>toast(`📖 지난 자습 ${r.name} ${stFmt(res.m)}을 기록했어요`),1500)}}catch(e){}})();
 const _wkB349=window.wkBack;
 window.wkBack=function(){if(SRUN){if(confirm('자습을 끝내고 기록할까요?'))studyEnd('btn');return true}const o=$('stsheet');if(o&&!o.hidden){closeStudySheet();return true}if(pgBoardOpen()){PG_TAB='me';renderPego(true);return true}return _wkB349?_wkB349.apply(this,arguments):false};
 
