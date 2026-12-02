@@ -3064,7 +3064,7 @@ function cleanPego(d){d=d||{};const hex=x=>/^[0-9a-fA-F]{6}$/.test(x||'')?x:'';c
     q:(Array.isArray(e.q)?e.q:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,90)).slice(0,24),
     th:pgImgOk(e.th,80000),spr:pgImgOk(e.spr,500000),act:pgImgOk(e.act,9000000),bg:pgImgOk(e.bg,700000),rot:pgImgOk(e.rot,4000000),rf:pgClamp(Math.round(+e.rf||0),0,PG_RN,0),hspr:pgImgOk(e.hspr,4000000),hact:Array.isArray(e.hact)?e.hact.slice(0,PG_AMAX+1).map(x=>pgImgOk(x,6000000)):[],hrot:pgImgOk(e.hrot,6000000),hbg:pgImgOk(e.hbg,4000000),hfs:pgClamp(Math.round(+e.hfs||0),0,320,0),bf:pgClamp(Math.round(+e.bf||1),1,16,1),bgr:pgClamp(e.bgr,1,24,6),pub:code(e.pub),src:code(e.src),
     acts:(Array.isArray(e.acts)?e.acts:[]).filter(a=>a&&typeof a==='object').slice(0,PG_AMAX).map(a=>({n:String(a.n||'').slice(0,10),q:String(a.q||a.l||'').slice(0,60),f:pgClamp(a.f||(a.b?2:1),1,PG_FMAX,1),s:pgClamp(a.s,.4,4,1.2),r:pgClamp(a.r,0,60,0),k:pgClamp(+a.k||1,1,2.5,1),st:[1,2].includes(+a.st)?+a.st:0})),idl:e.idl&&typeof e.idl==='object'?{n:String(e.idl.n||'').slice(0,10),f:pgClamp(e.idl.f,0,PG_FMAX,0),r:pgClamp(e.idl.r,2,60,8),k:pgClamp(+e.idl.k||1,1,2.5,1)}:{n:'',f:0,r:8},
-    fs:[64,96,128].includes(+e.fs)?+e.fs:64,as:pgClamp(Math.round(+e.as||2),1,PG_FMAX,2),al:e.al===1||e.al===3?e.al:0,nf:PG_FOPT.includes(+e.nf)?+e.nf:16,ff:+e.ff>0&&+e.ff<=1?+e.ff:0,tq:pgTq(e.tq),
+    fs:[64,96,128].includes(+e.fs)?+e.fs:64,as:pgClamp(Math.round(+e.as||2),1,PG_FMAX,2),al:e.al===1||e.al===3?e.al:0,nf:+e.nf===0||PG_FOPT.includes(+e.nf)?+e.nf:16,ff:+e.ff>0&&+e.ff<=1?+e.ff:0,tq:pgTq(e.tq),
     bgc:(Array.isArray(e.bgc)?e.bgc:[]).map(hex).filter(Boolean).slice(0,3),fx:typeof e.fx==='string'&&(e.fx===''||FG[e.fx])?e.fx:'sparkle',at:String(e.at||'').slice(0,10),v:+e.v||0}));
   return {on:!!d.on,img:!!d.img,cur:String(d.cur||''),list}}
 
@@ -3152,7 +3152,7 @@ function pgListHtml0(n,cur){let D=1;try{D=petState().st+1}catch(e){}const nx=(Ma
 
 /* ---- 명령문 ---- */
 function pgCon(){const c=PG_ED&&PG_ED.con.trim();return c||'(캐릭터를 네가 자유롭게 새로 만들어 줘: 운동을 응원하는 개성 있는 오리지널 캐릭터)'}
-function pgNF(){return PG_ED&&PG_FOPT.includes(+PG_ED.nf)?+PG_ED.nf:16}
+function pgNF(){if(PG_ED&&+PG_ED.nf===0)return PG_FMAX;return PG_ED&&PG_FOPT.includes(+PG_ED.nf)?+PG_ED.nf:16}
 const pgFps=(F,sec)=>Math.round(pgClamp(F/sec,2,60,12));
 function pgNA(){return PG_ED?Math.max(0,Math.min(PG_AMAX,+PG_ED.na||0)):4}
 const PG_TK=[['머리','th',3],['몸','tb',3],['다리','tl',3],['회전','ts',2],['두드림','ta',2]];
@@ -3174,7 +3174,7 @@ ${N?`- 동작1~${N}=이름|동작 대사|숫자|영어 한 문장  (꼭 ${N}개.
 `:''}${N>=10?`  · 동작10은 꼭 "책상에 앉아 공부하는 동작"(자습 중 계속 반복, 동작9가 끝난 자세에서 이어지고 16번이 1번으로 자연스럽게 이어지게).
 `:''}  · 다마고치처럼 작고 귀여운 생활 동작(인사·기지개·하품·간식·운동·춤 등) 위주로, 한눈에 알아보는 몸짓 하나에 부드럽게 시작하고 끝나게. 영어 설명에 그 흐름(준비→동작→돌아오기)을 담아.
   · 이름 6자 이내, 동작 대사 25자 이내
-  · 숫자: ${FR}장짜리 동작을 1초에 몇 장 넘길지(2~60). 빠른 동작 ${fast}, 보통 ${mid}, 느긋한 동작 ${slow}. 숫자만 써.
+  · 숫자: ${pgNFv()==='auto'?'1초에 몇 프레임 넘길지(2~60). 동작마다 프레임 수는 그림 단계에서 정하니, 빠른 동작은 크게(약 30~48), 보통 16~30, 느긋한 동작 8~16':`${FR}장짜리 동작을 1초에 몇 장 넘길지(2~60). 빠른 동작 ${fast}, 보통 ${mid}, 느긋한 동작 ${slow}`}. 숫자만 써.
   · 영어 한 문장: 그림 AI에게 줄 설명. 전신이 보이는 움직임, 배경·다른 사람 없이.
 - 머리·몸·다리: 그 부위를 건드렸을 때 반응, 회전: 빠르게 빙글빙글 돌렸을 때, 두드림: 너무 많이 두드렸을 때. 각 25자 이내, 몸짓이면 (괄호)로.
 ${N?`- 예) 동작1=하늘 베기|하앗! 한 번 더!|${pgFps(FR,.9)}|swings a long sword overhead in a wide arc
@@ -3195,56 +3195,83 @@ function pgTxtPrompt(){return `너는 운동 기록 앱 속 다마고치 캐릭�
 캐릭터: ${pgCon()}
 
 ${pgTxtBody()}`}
-function pgImgRules(){return `How to make the images:
-- QUALITY FIRST: take as much time as you need. I want the highest-quality, carefully finished result, not a fast one. Check every image against these rules before you send it and redraw it if anything is off.
-- Make every image in the list, in order. If you can only make one image per reply, keep going one by one; I will just say "next".
-- DELIVERY (very important): give me everything in ONE single ZIP file named ego_images.zip, with one folder per part, exactly as in "ZIP CONTENTS" at the end (base poses, background, idle loop, every action in order, turnaround). Only if one ZIP is truly impossible, split it into ego_images_1.zip, ego_images_2.zip and so on, keeping the same folders.
-- Inside each folder, put the frames in playing order as separate PNG files named 001.png, 002.png, 003.png … Every file: exactly ONE character (never two copies, never part of a neighbouring frame), the same square size, the character drawn at the SAME scale and standing on the SAME spot as in 01_base/001.png, no grid lines or borders, pure green background. Before zipping, check every file for these points and fix any that fail. If you drew a 4 x 4 sheet with magenta lines instead, you may put the sheet(s) in the folder as part1.png, part2.png … — never mix the two in one folder.
-- ZIP rules: a real .zip archive (not a link to a gallery), PNG only, folder names exactly as listed (lowercase, number first), no other files. After making the ZIP, list its folders and how many files each has so I can check. The file names decide where each image goes, so never rename or renumber them, and never merge two images into one file.
-- Character images: one solid, flat, pure green background (#00FF00). No floor, no shadow, no gradient, no text, no frame numbers.
-- GRID LINES (very important): put every figure in its own cell of a grid drawn with THICK, solid, perfectly straight MAGENTA (#FF00FF) lines. Lines run all the way from edge to edge of the image, including a magenta border around the outside. Each line is at least 1/60 of the image width thick. All cells are the same size. Inside each cell the background is pure green and the figure never touches or crosses the magenta lines.
-- Do not use magenta or pink on the character.
-- Every figure shows the whole body from the top of the head to the feet. Nothing cut off.
-- Leave wide empty green space inside each cell around the figure. Figures never touch or overlap each other or the lines, including weapons, hair and effects.
-- Each figure is centered in its cell, all figures the same size, feet on the same height in every cell.
-- Square image, as large as possible (at least 1536 x 1536).
-- Do not use bright green on the character.
-- NATURAL TAMAGOTCHI ANIMATION (very important): small, cute, easy-to-read motions for a tiny pet character. Keep the design, proportions, colors, outfit and size exactly the same in every frame. Change only a little between neighbouring frames, never a sudden jump. Use smooth timing: slow in and slow out, a little anticipation before a big move, and a little follow-through on hair, clothes, ears or tail after it. Light squash and stretch is good. Feet stay planted on the same spot unless the motion is a jump or a step. The camera never moves or zooms. Each loop ends exactly where it starts.
-- Clean pixel-art-friendly illustration: bold flat colors, clear dark outlines, simple shapes (it will be shrunk to 96-pixel pixel art).
-- Same design, colors and proportions in every image. Original design only, not any existing character.`}
-function pgAnims(fromStep1){const N=pgNA();const I=PG_ED&&PG_ED.acts[PG_IDX]||{};const idl=(I.d||'').trim()||(I.n||'').trim();
-  const A=[['IDLE LOOP',idl||(fromStep1?'the idle motion from your list':'a gentle idle motion such as breathing or slightly swaying')+', front view']];
-  for(let k=0;k<N;k++){const B=PG_ED&&PG_ED.acts[k]||{};const nm=(B.n||'').trim(),ds=(B.d||'').trim();const fx=k===8?' This is the STUDY START motion: the character brings out a desk and a chair and sits down to study; the last frame ends seated at the desk (play once, does not need to loop).':k===9?' This is the STUDY LOOP motion: the character sits at the desk from the previous action and studies (reading, writing, turning pages), looping seamlessly; keep the same desk and chair in every frame.':'';const base0=ds||nm?`${ds||nm}${ds&&nm?` (${nm})`:''}`:(k===8||k===9)?'':fromStep1?`action ${k+1} from your list`:'a natural action for this character that you choose, different from the others';A.push([`ACTION ${k+1}`,(base0+fx).trim()])}return A}
-function pgImgList(fromStep1){const L=[`Image 1 - BASE POSES: one row of 5 cells (a 1 x 5 grid with magenta lines), left to right: (1) front view, eyes open, mouth closed, relaxed standing pose with the arms slightly away from the body; (2) the same pose with the mouth open as if talking; (3) the same pose with both eyes closed; (4) full-body side view facing right; (5) back view. (Wide image, 5 figures in one row.)`,
-    `Image 2 - ANIMATED BACKGROUND: a place that suits this character${PG_ED&&PG_ED.bgn?` (${PG_ED.bgn})`:''}, drawn as 16 panels in a 4 x 4 grid. Separate the panels with THICK solid pure green (#00FF00) gutters (each gutter at least 1/8 of a panel wide) and a green margin around the outside. Reading order: row 1 left to right = frames 1-4, row 2 = 5-8, row 3 = 9-12, row 4 = 13-16. The 16 panels are evenly spaced moments of one seamless looping background animation: ${(PG_ED&&PG_ED.bgm||'').trim()||(fromStep1?'the background motion from your text':'gentle natural motion such as drifting clouds, moving water, swaying leaves or twinkling lights')}. Same scene and same camera in every panel; only the moving parts change. No characters or people. Simple, large shapes, few small details. Each panel landscape 4:3, full color inside the panels.`];
-  const F=pgNF(),P=Math.ceil(F/PG_KEY);let no=3;
-  pgAnims(fromStep1).forEach(([t,what])=>{for(let p=0;p<P;p++){const a=p*PG_KEY+1,n=Math.min(PG_KEY,F-p*PG_KEY),b=a+n-1,rows=Math.ceil(n/4);
-    const ord=Array.from({length:rows},(_,r)=>`row ${r+1} left to right = frames ${a+r*4}-${Math.min(b,a+r*4+3)}`).join(', ');
-    L.push(`Image ${no} - ${t}${P>1?` (part ${p+1} of ${P})`:''}: ${what}. The whole motion is ONE seamless loop of ${F} frames${P>1?`, split over ${P} images of ${PG_KEY} frames each; this image holds frames ${a}-${b} only`:''}. Draw these ${n} frames in a ${rows} x 4 grid (${rows} rows, 4 columns). Reading order: ${ord}. The ${F} frames are evenly spaced moments of the loop: frame 1 = start pose, frame ${F} = almost back to frame 1, so frame ${F} flows naturally into frame 1.${p>0?` Frame ${a} continues smoothly from frame ${a-1}, the last frame of the previous image.`:''}`);no++}});
-  if(!PG_ED||PG_ED.rot){const P2=Math.ceil(PG_RN/PG_KEY);for(let p=0;p<P2;p++){const a=p*PG_KEY+1,b=a+PG_KEY-1;
-    L.push(`Image ${no} - 360 TURNAROUND (part ${p+1} of ${P2}): the character stands still in the relaxed front pose and turns in place one full circle, ${PG_RN} frames, ${360/PG_RN} degrees per frame: frame 1 = front view, frame 9 = side view facing the RIGHT side of the image, frame 17 = back view, frame 25 = side view facing the LEFT side of the image, frame ${PG_RN} = almost back to the front. Only the viewing angle changes: same pose, same size, feet on the same spot in every frame. This image holds frames ${a}-${b} in a 4 x 4 grid; reading order: row 1 left to right = frames ${a}-${a+3}, row 2 = ${a+4}-${a+7}, row 3 = ${a+8}-${a+11}, row 4 = ${a+12}-${b}.`);no++}}
-  L.total=no-1;L.files=[];
-  /* 파일 이름: ZIP으로 받을 때 앱이 이름으로 자리를 찾음 */const pad=n=>String(n).padStart(2,'0');
-  for(let i=0;i<L.length;i++){const m=L[i].match(/^Image (\d+) - (BASE POSES|ANIMATED BACKGROUND|IDLE LOOP|ACTION (\d+)|360 TURNAROUND)(?: \(part (\d+) of)?/);if(!m)continue;
-    const key=m[2]==='BASE POSES'?'base':m[2]==='ANIMATED BACKGROUND'?'background':m[2]==='IDLE LOOP'?'idle':m[3]?`action${pad(+m[3])}`:'rotation';const pn=+(m[4]||1);if(!L._d)L._d=[];let d=L._d.find(x=>x.key===key);if(!d){d={key,n:0,dir:`${pad(L._d.length+1)}_${key}`};L._d.push(d)}d.n+=key==='base'?5:16;L[i]+=` Folder: ${d.dir}/ (part ${pn})`}
-  L.files=(L._d||[]).map(d=>`${d.dir}/  →  ${d.key==='base'?'001-005 (front, talking, eyes closed, side facing right, back)':`001.png … ${String(d.n).padStart(3,'0')}.png  (${d.n} frames${d.key==='background'?' of the moving background':''})`}`);
-  return L}
-function pgImgPrompt(){const L=pgImgList(false);const ZC=`\n\nZIP CONTENTS (one folder per part, exact folder names, in this order):\n${L.files.join('\n')}`;return `I need ${L.total} images of ONE original character. Start with image 1 now, then continue in order. At the end give me ALL images together in ONE ZIP file (ego_images.zip) with the exact file names.
+/* ---- 그림 명령문(2단계): 전체 미리보기 승인 → 실제 리소스 → 자동 후처리·검증 → ZIP 하나 ---- */
+const pgPad=n=>String(n).padStart(2,'0');
+function pgNFv(){return PG_ED&&+PG_ED.nf===0?'auto':pgNF()}
+/* 동작 유형별 권장 프레임(자동일 때) */
+const PG_FAUTO='breathing / idle 16-32, blink or small expression 8-16, greeting or reaction 16-32, coffee / snack / small daily action 24-48, exercise or big action 48-64, study start (action 9) 32-64, study loop (action 10) 24-48';
+function pgAnims(fromStep1){const N=pgNA();const I=PG_ED&&PG_ED.acts[PG_IDX]||{};
+  /* 한 번에 복사(1단계 포함)일 때는 편집기에 남아 있는 예전 캐릭터의 동작을 절대 넣지 않고 1단계 답만 가리킴 */
+  const idl=fromStep1?'':((I.d||'').trim()||(I.n||'').trim());
+  const A=[['IDLE',idl||(fromStep1?'the idle motion you wrote in STEP 1 (기본동작)':'a gentle idle motion such as breathing or slightly swaying')+', front view']];
+  for(let k=0;k<N;k++){const B=fromStep1?{}:(PG_ED&&PG_ED.acts[k]||{});const nm=(B.n||'').trim(),ds=(B.d||'').trim();
+    const fx=k===8?' STUDY START: a one-time transition from standing to studying — the character brings out a desk and a chair and sits down; it must END seated at the desk.':k===9?' STUDY LOOP: begins in exactly the same seated pose as the last frame of action 9, with the same desk, chair, book and pencil, and loops seamlessly while studying.':'';
+    const base0=ds||nm?`${ds||nm}${ds&&nm?` (${nm})`:''}`:fromStep1?`action ${k+1} exactly as you wrote it in STEP 1 (동작${k+1})`:(k===8||k===9)?'':'a natural action for this character that you choose, different from the others';
+    A.push([`ACTION ${k+1}`,(base0+fx).trim()])}return A}
+function pgCats(fromStep1){const F=pgNFv();const A=pgAnims(fromStep1);const C=[{key:'base',n:5,label:'Base poses',what:'5 frames: (1) front view, eyes open, mouth closed, relaxed standing pose, arms slightly away from the body; (2) the same pose with the mouth open as if talking; (3) the same pose with both eyes closed; (4) full-body side view facing right; (5) back view'},
+    {key:'background',n:16,label:'Animated background',what:`a place that suits this character${PG_ED&&PG_ED.bgn&&!fromStep1?` (${PG_ED.bgn})`:''}, 16 frames of one seamless looping background animation (${PG_ED&&PG_ED.bgm&&!fromStep1?PG_ED.bgm:fromStep1?'the 배경움직임 you wrote in STEP 1':'gentle natural motion such as drifting clouds, moving water or twinkling lights'}); same scene and same camera in every frame, only the moving parts change; no characters; landscape 4:3; full color`},
+    {key:'idle',n:F,label:'Idle motion',what:A[0][1]}];
+  A.slice(1).forEach((a,k)=>C.push({key:`action${pgPad(k+1)}`,n:F,label:`Action ${k+1}`,what:a[1],st:k===8?1:k===9?2:0}));
+  if(!PG_ED||PG_ED.rot)C.push({key:'rotation',n:PG_RN,label:'360° turnaround',what:`the character stands still in the relaxed front pose and turns in place one full circle, ${PG_RN} frames, ${360/PG_RN}° per frame: frame 1 front, frame 9 side view facing the RIGHT of the image, frame 17 back, frame 25 side view facing the LEFT; only the viewing angle changes`});
+  C.forEach((c,i)=>{c.dir=`${pgPad(i+1)}_${c.key}`;c.no=i+1});return C}
+function pgTiming(F){if(F==='auto')return 'first 1/8 of the frames: neutral pose and anticipation; next 1/4: gradual movement; next 1/4: main action; next 1/4: controlled recovery; last 1/8: back to the neutral pose';
+  const a=Math.round(F/8),b=a+Math.round(F/4),c=b+Math.round(F/4),d=c+Math.round(F/4);return `frames 1–${a}: neutral pose and anticipation; ${a+1}–${b}: gradual movement; ${b+1}–${c}: main action; ${c+1}–${d}: controlled recovery; ${d+1}–${F}: back to the neutral pose`}
+function pgStep2(fromStep1){const C=pgCats(fromStep1),F=pgNFv();const cnt=c=>c.n==='auto'?'your chosen number of (8–64)':String(c.n);const tot=C.every(c=>c.n!=='auto')?C.reduce((a,c)=>a+c.n,0):0;
+  return `[STEP 2 · IMAGE PRODUCTION]
+QUALITY FIRST: take as long as you need. I want the highest-quality, carefully finished result, not a fast one. Use the highest practical native image resolution; do not describe upscaled images as newly drawn high-resolution art.
+Use the character design and ${fromStep1?'the exact idle motion and action descriptions you established in STEP 1, in the same order':'the idle motion and action descriptions listed below'}. Never substitute actions from previous characters or unrelated examples. Original design only, not any existing character.
+
+[PHASE A · MASTER PREVIEW]
+Before producing the final assets, create ONE master preview image that shows all ${C.length} parts at once:
+${C.map(c=>`${pgPad(c.no)}. ${c.label}${c.key.startsWith('action')||c.key==='idle'?`: ${c.what}`:''}`).join('\n')}
+For every motion show representative sequential poses so the whole movement is understood at a glance: beginning, anticipation, main movement, follow-through and ending. Use it to check appearance, body proportions, how each action differs, props, start/end poses, the study start → study loop connection, and the mood of background and character.
+The master preview is for approval only; its small sprites are not final assets. Show it and WAIT for my approval (I will say "OK" or ask for changes) before Phase B.
+
+[PHASE B · FINAL ASSET PRODUCTION]
+After approval, use the approved master preview as the visual reference for everything.
+- Preserve exactly the character design, outfit, colors, facial features, body proportions and accessories.
+- Use base pose 1 (01_base/001.png) as the master reference for scale and alignment.
+- Produce each motion as ONE coherent animation: first a high-resolution keyframe sprite sheet containing the complete motion (not separately generated pieces), then expand the keyframes to the required frame count with suitable motion interpolation when necessary.
+- Never fill the frame count by simple duplication alone. Avoid crossfade ghosting, double limbs, distorted faces, disappearing accessories and sudden changes in body proportions. If interpolation fails, redraw the affected keyframes or tell me the limitation.
+${F==='auto'?`- FRAME COUNT: choose a suitable count for each motion (a multiple of 8, 8–64) by its complexity: ${PG_FAUTO}. Report the counts you chose.\n`:''}
+[ANIMATION QUALITY]
+- Natural, small, readable Tamagotchi-style motion: slow in and slow out, a little anticipation before a big move, follow-through on hair, clothes, ears or tail, light squash and stretch. Neighbouring frames change only a little — never a sudden jump.
+- Every ordinary action (idle and actions except 9 and 10) begins and ends in the same neutral standing pose, so it loops cleanly. Timing guide: ${pgTiming(F)}. Adjust to suit each action.
+- Keep the camera fixed. Never change the character scale or ground position between frames; feet stay planted unless the motion is a jump or a step.
+${C.some(c=>c.st===1)?`- Action 9 is a one-time transition from standing to studying and must end seated at the desk.\n`:''}${C.some(c=>c.st===2)?`- Action 10 must begin in exactly the same seated pose as the final frame of action 9; desk, chair, book, pencil, body position and camera stay the same; it loops seamlessly.\n`:''}
+[IMAGE PROCESSING] For every character frame:
+- exactly ONE character, full body visible from head to feet, identical square canvas size;
+- pure flat green background (#00FF00), no floor, no shadow, no gradient; do not use bright green or magenta on the character;
+- consistent character scale, foot position and body alignment (same as 01_base/001.png);
+- no text, frame numbers, grid lines or borders, no fragments of neighbouring frames, no detached effects or unintended shadows;
+- if you used sprite sheets, cut them into individual PNG files in reading order, remove all separator lines and make the background exactly #00FF00; never stretch the character to fit the canvas.
+Background frames: full color, same size, no characters.
+
+[FINAL VALIDATION] Before creating the ZIP, actually check:
+1. all ${C.length} folders exist; 2. each folder has the right number of PNG files; 3. file names are 001.png, 002.png … in order; 4. every character frame has exactly one complete character; 5. scale and alignment stay consistent; 6. every animation matches its description; 7. ordinary actions return to the neutral pose${C.some(c=>c.st)?'; 8. action 9 connects naturally into action 10':''}; 9. no grid lines, text or neighbouring sprites; 10. the ZIP passes an integrity check.
+Do not claim a check was done unless you really did it.
+
+[DELIVERY]
+Deliver ONE real ZIP archive named ego_images.zip containing exactly these folders${tot?` (${C.length} folders, ${tot} PNG files)`:''}:
+${C.map(c=>`${c.dir}/ — ${cnt(c)} PNG files${c.key==='base'?' (front, talking, eyes closed, side facing right, back)':''}`).join('\n')}
+Name the frames inside each folder 001.png, 002.png, 003.png … Put no other files in the archive.
+Show only the master preview, any correction previews and the final ZIP — not every intermediate image.
+If everything cannot be finished in one response, keep the finished assets and continue in batches without changing the approved design (I will say "continue"). Never claim that missing assets were generated.
+After delivery, report the real file count per folder, the resolution, the interpolation method and any remaining quality limits.`}
+/* 예전 호출부 호환: 부분 목록 */
+function pgImgList(fromStep1){const C=pgCats(fromStep1);const L=C.map(c=>`Image ${c.no} - ${c.key==='base'?'BASE POSES':c.key==='background'?'ANIMATED BACKGROUND':c.key==='idle'?'IDLE LOOP':c.key==='rotation'?'360 TURNAROUND':'ACTION '+(+c.key.slice(6))}: ${c.what}. Folder: ${c.dir}/ (${c.n} frames)`);L.total=C.length;L.files=C.map(c=>`${c.dir}/`);return L}
+function pgImgRules(){return pgStep2(false)}
+function pgImgPrompt(){return `I need the image assets for ONE original Tamagotchi-style pet character for a workout app.
 Character: ${pgCon()}
 
-${pgImgRules()}
-
-${L.join('\n\n')}${ZC}`}
-function pgAllPrompt(){const L=pgImgList(true);const ZC=`\n\nZIP CONTENTS (one folder per part, exact folder names, in this order):\n${L.files.join('\n')}`;return `운동 기록 앱의 도트 다마고치 캐릭터를 만들려고 해. 아래 1단계(글)와 2단계(그림)를 순서대로 해 줘.
+${pgStep2(false)}`}
+function pgAllPrompt(){return `운동 기록 앱의 도트 다마고치 캐릭터를 만들려고 해. 아래 1단계(글)와 2단계(그림)를 순서대로 해 줘.
 캐릭터: ${pgCon()}
 
-[1단계 · 글] 먼저 아래 규칙대로 글만 답해 줘.
+[1단계 · 글] 먼저 아래 규칙대로 글만 답해 줘. 그림은 1단계 답을 보낸 다음에 시작해.
 ${pgTxtBody()}
 
-[STEP 2 · IMAGES] After the text, make the ${L.total} images below in order (one per reply is fine; I will say "next"), using the idle motion and the action list from step 1 in the same order. At the end give me ALL images together in ONE ZIP file (ego_images.zip) with the exact file names.
-${pgImgRules()}
-
-${L.join('\n\n')}${ZC}`}
+${pgStep2(true)}`}
 /* ---- 답 읽기 ---- */
 const pgClean=s=>String(s||'').trim().replace(/^["“”'‘’「『]+|["“”'‘’」』]+$/g,'').replace(/^\((.*)\)$/,'$1').replace(/^\[(.*)\]$/,'$1').trim();
 const PG_SEC={'이름':'n','name':'n','칭호':'r','title':'r','소개':'i','intro':'i','배경':'bgn','배경이름':'bgn','background':'bgn','배경효과':'fx','effect':'fx','기본동작':'idle','idle':'idle','배경움직임':'bgm','대사':'q','lines':'q','행동':'a','actions':'a','동작':'m','motions':'m',
@@ -3514,8 +3541,8 @@ function pgEdHtml(){const D=PG_ED;const N=pgNA();const a=v=>esc(v||'');const F=D
 <p class="note pgflow">AI에게 명령문을 주고 → 받은 글을 붙여넣고 → 받은 그림을 넣으면 끝이에요. 이름·대사·동작·속도·터치 반응·배경 효과까지 자동으로 설정돼요.</p>
 <div class="pgf"><span>① 동작 개수</span><div class="pgna">${Array.from({length:PG_AMAX+1},(_,i)=>`<button type="button" data-pgna="${i}" class="${i===N?'on':''}">${i}</button>`).join('')}</div>
 <label class="pgchk"><input type="checkbox" data-pgrot${D.rot?' checked':''}> 360° 회전도 그림으로 (32프레임 · 그림 2장 추가)</label>
-<span style="margin-top:8px">동작당 프레임</span><div class="pgna">${PG_FOPT.map(v=>`<button type="button" data-pgnf="${v}" class="${v===pgNF()?'on':''}">${v}</button>`).join('')}</div>
-<p class="note" style="margin:4px 0 0">기본 동작과 각 동작이 ${pgNF()}프레임으로 움직여요. 그림 한 장에 최대 16프레임(4×4)이라 ${pgNF()>PG_KEY?`동작마다 그림 ${Math.ceil(pgNF()/PG_KEY)}장`:'동작마다 그림 1장'}이에요. 프레임이 많을수록 부드럽지만 AI에게 받을 그림이 늘어요. 동작을 9개 이상 고르면 9번째는 자습을 시작할 때 한 번(책상·의자 준비), 10번째는 자습 중 계속 반복(공부하기)돼요. 빠르기(초당 프레임)는 AI가 동작마다 정해요.</p></div>
+<span style="margin-top:8px">동작당 프레임</span><div class="pgna">${PG_FOPT.map(v=>`<button type="button" data-pgnf="${v}" class="${v===pgNFv()?'on':''}">${v}</button>`).join('')}<button type="button" data-pgnf="0" class="${pgNFv()==='auto'?'on':''}">자동</button></div>
+<p class="note" style="margin:4px 0 0">${pgNFv()==='auto'?'자동: AI가 동작의 복잡도에 맞춰 동작마다 8~64프레임을 정해요(숨쉬기 16~32, 간식 24~48, 운동 48~64 등).':`기본 동작과 각 동작이 ${pgNF()}프레임으로 움직여요.`} AI는 먼저 전체 미리보기 한 장을 보여 주고, 승인하면 ZIP 하나(폴더별 프레임)로 줘요. 프레임이 많을수록 부드럽지만 만드는 시간이 늘어요. 동작을 9개 이상 고르면 9번째는 자습을 시작할 때 한 번(책상·의자 준비), 10번째는 자습 중 계속 반복(공부하기)돼요. 빠르기(초당 프레임)는 AI가 동작마다 정해요.</p></div>
 <label class="pgf"><span>캐릭터 설명 <small>비워 두면 AI가 알아서 만들어요</small></span><textarea data-pgk="con" rows="2" placeholder="예) 새벽 공원을 달리는 은발의 기사. 차분하지만 지는 건 싫어함">${a(D.con)}</textarea></label>
 <div class="pgf"><span>② AI 명령문 복사</span><button type="button" class="pgbig pri" data-pgcp="all">📋 명령문 한 번에 복사 (글 + 그림)</button>
 <p class="note" style="margin:4px 0 0">ChatGPT·Gemini처럼 글과 그림을 함께 만드는 AI에 붙여넣으세요. 그림은 한 장씩(총 ${pgImgList(true).total}장) 나와요. 한 장이 나오면 "next"라고 보내 다음 장을 받으세요.</p>
@@ -3583,11 +3610,12 @@ const pgIsZip=f=>/\.zip$/i.test(f.name||'')||/zip/.test(f.type||'');
 /* 이름·형식이 zip이 아니어도 내용 첫 4바이트가 PK\3\4면 ZIP */async function pgSniffZip(f){if(pgIsZip(f))return true;if(/^image\//.test(f.type||'')&&!/octet/.test(f.type))return false;try{const b=new Uint8Array(await f.slice(0,4).arrayBuffer());return b[0]===0x50&&b[1]===0x4b&&b[2]===3&&b[3]===4}catch(e){return false}}
 /* 파일 이름으로 자리 찾기: 01_base / 02_background / 03_idle_p1 / 04_action01_p1 / 20_rotation_p1 */
 /* 그림 번호 → 칸 (지금 명령문의 그림 목록 기준) */
-function pgNoMap(){const M=new Map();try{pgImgList(true).forEach(x=>{const m=x.match(/^Image (\d+) - (BASE POSES|ANIMATED BACKGROUND|IDLE LOOP|ACTION (\d+)|360 TURNAROUND)/);if(!m)return;M.set(+m[1],m[2]==='BASE POSES'?0:m[2]==='ANIMATED BACKGROUND'?'bg':m[2]==='IDLE LOOP'?'a'+PG_IDX:m[3]?'a'+(+m[3]-1):'a'+PG_ROT)})}catch(e){}return M}
+function pgNoMap(){const M=new Map();try{pgCats(true).forEach(c=>M.set(c.no,c.key==='base'?0:c.key==='background'?'bg':c.key==='idle'?'a'+PG_IDX:c.key==='rotation'?'a'+PG_ROT:'a'+(+c.key.slice(6)-1)))}catch(e){}return M}
 /* 파일 이름으로 자리 찾기: 정해진 이름(03_idle_p1.png) → 비슷한 이름(idle_loop_part2, action-3, 배경, 회전…) → 그림 번호(image_05, 05.png) */
 function pgSlotOf(n,NM){const f=String(n||'').toLowerCase().split(/[\/]/).pop().replace(/\.(png|jpe?g|webp|gif|bmp)$/,'');
   let m=f.match(/(?:^|_)\d{1,3}_(base|background|idle|action(\d{1,2})|rotation)(?:_p\d+)?$/);
   if(m){if(m[1]==='base')return 0;if(m[1]==='background')return 'bg';if(m[1]==='idle')return 'a'+PG_IDX;if(m[1]==='rotation')return 'a'+PG_ROT;const k=+m[2];return k>=1&&k<=PG_AMAX?'a'+(k-1):null}
+  if(!NM)return null;/* 비슷한 이름·번호로 찾기는 ZIP 안 그림만 */
   if(/rotat|turn|spin|회전/.test(f))return 'a'+PG_ROT;if(/background|(^|[^a-z])bg([^a-z]|$)|배경/.test(f))return 'bg';if(/idle|기본\s*동작|대기/.test(f))return 'a'+PG_IDX;
   m=f.match(/(?:action|act|motion|move|동작)[ _\-]*0*(\d{1,2})/);if(m&&+m[1]>=1&&+m[1]<=PG_AMAX)return 'a'+(+m[1]-1);if(/base|기본\s*자세|pose/.test(f))return 0;
   m=f.match(/(?:^|[^0-9])0*(\d{1,3})(?:[^0-9]|$)/)||f.match(/^0*(\d{1,3})/);if(m&&NM&&NM.has(+m[1]))return NM.get(+m[1]);return null}
