@@ -3424,10 +3424,27 @@ function pgCut(c,tol,main){const W=c.width,H=c.height,N=W*H;const D=c.getContext
 function pgBox(A,W,H){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A[y*W+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return x1<0?null:{x0,y0,x1,y1,w:x1-x0+1,h:y1-y0+1}}
 function pgMeasure(cut){const b=pgBox(cut.A,cut.W,cut.H);if(!b)return null;let sx=0,n=0;const y0=Math.floor(b.y1-b.h*.15);
   for(let y=Math.max(b.y0,y0);y<=b.y1;y++)for(let x=b.x0;x<=b.x1;x++)if(cut.A[y*cut.W+x]){sx+=x;n++}b.fx=n?sx/n:(b.x0+b.x1)/2;return b}
+/* v3.70 흔들림 잡기: 프레임마다 몸 기준점(가로 = 몸 픽셀의 가운데값, 세로 = 발밑 99.5% 줄, 키 = 2%~99.5% 줄)을 재서
+   동작 전체 궤적을 다듬음. 프레임끼리 튀는 흔들림은 없애고, 점프·걷기처럼 일부러 움직이는 건 남김. 움직임이 작으면 완전히 고정 */
+function pgStabOn(){try{return localStorage.getItem('wk-pgstab')!=='0'}catch(e){return true}}
+function pgRefA(A,W,H){const col=new Float64Array(W),row=new Float64Array(H);let n=0;for(let y=0;y<H;y++){const o=y*W;for(let x=0;x<W;x++)if(A(o+x)){col[x]++;row[y]++;n++}}if(n<4)return null;
+  const q=(arr,p)=>{const t=p*n;let a=0;for(let i=0;i<arr.length;i++){a+=arr[i];if(a>=t)return i}return arr.length-1};return {x:q(col,.5),y0:q(row,.02),y1:q(row,.995)}}
+const pgRef=cut=>pgRefA(i=>cut.A[i],cut.W,cut.H);
+const pgRefI=im=>pgRefA(i=>im.data[i*4+3]>127,im.width,im.height);
+function pgSmooth(a,r,circ){const n=a.length;if(n<3||r<1)return a.slice();const g=(b,i)=>circ?b[((i%n)+n)%n]:b[Math.max(0,Math.min(n-1,i))];
+  const m=a.map((_,i)=>{const w=[];for(let j=-r;j<=r;j++)w.push(g(a,i+j));w.sort((p,q)=>p-q);return w[r]});return m.map((_,i)=>{let t=0;for(let j=-r;j<=r;j++)t+=g(m,i+j);return t/(2*r+1)})}
+const pgMed=a=>{const b=a.slice().sort((p,q)=>p-q);return b[b.length>>1]};
+/* X·Y·Z = 같은 단위(키 기준), circ = 반복 동작. 돌려줌: 다듬은 궤적 + 기준(가로 가운데·땅) */
+function pgTraj(X,Y,Z,circ){const n=X.length,r=Math.max(1,Math.round(n/16));let Xs=pgSmooth(X,r,circ),Ys=pgSmooth(Y,r,circ),Zs=pgSmooth(Z,r,circ);const zm=pgMed(Zs)||1,rg=a=>Math.max(...a)-Math.min(...a);
+  /* 고정할지: 다듬은 궤적(창 n/10)의 폭이 작거나(키의 5%, 크기는 8%) 남은 들쭉날쭉(표준편차)의 3배보다 작으면
+     일부러 한 움직임이 아니라 프레임끼리 튀는 흔들림 → 완전히 고정. 점프·걷기처럼 매끄럽게 크게 움직이면 남김 */
+  const r2=Math.max(1,Math.round(n/10)),L=(a,t)=>{const m=pgSmooth(a,r2,circ),R=rg(m);let v=0;a.forEach((x,i)=>v+=(x-m[i])**2);return R<zm*t||R<3*Math.sqrt(v/n)};
+  if(L(X,.05)){const v=pgMed(Xs);Xs=Xs.map(()=>v)}if(L(Y,.05)){const v=pgMed(Ys);Ys=Ys.map(()=>v)}if(L(Z,.08))Zs=Zs.map(()=>zm);
+  const ys=Ys.slice().sort((p,q)=>p-q);return {Xs,Ys,Zs,Xc:pgMed(Xs),Yg:ys[Math.min(n-1,Math.floor(n*.8))]}}
 /* F×F 칸에 발이 바닥·가운데에 오게 넓이 평균 축소 */
 function pgFitS(cut,b,s,F,soft,anc){const {A,D,W}=cut;const ow=Math.max(1,Math.round(b.w*s)),oh=Math.max(1,Math.round(b.h*s));let ox,oy;
   /* anc: 한 동작의 모든 프레임이 같은 기준(땅 높이·발 가운데)을 써서 원래 위치 그대로 — 프레임마다 따로 맞추면 위아래·좌우로 흔들림 */
-  if(anc){ox=Math.round(F/2-(anc.fx-b.x0)*s);oy=Math.round(F-1-(anc.g-b.y0)*s)}else{ox=Math.round(F/2-(b.fx-b.x0)*s);ox=Math.max(1,Math.min(F-1-ow,ox));oy=F-1-oh}
+  if(anc&&anc.px!=null){ox=Math.round(anc.px-(anc.rx-b.x0)*s);oy=Math.round(anc.py-(anc.ry-b.y0)*s)}else if(anc){ox=Math.round(F/2-(anc.fx-b.x0)*s);oy=Math.round(F-1-(anc.g-b.y0)*s)}else{ox=Math.round(F/2-(b.fx-b.x0)*s);ox=Math.max(1,Math.min(F-1-ow,ox));oy=F-1-oh}
   const out=new ImageData(F,F),o=out.data;
   for(let py=0;py<oh;py++){const sy0=b.y0+py/s,sy1=b.y0+(py+1)/s;for(let px=0;px<ow;px++){const sx0=b.x0+px/s,sx1=b.x0+(px+1)/s;let r=0,g=0,bb=0,n=0,t=0;
     for(let y=Math.floor(sy0);y<Math.max(Math.floor(sy0)+1,Math.ceil(sy1));y++)for(let x=Math.floor(sx0);x<Math.max(Math.floor(sx0)+1,Math.ceil(sx1));x++){if(x>=W||y>=cut.H)continue;const i=y*W+x;t++;if(A[i]){r+=D[i*4];g+=D[i*4+1];bb+=D[i*4+2];n++}}
@@ -3614,7 +3631,7 @@ function pgEdHtml(){const D=PG_ED;const N=pgNA();const a=v=>esc(v||'');const F=D
 ${D.pmsg?`<p class="pgok">✓ ${esc(D.pmsg)}</p>`:''}${(D.pbad||[]).length?`<div class="pgbad"><b>⚠ 형식 문제 ${D.pbad.length}개</b><ul>${D.pbad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button type="button" data-pgcp="fix">📋 AI에게 고쳐 달라는 말 복사</button></div>`:''}
 <p class="note" style="margin:4px 0 0">이름·대사·동작 이름·동작 대사·터치 반응은 AI 답으로만 들어가요. 바꾸려면 AI에게 다시 받거나 "직접 붙여넣기·고치기"에서 답을 고치세요.</p></div>
 <div class="pgf"><span>④ AI가 만든 그림 넣기 <small>받은 순서대로 여러 장을 한 번에 골라도 돼요</small></span><div class="pgup2"><button type="button" class="pgbig" data-pgup="multi">🖼 그림 고르기</button><button type="button" class="pgbig" data-pgup="zip">📦 ZIP 넣기</button></div><p class="note" style="margin:2px 0 0">AI가 준 ZIP 파일을 여러 개 한 번에 골라도 돼요. 파일 이름(01_base, 03_idle_p1, 04_action01_p1…)을 보고 알아서 제자리에 넣어요.</p>
-<p class="pgok${D.fr[0]?'':' no'}">${esc(pgStat())}</p><label class="pgchk"><input type="checkbox" data-pggif${D.gif?' checked':''}> 🎞 GIF 모드: 상황별 GIF를 칸마다 넣으면 GIF 그대로 재생(도트로 바꾸지 않음)</label>${D.gif?`<p class="note" style="margin:0 0 6px">기본 동작·동작 1~11(9 자습 시작, 10 자습 반복, 11 자습 마무리)·회전 칸의 "＋" 버튼으로 GIF를 하나씩 넣으세요. "그림 고르기"로 여러 GIF를 한 번에 고르면 기본 동작 → 동작 순서로 들어가요. 재생 속도는 GIF 속도 그대로, 투명·초록 배경은 지우고 풍경 배경은 그대로 둬요. 글(이름·대사)은 AI 답이 없으면 기본값으로 저장돼요.</p>`:''}<label class="pgchk"><input type="checkbox" data-pgone${pgOne()?' checked':''}> 사진 1장 = 프레임 1개 (자홍 격자선이 있는 시트만 칸으로 나눔)</label><p class="note" style="margin:2px 0 0">그림은 내용을 보고 알아서 나눠 넣어요: 4×4 캐릭터 → 기본 동작·동작 순서대로, 초록 줄로 나뉜 4×4 풍경 → 배경, 5자세 한 줄 → 기본 자세. 기본 자세 그림이 없으면 기본 동작 1번 그림을 써요(있으면 말하기·눈 깜빡임이 생겨요).</p>${D.msg?`<p class="note" style="margin:2px 0 0">${esc(D.msg)}</p>`:''}${D.busy?`<p class="note pgbusy">${esc(D.busy)}</p>`:''}
+<p class="pgok${D.fr[0]?'':' no'}">${esc(pgStat())}</p><label class="pgchk"><input type="checkbox" data-pggif${D.gif?' checked':''}> 🎞 GIF 모드: 상황별 GIF를 칸마다 넣으면 GIF 그대로 재생(도트로 바꾸지 않음)</label>${D.gif?`<p class="note" style="margin:0 0 6px">기본 동작·동작 1~11(9 자습 시작, 10 자습 반복, 11 자습 마무리)·회전 칸의 "＋" 버튼으로 GIF를 하나씩 넣으세요. "그림 고르기"로 여러 GIF를 한 번에 고르면 기본 동작 → 동작 순서로 들어가요. 재생 속도는 GIF 속도 그대로, 투명·초록 배경은 지우고 풍경 배경은 그대로 둬요. 글(이름·대사)은 AI 답이 없으면 기본값으로 저장돼요.</p>`:''}<label class="pgchk"><input type="checkbox" data-pgone${pgOne()?' checked':''}> 사진 1장 = 프레임 1개 (자홍 격자선이 있는 시트만 칸으로 나눔)</label><label class="pgchk"><input type="checkbox" data-pgstab${pgStabOn()?' checked':''}> 프레임 흔들림 잡기 (넣을 때 동작 전체의 위치·크기를 맞춤)</label>${(D.hold&&D.hold.act)||D.afr.some(a=>a&&a.filter(Boolean).length>1)?`<button type="button" class="pgx pgstb2" data-pgstabnow>지금 그림 흔들림 잡기</button>`:''}<p class="note" style="margin:2px 0 0">그림은 내용을 보고 알아서 나눠 넣어요: 4×4 캐릭터 → 기본 동작·동작 순서대로, 초록 줄로 나뉜 4×4 풍경 → 배경, 5자세 한 줄 → 기본 자세. 기본 자세 그림이 없으면 기본 동작 1번 그림을 써요(있으면 말하기·눈 깜빡임이 생겨요).</p>${D.msg?`<p class="note" style="margin:2px 0 0">${esc(D.msg)}</p>`:''}${D.busy?`<p class="note pgbusy">${esc(D.busy)}</p>`:''}
 ${pgRowsHtml()}<div class="pgrow"><label>배경 지우기 <select data-pgk="tol"><option value="1"${D.tol==1?' selected':''}>약하게</option><option value="2"${D.tol==2?' selected':''}>보통</option><option value="3"${D.tol==3?' selected':''}>강하게</option></select></label></div></div>
 <div class="pgpv"><div class="pgst"><canvas class="pgbg" width="${PBW}" height="${PBH}"></canvas><span class="pgsp"></span></div>
 <div class="pgplays"><button type="button" data-pgplay="${PG_IDX}">▶ 기본 동작</button>${Array.from({length:N},(_,k)=>`<button type="button" data-pgplay="${k}">▶ ${esc((D.acts[k].n||'').trim()||'동작 '+(k+1))}</button>`).join('')}</div></div>
@@ -3643,7 +3660,7 @@ function pgPrevAct(k){const D=PG_ED;const sp=document.querySelector('#pego .pgsp
   clearInterval(PG_PV);sp.classList.remove('talk');sp.classList.add('pgpa');sp.style.setProperty('--act',`url(${u})`);sp.style.setProperty('--as',(fr.length*100)+'%');sp.style.setProperty('--ak',fr[0].width/D.F);let n=0;const stop=Math.max(fr.length*step*2.2,1500);const t0=performance.now();
   const tick=()=>{const i=n%fr.length;sp.style.setProperty('--ap',fr.length>1?(i/(fr.length-1)*100)+'%':'0%');n++;if(performance.now()-t0>stop){clearInterval(PG_PV);sp.classList.remove('pgpa');sp.classList.add('talk')}};tick();PG_PV=setInterval(tick,step)}
 async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];let Ht=0;
-  const NT=D.src.filter(Boolean).length+D.asrc.reduce((a,x)=>a+(x?x.length:0),0);const HF=D.HF=NT<=120?256:NT<=300?192:NT<=800?144:96;const hi=(m,s,kk,anc)=>pgFitS(m.cut,m.b,s*HF/F,Math.round(HF*(kk||1)),true,anc).img;/* 원본 그림은 배경만 */D.hconv=true;const auto=!D.src[0]&&(!D.fr[0]||D.fauto);const ms=c=>{const cut=D.gif&&c._gif&&pgIsBg(c)?pgKeepAll(c):pgCut(c,D.tol,!c._one);/* 낱장 사진은 떨어진 조각(칼 등)도 같이 */return {cut,b:pgMeasure(cut)}};
+  const NT=D.src.filter(Boolean).length+D.asrc.reduce((a,x)=>a+(x?x.length:0),0);const HF=D.HF=NT<=120?256:NT<=300?192:NT<=800?144:96;const hi=(m,s,kk,anc)=>pgFitS(m.cut,m.b,s*HF/F,Math.round(HF*(kk||1)),true,anc&&anc.px!=null?{...anc,px:anc.px*HF/F,py:anc.py*HF/F}:anc).img;/* 원본 그림은 배경만 */D.hconv=true;const auto=!D.src[0]&&(!D.fr[0]||D.fauto);const ms=c=>{const cut=D.gif&&c._gif&&pgIsBg(c)?pgKeepAll(c):pgCut(c,D.tol,!c._one);/* 낱장 사진은 떨어진 조각(칼 등)도 같이 */return {cut,b:pgMeasure(cut)}};
   D.busy='도트로 바꾸는 중…';renderPego(true);await pgTick();
   try{if(D.src[0]){const m=ms(D.src[0]);if(!m.b)throw '정면 그림에서 캐릭터를 찾지 못했어요. 배경 지우기를 "약하게"로 바꾸거나 초록 단색 배경 그림을 넣어 주세요.';const s=Math.min((F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',0,pgFitS(m.cut,m.b,s,F),0,hi(m,s)]);Ht=m.b.h*s;D.fauto=false;D.ffrac=m.b.h/m.cut.H}
     else if(D.fr[0]&&!auto){const b=pgBox(D.fr[0].data.filter((_,i)=>i%4===3),F,F);Ht=b?Math.max(8,b.h-2):F-3}
@@ -3651,10 +3668,15 @@ async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];l
     for(const k of [PG_IDX,...Array.from({length:PG_AMAX},(_,i)=>i),PG_ROT]){const S=D.asrc[k];if(!S||!S.length)continue;const M=[];for(const c0 of S){await pgTick();const c=await pgUnpack(c0);const m=ms(c);if(m.b)M.push(m)}if(!M.length)continue;
       let s=1e9;for(const m of M){const base=!Ht?1e9:D.ffrac?Ht/(D.ffrac*m.cut.H):Ht/m.b.h;s=Math.min(s,base)}if(!Ht||k===PG_ROT)for(const m of M)s=Math.min(s,(F-3)/m.b.h,(F-3)/m.b.w);
       /* 같은 크기 그림(낱장·격자 칸)이면 동작 전체가 한 기준: 땅 = 발 아래쪽 80% 지점, 가로 = 발 가운데 중앙값 */const same=M.length>1&&M.every(m=>Math.abs(m.cut.W-M[0].cut.W)<=M[0].cut.W*.02&&Math.abs(m.cut.H-M[0].cut.H)<=M[0].cut.H*.02);
-      let anc=null;if(same){const so=a=>a.slice().sort((p,q)=>p-q);const y1=so(M.map(m=>m.b.y1)),fx=so(M.map(m=>m.b.fx));anc={g:y1[Math.min(y1.length-1,Math.floor(y1.length*.8))],fx:fx[fx.length>>1]}}
-      /* 캐릭터는 줄이지 않고, 칼·효과가 칸을 넘으면 그 동작의 캔버스를 넓힘(최대 2.5배) */let kk=1;if(k!==PG_ROT){const need=Math.max(...M.map(m=>anc?Math.max(2*Math.max(anc.fx-m.b.x0,m.b.x1-anc.fx),anc.g-m.b.y0)*s:Math.max(m.b.h,m.b.w)*s))/(F-3);if(need>1){kk=Math.min(2.5,Math.ceil(need*4)/4);if(need>kk)s*=kk/need}}D.ak[k]=kk;const AF=Math.round(F*kk);
+      let anc=null,ST=null;if(pgStabOn()&&!(D.gif&&M.some(m=>m.cut.keep))){const R=M.map(m=>pgRef(m.cut));if(R.every(Boolean)){const H=M.map(m=>m.cut.H);
+        const T=pgTraj(R.map((r,i)=>r.x/H[i]),R.map((r,i)=>r.y1/H[i]),R.map((r,i)=>Math.max(1,r.y1-r.y0)/H[i]),!(PG_ST[k]===1||PG_ST[k]===3));
+        const K=Ht&&D.ffrac&&k!==PG_ROT?Ht/D.ffrac:s*pgMed(H);ST={R,T,K,sc:R.map((r,i)=>pgClamp(K*T.Zs[i]/Math.max(1,r.y1-r.y0),K/H[i]*.75,K/H[i]*1.33,K/H[i]))}}}
+      if(!ST&&same){const so=a=>a.slice().sort((p,q)=>p-q);const y1=so(M.map(m=>m.b.y1)),fx=so(M.map(m=>m.b.fx));anc={g:y1[Math.min(y1.length-1,Math.floor(y1.length*.8))],fx:fx[fx.length>>1]}}
+      /* 캐릭터는 줄이지 않고, 칼·효과가 칸을 넘으면 그 동작의 캔버스를 넓힘(최대 2.5배) */let kk=1;if(ST){const {R,T,K,sc}=ST;const need=Math.max(...M.map((m,i)=>{const r=R[i],dx=K*(T.Xs[i]-T.Xc),dy=K*(T.Ys[i]-T.Yg);return Math.max(2*Math.max((r.x-m.b.x0)*sc[i]-dx,(m.b.x1-r.x)*sc[i]+dx),(r.y1-m.b.y0)*sc[i]-dy)}))/(F-3);
+        if(k!==PG_ROT&&need>1){kk=Math.min(2.5,Math.ceil(need*4)/4)}const f=need>kk?kk/need:1;ST.f=f}else if(k!==PG_ROT){const need=Math.max(...M.map(m=>anc?Math.max(2*Math.max(anc.fx-m.b.x0,m.b.x1-anc.fx),anc.g-m.b.y0)*s:Math.max(m.b.h,m.b.w)*s))/(F-3);if(need>1){kk=Math.min(2.5,Math.ceil(need*4)/4);if(need>kk)s*=kk/need}}D.ak[k]=kk;const AF=Math.round(F*kk);
       if(!Ht){/* 기본 자세 그림이 없으면 기본 동작 크기를 기준으로 */const hs=M.map(m=>m.b.h).sort((p,q)=>p-q);Ht=hs[hs.length-1]*s;const ch=M.map(m=>m.cut.H).sort((p,q)=>p-q);D.ffrac=hs[hs.length-1]/ch[ch.length>>1]}
-      D.afr[k]=[];D.hafr[k]=[];D.hre.add(k);M.forEach((m,j)=>fit.push(['a',k,pgFitS(m.cut,m.b,s,AF,false,anc),j,hi(m,s,kk,anc)]))}
+      D.afr[k]=[];D.hafr[k]=[];D.hre.add(k);if(ST){const {R,T,K,sc,f}=ST;M.forEach((m,j)=>{const si=sc[j]*f,an={rx:R[j].x,ry:R[j].y1,px:AF/2+K*f*(T.Xs[j]-T.Xc),py:AF-2+K*f*(T.Ys[j]-T.Yg)};fit.push(['a',k,pgFitS(m.cut,m.b,si,AF,false,an),j,hi(m,si,kk,an)])})}
+      else M.forEach((m,j)=>fit.push(['a',k,pgFitS(m.cut,m.b,s,AF,false,anc),j,hi(m,s,kk,anc)]))}
     if(fit.length){const pal=pgPal(fit.map(x=>x[2].img),44);for(const x of fit){pgMap(x[2].img,pal);pgLine(x[2].img);if(x[0]==='f'){D.fr[x[1]]=x[2].img;D.hfr[x[1]]=x[4]}else{D.afr[x[1]][x[3]]=x[2].img;D.hafr[x[1]][x[3]]=x[4]}}}
     if(!D.src[3]&&(D.afr[PG_ROT]||[])[8]){D.fr[3]=D.afr[PG_ROT][8];D.hfr[3]=(D.hafr[PG_ROT]||[])[8]}if(!D.src[4]&&(D.afr[PG_ROT]||[])[16]){D.fr[4]=D.afr[PG_ROT][16];D.hfr[4]=(D.hafr[PG_ROT]||[])[16]}/* 옆·뒷모습은 회전 그림에서 */
     if(auto){const f0=(D.afr[PG_IDX]||[]).find(Boolean)||(D.afr.find(a=>a&&a.some(Boolean))||[]).find(Boolean);if(f0){D.fr[0]=pgCropBC(f0,F);D.fauto=true;const kk=(D.afr[PG_IDX]||[]).find(Boolean)?PG_IDX:D.afr.findIndex(a=>a&&a.some(Boolean));const jj=(D.afr[kk]||[]).findIndex(Boolean);D.hfr[0]=pgCropBC((D.hafr[kk]||[])[jj],HF)}}
@@ -3781,7 +3803,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('#pego bu
   if(ds.pgnf!=null){PG_ED.nf=+ds.pgnf;renderPego(true);return}if(ds.pgnfc!=null)return;
   if(ds.pgpaste!=null){pgPasteNow();return}
   if(ds.pgup!=null){if(PG_ED.busy)return;const u=ds.pgup;PG_UP=u==='bg'||u==='multi'||u==='zip'||u[0]==='a'?u:+u;pgFile().click();return}
-  if(ds.pgplay!=null){pgPrevAct(+ds.pgplay);return}
+  if(ds.pgplay!=null){pgPrevAct(+ds.pgplay);return}if(ds.pgstabnow!=null){pgStabNow();return}
   if(ds.pgaclr!=null){const k=+ds.pgaclr;PG_ED.asrc[k]=[];PG_ED.apn[k]=0;PG_ED.alast[k]=0;PG_ED.afr[k]=[];renderPego(true);return}
   if(ds.pgcp){const k=ds.pgcp;const t=k==='t'?pgTxtPrompt():k==='img'?pgImgPrompt():k==='fix'?pgFixPrompt():pgAllPrompt();const ok=await copyText(t);toast(ok?'복사했어요. AI 대화창에 붙여넣으세요':'복사하지 못했어요');return}});
 let pgRawT=0;
@@ -3790,7 +3812,7 @@ document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!PG_ED)r
   if(t.dataset.pgk==='bgr'){PG_ED.bgr=pgClamp(Math.round(t.value),1,12,6);return}
   if(!t.dataset.pgk)return;const k=t.dataset.pgk;PG_ED[k]=t.value;
   if(k==='raw'){clearTimeout(pgRawT);pgRawT=setTimeout(()=>{if(PG_ED&&PG_ED.raw.trim())pgUseRaw(PG_ED.raw)},900)}});
-document.addEventListener('change',async ev=>{const t=ev.target;if(!t.dataset||!PG_ED)return;if(t.dataset.pgrot!=null){PG_ED.rot=t.checked;renderPego(true);return}if(t.dataset.pggif!=null){PG_ED.gif=t.checked;renderPego(true);toast(t.checked?'GIF 모드: GIF를 그대로 재생해요':'GIF 모드를 껐어요');return}if(t.dataset.pgone!=null){try{localStorage.setItem('wk-pgone',t.checked?'1':'0')}catch(e){}toast(t.checked?'격자선 없는 그림은 통째로 한 프레임이에요':'격자선 없는 그림도 빈 틈으로 칸을 나눠요');return}const k=t.dataset.pgk;
+document.addEventListener('change',async ev=>{const t=ev.target;if(!t.dataset||!PG_ED)return;if(t.dataset.pgrot!=null){PG_ED.rot=t.checked;renderPego(true);return}if(t.dataset.pggif!=null){PG_ED.gif=t.checked;renderPego(true);toast(t.checked?'GIF 모드: GIF를 그대로 재생해요':'GIF 모드를 껐어요');return}if(t.dataset.pgstab!=null){try{localStorage.setItem('wk-pgstab',t.checked?'1':'0')}catch(e){}toast(t.checked?'그림을 넣을 때 흔들림을 잡아요':'그림을 그려진 자리 그대로 넣어요');return}if(t.dataset.pgone!=null){try{localStorage.setItem('wk-pgone',t.checked?'1':'0')}catch(e){}toast(t.checked?'격자선 없는 그림은 통째로 한 프레임이에요':'격자선 없는 그림도 빈 틈으로 칸을 나눠요');return}const k=t.dataset.pgk;
   if(k==='fx'){PG_ED.fx=t.value;return}
   if(k==='bgr'){PG_ED.bgr=pgClamp(Math.round(t.value),1,12,6);pgPaint();return}
   if(k==='tol'){PG_ED.tol=+t.value;
@@ -3878,6 +3900,18 @@ function voxDraw(cv,m,deg){if(m.ver!==3)return;if(cv.width!==m.VW||cv.height!==m
   ctx.putImageData(img,0,0)}
 
 document.addEventListener('change',ev=>{const t=ev.target;if(!t||t.dataset==null||t.dataset.pgnfc==null||!PG_ED)return;const v=Math.round(+t.value);if(!(v>=1)){renderPego(true);return}PG_ED.nf=Math.min(PG_FMAX,v);renderPego(true)});
+
+function pgShiftI(im,dx,dy){if(!dx&&!dy)return im;const W=im.width,H=im.height,o=new ImageData(W,H),a=im.data,b=o.data;for(let y=0;y<H;y++){const sy=y-dy;if(sy<0||sy>=H)continue;for(let x=0;x<W;x++){const sx=x-dx;if(sx<0||sx>=W)continue;const p=(y*W+x)*4,q=(sy*W+sx)*4;b[p]=a[q];b[p+1]=a[q+1];b[p+2]=a[q+2];b[p+3]=a[q+3]}}return o}
+function pgStabFr(fr,circ){const R=fr.map(im=>im?pgRefI(im):null);if(R.filter(Boolean).length<2)return null;const ok=R.map(Boolean);const W=fr.find(Boolean).width;const ix=[];R.forEach((r,i)=>{if(r)ix.push(i)});
+  const T=pgTraj(ix.map(i=>R[i].x),ix.map(i=>R[i].y1),ix.map(i=>Math.max(1,R[i].y1-R[i].y0)),circ);const D=fr.map(()=>[0,0]);ix.forEach((i,j)=>{D[i]=[Math.round(T.Xs[j]-R[i].x),Math.round(T.Ys[j]-R[i].y1)]});return {D,W,ok}}
+async function pgStabNow(){const D=PG_ED;if(!D)return;D.busy='흔들림 잡는 중…';renderPego(true);await pgTick();let n=0;
+  let HK=null;const O=D.hold;if(O&&O.hact&&O.hact.length&&O.hfs){try{HK=await pgKeysHi({...O,id:'_stab',v:Date.now(),fs:O.hfs})}catch(e){HK=null}}const io0=O&&O.idl&&O.idl.f>0?1:0;
+  for(const k of [PG_IDX,...Array.from({length:PG_AMAX},(_,i)=>i),PG_ROT]){const fr=D.afr[k]||[];if(fr.filter(Boolean).length<2)continue;const r=pgStabFr(fr,!(PG_ST[k]===1||PG_ST[k]===3));if(!r)continue;
+    D.afr[k]=fr.map((im,i)=>im?pgShiftI(im,r.D[i][0],r.D[i][1]):im);n+=r.D.filter(d=>d[0]||d[1]).length;
+    let hf=(D.hafr[k]||[]).filter(Boolean).length?D.hafr[k]:null;if(!hf&&HK&&k!==PG_ROT&&!D.hre.has(k))hf=k===PG_IDX?(io0?HK.idle:null):HK.acts[k];
+    if(hf&&hf.length===fr.length){const z=hf.find(Boolean).width/r.W;D.hafr[k]=hf.map((im,i)=>im?pgShiftI(im,Math.round(r.D[i][0]*z),Math.round(r.D[i][1]*z)):im);D.hre.add(k)}
+    await pgTick()}
+  D.busy='';D.msg=n?`흔들림 잡기: 프레임 ${n}장의 자리를 맞췄어요. 저장하면 적용돼요.`:'흔들림 잡기: 이미 자리가 맞아요.';renderPego(true)}
 
 /* v3.49 */
 /* ---- 처음 열면 기본 화면: 진행 중 루틴도 접어서 시작(입력 내용은 그대로) ---- */
