@@ -3373,7 +3373,9 @@ function pgBox(A,W,H){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;
 function pgMeasure(cut){const b=pgBox(cut.A,cut.W,cut.H);if(!b)return null;let sx=0,n=0;const y0=Math.floor(b.y1-b.h*.15);
   for(let y=Math.max(b.y0,y0);y<=b.y1;y++)for(let x=b.x0;x<=b.x1;x++)if(cut.A[y*cut.W+x]){sx+=x;n++}b.fx=n?sx/n:(b.x0+b.x1)/2;return b}
 /* F×F 칸에 발이 바닥·가운데에 오게 넓이 평균 축소 */
-function pgFitS(cut,b,s,F,soft){const {A,D,W}=cut;const ow=Math.max(1,Math.round(b.w*s)),oh=Math.max(1,Math.round(b.h*s));let ox=Math.round(F/2-(b.fx-b.x0)*s);ox=Math.max(1,Math.min(F-1-ow,ox));const oy=F-1-oh;
+function pgFitS(cut,b,s,F,soft,anc){const {A,D,W}=cut;const ow=Math.max(1,Math.round(b.w*s)),oh=Math.max(1,Math.round(b.h*s));let ox,oy;
+  /* anc: 한 동작의 모든 프레임이 같은 기준(땅 높이·발 가운데)을 써서 원래 위치 그대로 — 프레임마다 따로 맞추면 위아래·좌우로 흔들림 */
+  if(anc){ox=Math.round(F/2-(anc.fx-b.x0)*s);oy=Math.round(F-1-(anc.g-b.y0)*s)}else{ox=Math.round(F/2-(b.fx-b.x0)*s);ox=Math.max(1,Math.min(F-1-ow,ox));oy=F-1-oh}
   const out=new ImageData(F,F),o=out.data;
   for(let py=0;py<oh;py++){const sy0=b.y0+py/s,sy1=b.y0+(py+1)/s;for(let px=0;px<ow;px++){const sx0=b.x0+px/s,sx1=b.x0+(px+1)/s;let r=0,g=0,bb=0,n=0,t=0;
     for(let y=Math.floor(sy0);y<Math.max(Math.floor(sy0)+1,Math.ceil(sy1));y++)for(let x=Math.floor(sx0);x<Math.max(Math.floor(sx0)+1,Math.ceil(sx1));x++){if(x>=W||y>=cut.H)continue;const i=y*W+x;t++;if(A[i]){r+=D[i*4];g+=D[i*4+1];bb+=D[i*4+2];n++}}
@@ -3588,16 +3590,18 @@ function pgPrevAct(k){const D=PG_ED;const sp=document.querySelector('#pego .pgsp
   clearInterval(PG_PV);sp.classList.remove('talk');sp.classList.add('pgpa');sp.style.setProperty('--act',`url(${u})`);sp.style.setProperty('--as',(fr.length*100)+'%');sp.style.setProperty('--ak',fr[0].width/D.F);let n=0;const stop=Math.max(fr.length*step*2.2,1500);const t0=performance.now();
   const tick=()=>{const i=n%fr.length;sp.style.setProperty('--ap',fr.length>1?(i/(fr.length-1)*100)+'%':'0%');n++;if(performance.now()-t0>stop){clearInterval(PG_PV);sp.classList.remove('pgpa');sp.classList.add('talk')}};tick();PG_PV=setInterval(tick,step)}
 async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];let Ht=0;
-  const NT=D.src.filter(Boolean).length+D.asrc.reduce((a,x)=>a+(x?x.length:0),0);const HF=D.HF=NT<=120?256:NT<=300?192:144;const hi=(m,s,kk)=>pgFitS(m.cut,m.b,s*HF/F,Math.round(HF*(kk||1)),true).img;/* 원본 그림은 배경만 */D.hconv=true;const auto=!D.src[0]&&(!D.fr[0]||D.fauto);const ms=c=>{const cut=pgCut(c,D.tol,!c._one);/* 낱장 사진은 떨어진 조각(칼 등)도 같이 */return {cut,b:pgMeasure(cut)}};
+  const NT=D.src.filter(Boolean).length+D.asrc.reduce((a,x)=>a+(x?x.length:0),0);const HF=D.HF=NT<=120?256:NT<=300?192:144;const hi=(m,s,kk,anc)=>pgFitS(m.cut,m.b,s*HF/F,Math.round(HF*(kk||1)),true,anc).img;/* 원본 그림은 배경만 */D.hconv=true;const auto=!D.src[0]&&(!D.fr[0]||D.fauto);const ms=c=>{const cut=pgCut(c,D.tol,!c._one);/* 낱장 사진은 떨어진 조각(칼 등)도 같이 */return {cut,b:pgMeasure(cut)}};
   D.busy='도트로 바꾸는 중…';renderPego(true);await pgTick();
   try{if(D.src[0]){const m=ms(D.src[0]);if(!m.b)throw '정면 그림에서 캐릭터를 찾지 못했어요. 배경 지우기를 "약하게"로 바꾸거나 초록 단색 배경 그림을 넣어 주세요.';const s=Math.min((F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',0,pgFitS(m.cut,m.b,s,F),0,hi(m,s)]);Ht=m.b.h*s;D.fauto=false;D.ffrac=m.b.h/m.cut.H}
     else if(D.fr[0]&&!auto){const b=pgBox(D.fr[0].data.filter((_,i)=>i%4===3),F,F);Ht=b?Math.max(8,b.h-2):F-3}
     for(let i=1;i<5;i++){if(!D.src[i])continue;await pgTick();const m=ms(D.src[i]);if(m.b){const s1=Math.min(Ht/m.b.h,(F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',i,pgFitS(m.cut,m.b,s1,F),0,hi(m,s1)])}}
     for(const k of [PG_IDX,...Array.from({length:PG_AMAX},(_,i)=>i),PG_ROT]){const S=D.asrc[k];if(!S||!S.length)continue;const M=[];for(const c0 of S){await pgTick();const c=await pgUnpack(c0);const m=ms(c);if(m.b)M.push(m)}if(!M.length)continue;
       let s=1e9;for(const m of M){const base=!Ht?1e9:D.ffrac?Ht/(D.ffrac*m.cut.H):Ht/m.b.h;s=Math.min(s,base)}if(!Ht||k===PG_ROT)for(const m of M)s=Math.min(s,(F-3)/m.b.h,(F-3)/m.b.w);
-      /* 캐릭터는 줄이지 않고, 칼·효과가 칸을 넘으면 그 동작의 캔버스를 넓힘(최대 2.5배) */let kk=1;if(k!==PG_ROT){const need=Math.max(...M.map(m=>Math.max(m.b.h,m.b.w)*s))/(F-3);if(need>1){kk=Math.min(2.5,Math.ceil(need*4)/4);if(need>kk)s*=kk/need}}D.ak[k]=kk;const AF=Math.round(F*kk);
+      /* 같은 크기 그림(낱장·격자 칸)이면 동작 전체가 한 기준: 땅 = 발 아래쪽 80% 지점, 가로 = 발 가운데 중앙값 */const same=M.length>1&&M.every(m=>Math.abs(m.cut.W-M[0].cut.W)<=M[0].cut.W*.02&&Math.abs(m.cut.H-M[0].cut.H)<=M[0].cut.H*.02);
+      let anc=null;if(same){const so=a=>a.slice().sort((p,q)=>p-q);const y1=so(M.map(m=>m.b.y1)),fx=so(M.map(m=>m.b.fx));anc={g:y1[Math.min(y1.length-1,Math.floor(y1.length*.8))],fx:fx[fx.length>>1]}}
+      /* 캐릭터는 줄이지 않고, 칼·효과가 칸을 넘으면 그 동작의 캔버스를 넓힘(최대 2.5배) */let kk=1;if(k!==PG_ROT){const need=Math.max(...M.map(m=>anc?Math.max(2*Math.max(anc.fx-m.b.x0,m.b.x1-anc.fx),anc.g-m.b.y0)*s:Math.max(m.b.h,m.b.w)*s))/(F-3);if(need>1){kk=Math.min(2.5,Math.ceil(need*4)/4);if(need>kk)s*=kk/need}}D.ak[k]=kk;const AF=Math.round(F*kk);
       if(!Ht){/* 기본 자세 그림이 없으면 기본 동작 크기를 기준으로 */const hs=M.map(m=>m.b.h).sort((p,q)=>p-q);Ht=hs[hs.length-1]*s;const ch=M.map(m=>m.cut.H).sort((p,q)=>p-q);D.ffrac=hs[hs.length-1]/ch[ch.length>>1]}
-      D.afr[k]=[];D.hafr[k]=[];D.hre.add(k);M.forEach((m,j)=>fit.push(['a',k,pgFitS(m.cut,m.b,s,AF),j,hi(m,s,kk)]))}
+      D.afr[k]=[];D.hafr[k]=[];D.hre.add(k);M.forEach((m,j)=>fit.push(['a',k,pgFitS(m.cut,m.b,s,AF,false,anc),j,hi(m,s,kk,anc)]))}
     if(fit.length){const pal=pgPal(fit.map(x=>x[2].img),44);for(const x of fit){pgMap(x[2].img,pal);pgLine(x[2].img);if(x[0]==='f'){D.fr[x[1]]=x[2].img;D.hfr[x[1]]=x[4]}else{D.afr[x[1]][x[3]]=x[2].img;D.hafr[x[1]][x[3]]=x[4]}}}
     if(!D.src[3]&&(D.afr[PG_ROT]||[])[8]){D.fr[3]=D.afr[PG_ROT][8];D.hfr[3]=(D.hafr[PG_ROT]||[])[8]}if(!D.src[4]&&(D.afr[PG_ROT]||[])[16]){D.fr[4]=D.afr[PG_ROT][16];D.hfr[4]=(D.hafr[PG_ROT]||[])[16]}/* 옆·뒷모습은 회전 그림에서 */
     if(auto){const f0=(D.afr[PG_IDX]||[]).find(Boolean)||(D.afr.find(a=>a&&a.some(Boolean))||[]).find(Boolean);if(f0){D.fr[0]=f0;D.fauto=true;const kk=(D.afr[PG_IDX]||[]).find(Boolean)?PG_IDX:D.afr.findIndex(a=>a&&a.some(Boolean));const jj=(D.afr[kk]||[]).findIndex(Boolean);D.hfr[0]=(D.hafr[kk]||[])[jj]}}
