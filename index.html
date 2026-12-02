@@ -573,6 +573,7 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 .bubble{box-sizing:border-box;max-width:calc(100% - 40px);min-width:0}
 .petfs .pet .bubble,.study .pet .bubble{max-width:calc(100% - 40px);align-self:flex-start}
 .pgnfc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13px}.pgnfc input{width:96px;min-height:36px}.pgnfc small{color:var(--mute);font-size:12px}
+.pgvid{display:block;width:100%;margin-top:6px;min-height:40px;font-weight:600}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -3385,6 +3386,15 @@ async function pgCellPack(c){const one=c._one;const s=pgShrink(c,400);/* 잘라 
 async function pgUnpack(c){if(!c||!c.blob)return c;const bm=await createImageBitmap(c.blob);const o=document.createElement('canvas');o.width=bm.width;o.height=bm.height;o.getContext('2d').drawImage(bm,0,0);try{bm.close()}catch(e){}o._one=c._one;o._gif=c._gif;return o}
 /* GIF → 프레임(ImageDecoder, 완성된 프레임 그대로). 64장 넘으면 고르게 골라 씀. fps = 실제 재생 시간 기준 */
 const pgIsGif=f=>/\.gif$/i.test(f.name||'')||/gif/.test(f.type||'');
+/* v3.71 동영상(MP4·WebM·MOV) → 프레임: 영상 길이에 고르게 n장(프레임 수를 정했으면 그 수, 자동이면 초당 12장). 480px 이하 */
+const pgIsVid=f=>/\.(mp4|m4v|webm|mov)$/i.test(f.name||'')||/^video\//.test(f.type||'');
+async function pgVidFrames(f){const url=URL.createObjectURL(f);const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');
+  try{v.src=url;await new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('동영상을 여는 데 너무 오래 걸려요')),25000);v.onloadeddata=()=>{clearTimeout(t);res()};v.onerror=()=>{clearTimeout(t);rej(new Error('이 동영상을 열 수 없어요(MP4·H.264 권장)'))}});
+    const dur=v.duration;if(!isFinite(dur)||dur<=0)throw new Error('동영상 길이를 알 수 없어요');const nf=Math.round(+(PG_ED&&PG_ED.nf)||0);let n=nf>0?nf:Math.round(dur*12);n=Math.max(1,Math.min(PG_FMAX,n));
+    const W0=v.videoWidth,H0=v.videoHeight,sc=Math.min(1,480/Math.max(W0,H0)),w=Math.max(1,Math.round(W0*sc)),h=Math.max(1,Math.round(H0*sc));const fr=[];
+    for(let i=0;i<n;i++){const t=Math.min(dur-0.001,(i+.5)*dur/n);await new Promise(res=>{const to=setTimeout(res,3000);v.onseeked=()=>{clearTimeout(to);res()};v.currentTime=t});
+      const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(v,0,0,w,h);fr.push(c);if(i%8===7){const pb=document.querySelector('#pego .pgbusy');if(pb)pb.textContent=`동영상 나누는 중… ${i+1}/${n}`;await pgTick()}}
+    return {frames:fr,fps:pgClamp(Math.round(n/dur),2,60,12)}}finally{URL.revokeObjectURL(url);v.removeAttribute('src');try{v.load()}catch(e){}}}
 async function pgGifFrames(f){if(typeof ImageDecoder==='undefined')throw new Error('이 기기에서는 GIF를 풀 수 없어요(Chrome·안드로이드 최신 버전 필요)');
   const dec=new ImageDecoder({data:await f.arrayBuffer(),type:'image/gif'});await dec.tracks.ready;const n=dec.tracks.selectedTrack.frameCount||1;
   const m=Math.min(n,PG_FMAX),idx=Array.from({length:m},(_,i)=>Math.floor(i*n/m));const fr=[];let us=0;
@@ -3624,7 +3634,7 @@ function pgEdHtml(){const D=PG_ED;const N=pgNA();const a=v=>esc(v||'');const F=D
 <label class="pgf"><span>캐릭터 설명 <small>비워 두면 AI가 알아서 만들어요</small></span><textarea data-pgk="con" rows="2" placeholder="예) 새벽 공원을 달리는 은발의 기사. 차분하지만 지는 건 싫어함">${a(D.con)}</textarea></label>
 <div class="pgf"><span>② AI 명령문 복사</span><button type="button" class="pgbig pri" data-pgcp="all">📋 명령문 한 번에 복사 (글 + 그림)</button>
 <p class="note" style="margin:4px 0 0">ChatGPT·Gemini처럼 글과 그림을 함께 만드는 AI에 붙여넣으세요. 그림은 한 장씩(총 ${pgImgList(true).total}장) 나와요. 한 장이 나오면 "next"라고 보내 다음 장을 받으세요.</p>
-<details class="pgd" data-pgdk="sep"><summary>글·그림을 다른 AI로 따로 만들 때</summary><div class="pgrow2"><button type="button" data-pgcp="t">글 명령문 복사</button><button type="button" data-pgcp="img">그림 명령문 복사</button></div>
+<details class="pgd" data-pgdk="sep"><summary>글·그림을 다른 AI로 따로 만들 때</summary><div class="pgrow2"><button type="button" data-pgcp="t">글 명령문 복사</button><button type="button" data-pgcp="img">그림 명령문 복사</button></div><button type="button" class="pgvid" data-pgcp="vid">🎬 동영상 명령문 복사 (영상 AI용 · 흔들림이 가장 적어요)</button>
 <p class="note">그림 명령문은 ③에 글 답을 넣은 뒤 복사하면 동작 이름·설명이 자동으로 들어가요.</p></details></div>
 <div class="pgf"><span>③ AI가 쓴 글 넣기</span><button type="button" class="pgbig" data-pgpaste>📋 복사한 답 붙여넣기</button>
 <details class="pgd" data-pgdk="raw"><summary>직접 붙여넣기·고치기</summary><textarea data-pgk="raw" rows="5" placeholder="=== EGO === 로 시작하는 답">${a(D.raw)}</textarea></details>
@@ -3689,7 +3699,7 @@ async function pgUnzip(f,depth=0){const b=new Uint8Array(await f.arrayBuffer()),
     const name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;if(name.endsWith('/')||/(^|\/)(__MACOSX|\._)/.test(name))continue;
     const ln=dv.getUint16(lo+26,true),lx=dv.getUint16(lo+28,true),st=lo+30+ln+lx;const data=b.subarray(st,st+csz);let raw;
     if(meth===8&&typeof DecompressionStream==='undefined')throw new Error('이 기기에서 ZIP 압축을 풀 수 없어요(앱 업데이트 필요)');if(meth===0)raw=data;else if(meth===8)raw=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else continue;
-    const ext=(name.match(/\.([a-z0-9]+)$/i)||[0,''])[1].toLowerCase(),nm=name.replace(/\//g,'_');
+    const ext=(name.match(/\.([a-z0-9]+)$/i)||[0,''])[1].toLowerCase(),nm=name.replace(/\//g,'_');Object.assign(TY,{mp4:'video/mp4',m4v:'video/mp4',webm:'video/webm',mov:'video/quicktime'});
     if(ext==='zip'&&depth<2){out.push(...await pgUnzip(new File([raw],nm),depth+1));continue}if(TY[ext]){const F=new File([raw],nm,{type:TY[ext]});F._z=1;const sp=name.split('/');F._dir=sp.slice(0,-1).join('/');out.push(F)}}
   return out}
 const pgIsZip=f=>/\.zip$/i.test(f.name||'')||/zip/.test(f.type||'');
@@ -3698,7 +3708,7 @@ const pgIsZip=f=>/\.zip$/i.test(f.name||'')||/zip/.test(f.type||'');
 /* 그림 번호 → 칸 (지금 명령문의 그림 목록 기준) */
 function pgNoMap(){const M=new Map();try{pgCats(true).forEach(c=>M.set(c.no,c.key==='base'?0:c.key==='background'?'bg':c.key==='idle'?'a'+PG_IDX:c.key==='rotation'?'a'+PG_ROT:'a'+(+c.key.slice(6)-1)))}catch(e){}return M}
 /* 파일 이름으로 자리 찾기: 정해진 이름(03_idle_p1.png) → 비슷한 이름(idle_loop_part2, action-3, 배경, 회전…) → 그림 번호(image_05, 05.png) */
-function pgSlotOf(n,NM){const f=String(n||'').toLowerCase().split(/[\/]/).pop().replace(/\.(png|jpe?g|webp|gif|bmp)$/,'');
+function pgSlotOf(n,NM){const f=String(n||'').toLowerCase().split(/[\/]/).pop().replace(/\.(png|jpe?g|webp|gif|bmp|mp4|m4v|webm|mov)$/,'');
   let m=f.match(/(?:^|_)\d{1,3}_(base|background|idle|action(\d{1,2})|rotation)(?:_p\d+)?$/);
   if(m){if(m[1]==='base')return 0;if(m[1]==='background')return 'bg';if(m[1]==='idle')return 'a'+PG_IDX;if(m[1]==='rotation')return 'a'+PG_ROT;const k=+m[2];return k>=1&&k<=PG_AMAX?'a'+(k-1):null}
   if(!NM)return null;/* 비슷한 이름·번호로 찾기는 ZIP 안 그림만 */
@@ -3728,9 +3738,9 @@ async function pgAddIn(files,U){const D=PG_ED;if(!D||!files.length)return;let L=
 async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;const notes=[],warn=[];D.busy='그림을 나누는 중…';D.err='';renderPego(true);
   let reset=false,base=false;const NA0=pgNA();const slots=[PG_IDX,...Array.from({length:NA0},(_,k)=>k),...(D.rot?[PG_ROT]:[]),...Array.from({length:PG_AMAX-NA0},(_,k)=>NA0+k)];const firstEmpty=()=>slots.find(k=>!D.asrc[k].length&&!(D.afr[k]||[]).filter(Boolean).length);
   const nm=k=>k===PG_IDX?'기본 동작':k===PG_ROT?'회전':'동작 '+(k+1);const NF=pgNF(),NP=Math.ceil(NF/PG_KEY);const parts=k=>k===PG_ROT?Math.ceil(PG_RN/PG_KEY):NP;const have=k=>D.asrc[k].length||(D.afr[k]||[]).filter(Boolean).length;const cap=k=>k===PG_ROT?PG_RN:PG_FMAX,goal=k=>k===PG_ROT?PG_RN:NF;const chk=(k,n)=>{const want=k===PG_ROT?PG_KEY:Math.min(PG_KEY,NF);if(n>1&&n<want)warn.push(`${nm(k)}: 그림 한 장에서 ${n}장만 찾았어요(${want}장 필요)`)};const done=new Set(),tally=new Map();let bi=0,bgAcc=0,fi=0;
-  for(const f of files){fi++;if(files.length>3){const pb=document.querySelector('#pego .pgbusy');if(pb)pb.textContent=`그림 나누는 중… ${fi}/${files.length}`}try{if(pgIsGif(f)){/* GIF 한 개 = 한 칸(기본 동작·동작·자습·회전), 프레임·속도 그대로 */const G=await pgGifFrames(f);if(U==='bg'){D.bgsrc=[];for(const x of G.frames.slice(0,PG_FMAX))D.bgsrc.push(await pgCellPack(pgShrink(x,480)));notes.push(`움직이는 배경 ${D.bgsrc.length}장(GIF)`);continue}
+  for(const f of files){fi++;if(files.length>3){const pb=document.querySelector('#pego .pgbusy');if(pb)pb.textContent=`그림 나누는 중… ${fi}/${files.length}`}try{if(pgIsGif(f)||pgIsVid(f)){/* GIF·동영상 한 개 = 한 칸(기본 동작·동작·자습·회전), 프레임·속도 그대로 */const isV=pgIsVid(f);const G=isV?await pgVidFrames(f):await pgGifFrames(f);if(isV&&!D.gif){D.gif=true;notes.push('동영상은 원본 그림으로 재생(GIF 모드 켬)')}if(U==='bg'){D.bgsrc=[];for(const x of G.frames.slice(0,PG_FMAX))D.bgsrc.push(await pgCellPack(pgShrink(x,480)));notes.push(`움직이는 배경 ${D.bgsrc.length}장(${isV?'동영상':'GIF'})`);continue}
         const k=typeof U==='string'&&U[0]==='a'?+U.slice(1):(U===0?PG_IDX:firstEmpty());if(k==null){warn.push(`${f.name}: 남는 GIF(칸이 다 찼어요)`);continue}
-        const P=[];for(const x of G.frames){x._gif=1;const o=await pgCellPack(x);o._one=1;o._gif=1;P.push(o)}D.asrc[k]=P.slice(0,k===PG_ROT?PG_RN:PG_FMAX);D.afr[k]=[];D.apn[k]=99;D.alast[k]=1;if(k!==PG_ROT&&D.acts[k])D.acts[k].r=G.fps;if(k<PG_AMAX)D.na=Math.max(+D.na||0,k+1);tally.set(k,D.asrc[k].length);continue}
+        let GF=G.frames;if(k===PG_ROT&&GF.length>PG_RN)GF=Array.from({length:PG_RN},(_,i)=>GF[Math.floor(i*GF.length/PG_RN)]);/* 회전은 한 바퀴를 고르게 32장 */const P=[];for(const x of GF){x._gif=1;const o=await pgCellPack(x);o._one=1;o._gif=1;P.push(o)}D.asrc[k]=P.slice(0,k===PG_ROT?PG_RN:PG_FMAX);D.afr[k]=[];D.apn[k]=99;D.alast[k]=1;if(k!==PG_ROT&&D.acts[k])D.acts[k].r=G.fps;if(k<PG_AMAX)D.na=Math.max(+D.na||0,k+1);tally.set(k,D.asrc[k].length);continue}
       const c=await pgLoadFile(f);await pgTick();
       if(U==='bg'&&files.length>1){/* 배경 프레임을 한 장씩 여러 장 */if(!bgAcc){D.bgsrc=[];bgAcc=1}if(D.bgsrc.length<PG_FMAX)D.bgsrc.push(await pgCellPack(pgShrink(c,480)));continue}
       if(U==='bg'){const S0=pgIsBg(c)?{bg:1}:pgSheet(c,D.tol);D.bgsrc=S0.bgs||[c];notes.push(S0.bgs?`움직이는 배경 ${S0.bgs.length}장`:'배경');continue}
@@ -3755,7 +3765,7 @@ async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;con
   D.msg=(notes.length?'넣은 그림: '+notes.join(', '):'')+(warn.length?(notes.length?' · ':'')+'⚠ '+warn.join(' / '):'');
   try{await pgConvAll()}catch(e){D.err='그림을 도트로 바꾸지 못했어요. 다른 그림으로 해 보세요.';D.busy=''}renderPego(true)}
 const pgFile=(()=>{let i=null;return ()=>{if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.hidden=true;document.body.appendChild(i);
-  i.addEventListener('change',()=>{const fs=[...i.files];i.value='';if(PG_ED&&fs.length)pgAddIn(fs,PG_UP==='zip'?'multi':PG_UP)})}i.multiple=PG_UP==='multi'||PG_UP==='zip'||PG_UP==='bg'||String(PG_UP)[0]==='a';i.accept=PG_UP==='zip'?'.zip,application/zip,application/x-zip-compressed':'image/*';return i}})();
+  i.addEventListener('change',()=>{const fs=[...i.files];i.value='';if(PG_ED&&fs.length)pgAddIn(fs,PG_UP==='zip'?'multi':PG_UP)})}i.multiple=PG_UP==='multi'||PG_UP==='zip'||PG_UP==='bg'||String(PG_UP)[0]==='a';i.accept=PG_UP==='zip'?'.zip,application/zip,application/x-zip-compressed':'image/*,video/*';return i}})();
 const pgLines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>s.slice(0,60)).slice(0,6);
 async function pgSave(){const D=PG_ED;if(!D||D.busy)return;D.n=(D.n||'').trim()||'나의 EGO';const q=pgQ(D.qt);
   if(!D.fr[0]){D.err='캐릭터 그림이 없어요. 기본 동작(4×4) 그림이나 기본 자세(5자세 한 줄) 그림을 넣어 주세요.';renderPego(true);const e=document.querySelector('.pgerr');if(e)e.scrollIntoView({block:'center'});return}
@@ -3805,7 +3815,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('#pego bu
   if(ds.pgup!=null){if(PG_ED.busy)return;const u=ds.pgup;PG_UP=u==='bg'||u==='multi'||u==='zip'||u[0]==='a'?u:+u;pgFile().click();return}
   if(ds.pgplay!=null){pgPrevAct(+ds.pgplay);return}if(ds.pgstabnow!=null){pgStabNow();return}
   if(ds.pgaclr!=null){const k=+ds.pgaclr;PG_ED.asrc[k]=[];PG_ED.apn[k]=0;PG_ED.alast[k]=0;PG_ED.afr[k]=[];renderPego(true);return}
-  if(ds.pgcp){const k=ds.pgcp;const t=k==='t'?pgTxtPrompt():k==='img'?pgImgPrompt():k==='fix'?pgFixPrompt():pgAllPrompt();const ok=await copyText(t);toast(ok?'복사했어요. AI 대화창에 붙여넣으세요':'복사하지 못했어요');return}});
+  if(ds.pgcp){const k=ds.pgcp;const t=k==='t'?pgTxtPrompt():k==='img'?pgImgPrompt():k==='vid'?pgVidPrompt():k==='fix'?pgFixPrompt():pgAllPrompt();const ok=await copyText(t);toast(ok?'복사했어요. AI 대화창에 붙여넣으세요':'복사하지 못했어요');return}});
 let pgRawT=0;
 document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!PG_ED)return;
   if(t.dataset.pga!=null){const k=+t.dataset.pga;if(t.dataset.pgf==='r')PG_ED.acts[k].r=pgClamp(Math.round(t.value),2,60,12);return}
@@ -3912,6 +3922,25 @@ async function pgStabNow(){const D=PG_ED;if(!D)return;D.busy='흔들림 잡는 �
     if(hf&&hf.length===fr.length){const z=hf.find(Boolean).width/r.W;D.hafr[k]=hf.map((im,i)=>im?pgShiftI(im,Math.round(r.D[i][0]*z),Math.round(r.D[i][1]*z)):im);D.hre.add(k)}
     await pgTick()}
   D.busy='';D.msg=n?`흔들림 잡기: 프레임 ${n}장의 자리를 맞췄어요. 저장하면 적용돼요.`:'흔들림 잡기: 이미 자리가 맞아요.';renderPego(true)}
+
+/* v3.71 동영상 명령문: 영상 AI(이미지→영상)로 동작마다 짧은 클립. 앞 프레임을 이어 그려서 프레임끼리 튀지 않음 */
+function pgVidPrompt(){const C=pgCats(false).filter(c=>c.key!=='base');const N=pgNFv();const len=c=>c.key==='rotation'?'4 s':c.key==='background'?'4–6 s':c.st===2?'4 s':c.st?'3 s':c.key==='idle'?'3 s':'2–3 s';
+  const loop=c=>c.st===1?'plays once: starts in the base standing pose and ENDS seated at the desk (same desk and chair as the study clips)':c.st===2?'seamless loop that starts and ends in exactly the same seated studying pose as the end of the study-start clip':c.st===3?'plays once: starts in that same seated pose and ENDS in the base standing pose with the desk and chair put away':c.key==='rotation'?'the character stands still and turns in place exactly one full circle (front → right side → back → left side → front), constant speed, only the viewing angle changes':c.key==='background'?'seamless loop, no character in it':'seamless loop: the first and last frame are the same base standing pose';
+  return `[VIDEO CLIPS FOR A TAMAGOTCHI-STYLE PET CHARACTER]
+Make ${C.length} short video clips of the SAME character, one clip per line below. Use the character's base front image as the reference / first frame (image-to-video) so the design never changes. Quality first: take your time.
+
+RULES FOR EVERY CHARACTER CLIP (very important — the app plays the frames back to back, so any drift looks like shaking):
+- Square 1:1, 1080×1080 (720×720 is fine), 24 fps, MP4 (H.264).
+- Background: one flat pure green #00FF00 everywhere. No gradient, no floor, no shadow on the background, no lighting change.
+- Camera completely LOCKED: no pan, tilt, zoom, dolly, handheld shake, cuts or transitions.
+- The whole body is always visible, centred horizontally, the same size in every clip (body about 75% of the frame height, feet on the same ground line at about 90% of the frame height). The feet stay planted unless the motion is a jump or a step.
+- Same design, colours and proportions as the reference image in every frame. No text, logos, watermark, subtitles or other characters. No green or #00FF00 colours on the character.
+- Small, cute, readable Tamagotchi-style motion with smooth ease-in/ease-out; no sudden pose jumps between frames.
+
+CLIPS (file name — length — content):
+${C.map(c=>`${c.dir}.mp4 — ${len(c)} — ${c.label}: ${c.key==='rotation'?'turnaround':c.key==='background'?`a place that suits this character; ${PG_ED&&PG_ED.bgm?PG_ED.bgm:'gentle natural motion such as drifting clouds, moving water or twinkling lights'}; full-colour scenery (NOT green), 15:13 landscape (e.g. 1200×1040) instead of square, locked camera, no character. Keep the main scenery in the centre square and the floor in the lowest 15–20% because the character will stand at the bottom centre`:c.what}. ${loop(c)}.`).join('\n')}
+
+DELIVERY: name each file exactly as above. If you can, put all clips into ONE ZIP (ego_videos.zip). Tell me if any clip could not follow a rule instead of hiding it.`}
 
 /* v3.49 */
 /* ---- 처음 열면 기본 화면: 진행 중 루틴도 접어서 시작(입력 내용은 그대로) ---- */
