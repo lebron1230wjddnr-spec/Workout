@@ -709,7 +709,7 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 <p class="sst">화면 테마</p><div class="thm"><button type="button" data-th="light">☀️ 라이트 (기본)</button><button type="button" data-th="dark">🌙 다크 모드</button><button type="button" data-th="system">📱 시스템 설정 따르기</button></div>
 <p class="note">시스템 설정 따르기를 고르면 휴대폰의 다크 모드 설정에 맞춰 바뀌어요.</p>
 <p class="sst" style="margin-top:16px">탭 설정</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-diet"> 식단 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 식단 탭이 사라져요. 저장된 식단은 지워지지 않고, 다시 켜면 그대로 보여요.</p><label class="ckl" style="margin:10px 0 0"><input type="checkbox" id="opt-fr" checked> 친구 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 친구 탭이 사라져요. 친구 목록은 그대로 남아요. (로그인했을 때만 보여요)</p>
-<p class="sst" style="margin-top:16px">다마고치</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-pego"> 개인 다마고치 모드</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-pgimg"> 개인 EGO 배경을 도트 대신 원본 그림으로</label><p class="note" style="margin:2px 0 0">내가 고른 사진·대사로 만든 EGO와 함께해요. 끄면 기본 EGO로 돌아가요. 등록 칸은 10단계마다 하나씩 늘어나요.</p><button type="button" id="pego-go" style="margin-top:8px">EGO 만들기 · 관리 열기</button>
+<p class="sst" style="margin-top:16px">다마고치</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-pego"> 개인 다마고치 모드</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-pgimg"> 개인 EGO 배경을 도트 대신 원본 그림으로</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-pgcimg"> 개인 EGO 캐릭터를 도트 대신 원본 그림으로</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-flat"> EGO 회전을 납작한 2D로(입체 대신)</label><p class="note" style="margin:2px 0 0">내가 고른 사진·대사로 만든 EGO와 함께해요. 끄면 기본 EGO로 돌아가요. 등록 칸은 10단계마다 하나씩 늘어나요.</p><button type="button" id="pego-go" style="margin-top:8px">EGO 만들기 · 관리 열기</button>
 <p class="sst" style="margin-top:16px">자습</p><label class="ckl" style="margin:0"><input type="checkbox" class="opt-stdim" checked> 자습 중 화면 밝기 자동으로 낮추기</label><p class="note" style="margin:2px 0 0">끄면 자습 화면이 평소 밝기 그대로예요. 켜 두면 화면을 만질 때만 10초 동안 밝아져요.</p>
 <div id="hcbox" class="hcset"></div>
 <p class="sst" style="margin-top:16px">앱 정보</p><p class="note" id="sh-ver" style="margin:0"></p><p class="note" style="margin:4px 0 0"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
@@ -3066,7 +3066,7 @@ function cleanPego(d){d=d||{};const hex=x=>/^[0-9a-fA-F]{6}$/.test(x||'')?x:'';c
     acts:(Array.isArray(e.acts)?e.acts:[]).filter(a=>a&&typeof a==='object').slice(0,PG_AMAX).map(a=>({n:String(a.n||'').slice(0,10),q:String(a.q||a.l||'').slice(0,60),f:pgClamp(a.f||(a.b?2:1),1,PG_FMAX,1),s:pgClamp(a.s,.4,4,1.2),r:pgClamp(a.r,0,60,0),k:pgClamp(+a.k||1,1,2.5,1),st:[1,2].includes(+a.st)?+a.st:0})),idl:e.idl&&typeof e.idl==='object'?{n:String(e.idl.n||'').slice(0,10),f:pgClamp(e.idl.f,0,PG_FMAX,0),r:pgClamp(e.idl.r,2,60,8),k:pgClamp(+e.idl.k||1,1,2.5,1)}:{n:'',f:0,r:8},
     fs:[64,96,128].includes(+e.fs)?+e.fs:64,as:pgClamp(Math.round(+e.as||2),1,PG_FMAX,2),al:e.al===1||e.al===3?e.al:0,nf:+e.nf===0||PG_FOPT.includes(+e.nf)?+e.nf:16,ff:+e.ff>0&&+e.ff<=1?+e.ff:0,tq:pgTq(e.tq),
     bgc:(Array.isArray(e.bgc)?e.bgc:[]).map(hex).filter(Boolean).slice(0,3),fx:typeof e.fx==='string'&&(e.fx===''||FG[e.fx])?e.fx:'sparkle',at:String(e.at||'').slice(0,10),v:+e.v||0}));
-  return {on:!!d.on,img:!!d.img,cur:String(d.cur||''),list}}
+  return {on:!!d.on,img:!!d.img,cimg:!!d.cimg,cur:String(d.cur||''),list}}
 
 /* ---- 저장: 목록(가벼운 정보)은 config/pego, 그림은 EGO마다 따로(기기 IndexedDB + 서버 pego/{id}) ---- */
 const PG_BIG=['spr','act','bg','rot','hspr','hact','hrot','hbg'],PGI={};let PGDB=null,pgSaveT=0;
@@ -3075,7 +3075,7 @@ async function pgIGet(id){const d=await pgIdb();if(!d){try{return JSON.parse(loc
 async function pgIPut(id,v){const d=await pgIdb();if(!d){try{localStorage.setItem('wk-pegoi-'+id,JSON.stringify(v))}catch(e){}return}return new Promise(res=>{try{const t=d.transaction('img','readwrite');t.objectStore('img').put(v,id);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}})}
 async function pgIDel(id){const d=await pgIdb();try{localStorage.removeItem('wk-pegoi-'+id)}catch(e){}if(!d)return;try{d.transaction('img','readwrite').objectStore('img').delete(id)}catch(e){}}
 function pgMeta(e){const o={...e};PG_BIG.forEach(k=>delete o[k]);return o}
-function savePego(){const M={on:PEGO.on,img:!!PEGO.img,cur:PEGO.cur,list:PEGO.list.map(pgMeta)};try{localStorage.setItem('wk-pego',JSON.stringify(M))}catch(e){toast('기기 저장 공간이 부족해요')}
+function savePego(){const M={on:PEGO.on,img:!!PEGO.img,cimg:!!PEGO.cimg,cur:PEGO.cur,list:PEGO.list.map(pgMeta)};try{localStorage.setItem('wk-pego',JSON.stringify(M))}catch(e){toast('기기 저장 공간이 부족해요')}
   clearTimeout(pgSaveT);pgSaveT=setTimeout(()=>{(async()=>{try{if(db)await db.doc('config/pego').set(M)}catch(e){toast('EGO 목록을 서버에 저장하지 못했어요')}})()},300)}
 async function pgImgSave(e){const I={v:e.v,spr:e.spr||'',act:e.act||'',bg:e.bg||'',rot:e.rot||'',hspr:e.hspr||'',hact:e.hact||[],hrot:e.hrot||'',hbg:e.hbg||''};PGI[e.id]=I;await pgIPut(e.id,I);
   try{if(db){let J=I;if(JSON.stringify(J).length>1000000){J={...I,hspr:'',hact:[],hrot:'',hbg:''};/* 원본 그림은 커서 기기에만 */if(I.hspr)toast('원본 그림은 커서 이 기기에만 저장했어요(서버엔 도트만)')}if(JSON.stringify(J).length>1000000){toast('EGO 그림이 너무 커서 이 기기에만 저장했어요');return}await db.doc('pego/'+e.id).set(J)}}catch(x){toast('EGO 그림을 서버에 저장하지 못했어요')}}
@@ -3104,8 +3104,9 @@ function pegoSlots(){const now=Date.now();if(now-PG_SC.t<800)return PG_SC.v;let 
 function pegoCur(){if(!PEGO.on||!PEGO.list.length)return null;const L=PEGO.list.slice(0,pegoSlots());return pgV(L.find(e=>e.id===PEGO.cur&&e.spr)||L.find(e=>e.spr)||null)}
 /* 설정 "원본 그림으로": 도트 대신 원본 해상도 그림 묶음을 쓰는 보기 객체(캐시 키가 달라지도록 v에 h를 붙임) */
 const PG_VW={};
-function pgV(e){if(!e||!PEGO.img||!e.hbg)return e;/* 캐릭터는 도트 그대로, 배경만 원본 그림 */const k=e.id+':'+e.v;const o=PG_VW[k];if(o&&o._src===e)return o;
-  return PG_VW[k]={...e,_src:e,v:e.v+'b',bg:e.hbg,hbgi:true}}
+function pgV(e){if(!e)return e;const bg=!!(PEGO.img&&e.hbg),ch=!!(PEGO.cimg&&e.hspr&&e.hfs);if(!bg&&!ch)return e;const k=e.id+':'+e.v+(bg?'b':'')+(ch?'c':'');const o=PG_VW[k];if(o&&o._src===e)return o;
+  /* 배경·캐릭터를 각각 설정에 따라 원본 그림으로(캐시 키가 달라지도록 v에 표시를 붙임) */const v={...e,_src:e,v:e.v+(bg?'b':'')+(ch?'c':'')};if(bg){v.bg=e.hbg;v.hbgi=true}
+  if(ch){v._hi=true;v.spr=e.hspr;v.act=e.hact&&e.hact.length?'h':'';v.fs=e.hfs;v.rot=e.hrot||'';v.rc=PG_HC8;if(!e.hrot)v.rf=0}return PG_VW[k]=v}
 let PG_HC={};
 function pegoHero(seed){if(!PEGO.on)return null;try{if(seed!=null&&((+seed)>>>0)!==((+curSeed())>>>0))return null}catch(e){return null}const e=pegoCur();if(!e)return null;
   const k=e.id+':'+e.v;if(PG_HC.k===k)return PG_HC.h;const c=e.bgc.length===3?e.bgc:['2b2d42','5c6784','ffd166'];
@@ -3128,8 +3129,10 @@ function lbHtml(st){if(!pegoCur())return lbHtml0(st);if(!LBOPEN)return '';const 
     :`<div class="lbi"><img src="${pgUrl(e.th)}" alt=""><div><b>${esc(e.n)}</b><small>${esc(e.r||'나의 EGO')}</small><p>${esc(e.i)}</p>${e.q[0]?`<p class="lbq">${esc(e.q.find(x=>x[0]!=='(')||e.q[0])}</p>`:''}</div></div>`).join('')}</div>`}
 
 /* ---- 설정 ---- */
-function applyPegoOpt(){const c=$('opt-pego');if(c)c.checked=PEGO.on;const h=$('opt-pgimg');if(h)h.checked=!!PEGO.img}
-document.addEventListener('change',ev=>{if(ev.target.id!=='opt-pgimg')return;PEGO.img=ev.target.checked;PG_HC={};PG_ACT={};try{pgStop()}catch(e){}savePego();try{renderPet()}catch(e){}try{renderHeader()}catch(e){}toast(PEGO.img?'배경을 원본 그림으로 보여 줘요':'배경을 도트로 보여 줘요');try{pgWarm()}catch(e){}});
+function applyPegoOpt(){const c=$('opt-pego');if(c)c.checked=PEGO.on;const cc=$('opt-pgcimg');if(cc)cc.checked=!!PEGO.cimg;const fl=$('opt-flat');if(fl)fl.checked=pgFlat();const h=$('opt-pgimg');if(h)h.checked=!!PEGO.img}
+document.addEventListener('change',ev=>{const id=ev.target.id;if(id==='opt-flat'){try{localStorage.setItem('wk-flat',ev.target.checked?'1':'0')}catch(x){}HROT=0;try{hsApply()}catch(x){}toast(ev.target.checked?'회전을 납작한 2D로 보여 줘요':'회전을 입체로 보여 줘요');return}
+  if(id==='opt-pgcimg'){PEGO.cimg=ev.target.checked;PG_HC={};PG_ACT={};try{pgStop()}catch(x){}savePego();try{renderPet()}catch(x){}try{renderHeader()}catch(x){}const e=PEGO.on&&PEGO.list.find(x=>x.id===PEGO.cur);toast(!ev.target.checked?'캐릭터를 도트로 보여 줘요':e&&!e.hspr?'이 EGO는 원본 그림이 없어요. 그림을 다시 넣으면 원본으로 보여요':'캐릭터를 원본 그림으로 보여 줘요');try{pgWarm()}catch(x){}return}
+  if(id!=='opt-pgimg')return;PEGO.img=ev.target.checked;PG_HC={};PG_ACT={};try{pgStop()}catch(e){}savePego();try{renderPet()}catch(e){}try{renderHeader()}catch(e){}toast(PEGO.img?'배경을 원본 그림으로 보여 줘요':'배경을 도트로 보여 줘요');try{pgWarm()}catch(e){}});
 document.addEventListener('change',ev=>{if(ev.target.id!=='opt-pego')return;PEGO.on=ev.target.checked;PG_HC={};savePego();try{renderPet()}catch(e){}try{renderHeader()}catch(e){}
   toast(PEGO.on?(PEGO.list.length?'개인 다마고치 모드를 켰어요':'개인 다마고치 모드를 켰어요. 아래 "EGO 만들기"로 시작해요'):'기본 EGO로 돌아왔어요')});
 document.addEventListener('click',ev=>{if(!ev.target.closest('#pego-go'))return;ev.preventDefault();if(!PEGO.on){PEGO.on=true;applyPegoOpt();PG_HC={};savePego()}
@@ -3484,9 +3487,9 @@ function pgStripUrl(frames){const S0=frames[0].width,S=Math.min(S0,Math.floor(12
   if(S===S0)frames.forEach((f,i)=>x.putImageData(f,0,i*S));else{const t=document.createElement('canvas');t.width=S0;t.height=S0;const tx=t.getContext('2d');x.imageSmoothingQuality='high';frames.forEach((f,i)=>{tx.putImageData(f,0,0);x.drawImage(t,0,i*S,S,S)})}
   return S0>140?c.toDataURL('image/webp',.9):c.toDataURL('image/png')}
 let PG_ACT={};const PG_KF={};
-function pgKeysHi(e){const k=e.id+':'+e.v;const io=e.idl&&e.idl.f>0?1:0,S=e.fs;const ld=(u,f)=>new Promise(res=>{if(!u||!f)return res([]);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+function pgKeysHi(e){const k=e.id+':'+e.v;const io=e.idl&&e.idl.f>0?1:0,S0=e.fs;const ld=(u,f,kk)=>new Promise(res=>{const S=Math.round(S0*(kk||1));if(!u||!f)return res([]);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
     res(Array.from({length:f},(_,j)=>x.getImageData((j%PG_HC8)*S,Math.floor(j/PG_HC8)*S,S,S)))};im.onerror=()=>res([]);im.src=pgUrl(u)});
-  return Promise.all([io?ld(e.hact[0],e.idl.f):Promise.resolve([]),...e.acts.map((a,i)=>ld(e.hact[io+i],a.f))]).then(([idle,...acts])=>PG_KF[k]={idle,acts})}
+  return Promise.all([io?ld(e.hact[0],e.idl.f,e.idl.k):Promise.resolve([]),...e.acts.map((a,i)=>ld(e.hact[io+i],a.f,a.k))]).then(([idle,...acts])=>PG_KF[k]={idle,acts})}
 function pgKeys(e){if(e._hi){const k=e.id+':'+e.v;if(PG_KF[k])return Promise.resolve(PG_KF[k]);return pgKeysHi(e)}return new Promise(res=>{const k=e.id+':'+e.v;if(PG_KF[k])return res(PG_KF[k]);if(!e.act)return res(null);const im=new Image();im.onload=()=>{const S=e.fs,st=e.as,io=e.idl&&e.idl.f>0?1:0,c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
     if(e.al===3){let y=0;const blk=(f,kk)=>{const z=Math.round(S*(kk||1));const r=Array.from({length:f},(_,j)=>x.getImageData((j%PG_COLS)*z,y+Math.floor(j/PG_COLS)*z,z,z));y+=z*Math.ceil(f/PG_COLS);return r};PG_KF[k]={idle:io?blk(e.idl.f,e.idl.k):[],acts:e.acts.map(a=>blk(a.f,a.k))};return res(PG_KF[k])}
     if(e.al===1){/* 16칸 격자, 프레임 순서대로 */let o=0;const take=f=>{const r=Array.from({length:f},(_,j)=>{const t=o+j;return x.getImageData((t%PG_COLS)*S,Math.floor(t/PG_COLS)*S,S,S)});o+=f;return r};PG_KF[k]={idle:io?take(e.idl.f):[],acts:e.acts.map(a=>take(a.f))};return res(PG_KF[k])}
@@ -3499,7 +3502,10 @@ function pgRotFrames(e){const k=e.id+':'+e.v;if(PG_RFC[k])return Promise.resolve
   return new Promise(res=>{const im=new Image();im.onload=()=>{const S=e.fs,c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
     const RC=e.rc||PG_COLS;PG_RFC[k]=Array.from({length:e.rf},(_,j)=>x.getImageData((j%RC)*S,Math.floor(j/RC)*S,S,S));res(PG_RFC[k])};im.onerror=()=>res(null);im.src=pgUrl(e.rot)})}
 /* 회전 그림이 있는 개인 EGO는 끄는 각도에 맞는 회전 프레임을 그대로 보여 줌(없으면 예전 3D) */
+function pgFlat(){try{return localStorage.getItem('wk-flat')==='1'}catch(x){return false}}
 function hsApply(){const el=hsEl();const e=PEGO.on?pegoCur():null;
+  if(el&&pgFlat()){/* 설정: 회전을 납작한 2D로(앞면을 좌우로 접고, 뒤쪽은 뒷모습) */const a=((HROT%360)+360)%360,cs=Math.cos(a*Math.PI/180);const cv=el.parentNode&&el.parentNode.querySelector(':scope>.hs3d');if(cv)cv.style.display='none';el.style.visibility='';
+    if(a<.5||a>359.5){el.style.removeProperty('transform');el.style.removeProperty('background-position');return}el.classList.remove('talk','blink');el.style.transform=`translateX(-50%) scaleX(${(cs<0?-1:1)*Math.max(.06,Math.abs(cs))})`;el.style.backgroundPosition=cs<0?'0 100%':'0 0';return}
   if(el&&e&&e.rot&&e.rf>=8&&el.classList.contains('pgo')){const R=PG_RFC[e.id+':'+e.v];
     if(R){const par=el.parentNode,a=((HROT%360)+360)%360;let cv=par&&par.querySelector(':scope>.hs3d');
       if(a<.5||a>359.5){if(cv)cv.style.display='none';el.style.visibility='';return hsApply1()}
@@ -3582,7 +3588,7 @@ function pgPrevAct(k){const D=PG_ED;const sp=document.querySelector('#pego .pgsp
   clearInterval(PG_PV);sp.classList.remove('talk');sp.classList.add('pgpa');sp.style.setProperty('--act',`url(${u})`);sp.style.setProperty('--as',(fr.length*100)+'%');sp.style.setProperty('--ak',fr[0].width/D.F);let n=0;const stop=Math.max(fr.length*step*2.2,1500);const t0=performance.now();
   const tick=()=>{const i=n%fr.length;sp.style.setProperty('--ap',fr.length>1?(i/(fr.length-1)*100)+'%':'0%');n++;if(performance.now()-t0>stop){clearInterval(PG_PV);sp.classList.remove('pgpa');sp.classList.add('talk')}};tick();PG_PV=setInterval(tick,step)}
 async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];let Ht=0;
-  const NT=D.src.filter(Boolean).length+D.asrc.reduce((a,x)=>a+(x?x.length:0),0);const HF=D.HF=0;const hi=()=>null;/* 원본 그림은 배경만 */D.hconv=true;const auto=!D.src[0]&&(!D.fr[0]||D.fauto);const ms=c=>{const cut=pgCut(c,D.tol,!c._one);/* 낱장 사진은 떨어진 조각(칼 등)도 같이 */return {cut,b:pgMeasure(cut)}};
+  const NT=D.src.filter(Boolean).length+D.asrc.reduce((a,x)=>a+(x?x.length:0),0);const HF=D.HF=NT<=120?256:NT<=300?192:144;const hi=(m,s,kk)=>pgFitS(m.cut,m.b,s*HF/F,Math.round(HF*(kk||1)),true).img;/* 원본 그림은 배경만 */D.hconv=true;const auto=!D.src[0]&&(!D.fr[0]||D.fauto);const ms=c=>{const cut=pgCut(c,D.tol,!c._one);/* 낱장 사진은 떨어진 조각(칼 등)도 같이 */return {cut,b:pgMeasure(cut)}};
   D.busy='도트로 바꾸는 중…';renderPego(true);await pgTick();
   try{if(D.src[0]){const m=ms(D.src[0]);if(!m.b)throw '정면 그림에서 캐릭터를 찾지 못했어요. 배경 지우기를 "약하게"로 바꾸거나 초록 단색 배경 그림을 넣어 주세요.';const s=Math.min((F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',0,pgFitS(m.cut,m.b,s,F),0,hi(m,s)]);Ht=m.b.h*s;D.fauto=false;D.ffrac=m.b.h/m.cut.H}
     else if(D.fr[0]&&!auto){const b=pgBox(D.fr[0].data.filter((_,i)=>i%4===3),F,F);Ht=b?Math.max(8,b.h-2):F-3}
@@ -3591,7 +3597,7 @@ async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];l
       let s=1e9;for(const m of M){const base=!Ht?1e9:D.ffrac?Ht/(D.ffrac*m.cut.H):Ht/m.b.h;s=Math.min(s,base)}if(!Ht||k===PG_ROT)for(const m of M)s=Math.min(s,(F-3)/m.b.h,(F-3)/m.b.w);
       /* 캐릭터는 줄이지 않고, 칼·효과가 칸을 넘으면 그 동작의 캔버스를 넓힘(최대 2.5배) */let kk=1;if(k!==PG_ROT){const need=Math.max(...M.map(m=>Math.max(m.b.h,m.b.w)*s))/(F-3);if(need>1){kk=Math.min(2.5,Math.ceil(need*4)/4);if(need>kk)s*=kk/need}}D.ak[k]=kk;const AF=Math.round(F*kk);
       if(!Ht){/* 기본 자세 그림이 없으면 기본 동작 크기를 기준으로 */const hs=M.map(m=>m.b.h).sort((p,q)=>p-q);Ht=hs[hs.length-1]*s;const ch=M.map(m=>m.cut.H).sort((p,q)=>p-q);D.ffrac=hs[hs.length-1]/ch[ch.length>>1]}
-      D.afr[k]=[];D.hafr[k]=[];D.hre.add(k);M.forEach((m,j)=>fit.push(['a',k,pgFitS(m.cut,m.b,s,AF),j,hi(m,s)]))}
+      D.afr[k]=[];D.hafr[k]=[];D.hre.add(k);M.forEach((m,j)=>fit.push(['a',k,pgFitS(m.cut,m.b,s,AF),j,hi(m,s,kk)]))}
     if(fit.length){const pal=pgPal(fit.map(x=>x[2].img),44);for(const x of fit){pgMap(x[2].img,pal);pgLine(x[2].img);if(x[0]==='f'){D.fr[x[1]]=x[2].img;D.hfr[x[1]]=x[4]}else{D.afr[x[1]][x[3]]=x[2].img;D.hafr[x[1]][x[3]]=x[4]}}}
     if(!D.src[3]&&(D.afr[PG_ROT]||[])[8]){D.fr[3]=D.afr[PG_ROT][8];D.hfr[3]=(D.hafr[PG_ROT]||[])[8]}if(!D.src[4]&&(D.afr[PG_ROT]||[])[16]){D.fr[4]=D.afr[PG_ROT][16];D.hfr[4]=(D.hafr[PG_ROT]||[])[16]}/* 옆·뒷모습은 회전 그림에서 */
     if(auto){const f0=(D.afr[PG_IDX]||[]).find(Boolean)||(D.afr.find(a=>a&&a.some(Boolean))||[]).find(Boolean);if(f0){D.fr[0]=f0;D.fauto=true;const kk=(D.afr[PG_IDX]||[]).find(Boolean)?PG_IDX:D.afr.findIndex(a=>a&&a.some(Boolean));const jj=(D.afr[kk]||[]).findIndex(Boolean);D.hfr[0]=(D.hafr[kk]||[])[jj]}}
@@ -3680,8 +3686,8 @@ async function pgSave(){const D=PG_ED;if(!D||D.busy)return;D.n=(D.n||'').trim()|
   const RF=D.rot?(D.afr[PG_ROT]||[]).filter(Boolean).slice(0,PG_RN):[];let rot='';if(RF.length){const S2=D.F,c=document.createElement('canvas');c.width=S2*PG_COLS;c.height=S2*Math.ceil(RF.length/PG_COLS);const x=c.getContext('2d');RF.forEach((im,j)=>x.putImageData(im,(j%PG_COLS)*S2,Math.floor(j/PG_COLS)*S2));rot=c.toDataURL('image/png')}
   /* 원본 그림 묶음(설정에서 "원본 그림으로" 볼 때) — 새로 바꾼 칸은 새 그림, 안 바꾼 칸은 예전 원본을 그대로 */
   const O=D.hold,HF=D.HF||(O&&O.hfs)||0,io0=O&&O.idl&&O.idl.f>0?1:0;const wp=c=>{const u=c.toDataURL('image/webp',.88);return u.startsWith('data:image/webp')?u:c.toDataURL('image/png')};
-  const grid=(fr,C)=>{const c=document.createElement('canvas');c.width=HF*C;c.height=HF*Math.ceil(fr.length/C);const x=c.getContext('2d');fr.forEach((im,j)=>x.putImageData(im,(j%C)*HF,Math.floor(j/C)*HF));return wp(c)};
-  const hblk=k=>{const f=(D.hafr[k]||[]).filter(Boolean).slice(0,PG_FMAX);if(D.hre.has(k))return f.length&&f[0].width===HF?grid(f,PG_HC8):'';if(!O||!O.hact||O.hfs!==HF)return '';return k===PG_IDX?(io0?O.hact[0]||'':''):(O.hact[io0+k]||'')};
+  const grid=(fr,C)=>{const z=fr[0].width;const c=document.createElement('canvas');c.width=z*C;c.height=z*Math.ceil(fr.length/C);const x=c.getContext('2d');fr.forEach((im,j)=>x.putImageData(im,(j%C)*z,Math.floor(j/C)*z));return wp(c)};
+  const hblk=k=>{const f=(D.hafr[k]||[]).filter(Boolean).slice(0,PG_FMAX);if(D.hre.has(k))return f.length&&f[0].width>=HF?grid(f,PG_HC8):'';if(!O||!O.hact||O.hfs!==HF)return '';return k===PG_IDX?(io0?O.hact[0]||'':''):(O.hact[io0+k]||'')};
   let hspr='',hact=[],hrot='',hbg='';
   if(HF){const H0=D.hfr[0];if(H0&&H0.width===HF){const H=[0,1,2,3,4].map(i=>D.hfr[i]&&D.hfr[i].width===HF?D.hfr[i]:H0);const c=document.createElement('canvas');c.width=HF;c.height=HF*5;const x=c.getContext('2d');H.forEach((f,i)=>x.putImageData(f,0,i*HF));hspr=wp(c)}else if(O&&O.hfs===HF)hspr=O.hspr||'';
     if(hspr){if(IF.length)hact.push(hblk(PG_IDX));for(let k=0;k<pgNA();k++)if((D.afr[k]||[]).filter(Boolean).length)hact.push(hblk(k));if(hact.some(x=>!x))hact=[];
