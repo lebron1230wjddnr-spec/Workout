@@ -570,6 +570,9 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 .pgup2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stfavh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px;font-size:13px;color:var(--mute)}.stfavh button{min-height:34px;font-size:13px;padding:0 10px}
 .stfc{display:inline-flex;align-items:stretch}.stfc>button:first-child{border-radius:10px 0 0 10px}.stfc .stfx{border-radius:0 10px 10px 0;border-left:0;padding:0 10px;color:var(--mute);min-width:36px}
+.bubble{box-sizing:border-box;max-width:calc(100% - 40px);min-width:0}
+.petfs .pet .bubble,.study .pet .bubble{max-width:calc(100% - 40px);align-self:flex-start}
+.pgnfc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13px}.pgnfc input{width:96px;min-height:36px}.pgnfc small{color:var(--mute);font-size:12px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -732,7 +735,7 @@ let BW=window.FB_CONFIG?70:72;
 const BLANK=!!window.FB_CONFIG;
 const PDEF=BLANK?{sex:'m',by:'',h:'',w:'',bf:'',wc:'',act:1.55}:{sex:'m',by:2001,h:168,w:72,bf:'',wc:'',act:1.55};
 let P={...PDEF};
-const MN={cu:'가슴 상부',cm:'가슴 중·하부',fd:'어깨 전면',sd:'어깨 측면',rd:'어깨 후면',ut:'상부 승모근',lat:'광배근',mb:'등 중부',er:'척추기립근',bi:'이두',fa:'전완',tri:'삼두',abs:'복근',glu:'둔근',ham:'햄스트링',qd:'대퇴사두근',obl:'복사근'};
+const MN={cu:'가슴 상부',cm:'가슴 중·하부',fd:'어깨 전면',sd:'어깨 측면',rd:'어깨 후면',ut:'상부 승모근',lat:'광배근',mb:'등 중부',er:'척추기립근',bi:'이두',fa:'전완',tri:'삼두',abs:'복근',glu:'둔근',ham:'햄스트링',qd:'대퇴사두근',obl:'복사근',cf:'종아리',add:'내전근'};
 const CORE=['cu','cm','lat','mb','er','fd','sd','rd','ut','bi','tri'];
 const CATS=[['chest','가슴'],['back','등'],['sh','어깨'],['arm','팔'],['leg','하체'],['bw','맨몸'],['cardio','유산소'],['ball','구기'],['hobby','취미·자기관리']];
 const L=(id,n,k,c,pose,st,dw,dr,m,tip,o={})=>({id,n,k,c,pose,st,dw,dr,m,tip,...o});
@@ -784,6 +787,34 @@ L('kick','Dumbbell Kickback','덤벨 킥백','arm','pushdown',1,5,12,{tri:1},'�
 L('dblunge','Dumbbell Lunge','덤벨 런지','leg','',1,8,12,{qd:1,glu:1,ham:.5},'양손에 덤벨을 들고 한 발 앞으로 내딛어 무릎을 90°까지 굽혀요. 횟수는 한쪽 기준.',{x2:1}),
 L('dbrdl','Dumbbell Romanian Deadlift','덤벨 루마니안 데드리프트','leg','hinge',1,14,10,{ham:1,glu:1,er:.5},'무릎을 살짝 굽힌 채 엉덩이를 뒤로 빼며 덤벨을 정강이까지 내려요.',{x2:1}),
 L('goblet','Goblet Squat','고블릿 스쿼트','leg','',1,12,12,{qd:1,glu:.75,ham:.25},'덤벨 1개를 가슴 앞에 세워 들고 스쿼트해요.',{one:1}),
+L('bbsquat','Barbell Back Squat','바벨 백 스쿼트','leg','',2.5,40,8,{qd:1,glu:1,ham:.5,er:.5,add:.5},'바를 승모근 위에 얹고 발은 어깨너비. 엉덩이를 뒤로 빼며 허벅지가 바닥과 평행할 때까지 앉았다가 발 전체로 밀어 올라와요. 무릎은 발끝 방향, 허리는 곧게.'),
+L('fsquat','Front Squat','프론트 스쿼트','leg','',2.5,30,8,{qd:1,glu:.75,abs:.5,er:.5},'바를 쇄골 앞(어깨 앞쪽)에 올리고 팔꿈치를 높게 든 채 몸통을 세워 앉아요. 백 스쿼트보다 허리 부담이 적고 대퇴사두근에 더 많이 걸려요.'),
+L('bbrdl','Barbell Romanian Deadlift','바벨 루마니안 데드리프트','leg','',2.5,40,10,{ham:1,glu:1,er:.5,fa:.25},'무릎을 살짝 굽힌 채 고정하고 엉덩이를 뒤로 밀며 바를 허벅지에 붙여 정강이 중간까지 내려요. 햄스트링이 늘어나는 느낌에서 멈추고 엉덩이로 일어나요.'),
+L('sumo','Sumo Deadlift','스모 데드리프트','leg','',5,60,5,{glu:1,qd:.75,ham:.75,add:.75,er:.5,fa:.5},'발을 넓게 벌리고 발끝은 바깥으로. 팔은 다리 안쪽으로 바를 잡고, 가슴을 세운 채 바닥을 밀어 일어나요.'),
+L('hthrust','Barbell Hip Thrust','바벨 힙 쓰러스트','leg','',5,40,10,{glu:1,ham:.5,qd:.25},'벤치에 등 위쪽을 기대고 바를 골반 위에 올려요(패드 사용). 턱을 당긴 채 엉덩이를 들어 어깨~무릎을 일직선으로 만들고 1초 쥐어짜요.'),
+L('gmorn','Good Morning','굿모닝','leg','',2.5,20,10,{ham:1,er:1,glu:.5},'바를 등에 얹고 무릎을 살짝 굽힌 채 허리를 편 상태로 상체를 숙였다가 엉덩이로 일어나요. 가벼운 무게로 시작해요.'),
+L('smsquat','Smith Machine Squat','스미스 머신 스쿼트','leg','',5,30,10,{qd:1,glu:.75,ham:.25},'바가 레일을 따라 움직여 균형 부담이 적어요. 발을 몸보다 살짝 앞에 두고 앉았다 일어나요.'),
+L('hack','Hack Squat','핵 스쿼트','leg','',5,40,10,{qd:1,glu:.5},'등을 패드에 붙이고 어깨를 패드 밑에 둔 채 깊게 앉았다 밀어 올라와요. 무릎을 끝까지 펴서 잠그지 않아요.'),
+L('lpress','Leg Press','레그 프레스','leg','',10,80,12,{qd:1,glu:.75,ham:.25},'발판에 발을 어깨너비로 올리고 무릎이 가슴 쪽으로 올 때까지 내렸다가 밀어요. 엉덩이가 시트에서 들리기 전까지만 내려요.'),
+L('legext','Leg Extension','레그 익스텐션','leg','',5,30,12,{qd:1},'무릎 관절을 기계 축에 맞추고 정강이 아래 패드를 발목 위에 둬요. 다리를 끝까지 펴서 1초 버티고 천천히 내려요.'),
+L('lcurl','Lying Leg Curl','라잉 레그 컬','leg','',5,25,12,{ham:1,cf:.25},'엎드려 무릎을 패드 끝에 맞추고 발뒤꿈치를 엉덩이 쪽으로 당겨요. 골반이 들리지 않게 배를 패드에 붙여요.'),
+L('scurl','Seated Leg Curl','시티드 레그 컬','leg','',5,30,12,{ham:1},'앉아서 허벅지 패드로 다리를 고정하고 발목 뒤 패드를 아래로 당겨요. 올라갈 때 천천히 버텨요.'),
+L('calf','Standing Calf Raise','스탠딩 카프 레이즈','leg','',5,40,15,{cf:1},'발 앞꿈치만 발판에 올리고 뒤꿈치를 충분히 내렸다가 끝까지 들어 1초 버텨요. 반동 없이 천천히.'),
+L('scalf','Seated Calf Raise','시티드 카프 레이즈','leg','',5,30,15,{cf:1},'앉아서 무릎 위 패드를 대고 뒤꿈치를 들어 올려요. 무릎을 굽힌 자세라 종아리 깊은 쪽(가자미근)에 더 걸려요.'),
+L('hipab','Hip Abduction','힙 어브덕션','leg','',5,30,15,{glu:1},'기계에 앉아 무릎 바깥 패드를 밀어 다리를 벌려요. 엉덩이 옆(중둔근)에 힘을 느끼며 천천히 모아요.'),
+L('hipad','Hip Adduction','힙 어덕션','leg','',5,30,15,{add:1},'기계에 앉아 무릎 안쪽 패드를 모아 다리를 붙여요. 허벅지 안쪽(내전근)에 힘을 주고 천천히 벌려요.'),
+L('ckick','Cable Glute Kickback','케이블 킥백','leg','',2.5,10,12,{glu:1,ham:.25},'발목에 스트랩을 걸고 상체를 살짝 숙인 채 다리를 뒤로 차 올려요. 허리가 꺾이지 않게 배에 힘을 줘요. 횟수는 한쪽 기준.'),
+L('bss','Bulgarian Split Squat','불가리안 스플릿 스쿼트','leg','',1,8,10,{qd:1,glu:1,add:.25},'뒷발을 벤치에 올리고 앞다리로 앉았다 일어나요. 앞무릎은 발끝 방향, 상체는 살짝 앞으로. 횟수는 한쪽 기준.',{x2:1}),
+L('wlunge','Walking Lunge','워킹 런지','leg','',1,8,12,{qd:1,glu:1,ham:.5},'덤벨을 들고 앞으로 걸어가며 번갈아 런지해요. 뒷무릎이 바닥에 닿기 직전까지 내려요. 횟수는 한쪽 기준.',{x2:1}),
+L('rlunge','Reverse Lunge','리버스 런지','leg','',1,8,12,{glu:1,qd:.75,ham:.5},'한 발을 뒤로 내딛어 양 무릎을 90°까지 굽혀요. 앞 런지보다 무릎 부담이 적어요. 횟수는 한쪽 기준.',{x2:1}),
+L('latl','Lateral Lunge','사이드 런지','leg','',1,6,10,{add:1,qd:.75,glu:.75},'발을 넓게 옆으로 내딛어 한쪽 무릎만 굽히고 반대 다리는 쭉 펴요. 엉덩이를 뒤로 빼고 발 전체로 밀어 돌아와요. 횟수는 한쪽 기준.',{one:1}),
+L('stepup','Dumbbell Step-Up','덤벨 스텝업','leg','',1,8,10,{qd:1,glu:1},'벤치나 박스에 한 발을 올리고 그 다리 힘으로만 올라섰다가 천천히 내려와요. 뒷발로 튕기지 않아요. 횟수는 한쪽 기준.',{x2:1}),
+L('sldl','Single-Leg Romanian Deadlift','싱글 레그 루마니안 데드리프트','leg','',1,8,10,{ham:1,glu:1},'한 다리로 서서 반대 다리를 뒤로 뻗으며 상체를 숙여요. 골반이 돌아가지 않게 수평을 유지해요. 횟수는 한쪽 기준.',{one:1}),
+L('dbcalf','Dumbbell Calf Raise','덤벨 카프 레이즈','leg','',1,12,15,{cf:1},'덤벨을 들고 계단·원판 위에 앞꿈치로 서서 뒤꿈치를 충분히 내렸다가 끝까지 들어요.',{x2:1}),
+L('kbswing','Kettlebell Swing','케틀벨 스윙','leg','',4,16,15,{glu:1,ham:1,er:.5,fd:.25},'엉덩이를 뒤로 접었다가 힘차게 펴는 힘으로 케틀벨을 가슴 높이까지 띄워요. 팔로 들어 올리지 않아요.',{one:1}),
+L('nordic','Nordic Hamstring Curl','노르딕 햄스트링 컬','leg','',2.5,0,6,{ham:1},'무릎을 꿇고 발목을 고정한 채 몸을 일직선으로 천천히 앞으로 넘어뜨려요. 버틸 수 없는 지점에서 손으로 받고 밀어 돌아와요.',{bw:.5}),
+L('jsquat','Jump Squat','점프 스쿼트','leg','',2.5,0,12,{qd:1,glu:1,cf:.5},'스쿼트로 앉았다가 힘차게 뛰어올라요. 착지는 발 앞꿈치부터 부드럽게, 무릎이 안으로 모이지 않게.',{bw:.6}),
+L('pistol','Pistol Squat','피스톨 스쿼트','leg','',2.5,0,6,{qd:1,glu:1},'한 다리로 서서 반대 다리를 앞으로 뻗은 채 끝까지 앉았다 일어나요. 어려우면 의자·벤치에 앉았다 일어나는 것부터. 횟수는 한쪽 기준.',{bw:.8}),
 L('crunch','Crunch','크런치','bw','',2.5,0,20,{abs:1},'무릎을 세우고 누워 어깨뼈가 바닥에서 떨어질 만큼만 말아 올려요. 목은 손으로 당기지 않아요.',{bw:.25,ico:'🤸'}),
 L('situp','Sit-up','윗몸일으키기','bw','',2.5,0,20,{abs:1,obl:.5},'발을 고정하고 상체를 끝까지 일으켜요. 반동은 쓰지 않아요.',{bw:.35,ico:'🤸'}),
 L('legraise','Lying Leg Raise','레그 레이즈','bw','',2.5,0,15,{abs:1},'허리를 바닥에 붙인 채 다리를 90°까지 들었다가 천천히 내려요.',{bw:.3,ico:'🦵'}),
@@ -839,13 +870,13 @@ const ALLX=[...LIB,ABS,...ACTS];
 const DEFAULT=[];
 const SETFIN=['pushup','bwsquat','superman'];
 
-const EK={bench:'0042',dbbench:'0055',incl:'0061',inclbb:'0043',mpress:'0066',pec:'0056',cfly:'0048',cflylh:'0060',pushup:'0077',dip:'0054',pull:'0087',chin:'0090',latpd:'0093',srow:'0025',row:'0024',bbrow:'0028',tbar:'0029',dl:'0099',backext:'0103',ohp:'0004',dbsp:'0038',lraise:'0018',clraise:'0018',fraise:'0033',rpec:'0023',fpull:'0035',shrug:'0030',bbcurl:'0211',dbcurl:'0224',hammer:'0227',preacher:'0239',pushdown:'0205',ohext:'0198',skull:'0183',cgbench:'0049',superman:'0105',abs10:'0291',dbfly:'0056',idbfly:'0062',dbrfly:'0032',dbshrug:'0005',arnold:'0038',conc:'0220',kick:'0204',dblunge:'0115',dbrdl:'0118',goblet:'0130',crunch:'0291',situp:'0292',legraise:'0021',bwlunge:'0121',kneepu:'0077',plank:'0113'};
-const LNI={"run":["run-0","run-1"],"swim":["swim-0","swim-1"],"walk":["walk-0","walk-1"],"hike":["hike-0","hike-1"],"spin":["spin-0","spin-1"],"rope":["rope-0","rope-1"],"ellip":["ellip-0","ellip-1"],"rowm":["rowm-0","rowm-1"],"pilates":["pilates-0","pilates-1"],"reformer":["reformer-0","reformer-1"],"barre":["barre-0","barre-1"],"yoga":["yoga-0","yoga-1"],"vinyasa":["vinyasa-0","vinyasa-1"],"pyoga":["pyoga-0","pyoga-1"],"stretch":["stretch-0","stretch-1"],"zumba":["zumba-0","zumba-1"],"climb":["climb-0","climb-1"],"boxing":["boxing-0","boxing-1"],"soccer":["soccer-0","soccer-1"],"bball":["bball-0","bball-1"],"tennis":["tennis-0","tennis-1"],"badm":["badm-0","badm-1"],"ttennis":["ttennis-0","ttennis-1"],"vball":["vball-0","vball-1"],"squash":["squash-0","squash-1"],"hball":["hball-0","hball-1"],"baseball":["baseball-0","baseball-1"],"jokgu":["jokgu-0","jokgu-1"],"golf":["golf-0","golf-1"],"bowling":["bowling-0","bowling-1"],"billiard":["billiard-0","billiard-1"],"bwsquat":["bwsquat-0","bwsquat-1"],"burpee":["burpee-0","burpee-1"],"mclimb":["mclimb-0","mclimb-1"],"jjack":["jjack-0","jjack-1"],"bridge":["bridge-0","bridge-1"],"pikepu":["pikepu-0","pikepu-1"],"bwcirc":["bwcirc-0","bwcirc-1"],"futsal":["soccer-0","sc_drib"],"tennis2":["tn_volley","tn_serve"],"golfr":["golf-0","gf_drive"]};const LND={"sc_pass":"sc_pass","sc_drib":"sc_drib","sc_shoot":"soccer-1","sc_agil":"sc_agil","sc_sprint":"sc_sprint","sc_game":"sc_game","bb_shoot":"bball-1","bb_drib":"bball-0","bb_lay":"bb_lay","bb_def":"bb_def","bb_jump":"bb_jump","bb_game":"bball-0","tn_rally":"tennis-1","tn_serve":"tn_serve","tn_volley":"tn_volley","tn_foot":"tn_foot","tn_lat":"tn_lat","tn_game":"tennis-0","bd_clear":"badm-0","bd_smash":"badm-1","bd_drop":"bd_drop","bd_foot":"bd_foot","bd_game":"badm-1","tt_fh":"ttennis-1","tt_bh":"tt_bh","tt_serve":"tt_serve","tt_foot":"tt_foot","tt_game":"ttennis-0","vb_pass":"vball-0","vb_set":"vb_set","vb_spike":"vball-1","vb_block":"vb_block","vb_serve":"vb_serve","vb_game":"vb_set","sq_drive":"squash-1","sq_ghost":"squash-0","sq_game":"squash-1","hb_pass":"hball-0","hb_shoot":"hball-1","hb_game":"hball-0","bs_catch":"bs_catch","bs_bat":"baseball-1","bs_field":"bs_field","bs_run":"run-0","bs_twist":"bs_twist","jk_kick":"jokgu-1","jk_recv":"jokgu-0","jk_game":"jokgu-1","gf_drive":"gf_drive","gf_iron":"golf-0","gf_putt":"gf_putt","gf_rot":"gf_rot","st_neck":"st_neck","st_sh":"st_sh","st_chest":"st_chest","st_tri":"st_tri","st_cat":"yg_cat","st_ham":"st_ham","st_quad":"stretch-1","st_hipf":"st_hipf","st_calf":"st_calf","st_glute":"st_glute","st_wgs":"st_wgs","st_inch":"st_inch","st_arm":"st_arm","fr_ham":"fr_ham","fr_quad":"fr_quad","fr_it":"fr_it","fr_calf":"fr_calf","fr_back":"fr_back","yg_child":"yg_child","yg_cat":"yg_cat","yg_mtn":"yoga-0","yg_pyr":"yg_pyr","yg_bridge":"yg_bridge","yg_side":"yg_side","pl_hund":"pilates-0","pl_tilt":"pl_tilt","pl_side":"pl_side","pl_sciss":"pl_sciss","pl_swim":"pl_swim","pl_breath":"pl_breath","bx_shadow":"boxing-0","bx_bag":"boxing-1","bx_mitt":"bx_mitt","bx_rope":"rope-1","bx_battle":"bx_battle","bx_spar":"bx_spar","cl_easy":"climb-0","cl_hard":"climb-1","cl_boulder":"climb-1","cl_rope":"cl_rope","bc_mc":"mclimb-0","bc_star":"bc_star","bc_squatj":"bwcirc-1","bc_splitj":"bc_splitj","bc_tuck":"bc_tuck","bc_skip":"bc_skip","bc_plank":"bc_plank","bc_bike":"bc_bike","wk_slow":"walk-0","wk_brisk":"wk_brisk","wk_incl":"wk_incl","wk_int":"walk-1","wk_stair":"wk_stair","hk_easy":"hike-0","hk_steep":"hike-1","hk_pack":"hike-0","hk_down":"hk_down","sp_seat":"spin-0","sp_climb":"spin-1","sp_sprint":"spin-0","sp_rec":"spin-0","rp_basic":"rope-1","rp_alt":"rp_alt","rp_du":"rp_du","rp_int":"rope-0","el_steady":"ellip-0","el_hard":"ellip-1","el_int":"ellip-0","el_back":"ellip-1","rw_tech":"rowm-0","rw_steady":"rowm-1","rw_int":"rowm-0","rw_2k":"rowm-1","br_plie":"barre-0","br_releve":"br_releve","br_arab":"barre-1","br_core":"br_core","zb_salsa":"zb_salsa","zb_reg":"zb_reg","zb_cumb":"zb_cumb","zb_cool":"zb_cool","bw_str":"bowling-1","bw_hook":"bw_hook","bw_spare":"bowling-0","bl_4":"billiard-0","bl_3":"billiard-1","bl_pk":"billiard-1","pk_basic":"pk_basic","pk_side":"pk_side","pk_tap":"pk_tap","pk_jack":"pk_jack","ab_0":"ab_0","ab_1":"ab_1","ab_2":"bc_bike","ab_3":"ab_3","ab_4":"ab_4","ab_5":"ab_5","ab_6":"ab_6","ab_7":"ab_7","ab_8":"ab_8","ab_9":"ab_9"};
+const EK={wlunge:'0115',rlunge:'0115',bench:'0042',dbbench:'0055',incl:'0061',inclbb:'0043',mpress:'0066',pec:'0056',cfly:'0048',cflylh:'0060',pushup:'0077',dip:'0054',pull:'0087',chin:'0090',latpd:'0093',srow:'0025',row:'0024',bbrow:'0028',tbar:'0029',dl:'0099',backext:'0103',ohp:'0004',dbsp:'0038',lraise:'0018',clraise:'0018',fraise:'0033',rpec:'0023',fpull:'0035',shrug:'0030',bbcurl:'0211',dbcurl:'0224',hammer:'0227',preacher:'0239',pushdown:'0205',ohext:'0198',skull:'0183',cgbench:'0049',superman:'0105',abs10:'0291',dbfly:'0056',idbfly:'0062',dbrfly:'0032',dbshrug:'0005',arnold:'0038',conc:'0220',kick:'0204',dblunge:'0115',dbrdl:'0118',goblet:'0130',crunch:'0291',situp:'0292',legraise:'0021',bwlunge:'0121',kneepu:'0077',plank:'0113'};
+const LNI={"bbsquat":["lg_squat-0","lg_squat-1"],"fsquat":["lg_fsquat-0","lg_fsquat-1"],"bbrdl":["lg_rdl-0","lg_rdl-1"],"sumo":["lg_sumo-0","lg_sumo-1"],"hthrust":["lg_hthrust-0","lg_hthrust-1"],"gmorn":["lg_gm-0","lg_gm-1"],"smsquat":["lg_smith-0","lg_smith-1"],"hack":["lg_hack-0","lg_hack-1"],"lpress":["lg_lpress-0","lg_lpress-1"],"legext":["lg_ext-0","lg_ext-1"],"lcurl":["lg_lcurl-0","lg_lcurl-1"],"scurl":["lg_scurl-0","lg_scurl-1"],"calf":["lg_calf-0","lg_calf-1"],"scalf":["lg_scalf-0","lg_scalf-1"],"hipab":["lg_abd-0","lg_abd-1"],"ckick":["lg_kick-0","lg_kick-1"],"bss":["lg_bss-0","lg_bss-1"],"latl":["lg_latl-0","lg_latl-1"],"stepup":["lg_stepup-0","lg_stepup-1"],"sldl":["lg_sldl-0","lg_sldl-1"],"dbcalf":["lg_calf-0","lg_calf-1"],"kbswing":["lg_kb-0","lg_kb-1"],"nordic":["lg_nordic-0","lg_nordic-1"],"jsquat":["lg_jsq-0","lg_jsq-1"],"pistol":["lg_pistol-0","lg_pistol-1"],"hipad":["lg_abd-1","lg_abd-0"],"run":["run-0","run-1"],"swim":["swim-0","swim-1"],"walk":["walk-0","walk-1"],"hike":["hike-0","hike-1"],"spin":["spin-0","spin-1"],"rope":["rope-0","rope-1"],"ellip":["ellip-0","ellip-1"],"rowm":["rowm-0","rowm-1"],"pilates":["pilates-0","pilates-1"],"reformer":["reformer-0","reformer-1"],"barre":["barre-0","barre-1"],"yoga":["yoga-0","yoga-1"],"vinyasa":["vinyasa-0","vinyasa-1"],"pyoga":["pyoga-0","pyoga-1"],"stretch":["stretch-0","stretch-1"],"zumba":["zumba-0","zumba-1"],"climb":["climb-0","climb-1"],"boxing":["boxing-0","boxing-1"],"soccer":["soccer-0","soccer-1"],"bball":["bball-0","bball-1"],"tennis":["tennis-0","tennis-1"],"badm":["badm-0","badm-1"],"ttennis":["ttennis-0","ttennis-1"],"vball":["vball-0","vball-1"],"squash":["squash-0","squash-1"],"hball":["hball-0","hball-1"],"baseball":["baseball-0","baseball-1"],"jokgu":["jokgu-0","jokgu-1"],"golf":["golf-0","golf-1"],"bowling":["bowling-0","bowling-1"],"billiard":["billiard-0","billiard-1"],"bwsquat":["bwsquat-0","bwsquat-1"],"burpee":["burpee-0","burpee-1"],"mclimb":["mclimb-0","mclimb-1"],"jjack":["jjack-0","jjack-1"],"bridge":["bridge-0","bridge-1"],"pikepu":["pikepu-0","pikepu-1"],"bwcirc":["bwcirc-0","bwcirc-1"],"futsal":["soccer-0","sc_drib"],"tennis2":["tn_volley","tn_serve"],"golfr":["golf-0","gf_drive"]};const LND={"sc_pass":"sc_pass","sc_drib":"sc_drib","sc_shoot":"soccer-1","sc_agil":"sc_agil","sc_sprint":"sc_sprint","sc_game":"sc_game","bb_shoot":"bball-1","bb_drib":"bball-0","bb_lay":"bb_lay","bb_def":"bb_def","bb_jump":"bb_jump","bb_game":"bball-0","tn_rally":"tennis-1","tn_serve":"tn_serve","tn_volley":"tn_volley","tn_foot":"tn_foot","tn_lat":"tn_lat","tn_game":"tennis-0","bd_clear":"badm-0","bd_smash":"badm-1","bd_drop":"bd_drop","bd_foot":"bd_foot","bd_game":"badm-1","tt_fh":"ttennis-1","tt_bh":"tt_bh","tt_serve":"tt_serve","tt_foot":"tt_foot","tt_game":"ttennis-0","vb_pass":"vball-0","vb_set":"vb_set","vb_spike":"vball-1","vb_block":"vb_block","vb_serve":"vb_serve","vb_game":"vb_set","sq_drive":"squash-1","sq_ghost":"squash-0","sq_game":"squash-1","hb_pass":"hball-0","hb_shoot":"hball-1","hb_game":"hball-0","bs_catch":"bs_catch","bs_bat":"baseball-1","bs_field":"bs_field","bs_run":"run-0","bs_twist":"bs_twist","jk_kick":"jokgu-1","jk_recv":"jokgu-0","jk_game":"jokgu-1","gf_drive":"gf_drive","gf_iron":"golf-0","gf_putt":"gf_putt","gf_rot":"gf_rot","st_neck":"st_neck","st_sh":"st_sh","st_chest":"st_chest","st_tri":"st_tri","st_cat":"yg_cat","st_ham":"st_ham","st_quad":"stretch-1","st_hipf":"st_hipf","st_calf":"st_calf","st_glute":"st_glute","st_wgs":"st_wgs","st_inch":"st_inch","st_arm":"st_arm","fr_ham":"fr_ham","fr_quad":"fr_quad","fr_it":"fr_it","fr_calf":"fr_calf","fr_back":"fr_back","yg_child":"yg_child","yg_cat":"yg_cat","yg_mtn":"yoga-0","yg_pyr":"yg_pyr","yg_bridge":"yg_bridge","yg_side":"yg_side","pl_hund":"pilates-0","pl_tilt":"pl_tilt","pl_side":"pl_side","pl_sciss":"pl_sciss","pl_swim":"pl_swim","pl_breath":"pl_breath","bx_shadow":"boxing-0","bx_bag":"boxing-1","bx_mitt":"bx_mitt","bx_rope":"rope-1","bx_battle":"bx_battle","bx_spar":"bx_spar","cl_easy":"climb-0","cl_hard":"climb-1","cl_boulder":"climb-1","cl_rope":"cl_rope","bc_mc":"mclimb-0","bc_star":"bc_star","bc_squatj":"bwcirc-1","bc_splitj":"bc_splitj","bc_tuck":"bc_tuck","bc_skip":"bc_skip","bc_plank":"bc_plank","bc_bike":"bc_bike","wk_slow":"walk-0","wk_brisk":"wk_brisk","wk_incl":"wk_incl","wk_int":"walk-1","wk_stair":"wk_stair","hk_easy":"hike-0","hk_steep":"hike-1","hk_pack":"hike-0","hk_down":"hk_down","sp_seat":"spin-0","sp_climb":"spin-1","sp_sprint":"spin-0","sp_rec":"spin-0","rp_basic":"rope-1","rp_alt":"rp_alt","rp_du":"rp_du","rp_int":"rope-0","el_steady":"ellip-0","el_hard":"ellip-1","el_int":"ellip-0","el_back":"ellip-1","rw_tech":"rowm-0","rw_steady":"rowm-1","rw_int":"rowm-0","rw_2k":"rowm-1","br_plie":"barre-0","br_releve":"br_releve","br_arab":"barre-1","br_core":"br_core","zb_salsa":"zb_salsa","zb_reg":"zb_reg","zb_cumb":"zb_cumb","zb_cool":"zb_cool","bw_str":"bowling-1","bw_hook":"bw_hook","bw_spare":"bowling-0","bl_4":"billiard-0","bl_3":"billiard-1","bl_pk":"billiard-1","pk_basic":"pk_basic","pk_side":"pk_side","pk_tap":"pk_tap","pk_jack":"pk_jack","ab_0":"ab_0","ab_1":"ab_1","ab_2":"bc_bike","ab_3":"ab_3","ab_4":"ab_4","ab_5":"ab_5","ab_6":"ab_6","ab_7":"ab_7","ab_8":"ab_8","ab_9":"ab_9"};
 const lnSrc=k=>'img/ln/'+k+'.png';const drImg=d=>d&&LND[d.k]?lnSrc(LND[d.k]):d&&d.img?'img/fx/'+d.img+'-0.jpg':'';
 const lnPair=p=>`<div class="ill"><figure><img src="${lnSrc(p[0])}" alt="자세 1" loading="lazy"><figcaption>시작</figcaption></figure><span class="to" aria-hidden="true">→</span><figure><img src="${lnSrc(p[1])}" alt="자세 2" loading="lazy"><figcaption>동작</figcaption></figure></div>`;
 const thumb=id=>EK[id]?`<img class="th" src="img/ex/${EK[id]}-t.png" alt="" loading="lazy">`:LNI[id]?`<img class="th" src="${lnSrc(LNI[id][1])}" alt="" loading="lazy">`:'';
 const pose=id=>!EK[id]?(LNI[id]?lnPair(LNI[id]):FXI[id]?fxPair(FXI[id],'시작','동작'):''):`<div class="ill"><figure><img src="img/ex/${EK[id]}-r.png" alt="시작 자세" loading="lazy"><figcaption>시작</figcaption></figure><span class="to" aria-hidden="true">→</span><figure><img src="img/ex/${EK[id]}-t.png" alt="수축 자세" loading="lazy"><figcaption>수축</figcaption></figure></div>`;
-const OV={cu:[['f',4,'inset(0 0 78% 0)']],cm:[['f',4,'inset(22% 0 0 0)']],fd:[['f',2,'']],sd:[['f',2,'inset(0 69% 0 0)'],['f',2,'inset(0 0 0 67.5%)'],['b',2,'inset(0 69% 0 0)'],['b',2,'inset(0 0 0 67.5%)']],rd:[['b',2,'']],ut:[['b',9,'inset(0 0 81% 0)']],mb:[['b',9,'inset(19% 0 0 0)']],lat:[['b',12,'']],er:[['b',16,'']],tri:[['b',5,'']],bi:[['f',1,'']],fa:[['f',13,'']],abs:[['f',6,'']],glu:[['b',8,'']],ham:[['b',11,'']],qd:[['f',10,'']],obl:[['f',14,'']]};
+const OV={cu:[['f',4,'inset(0 0 78% 0)']],cm:[['f',4,'inset(22% 0 0 0)']],fd:[['f',2,'']],sd:[['f',2,'inset(0 69% 0 0)'],['f',2,'inset(0 0 0 67.5%)'],['b',2,'inset(0 69% 0 0)'],['b',2,'inset(0 0 0 67.5%)']],rd:[['b',2,'']],ut:[['b',9,'inset(0 0 81% 0)']],mb:[['b',9,'inset(19% 0 0 0)']],lat:[['b',12,'']],er:[['b',16,'']],tri:[['b',5,'']],bi:[['f',1,'']],fa:[['f',13,'']],abs:[['f',6,'']],glu:[['b',8,'']],ham:[['b',11,'']],qd:[['f',10,'']],obl:[['f',14,'']],cf:[['b',7,''],['f',7,'']],add:[['f',11,'']]};
 function bodymap(m){const side=v=>Object.entries(m).sort((a,b)=>a[1]-b[1]).flatMap(([k,w])=>(OV[k]||[]).filter(o=>o[0]===v).map(o=>`<img class="ov" src="img/${w>=1?'p':'s'}-${o[1]}.svg" alt="" style="${o[2]?'clip-path:'+o[2]:''}">`)).join('');
   return `<div class="mm" role="img" aria-label="자극 근육: ${Object.keys(m).map(k=>MN[k]).join(', ')}"><div class="fg"><img src="img/front.png" alt="">${side('f')}<span>앞</span></div><div class="fg"><img src="img/back.png" alt="">${side('b')}<span>뒤</span></div></div>`}
 const tags=m=>Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="tg ${v>=1?'p':'s'}">${MN[k]}</span>`).join('');
@@ -887,18 +918,19 @@ const fresh=rid=>{const r=ROUTINES.find(x=>x.id===rid);return {...blankS(),rid:r
 let S=blankS();let records=[];let db=null;let open={};
 const thumb2=e=>EK[e.id]?`<img class="th" src="img/ex/${EK[e.id]}-t.png" alt="" loading="lazy">`:LNI[e.id]?`<img class="th" src="${lnSrc(LNI[e.id][1])}" alt="" loading="lazy">`:FXI[e.id]?`<img class="th fx" src="img/fx/${FXI[e.id]}-0.jpg" alt="" loading="lazy">`:`<span class="th emo" aria-hidden="true">${e.ico||'🏋️'}</span>`;
 function effW(e,w){w=parseFloat(w)||0;return e.bw?BW*e.bw+w:e.x2?w*2:w}
-const EQN=[['barbell','바벨·랙'],['bike','실내 자전거'],['treadmill','트레드밀'],['rowing','로잉 머신'],['ellip','일립티컬'],['mat','매트'],['bag','샌드백'],['jrope','줄넘기'],['reformer','필라테스 기구'],['pool','수영장'],['ttable','탁구대'],['tcourt','테니스 코트'],['bcourt','농구 코트'],['field','축구장·풋살장'],['vcourt','배구 코트'],['bdcourt','배드민턴 코트'],['sqcourt','스쿼시 코트'],['wall','클라이밍 벽'],['grange','골프 연습장'],['gcourse','골프장'],['lane','볼링장'],['ptable','당구대'],['diamond','야구장'],['dumbbell','덤벨'],['bench','벤치(각도 조절)'],['cable','케이블 머신'],['latpulldown','랫풀다운 머신'],['pecdeck','펙덱 머신'],['chestpress','체스트 프레스 머신'],['pullupbar','철봉'],['dipbar','딥스 바'],['romanchair','로만 체어'],['tbar','T바 로우'],['preacher','프리처 벤치']];
-const EQX={bench:['barbell','bench'],dbbench:['dumbbell','bench'],incl:['dumbbell','bench'],inclbb:['barbell','bench'],mpress:['chestpress'],pec:['pecdeck'],cfly:['cable'],cflylh:['cable'],pushup:[],dip:['dipbar'],pull:['pullupbar'],chin:['pullupbar'],latpd:['latpulldown'],srow:['cable'],row:['dumbbell','bench'],bbrow:['barbell'],tbar:['tbar'],dl:['barbell'],backext:['romanchair'],superman:[],ohp:['barbell'],dbsp:['dumbbell'],lraise:['dumbbell'],clraise:['cable'],fraise:['dumbbell'],rpec:['pecdeck'],fpull:['cable'],shrug:['barbell'],bbcurl:['barbell'],dbcurl:['dumbbell'],hammer:['dumbbell'],preacher:['preacher'],pushdown:['cable'],ohext:['dumbbell'],dbfly:['dumbbell','bench'],idbfly:['dumbbell','bench'],dbrfly:['dumbbell'],dbshrug:['dumbbell'],arnold:['dumbbell'],conc:['dumbbell'],kick:['dumbbell'],dblunge:['dumbbell'],dbrdl:['dumbbell'],goblet:['dumbbell'],swim:['pool'],ttennis:['ttable'],tennis:['tcourt'],tennis2:['tcourt'],bball:['bcourt'],soccer:['field'],futsal:['field'],vball:['vcourt'],badm:['bdcourt'],squash:['sqcourt'],climb:['wall'],golfr:['grange'],golf:['gcourse'],bowling:['lane'],billiard:['ptable'],baseball:['diamond'],jokgu:['field'],hball:['bcourt'],reformer:['reformer'],spin:['bike'],rowm:['rowing'],ellip:['ellip'],crunch:[],situp:[],legraise:[],burpee:[],mclimb:[],bwlunge:[],jjack:[],bridge:[],pikepu:[],kneepu:[],skull:['barbell','bench'],cgbench:['barbell','bench'],abs10:[]};
+const EQN=[['barbell','바벨·랙'],['bike','실내 자전거'],['treadmill','트레드밀'],['rowing','로잉 머신'],['ellip','일립티컬'],['mat','매트'],['bag','샌드백'],['jrope','줄넘기'],['reformer','필라테스 기구'],['pool','수영장'],['ttable','탁구대'],['tcourt','테니스 코트'],['bcourt','농구 코트'],['field','축구장·풋살장'],['vcourt','배구 코트'],['bdcourt','배드민턴 코트'],['sqcourt','스쿼시 코트'],['wall','클라이밍 벽'],['grange','골프 연습장'],['gcourse','골프장'],['lane','볼링장'],['ptable','당구대'],['diamond','야구장'],['dumbbell','덤벨'],['bench','벤치(각도 조절)'],['cable','케이블 머신'],['latpulldown','랫풀다운 머신'],['pecdeck','펙덱 머신'],['chestpress','체스트 프레스 머신'],['pullupbar','철봉'],['dipbar','딥스 바'],['romanchair','로만 체어'],['tbar','T바 로우'],['preacher','프리처 벤치'],['smith','스미스 머신'],['hacksquat','핵 스쿼트 머신'],['legpress','레그 프레스'],['legext','레그 익스텐션 머신'],['legcurl','레그 컬 머신'],['calfm','카프 레이즈 머신'],['hipab','힙 어브덕션·어덕션 머신'],['kettlebell','케틀벨']];
+const EQX={bbsquat:['barbell'],fsquat:['barbell'],bbrdl:['barbell'],sumo:['barbell'],hthrust:['barbell','bench'],gmorn:['barbell'],smsquat:['smith'],hack:['hacksquat'],lpress:['legpress'],legext:['legext'],lcurl:['legcurl'],scurl:['legcurl'],calf:['calfm'],scalf:['calfm'],hipab:['hipab'],hipad:['hipab'],ckick:['cable'],bss:['dumbbell','bench'],wlunge:['dumbbell'],rlunge:['dumbbell'],latl:['dumbbell'],stepup:['dumbbell','bench'],sldl:['dumbbell'],dbcalf:['dumbbell'],kbswing:['kettlebell'],nordic:[],jsquat:[],pistol:[],bench:['barbell','bench'],dbbench:['dumbbell','bench'],incl:['dumbbell','bench'],inclbb:['barbell','bench'],mpress:['chestpress'],pec:['pecdeck'],cfly:['cable'],cflylh:['cable'],pushup:[],dip:['dipbar'],pull:['pullupbar'],chin:['pullupbar'],latpd:['latpulldown'],srow:['cable'],row:['dumbbell','bench'],bbrow:['barbell'],tbar:['tbar'],dl:['barbell'],backext:['romanchair'],superman:[],ohp:['barbell'],dbsp:['dumbbell'],lraise:['dumbbell'],clraise:['cable'],fraise:['dumbbell'],rpec:['pecdeck'],fpull:['cable'],shrug:['barbell'],bbcurl:['barbell'],dbcurl:['dumbbell'],hammer:['dumbbell'],preacher:['preacher'],pushdown:['cable'],ohext:['dumbbell'],dbfly:['dumbbell','bench'],idbfly:['dumbbell','bench'],dbrfly:['dumbbell'],dbshrug:['dumbbell'],arnold:['dumbbell'],conc:['dumbbell'],kick:['dumbbell'],dblunge:['dumbbell'],dbrdl:['dumbbell'],goblet:['dumbbell'],swim:['pool'],ttennis:['ttable'],tennis:['tcourt'],tennis2:['tcourt'],bball:['bcourt'],soccer:['field'],futsal:['field'],vball:['vcourt'],badm:['bdcourt'],squash:['sqcourt'],climb:['wall'],golfr:['grange'],golf:['gcourse'],bowling:['lane'],billiard:['ptable'],baseball:['diamond'],jokgu:['field'],hball:['bcourt'],reformer:['reformer'],spin:['bike'],rowm:['rowing'],ellip:['ellip'],crunch:[],situp:[],legraise:[],burpee:[],mclimb:[],bwlunge:[],jjack:[],bridge:[],pikepu:[],kneepu:[],skull:['barbell','bench'],cgbench:['barbell','bench'],abs10:[]};
 const eqName=k=>(EQN.find(x=>x[0]===k)||[0,k])[1];
 let EQS={cur:'gym',locs:[{id:'gym',name:'헬스장',have:EQN.map(x=>x[0])},{id:'home',name:'집',have:[]}]};let eqEdit=false;let onlyCan=true;
 const curLoc=()=>EQS.locs.find(l=>l.id===EQS.cur)||EQS.locs[0];
 const missing=id=>(EQX[id]||[]).filter(k=>!curLoc().have.includes(k));
-const canDo=id=>!missing(id).length;
+const canDo=id=>{eqMig();return !missing(id).length};
 async function saveEq(){try{if(db)await db.doc('config/equip').set(EQS);else localStorage.setItem('wk-equip',JSON.stringify(EQS))}catch(e){$('msg').className='msg err';$('msg').textContent='기구 설정을 저장하지 못했어요.'}}
 const FAC=['pool','ttable','tcourt','bcourt','field','vcourt','bdcourt','sqcourt','wall','grange','gcourse','lane','ptable','diamond'];
 const GYMF=['bike','treadmill','rowing','ellip','mat','bag','jrope'];
 const LPRE=[['헬스장',null],['집',['mat','jrope']],['수영장',['pool']],['탁구장',['ttable']],['테니스장',['tcourt']],['풋살·축구장',['field']],['농구장',['bcourt']],['배구장',['vcourt']],['배드민턴장',['bdcourt']],['스쿼시장',['sqcourt']],['클라이밍장',['wall','mat']],['골프 연습장',['grange']],['골프장',['gcourse']],['볼링장',['lane']],['당구장',['ptable']],['필라테스·요가',['reformer','mat']],['복싱장',['bag','jrope','mat']],['야구장',['diamond']],['공원·운동장',['field','pullupbar','dipbar','jrope']]];
-function eqMig(){if(EQS.v>=2)return;EQS.locs.forEach(l=>{if(l.id==='gym')l.have=[...new Set([...l.have,...GYMF])]});if(EQS.on==null)EQS.on=true;EQS.v=2}
+function eqMig(){if(EQS.v>=3)return;if(!(EQS.v>=2)){EQS.locs.forEach(l=>{if(l.id==='gym')l.have=[...new Set([...l.have,...GYMF])]});if(EQS.on==null)EQS.on=true}
+  const NL=['smith', 'hacksquat', 'legpress', 'legext', 'legcurl', 'calfm', 'hipab', 'kettlebell'];EQS.locs.forEach(l=>{if(l.id==='gym'||['latpulldown','pecdeck','chestpress','cable'].some(k=>l.have.includes(k)))l.have=[...new Set([...l.have,...NL])]});EQS.v=3}
 function eqBar(){eqMig();const L=curLoc();const on=EQS.on!==false;const open=!!RED.locOpen;
   const head=`<button type="button" class="dhd" id="loc-t">📍 운동 장소 필터<span>${on?esc(L.name):'꺼짐'} · ${open?'닫기 ✕':'열기 ▾'}</span></button>`;
   if(!open)return `<div class="locbox">${head}</div>`;
@@ -2147,7 +2179,7 @@ function bodyShape(){const h=+P.h||0,w=+P.w||0,wc=+P.wc||0,m=P.sex!=='f',a=age()
   const bf=bfIn>3&&bfIn<70?bfIn:wc>40?(m?64:76)-20*(h/wc):1.2*bmi+0.23*a-10.8*(m?1:0)-5.4;const bfSrc=bfIn>3&&bfIn<70?'입력값':wc>40?'허리둘레로 추정(RFM)':'BMI·나이로 추정';
   const lean=w*(1-bf/100);const ffmi=lean/((h/100)**2);
   const from=new Date(today());from.setDate(from.getDate()-27);const fk=dkey(from);const rs=records.filter(r=>r.date>=fk&&r.date<=today());
-  const G={up:['cu','cm','lat','mb','fd','sd','rd','ut','bi','tri','fa'],core:['abs','obl','er'],lo:['qd','ham','glu']};const sum={up:0,core:0,lo:0};
+  const G={up:['cu','cm','lat','mb','fd','sd','rd','ut','bi','tri','fa'],core:['abs','obl','er'],lo:['qd','ham','glu','cf','add']};const sum={up:0,core:0,lo:0};
   rs.forEach(r=>{const mu=r.mus||{};for(const g in G)G[g].forEach(k=>{sum[g]+=+mu[k]||0})});const runKm=rs.reduce((x,r)=>x+(+r.run?.km||0),0);const days=new Set(rs.map(r=>r.date)).size;
   return {h,w,wc,m,bmi,whtr,bf,bfSrc,ffmi,sum,runKm,days,n:rs.length}}
 function bmiCls(b){return b<18.5?'저체중':b<23?'정상':b<25?'비만 전단계(과체중)':b<30?'1단계 비만':b<35?'2단계 비만':'3단계 비만'}
@@ -2299,7 +2331,7 @@ const FXL={"walk": 1, "hike": 1, "spin": 1, "rope": 2, "ellip": 2, "rowm": 2, "r
 
 /* ===== 세부 훈련 · 운동 그림 · 숙련도 ===== */
 const LVN=['','초급','중급','상급'];
-const SKW={dl:3,bench:2,inclbb:2,bbrow:2,tbar:2,ohp:2,pull:2,chin:2,dip:2,dbbench:2,incl:2,dbsp:2,row:2,skull:2,cgbench:2,arnold:2,dbrdl:2,dblunge:2,burpee:2,pikepu:2,legraise:1,shrug:1};
+const SKW={bbsquat:3,fsquat:3,bbrdl:2,sumo:3,hthrust:2,gmorn:3,hack:2,bss:2,wlunge:2,latl:2,sldl:2,kbswing:2,nordic:3,jsquat:2,pistol:3,dl:3,bench:2,inclbb:2,bbrow:2,tbar:2,ohp:2,pull:2,chin:2,dip:2,dbbench:2,incl:2,dbsp:2,row:2,skull:2,cgbench:2,arnold:2,dbrdl:2,dblunge:2,burpee:2,pikepu:2,legraise:1,shrug:1};
 const SKA={soccer:2,futsal:2,bball:2,tennis:2,tennis2:2,badm:2,ttennis:1,vball:2,squash:3,hball:2,baseball:2,jokgu:2,golf:2,golfr:1,bowling:1,billiard:1,climb:2,boxing:2,zumba:1,barre:1,reformer:2,run:1,swim:2,abs10:1,stretch:1};
 function sklOf(e){return SKA[e.id]||FXL[e.id]||SKW[e.id]||1}
 function metBars(m){return m<=3?1:m<=4.5?2:m<=6.5?3:m<=9?4:5}
@@ -2645,7 +2677,7 @@ function hcwCall(fn,arr){return new Promise(res=>{if(!hcwApi()||!arr.length){res
 /* 이름이 따로 없는 종목(족구·볼링·당구)은 '기타 운동' 종류 + 제목에 종목 이름 */
 const HCW_ACT={walk:53,hike:21,spin:5,rope:8,ellip:60,rowm:61,pilates:27,reformer:27,barre:11,yoga:57,vinyasa:57,pyoga:57,stretch:46,zumba:10,climb:29,boxing:7,soccer:41,futsal:41,bball:3,tennis:51,tennis2:51,badm:1,ttennis:50,vball:52,squash:43,hball:19,baseball:2,golf:16,golfr:16,bwcirc:20,plank:8,abs10:8};
 const HCW_ASEG={rope:39,plank:49,bwcirc:62};
-const HCW_SEG={bench:29,dbbench:29,incl:29,inclbb:29,mpress:29,cgbench:29,pull:50,chin:50,latpd:42,row:34,dl:32,dbrdl:32,backext:27,superman:27,ohp:1,dbsp:52,arnold:52,lraise:8,clraise:41,fraise:7,bbcurl:26,dbcurl:26,hammer:26,preacher:26,conc:26,pushdown:33,skull:33,ohext:11,kick:53,srow:34,bbrow:34,tbar:34,pikepu:52,bwsquat:55,goblet:55,dblunge:47,bwlunge:47,crunch:31,situp:54,legraise:46,burpee:30,mclimb:48,jjack:38,bridge:36};
+const HCW_SEG={bbsquat:55,fsquat:55,bbrdl:32,sumo:32,hthrust:36,gmorn:32,smsquat:55,hack:55,lpress:45,legext:44,lcurl:43,scurl:43,bss:47,wlunge:47,rlunge:47,latl:47,stepup:47,sldl:32,kbswing:40,nordic:43,jsquat:55,pistol:55,bench:29,dbbench:29,incl:29,inclbb:29,mpress:29,cgbench:29,pull:50,chin:50,latpd:42,row:34,dl:32,dbrdl:32,backext:27,superman:27,ohp:1,dbsp:52,arnold:52,lraise:8,clraise:41,fraise:7,bbcurl:26,dbcurl:26,hammer:26,preacher:26,conc:26,pushdown:33,skull:33,ohext:11,kick:53,srow:34,bbrow:34,tbar:34,pikepu:52,bwsquat:55,goblet:55,dblunge:47,bwlunge:47,crunch:31,situp:54,legraise:46,burpee:30,mclimb:48,jjack:38,bridge:36};
 const HCW_SW={free:56,breast:58,back:57,fly:59,im:60,kick:61};
 function dAt(date,h,m){const [y,mo,d]=date.split('-').map(Number);return new Date(y,mo-1,d,h,m||0).getTime()}
 /* [시작,끝] 쌍. 시작 0 = 시간 안 재고 체크만(끝 시각만 앎) */
@@ -2863,9 +2895,15 @@ function stepper(i,j,f,val,step,unit,pre){pre=pre||'';if(f)return stepper0(i,j,f
   return `<div class="stp wstp">${b(-5,'l')}${b(-1,'m')}${b(-.5,'s')}<input inputmode="none" readonly class="wpk" data-wp="${pre||'t'},${i},${j}" data-${pre}i="${i},${j},0" value="${esc(val)}" aria-label="무게 (누르면 무게 고르기)">${b(.5,'s')}${b(1,'m')}${b(5,'l')}<span class="u">${unit.replace('/','<br>/')}</span></div>`}
 
 /* v3.40: 운동 설명에 추천 횟수 (ACSM 2009 저항운동 진행 모델 · Schoenfeld 2021 · WHO 2020) */
-const REC_C=['bench','inclbb','cgbench','dl','ohp','bbrow','tbar','dbbench','incl','dbsp','arnold','mpress','latpd','srow','row','dbrdl','goblet','dblunge'];
+const REC_C=['bbsquat','fsquat','bbrdl','sumo','hthrust','bss','bench','inclbb','cgbench','dl','ohp','bbrow','tbar','dbbench','incl','dbsp','arnold','mpress','latpd','srow','row','dbrdl','goblet','dblunge'];
 const REC_BWC=['pull','chin','dip'];
 const REC_X={
+  bbsquat:'처음에는 세이프티 바를 무릎 아래 높이로 걸어 두고 해요. 5–10회가 무난해요.',
+  bbrdl:'등이 둥글게 말리기 전까지만 내려요. 8–12회가 무난해요.',
+  lpress:'무릎을 끝까지 펴서 잠그지 말고, 10–15회가 무난해요.',
+  legext:'가벼운 무게로 12–20회가 잘 맞는 운동이에요.',
+  calf:'종아리는 12–20회처럼 반복을 넉넉히 해도 좋아요.',
+  nordic:'아주 힘든 운동이라 3–6회로 시작해요.',
   dl:'허리 부담 때문에 10회가 넘는 고반복은 권하지 않아요. 자세가 무너지기 전에 세트를 끝내요.',
   dbrdl:'햄스트링이 늘어나는 느낌이 날 때까지만 내려요. 8–12회가 무난해요.',
   bench:'처음에는 바를 잡아 줄 사람(스포터)이나 세이프티 바를 두고 해요.',
@@ -3051,7 +3089,10 @@ setTimeout(heroMfxInit,2500);setTimeout(heroMfxInit,9000);
   setTimeout(()=>{try{foldAll()}catch(e){}try{route()}catch(e){}scrollTo(0,0)},0)})();
 
 /* v3.46~v3.50 개인 다마고치 모드 (v3.50: 96칸 도트 · 동작 10개 · 동작마다 32프레임 · 한 번에 붙여넣기) */
-let PEGO={on:false,cur:'',list:[]};const PG_MAX=40,PG_IX=-7,PG_F=96,PG_AMAX=10,PG_KEY=16,PG_TW=32,PG_IDX=10,PG_FMAX=64,PG_COLS=16,PG_ROT=11,PG_RN=32,PG_HC8=8;const PG_ST={8:1,9:2};/* 9번째 동작 = 자습 시작 때 한 번, 10번째 = 자습 중 계속 반복 */const PG_FOPT=[8,16,32,48,64];
+let PEGO={on:false,cur:'',list:[]};const PG_MAX=40,PG_IX=-7,PG_F=96,PG_AMAX=11,PG_KEY=16,PG_TW=32,PG_IDX=11,PG_FMAX=2000,PG_COLS=16,PG_ROT=12,PG_RN=32,PG_HC8=8;const PG_ST={8:1,9:2,10:3};/* 9번째 동작 = 자습 시작 때 한 번, 10번째 = 자습 중 계속 반복, 11번째 = 자습 끝낼 때 한 번 */const PG_FOPT=[1,8,16,32,48,64,96,128];const PG_FAUTO_MAX=64;
+/* v3.69: 그림 한 장 세로 한계(안드로이드 웹뷰 안전값). 배경은 n장을 위→아래, 넘치면 다음 열로 */const PG_CVH=16000;
+const pgBgL=(n,h)=>{const cols=Math.max(1,Math.ceil(n*h/PG_CVH));return {cols,rows:Math.ceil(n/cols)}};
+const pgBgPos=(n,W,fw,H)=>{const cols=Math.max(1,Math.round(W/fw)),rows=Math.max(1,Math.ceil(n/cols)),w=W/cols,h=H/rows;return i=>({x:Math.floor(i/rows)*w,y:(i%rows)*h,w,h})};
 const PG_SLOTS=['정면','말하기','눈 감기','옆모습','뒷모습'];
 const PG_FX=[['','효과 없음'],['sparkle','반짝임'],['snow','눈'],['petals','꽃잎'],['leaves','낙엽'],['rain','비'],['embers','불씨'],['stars','별똥별'],['bubbles','물방울'],['notes','음표'],['dawn','새']];
 const PG_FXN=Object.fromEntries(PG_FX.map(([k,n])=>[n.replace(/\s/g,''),k]).concat([['없음',''],['효과없음','']]));
@@ -3062,9 +3103,9 @@ function cleanPego(d){d=d||{};const hex=x=>/^[0-9a-fA-F]{6}$/.test(x||'')?x:'';c
   const list=(Array.isArray(d.list)?d.list:[]).filter(e=>e&&typeof e==='object'&&(e.id||e.spr)).slice(0,PG_MAX).map(e=>({id:String(e.id||('p'+Math.random().toString(36).slice(2,9))).slice(0,16),
     n:String(e.n||'나의 EGO').slice(0,12),r:String(e.r||'').slice(0,16),i:String(e.i||'').slice(0,90),bgn:String(e.bgn||'').slice(0,14),
     q:(Array.isArray(e.q)?e.q:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,90)).slice(0,24),
-    th:pgImgOk(e.th,80000),spr:pgImgOk(e.spr,500000),act:pgImgOk(e.act,9000000),bg:pgImgOk(e.bg,700000),rot:pgImgOk(e.rot,4000000),rf:pgClamp(Math.round(+e.rf||0),0,PG_RN,0),hspr:pgImgOk(e.hspr,4000000),hact:Array.isArray(e.hact)?e.hact.slice(0,PG_AMAX+1).map(x=>pgImgOk(x,6000000)):[],hrot:pgImgOk(e.hrot,6000000),hbg:pgImgOk(e.hbg,4000000),hfs:pgClamp(Math.round(+e.hfs||0),0,320,0),bf:pgClamp(Math.round(+e.bf||1),1,16,1),bgr:pgClamp(e.bgr,1,24,6),pub:code(e.pub),src:code(e.src),
-    acts:(Array.isArray(e.acts)?e.acts:[]).filter(a=>a&&typeof a==='object').slice(0,PG_AMAX).map(a=>({n:String(a.n||'').slice(0,10),q:String(a.q||a.l||'').slice(0,60),f:pgClamp(a.f||(a.b?2:1),1,PG_FMAX,1),s:pgClamp(a.s,.4,4,1.2),r:pgClamp(a.r,0,60,0),k:pgClamp(+a.k||1,1,2.5,1),st:[1,2].includes(+a.st)?+a.st:0})),idl:e.idl&&typeof e.idl==='object'?{n:String(e.idl.n||'').slice(0,10),f:pgClamp(e.idl.f,0,PG_FMAX,0),r:pgClamp(e.idl.r,2,60,8),k:pgClamp(+e.idl.k||1,1,2.5,1)}:{n:'',f:0,r:8},
-    fs:[64,96,128].includes(+e.fs)?+e.fs:64,as:pgClamp(Math.round(+e.as||2),1,PG_FMAX,2),al:e.al===1||e.al===3?e.al:0,gif:!!e.gif,nf:+e.nf===0||PG_FOPT.includes(+e.nf)?+e.nf:16,ff:+e.ff>0&&+e.ff<=1?+e.ff:0,tq:pgTq(e.tq),
+    th:pgImgOk(e.th,80000),spr:pgImgOk(e.spr,500000),act:pgImgOk(e.act,300000000),bg:pgImgOk(e.bg,60000000),rot:pgImgOk(e.rot,4000000),rf:pgClamp(Math.round(+e.rf||0),0,PG_RN,0),hspr:pgImgOk(e.hspr,4000000),hact:Array.isArray(e.hact)?e.hact.slice(0,PG_AMAX+1).map(x=>pgImgOk(x,300000000)):[],hrot:pgImgOk(e.hrot,6000000),hbg:pgImgOk(e.hbg,300000000),hfs:pgClamp(Math.round(+e.hfs||0),0,320,0),bf:pgClamp(Math.round(+e.bf||1),1,PG_FMAX,1),ac:pgClamp(Math.round(+e.ac||PG_COLS),1,400,PG_COLS),bgr:pgClamp(e.bgr,1,24,6),pub:code(e.pub),src:code(e.src),
+    acts:(Array.isArray(e.acts)?e.acts:[]).filter(a=>a&&typeof a==='object').slice(0,PG_AMAX).map(a=>({n:String(a.n||'').slice(0,10),q:String(a.q||a.l||'').slice(0,60),f:pgClamp(a.f||(a.b?2:1),1,PG_FMAX,1),s:pgClamp(a.s,.4,4,1.2),r:pgClamp(a.r,0,60,0),k:pgClamp(+a.k||1,1,2.5,1),st:[1,2,3].includes(+a.st)?+a.st:0})),idl:e.idl&&typeof e.idl==='object'?{n:String(e.idl.n||'').slice(0,10),f:pgClamp(e.idl.f,0,PG_FMAX,0),r:pgClamp(e.idl.r,2,60,8),k:pgClamp(+e.idl.k||1,1,2.5,1)}:{n:'',f:0,r:8},
+    fs:[64,96,128].includes(+e.fs)?+e.fs:64,as:pgClamp(Math.round(+e.as||2),1,PG_FMAX,2),al:e.al===1||e.al===3?e.al:0,gif:!!e.gif,nf:Number.isInteger(+e.nf)&&+e.nf>=0&&+e.nf<=PG_FMAX?+e.nf:16,ff:+e.ff>0&&+e.ff<=1?+e.ff:0,tq:pgTq(e.tq),
     bgc:(Array.isArray(e.bgc)?e.bgc:[]).map(hex).filter(Boolean).slice(0,3),fx:typeof e.fx==='string'&&(e.fx===''||FG[e.fx])?e.fx:'sparkle',at:String(e.at||'').slice(0,10),v:+e.v||0}));
   return {on:!!d.on,img:!!d.img,cimg:!!d.cimg,cur:String(d.cur||''),list}}
 
@@ -3120,7 +3161,7 @@ const PG_BGIM=new Map();
 function pvSet(v,ix,z){if(ix!==PG_IX)return pvSet0(v,ix,z);const e=pegoCur(),h=pegoHero();if(!e||!h)return pvSet0(v,0,z);const key='P:'+e.id+':'+e.v+':'+z;
   if(v.key!==key){v.key=key;const P={a:bgRgb(h.bg[2]),b:bgRgb(h.bg[3]),c:bgRgb(h.bg[4])};v.X=bgCtx(v.back.getContext('2d'),P);
     const hb=!!e.hbgi,bk=v.back;if(bk){const w=hb?PBW*4:PBW,hh=hb?PBH*4:PBH;if(bk.width!==w||bk.height!==hh){bk.width=w;bk.height=hh;v.X=bgCtx(bk.getContext('2d'),P)}bk.style.imageRendering=hb?'auto':''}
-    if(e.bg){let im=PG_BGIM.get(e.bg);if(!im){im=new Image();im.src=pgUrl(e.bg);PG_BGIM.set(e.bg,im)}const n=e.bf||1,fps=e.bgr||6;v.def={i:()=>({}),d(X,t){X.ctx.globalAlpha=1;if(im.complete&&im.naturalWidth){const f=n>1?Math.floor(t*fps)%n:0;if(hb){X.ctx.setTransform(1,0,0,1,0,0);X.ctx.imageSmoothingEnabled=true;const w=im.naturalWidth,h=im.naturalHeight/n;X.ctx.drawImage(im,0,f*h,w,h,0,0,X.ctx.canvas.width,X.ctx.canvas.height)}else{X.ctx.imageSmoothingEnabled=false;X.ctx.drawImage(im,0,f*PBH,PBW,PBH,0,0,PBW,PBH)}}else X.sky()}}}
+    if(e.bg){let im=PG_BGIM.get(e.bg);if(!im){im=new Image();im.src=pgUrl(e.bg);PG_BGIM.set(e.bg,im)}const n=e.bf||1,fps=e.bgr||6;v.def={i:()=>({}),d(X,t){X.ctx.globalAlpha=1;if(im.complete&&im.naturalWidth){const f=n>1?Math.floor(t*fps)%n:0;if(hb){X.ctx.setTransform(1,0,0,1,0,0);X.ctx.imageSmoothingEnabled=true;const q=pgBgPos(n,im.naturalWidth,PBW*4,im.naturalHeight)(f);X.ctx.drawImage(im,q.x,q.y,q.w,q.h,0,0,X.ctx.canvas.width,X.ctx.canvas.height)}else{X.ctx.imageSmoothingEnabled=false;const q=pgBgPos(n,im.naturalWidth,PBW,im.naturalHeight)(f);X.ctx.drawImage(im,q.x,q.y,PBW,PBH,0,0,PBW,PBH)}}else X.sky()}}}
     else v.def=BGT[e.fx]||BGT.sparkle;
     v.S=v.def.i();v.F=fgCtx(v.front.getContext('2d'),P,z);v.FS=e.fx?fgInit(e.fx,e.id.length*7+3):{d:{k:'none'},p:[]}}
   if(!PVRAF)PVRAF=requestAnimationFrame(pvLoop);return v}
@@ -3155,7 +3196,7 @@ function pgListHtml0(n,cur){let D=1;try{D=petState().st+1}catch(e){}const nx=(Ma
 
 /* ---- 명령문 ---- */
 function pgCon(){const c=PG_ED&&PG_ED.con.trim();return c||'(캐릭터를 네가 자유롭게 새로 만들어 줘: 운동을 응원하는 개성 있는 오리지널 캐릭터)'}
-function pgNF(){if(PG_ED&&+PG_ED.nf===0)return PG_FMAX;return PG_ED&&PG_FOPT.includes(+PG_ED.nf)?+PG_ED.nf:16}
+function pgNF(){if(PG_ED&&+PG_ED.nf===0)return PG_FAUTO_MAX;const v=PG_ED?Math.round(+PG_ED.nf):16;return v>=1&&v<=PG_FMAX?v:16}
 const pgFps=(F,sec)=>Math.round(pgClamp(F/sec,2,60,12));
 function pgNA(){return PG_ED?Math.max(0,Math.min(PG_AMAX,+PG_ED.na||0)):4}
 const PG_TK=[['머리','th',3],['몸','tb',3],['다리','tl',3],['회전','ts',2],['두드림','ta',2]];
@@ -3173,8 +3214,9 @@ function pgTxtBody(){const N=pgNA(),FR=pgNF();const rg=(s1,s2)=>{const x=pgFps(F
 - 대사1~12: 각 40자 이내. 운동하는 사용자를 응원하거나 휴식·꾸준함·식단·기록 이야기.
 - 기본동작=이름|숫자|영어 한 문장  (가만히 있을 때 계속 반복하는 은은한 동작. 숫자는 초당 프레임 ${slow})
 ${N?`- 동작1~${N}=이름|동작 대사|숫자|영어 한 문장  (꼭 ${N}개. 성격·직업·소지품·버릇에 어울리게 네가 정하고, 서로 겹치지 않게, 1개 이상은 운동·몸풀기 동작)
-`:''}${N>=9?`  · 동작9는 꼭 "책상과 의자를 꺼내 공부할 준비를 하는 동작"(자습을 시작할 때 한 번 나옴, 16번 끝에 책상 앞에 앉은 자세로 끝나게).
-`:''}${N>=10?`  · 동작10은 꼭 "책상에 앉아 공부하는 동작"(자습 중 계속 반복, 동작9가 끝난 자세에서 이어지고 16번이 1번으로 자연스럽게 이어지게).
+`:''}${N>=9?`  · 동작9는 꼭 "책상과 의자를 꺼내 공부할 준비를 하는 동작"(자습을 시작할 때 한 번 나옴, 마지막 프레임에 책상 앞에 앉은 자세로 끝나게).
+`:''}${N>=10?`  · 동작10은 꼭 "책상에 앉아 공부하는 동작"(자습 중 계속 반복, 동작9가 끝난 자세에서 이어지고 마지막 프레임이 첫 프레임으로 자연스럽게 이어지게). 동작10의 동작 대사는 자습 중에 화면을 누르면 나오는 짧은 응원 한마디.
+`:''}${N>=11?`  · 동작11은 꼭 "공부를 마치고 책상과 의자를 정리하는 동작"(자습을 끝낼 때 한 번 나옴, 동작9와 반대로 동작10의 앉은 자세에서 시작해 책상·의자를 치우고 기본 서 있는 자세로 끝나게). 동작11의 동작 대사는 자습을 마칠 때 하는 한마디.
 `:''}  · 다마고치처럼 작고 귀여운 생활 동작(인사·기지개·하품·간식·운동·춤 등) 위주로, 한눈에 알아보는 몸짓 하나에 부드럽게 시작하고 끝나게. 영어 설명에 그 흐름(준비→동작→돌아오기)을 담아.
   · 이름 6자 이내, 동작 대사 25자 이내
   · 숫자: ${pgNFv()==='auto'?'1초에 몇 프레임 넘길지(2~60). 동작마다 프레임 수는 그림 단계에서 정하니, 빠른 동작은 크게(약 30~48), 보통 16~30, 느긋한 동작 8~16':`${FR}장짜리 동작을 1초에 몇 장 넘길지(2~60). 빠른 동작 ${fast}, 보통 ${mid}, 느긋한 동작 ${slow}`}. 숫자만 써.
@@ -3202,24 +3244,25 @@ ${pgTxtBody()}`}
 const pgPad=n=>String(n).padStart(2,'0');
 function pgNFv(){return PG_ED&&+PG_ED.nf===0?'auto':pgNF()}
 /* 동작 유형별 권장 프레임(자동일 때) */
-const PG_FAUTO='breathing / idle 16-32, blink or small expression 8-16, greeting or reaction 16-32, coffee / snack / small daily action 24-48, exercise or big action 48-64, study start (action 9) 32-64, study loop (action 10) 24-48';
+const PG_BGSZ='SIZE AND FRAMING (important): every background frame is exactly 15:13 landscape, 1200×1040 px recommended (at least 900×780), not 4:3 or 16:9 — the app shows exactly this 15:13 area on the EGO screen and crops anything else. The small round profile icon shows only the centre square (the middle 87% of the width), so keep the main scenery and focal point inside that centre square. The character is drawn on top, centred, covering about the middle 85% of the width and nearly the full height, with its feet near 90% of the image height: draw the floor or ground across the lowest 15–20% of the image, keep the area directly behind the character calm (no busy detail or strong contrast at body height), and put nothing important in the bottom 10% or the outer 7% on the left and right.';
+const PG_FAUTO='breathing / idle 16-32, blink or small expression 8-16, greeting or reaction 16-32, coffee / snack / small daily action 24-48, exercise or big action 48-64, study start (action 9) 32-64, study loop (action 10) 24-48, study end (action 11) 32-64';
 function pgAnims(fromStep1){const N=pgNA();const I=PG_ED&&PG_ED.acts[PG_IDX]||{};
   /* 한 번에 복사(1단계 포함)일 때는 편집기에 남아 있는 예전 캐릭터의 동작을 절대 넣지 않고 1단계 답만 가리킴 */
   const idl=fromStep1?'':((I.d||'').trim()||(I.n||'').trim());
   const A=[['IDLE',idl||(fromStep1?'the idle motion you wrote in STEP 1 (기본동작)':'a gentle idle motion such as breathing or slightly swaying')+', front view']];
   for(let k=0;k<N;k++){const B=fromStep1?{}:(PG_ED&&PG_ED.acts[k]||{});const nm=(B.n||'').trim(),ds=(B.d||'').trim();
-    const fx=k===8?' STUDY START: a one-time transition from standing to studying — the character brings out a desk and a chair and sits down; it must END seated at the desk.':k===9?' STUDY LOOP: begins in exactly the same seated pose as the last frame of action 9, with the same desk, chair, book and pencil, and loops seamlessly while studying.':'';
-    const base0=ds||nm?`${ds||nm}${ds&&nm?` (${nm})`:''}`:fromStep1?`action ${k+1} exactly as you wrote it in STEP 1 (동작${k+1})`:(k===8||k===9)?'':'a natural action for this character that you choose, different from the others';
+    const fx=k===8?' STUDY START: a one-time transition from standing to studying — the character brings out a desk and a chair and sits down; it must END seated at the desk.':k===9?' STUDY LOOP: begins in exactly the same seated pose as the last frame of action 9, with the same desk, chair, book and pencil, and loops seamlessly while studying.':k===10?' STUDY END: the reverse of action 9 — begins in exactly the same seated pose as action 10, the character closes the book, stands up and puts the desk and chair away; it must END in the neutral standing pose.':'';
+    const base0=ds||nm?`${ds||nm}${ds&&nm?` (${nm})`:''}`:fromStep1?`action ${k+1} exactly as you wrote it in STEP 1 (동작${k+1})`:(k===8||k===9||k===10)?'':'a natural action for this character that you choose, different from the others';
     A.push([`ACTION ${k+1}`,(base0+fx).trim()])}return A}
 function pgCats(fromStep1){const F=pgNFv();const A=pgAnims(fromStep1);const C=[{key:'base',n:5,label:'Base poses',what:'5 frames: (1) front view, eyes open, mouth closed, relaxed standing pose, arms slightly away from the body; (2) the same pose with the mouth open as if talking; (3) the same pose with both eyes closed; (4) full-body side view facing right; (5) back view'},
-    {key:'background',n:16,label:'Animated background',what:`a place that suits this character${PG_ED&&PG_ED.bgn&&!fromStep1?` (${PG_ED.bgn})`:''}, 16 frames of one seamless looping background animation (${PG_ED&&PG_ED.bgm&&!fromStep1?PG_ED.bgm:fromStep1?'the 배경움직임 you wrote in STEP 1':'gentle natural motion such as drifting clouds, moving water or twinkling lights'}); same scene and same camera in every frame, only the moving parts change; no characters; landscape 4:3; full color`},
+    {key:'background',n:F===1?1:16,label:F===1?'Background':'Animated background',what:`a place that suits this character${PG_ED&&PG_ED.bgn&&!fromStep1?` (${PG_ED.bgn})`:''}, ${F===1?'ONE still image (no animation)':`16 frames (more is fine if the motion needs it) of one seamless looping background animation (${PG_ED&&PG_ED.bgm&&!fromStep1?PG_ED.bgm:fromStep1?'the 배경움직임 you wrote in STEP 1':'gentle natural motion such as drifting clouds, moving water or twinkling lights'}); same scene and same camera in every frame, only the moving parts change`}; no characters; full color. ${PG_BGSZ}`},
     {key:'idle',n:F,label:'Idle motion',what:A[0][1]}];
-  A.slice(1).forEach((a,k)=>C.push({key:`action${pgPad(k+1)}`,n:F,label:`Action ${k+1}`,what:a[1],st:k===8?1:k===9?2:0}));
+  A.slice(1).forEach((a,k)=>C.push({key:`action${pgPad(k+1)}`,n:F,label:`Action ${k+1}`,what:a[1],st:k===8?1:k===9?2:k===10?3:0}));
   if(!PG_ED||PG_ED.rot)C.push({key:'rotation',n:PG_RN,label:'360° turnaround',what:`the character stands still in the relaxed front pose and turns in place one full circle, ${PG_RN} frames, ${360/PG_RN}° per frame: frame 1 front, frame 9 side view facing the RIGHT of the image, frame 17 back, frame 25 side view facing the LEFT; only the viewing angle changes`});
   C.forEach((c,i)=>{c.dir=`${pgPad(i+1)}_${c.key}`;c.no=i+1});return C}
 function pgTiming(F){if(F==='auto')return 'first 1/8 of the frames: neutral pose and anticipation; next 1/4: gradual movement; next 1/4: main action; next 1/4: controlled recovery; last 1/8: back to the neutral pose';
   const a=Math.round(F/8),b=a+Math.round(F/4),c=b+Math.round(F/4),d=c+Math.round(F/4);return `frames 1–${a}: neutral pose and anticipation; ${a+1}–${b}: gradual movement; ${b+1}–${c}: main action; ${c+1}–${d}: controlled recovery; ${d+1}–${F}: back to the neutral pose`}
-function pgStep2(fromStep1){const C=pgCats(fromStep1),F=pgNFv();const cnt=c=>c.n==='auto'?'your chosen number of (8–64)':String(c.n);const tot=C.every(c=>c.n!=='auto')?C.reduce((a,c)=>a+c.n,0):0;
+function pgStep2(fromStep1){const C=pgCats(fromStep1),F=pgNFv();const cnt=c=>c.n==='auto'?'your chosen number of (8–64, or more if the motion really needs it)':String(c.n);const ST1=F===1;const tot=C.every(c=>c.n!=='auto')?C.reduce((a,c)=>a+c.n,0):0;
   return `[STEP 2 · IMAGE PRODUCTION]
 QUALITY FIRST: take as long as you need. I want the highest-quality, carefully finished result, not a fast one. Use the highest practical native image resolution; do not describe upscaled images as newly drawn high-resolution art.
 Use the character design and ${fromStep1?'the exact idle motion and action descriptions you established in STEP 1, in the same order':'the idle motion and action descriptions listed below'}. Never substitute actions from previous characters or unrelated examples. Original design only, not any existing character.
@@ -3227,31 +3270,29 @@ Use the character design and ${fromStep1?'the exact idle motion and action descr
 [PHASE A · MASTER PREVIEW]
 Before producing the final assets, create ONE master preview image that shows all ${C.length} parts at once:
 ${C.map(c=>`${pgPad(c.no)}. ${c.label}${c.key.startsWith('action')||c.key==='idle'?`: ${c.what}`:''}`).join('\n')}
-For every motion show representative sequential poses so the whole movement is understood at a glance: beginning, anticipation, main movement, follow-through and ending. Use it to check appearance, body proportions, how each action differs, props, start/end poses, the study start → study loop connection, and the mood of background and character.
+${ST1?'STATIC MODE: every motion is ONE single still image, so show exactly the one key pose you will use for each motion.':'For every motion show representative sequential poses so the whole movement is understood at a glance: beginning, anticipation, main movement, follow-through and ending.'} Use it to check appearance, body proportions, how each action differs, props, start/end poses, the study start → study loop → study end connection, and the mood of background and character.
 The master preview is for approval only; its small sprites are not final assets. Show it and WAIT for my approval (I will say "OK" or ask for changes) before Phase B.
 
 [PHASE B · FINAL ASSET PRODUCTION]
 After approval, use the approved master preview as the visual reference for everything.
 - Preserve exactly the character design, outfit, colors, facial features, body proportions and accessories.
 - Use base pose 1 (01_base/001.png) as the master reference for scale and alignment.
-- Produce each motion as ONE coherent animation: first a high-resolution keyframe sprite sheet containing the complete motion (not separately generated pieces), then expand the keyframes to the required frame count with suitable motion interpolation when necessary.
-- Never fill the frame count by simple duplication alone. Avoid crossfade ghosting, double limbs, distorted faces, disappearing accessories and sudden changes in body proportions. If interpolation fails, redraw the affected keyframes or tell me the limitation.
+${ST1?'- STATIC MODE: each idle/action folder contains exactly ONE PNG (001.png): the single most recognisable key pose of that motion (for example the peak of a wave, the seated studying pose, the moment of lifting). No in-between frames, no animation, no motion blur. Each pose must clearly show its situation on its own.':`- Produce each motion as ONE coherent animation: first a high-resolution keyframe sprite sheet containing the complete motion (not separately generated pieces), then expand the keyframes to the required frame count with suitable motion interpolation when necessary.\n- Never fill the frame count by simple duplication alone. Avoid crossfade ghosting, double limbs, distorted faces, disappearing accessories and sudden changes in body proportions. If interpolation fails, redraw the affected keyframes or tell me the limitation.`}
 ${F==='auto'?`- FRAME COUNT: choose a suitable count for each motion (a multiple of 8, 8–64) by its complexity: ${PG_FAUTO}. Report the counts you chose.\n`:''}
-[ANIMATION QUALITY]
-- Natural, small, readable Tamagotchi-style motion: slow in and slow out, a little anticipation before a big move, follow-through on hair, clothes, ears or tail, light squash and stretch. Neighbouring frames change only a little — never a sudden jump.
-- Every ordinary action (idle and actions except 9 and 10) begins and ends in the same neutral standing pose, so it loops cleanly. Timing guide: ${pgTiming(F)}. Adjust to suit each action.
+${ST1?'[POSE QUALITY]\n- Clear, readable Tamagotchi-style key poses with the same scale, ground position and camera in every folder; the idle pose is the relaxed front standing pose.\n- Action 9 shows the character seated at the desk ready to study, action 10 studying at the desk, action 11 standing with the desk put away.\n':''}${ST1?'':`[ANIMATION QUALITY]\n- Natural, small, readable Tamagotchi-style motion: slow in and slow out, a little anticipation before a big move, follow-through on hair, clothes, ears or tail, light squash and stretch. Neighbouring frames change only a little — never a sudden jump.
+- Every ordinary action (idle and actions except 9, 10 and 11) begins and ends in the same neutral standing pose, so it loops cleanly. Timing guide: ${pgTiming(F)}. Adjust to suit each action.
 - Keep the camera fixed. Never change the character scale or ground position between frames; feet stay planted unless the motion is a jump or a step.
-${C.some(c=>c.st===1)?`- Action 9 is a one-time transition from standing to studying and must end seated at the desk.\n`:''}${C.some(c=>c.st===2)?`- Action 10 must begin in exactly the same seated pose as the final frame of action 9; desk, chair, book, pencil, body position and camera stay the same; it loops seamlessly.\n`:''}
+`}${C.some(c=>c.st===1)?`- Action 9 is a one-time transition from standing to studying and must end seated at the desk.\n`:''}${C.some(c=>c.st===2)?`- Action 10 must begin in exactly the same seated pose as the final frame of action 9; desk, chair, book, pencil, body position and camera stay the same; it loops seamlessly.\n`:''}${C.some(c=>c.st===3)?`- Action 11 is the reverse of action 9: it begins in exactly the same seated pose as action 10 and must end in the neutral standing pose with the desk and chair put away.\n`:''}
 [IMAGE PROCESSING] For every character frame:
 - exactly ONE character, full body visible from head to feet, identical square canvas size;
 - pure flat green background (#00FF00), no floor, no shadow, no gradient; do not use bright green or magenta on the character;
 - consistent character scale, foot position and body alignment (same as 01_base/001.png);
 - no text, frame numbers, grid lines or borders, no fragments of neighbouring frames, no detached effects or unintended shadows;
 - if you used sprite sheets, cut them into individual PNG files in reading order, remove all separator lines and make the background exactly #00FF00; never stretch the character to fit the canvas.
-Background frames: full color, same size, no characters.
+${(()=>{const B=C.find(c=>c.key==='background');return B?`[BACKGROUND] Folder ${B.dir}/: ${B.what}`:'Background frames: full color, same size, no characters.'})()}
 
 [FINAL VALIDATION] Before creating the ZIP, actually check:
-1. all ${C.length} folders exist; 2. each folder has the right number of PNG files; 3. file names are 001.png, 002.png … in order; 4. every character frame has exactly one complete character; 5. scale and alignment stay consistent; 6. every animation matches its description; 7. ordinary actions return to the neutral pose${C.some(c=>c.st)?'; 8. action 9 connects naturally into action 10':''}; 9. no grid lines, text or neighbouring sprites; 10. the ZIP passes an integrity check.
+1. all ${C.length} folders exist; 2. each folder has the right number of PNG files; 3. file names are 001.png, 002.png … in order; 4. every character frame has exactly one complete character; 5. scale and alignment stay consistent; 6. every animation matches its description; 7. ordinary actions return to the neutral pose${C.some(c=>c.st)?'; 8. action 9 connects naturally into action 10'+(C.some(c=>c.st===3)?' and action 10 into action 11':''):''}; 9. no grid lines, text or neighbouring sprites; 10. the ZIP passes an integrity check.
 Do not claim a check was done unless you really did it.
 
 [DELIVERY]
@@ -3501,15 +3542,16 @@ function pgStripUrl(frames){const S0=frames[0].width,S=Math.min(S0,Math.floor(12
   return S0>140?c.toDataURL('image/webp',.9):c.toDataURL('image/png')}
 let PG_ACT={};const PG_KF={};
 function pgKeysHi(e){const k=e.id+':'+e.v;const io=e.idl&&e.idl.f>0?1:0,S0=e.fs;const ld=(u,f,kk)=>new Promise(res=>{const S=Math.round(S0*(kk||1));if(!u||!f)return res([]);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
-    res(Array.from({length:f},(_,j)=>x.getImageData((j%PG_HC8)*S,Math.floor(j/PG_HC8)*S,S,S)))};im.onerror=()=>res([]);im.src=pgUrl(u)});
+    const HC=Math.max(1,Math.round(im.naturalWidth/S));res(Array.from({length:f},(_,j)=>x.getImageData((j%HC)*S,Math.floor(j/HC)*S,S,S)))};im.onerror=()=>res([]);im.src=pgUrl(u)});
   return Promise.all([io?ld(e.hact[0],e.idl.f,e.idl.k):Promise.resolve([]),...e.acts.map((a,i)=>ld(e.hact[io+i],a.f,a.k))]).then(([idle,...acts])=>PG_KF[k]={idle,acts})}
 function pgKeys(e){if(e._hi){const k=e.id+':'+e.v;if(PG_KF[k])return Promise.resolve(PG_KF[k]);return pgKeysHi(e)}return new Promise(res=>{const k=e.id+':'+e.v;if(PG_KF[k])return res(PG_KF[k]);if(!e.act)return res(null);const im=new Image();im.onload=()=>{const S=e.fs,st=e.as,io=e.idl&&e.idl.f>0?1:0,c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
-    if(e.al===3){let y=0;const blk=(f,kk)=>{const z=Math.round(S*(kk||1));const r=Array.from({length:f},(_,j)=>x.getImageData((j%PG_COLS)*z,y+Math.floor(j/PG_COLS)*z,z,z));y+=z*Math.ceil(f/PG_COLS);return r};PG_KF[k]={idle:io?blk(e.idl.f,e.idl.k):[],acts:e.acts.map(a=>blk(a.f,a.k))};return res(PG_KF[k])}
+    if(e.al===3){let y=0;const AC=e.ac||PG_COLS;const blk=(f,kk)=>{const z=Math.round(S*(kk||1));const r=Array.from({length:f},(_,j)=>x.getImageData((j%AC)*z,y+Math.floor(j/AC)*z,z,z));y+=z*Math.ceil(f/AC);return r};PG_KF[k]={idle:io?blk(e.idl.f,e.idl.k):[],acts:e.acts.map(a=>blk(a.f,a.k))};return res(PG_KF[k])}
     if(e.al===1){/* 16칸 격자, 프레임 순서대로 */let o=0;const take=f=>{const r=Array.from({length:f},(_,j)=>{const t=o+j;return x.getImageData((t%PG_COLS)*S,Math.floor(t/PG_COLS)*S,S,S)});o+=f;return r};PG_KF[k]={idle:io?take(e.idl.f):[],acts:e.acts.map(a=>take(a.f))};return res(PG_KF[k])}
     const blk=(b,f)=>Array.from({length:Math.min(f,st)},(_,j)=>x.getImageData(0,(b*st+j)*S,S,S));PG_KF[k]={idle:io?blk(0,e.idl.f):[],acts:e.acts.map((a,i)=>blk(i+io,a.f))};res(PG_KF[k])};im.onerror=()=>res(null);im.src=pgUrl(e.act)})}
 async function pgActStrip(e,k){const key=e.id+':'+e.v+':'+k;if(PG_ACT[key])return PG_ACT[key];const K=await pgKeys(e);if(!K)return null;const fr0=k<0?K.idle:K.acts[k];if(!fr0||!fr0.length)return null;await pgTick();
   const A=k<0?e.idl:e.acts[k];let fr=fr0,fps=A.r||12;if(k>=0&&!A.r&&fr0.length>1){fr=pgTweenAll(fr0,PG_TW);fps=PG_TW/(A.s||1.2)}/* 예전(8장) EGO는 사이를 채워 부드럽게 */
-  return PG_ACT[key]={url:pgUrl(pgStripUrl(fr)),n:fr.length,fps:pgClamp(fps,2,60,12),k:fr[0].width/(e.fs||fr[0].width)}}
+  const CH=Math.max(1,Math.floor(12000/fr[0].width));let parts=null,url;if(fr.length>CH){parts=[];for(let i=0;i<fr.length;i+=CH){const c=fr.slice(i,i+CH);parts.push({url:pgUrl(pgStripUrl(c)),n:c.length});if(parts.length%4===0)await pgTick()}url=parts[0].url}else url=pgUrl(pgStripUrl(fr));
+  return PG_ACT[key]={url,parts,ch:CH,n:fr.length,fps:pgClamp(fps,2,60,12),k:fr[0].width/(e.fs||fr[0].width)}}
 const PG_RFC={};
 function pgRotFrames(e){const k=e.id+':'+e.v;if(PG_RFC[k])return Promise.resolve(PG_RFC[k]);if(!e.rot||!e.rf)return Promise.resolve(null);
   return new Promise(res=>{const im=new Image();im.onload=()=>{const S=e.fs,c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
@@ -3545,8 +3587,8 @@ function pgEdOpen(id){const e=id?PEGO.list.find(x=>x.id===id):null;const T=e&&e.
       for(let i=0;i<5;i++)D.fr[i]=x.getImageData(0,i*S,S,S);pgPaint()};im.src=pgUrl(e.spr);
     if(e.rot)pgRotFrames(e).then(R=>{if(PG_ED!==D||!R)return;D.afr[PG_ROT]=R.slice();pgPaint()});
     if(e.act)pgKeys(e).then(K=>{if(PG_ED!==D||!K)return;K.acts.forEach((f,k)=>D.afr[k]=f.slice());D.afr[PG_IDX]=K.idle.slice();pgPaint()});
-    if(e.bg){const ib=new Image();ib.onload=()=>{if(PG_ED!==D)return;const n=e.bf||1;const c=document.createElement('canvas');c.width=PBW;c.height=PBH*n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(ib,0,0);D.bgfr=Array.from({length:n},(_,i)=>x.getImageData(0,i*PBH,PBW,PBH));D.bgpx=D.bgfr[0];pgPaint()};ib.src=pgUrl(e.bg)}}}
-function pgRowsHtml(){const D=PG_ED,N=pgNA(),F=D.F,a=v=>esc(v||'');return `<p class="sst" style="margin:12px 0 4px">기본 동작 · 동작별 그림 <small>동작마다 ${pgNF()}프레임${pgNF()>PG_KEY?` = 그림 ${Math.ceil(pgNF()/PG_KEY)}장(순서대로 한 번에 골라 넣기)`:''} · 눌러서 따로 넣거나 바꾸기</small></p><div class="pgas">${[PG_IDX,...Array.from({length:N},(_,k)=>k)].map(k=>{const A=D.acts[k],idl=k===PG_IDX;return `<div class="pgar"><div class="pgarh"><b>${idl?'기본':k+1}</b>${PG_ST[k]?`<i class="pgstb">${PG_ST[k]===1?'자습 시작':'자습 반복'}</i>`:''}<span class="pganm${(A.n||'').trim()?'':' no'}">${a((A.n||'').trim()||'AI 답으로 채워져요')}</span><label class="pgspd">🎞<input data-pga="${k}" data-pgf="r" type="number" min="2" max="60" step="1" value="${A.r}">fps</label><small class="pgfc">${(D.afr[k]||[]).filter(Boolean).length}/${pgNF()}장</small><button type="button" class="pgx" data-pgaclr="${k}">비우기</button></div>
+    if(e.bg){const ib=new Image();ib.onload=()=>{if(PG_ED!==D)return;const n=e.bf||1;const c=document.createElement('canvas');c.width=ib.naturalWidth;c.height=ib.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(ib,0,0);const P=pgBgPos(n,ib.naturalWidth,PBW,ib.naturalHeight);D.bgfr=Array.from({length:n},(_,i)=>{const q=P(i);return x.getImageData(q.x,q.y,PBW,PBH)});D.bgpx=D.bgfr[0];pgPaint()};ib.src=pgUrl(e.bg)}}}
+function pgRowsHtml(){const D=PG_ED,N=pgNA(),F=D.F,a=v=>esc(v||'');return `<p class="sst" style="margin:12px 0 4px">기본 동작 · 동작별 그림 <small>동작마다 ${pgNF()}프레임${pgNF()>PG_KEY?` = 그림 ${Math.ceil(pgNF()/PG_KEY)}장(순서대로 한 번에 골라 넣기)`:''} · 눌러서 따로 넣거나 바꾸기</small></p><div class="pgas">${[PG_IDX,...Array.from({length:N},(_,k)=>k)].map(k=>{const A=D.acts[k],idl=k===PG_IDX;return `<div class="pgar"><div class="pgarh"><b>${idl?'기본':k+1}</b>${PG_ST[k]?`<i class="pgstb">${PG_ST[k]===1?'자습 시작':PG_ST[k]===2?'자습 반복':'자습 마무리'}</i>`:''}<span class="pganm${(A.n||'').trim()?'':' no'}">${a((A.n||'').trim()||'AI 답으로 채워져요')}</span><label class="pgspd">🎞<input data-pga="${k}" data-pgf="r" type="number" min="2" max="60" step="1" value="${A.r}">fps</label><small class="pgfc">${(D.afr[k]||[]).filter(Boolean).length}/${pgNF()}장</small><button type="button" class="pgx" data-pgaclr="${k}">비우기</button></div>
 <div class="pgafr">${Array.from({length:Math.max(pgNF(),(D.afr[k]||[]).length,(D.asrc[k]||[]).length)},(_,j)=>`<canvas data-pgcv="a${k}_${j}" width="${F}" height="${F}"></canvas>`).join('')}</div>
 <div class="pgarb"><button type="button" class="pgadd" data-pgup="a${k}">＋ ${idl?'기본 동작':'이 동작'} 그림</button><button type="button" class="pgpl" data-pgplay="${k}">▶ 보기</button></div>
 ${idl?'':`<p class="pgaq${(A.q||'').trim()?'':' no'}">💬 ${a((A.q||'').trim()||'동작 대사는 AI 답으로만 넣을 수 있어요')}</p>`}</div>`}).join('')}${D.rot?`<div class="pgar"><div class="pgarh"><b>360°</b><span class="pganm">회전 (끌어서 돌릴 때)</span><small class="pgfc">${(D.afr[PG_ROT]||[]).filter(Boolean).length}/${PG_RN}장</small><button type="button" class="pgx" data-pgaclr="${PG_ROT}">비우기</button></div>
@@ -3560,8 +3602,8 @@ function pgEdHtml(){const D=PG_ED;const N=pgNA();const a=v=>esc(v||'');const F=D
 <p class="note pgflow">AI에게 명령문을 주고 → 받은 글을 붙여넣고 → 받은 그림을 넣으면 끝이에요. 이름·대사·동작·속도·터치 반응·배경 효과까지 자동으로 설정돼요.</p>
 <div class="pgf"><span>① 동작 개수</span><div class="pgna">${Array.from({length:PG_AMAX+1},(_,i)=>`<button type="button" data-pgna="${i}" class="${i===N?'on':''}">${i}</button>`).join('')}</div>
 <label class="pgchk"><input type="checkbox" data-pgrot${D.rot?' checked':''}> 360° 회전도 그림으로 (32프레임 · 그림 2장 추가)</label>
-<span style="margin-top:8px">동작당 프레임</span><div class="pgna">${PG_FOPT.map(v=>`<button type="button" data-pgnf="${v}" class="${v===pgNFv()?'on':''}">${v}</button>`).join('')}<button type="button" data-pgnf="0" class="${pgNFv()==='auto'?'on':''}">자동</button></div>
-<p class="note" style="margin:4px 0 0">${pgNFv()==='auto'?'자동: AI가 동작의 복잡도에 맞춰 동작마다 8~64프레임을 정해요(숨쉬기 16~32, 간식 24~48, 운동 48~64 등).':`기본 동작과 각 동작이 ${pgNF()}프레임으로 움직여요.`} AI는 먼저 전체 미리보기 한 장을 보여 주고, 승인하면 ZIP 하나(폴더별 프레임)로 줘요. 프레임이 많을수록 부드럽지만 만드는 시간이 늘어요. 동작을 9개 이상 고르면 9번째는 자습을 시작할 때 한 번(책상·의자 준비), 10번째는 자습 중 계속 반복(공부하기)돼요. 빠르기(초당 프레임)는 AI가 동작마다 정해요.</p></div>
+<span style="margin-top:8px">동작당 프레임</span><div class="pgna">${PG_FOPT.map(v=>`<button type="button" data-pgnf="${v}" class="${v===pgNFv()?'on':''}">${v===1?'정적(1장)':v}</button>`).join('')}<button type="button" data-pgnf="0" class="${pgNFv()==='auto'?'on':''}">자동</button></div><label class="pgnfc"><span>직접 입력</span><input type="number" inputmode="numeric" min="1" max="${PG_FMAX}" step="1" data-pgnfc value="${pgNFv()==='auto'?'':pgNF()}" placeholder="예: 200"><small>프레임 수 제한 없음(기기 메모리만큼)</small></label>
+<p class="note" style="margin:4px 0 0">${pgNFv()==='auto'?'자동: AI가 동작의 복잡도에 맞춰 동작마다 8~64프레임을 정해요(숨쉬기 16~32, 간식 24~48, 운동 48~64 등). 더 길게 원하면 직접 입력하세요.':pgNF()===1?'정적 EGO: 기본 동작과 각 동작이 그림 한 장(1프레임)씩이에요. 움직이지 않고 상황마다 그림이 바뀌어요.':`기본 동작과 각 동작이 ${pgNF()}프레임으로 움직여요.`} AI는 먼저 전체 미리보기 한 장을 보여 주고, 승인하면 ZIP 하나(폴더별 프레임)로 줘요. 프레임이 많을수록 부드럽지만 만드는 시간이 늘어요. 동작을 9개 이상 고르면 9번째는 자습을 시작할 때 한 번(책상·의자 준비), 10번째는 자습 중 계속 반복(공부하기), 11번째는 자습을 끝낼 때 한 번(마무리)이에요. 빠르기(초당 프레임)는 AI가 동작마다 정해요.</p></div>
 <label class="pgf"><span>캐릭터 설명 <small>비워 두면 AI가 알아서 만들어요</small></span><textarea data-pgk="con" rows="2" placeholder="예) 새벽 공원을 달리는 은발의 기사. 차분하지만 지는 건 싫어함">${a(D.con)}</textarea></label>
 <div class="pgf"><span>② AI 명령문 복사</span><button type="button" class="pgbig pri" data-pgcp="all">📋 명령문 한 번에 복사 (글 + 그림)</button>
 <p class="note" style="margin:4px 0 0">ChatGPT·Gemini처럼 글과 그림을 함께 만드는 AI에 붙여넣으세요. 그림은 한 장씩(총 ${pgImgList(true).total}장) 나와요. 한 장이 나오면 "next"라고 보내 다음 장을 받으세요.</p>
@@ -3572,7 +3614,7 @@ function pgEdHtml(){const D=PG_ED;const N=pgNA();const a=v=>esc(v||'');const F=D
 ${D.pmsg?`<p class="pgok">✓ ${esc(D.pmsg)}</p>`:''}${(D.pbad||[]).length?`<div class="pgbad"><b>⚠ 형식 문제 ${D.pbad.length}개</b><ul>${D.pbad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button type="button" data-pgcp="fix">📋 AI에게 고쳐 달라는 말 복사</button></div>`:''}
 <p class="note" style="margin:4px 0 0">이름·대사·동작 이름·동작 대사·터치 반응은 AI 답으로만 들어가요. 바꾸려면 AI에게 다시 받거나 "직접 붙여넣기·고치기"에서 답을 고치세요.</p></div>
 <div class="pgf"><span>④ AI가 만든 그림 넣기 <small>받은 순서대로 여러 장을 한 번에 골라도 돼요</small></span><div class="pgup2"><button type="button" class="pgbig" data-pgup="multi">🖼 그림 고르기</button><button type="button" class="pgbig" data-pgup="zip">📦 ZIP 넣기</button></div><p class="note" style="margin:2px 0 0">AI가 준 ZIP 파일을 여러 개 한 번에 골라도 돼요. 파일 이름(01_base, 03_idle_p1, 04_action01_p1…)을 보고 알아서 제자리에 넣어요.</p>
-<p class="pgok${D.fr[0]?'':' no'}">${esc(pgStat())}</p><label class="pgchk"><input type="checkbox" data-pggif${D.gif?' checked':''}> 🎞 GIF 모드: 상황별 GIF를 칸마다 넣으면 GIF 그대로 재생(도트로 바꾸지 않음)</label>${D.gif?`<p class="note" style="margin:0 0 6px">기본 동작·동작 1~10(9 자습 시작, 10 자습 반복)·회전 칸의 "＋" 버튼으로 GIF를 하나씩 넣으세요. "그림 고르기"로 여러 GIF를 한 번에 고르면 기본 동작 → 동작 순서로 들어가요. 재생 속도는 GIF 속도 그대로, 투명·초록 배경은 지우고 풍경 배경은 그대로 둬요. 글(이름·대사)은 AI 답이 없으면 기본값으로 저장돼요.</p>`:''}<label class="pgchk"><input type="checkbox" data-pgone${pgOne()?' checked':''}> 사진 1장 = 프레임 1개 (자홍 격자선이 있는 시트만 칸으로 나눔)</label><p class="note" style="margin:2px 0 0">그림은 내용을 보고 알아서 나눠 넣어요: 4×4 캐릭터 → 기본 동작·동작 순서대로, 초록 줄로 나뉜 4×4 풍경 → 배경, 5자세 한 줄 → 기본 자세. 기본 자세 그림이 없으면 기본 동작 1번 그림을 써요(있으면 말하기·눈 깜빡임이 생겨요).</p>${D.msg?`<p class="note" style="margin:2px 0 0">${esc(D.msg)}</p>`:''}${D.busy?`<p class="note pgbusy">${esc(D.busy)}</p>`:''}
+<p class="pgok${D.fr[0]?'':' no'}">${esc(pgStat())}</p><label class="pgchk"><input type="checkbox" data-pggif${D.gif?' checked':''}> 🎞 GIF 모드: 상황별 GIF를 칸마다 넣으면 GIF 그대로 재생(도트로 바꾸지 않음)</label>${D.gif?`<p class="note" style="margin:0 0 6px">기본 동작·동작 1~11(9 자습 시작, 10 자습 반복, 11 자습 마무리)·회전 칸의 "＋" 버튼으로 GIF를 하나씩 넣으세요. "그림 고르기"로 여러 GIF를 한 번에 고르면 기본 동작 → 동작 순서로 들어가요. 재생 속도는 GIF 속도 그대로, 투명·초록 배경은 지우고 풍경 배경은 그대로 둬요. 글(이름·대사)은 AI 답이 없으면 기본값으로 저장돼요.</p>`:''}<label class="pgchk"><input type="checkbox" data-pgone${pgOne()?' checked':''}> 사진 1장 = 프레임 1개 (자홍 격자선이 있는 시트만 칸으로 나눔)</label><p class="note" style="margin:2px 0 0">그림은 내용을 보고 알아서 나눠 넣어요: 4×4 캐릭터 → 기본 동작·동작 순서대로, 초록 줄로 나뉜 4×4 풍경 → 배경, 5자세 한 줄 → 기본 자세. 기본 자세 그림이 없으면 기본 동작 1번 그림을 써요(있으면 말하기·눈 깜빡임이 생겨요).</p>${D.msg?`<p class="note" style="margin:2px 0 0">${esc(D.msg)}</p>`:''}${D.busy?`<p class="note pgbusy">${esc(D.busy)}</p>`:''}
 ${pgRowsHtml()}<div class="pgrow"><label>배경 지우기 <select data-pgk="tol"><option value="1"${D.tol==1?' selected':''}>약하게</option><option value="2"${D.tol==2?' selected':''}>보통</option><option value="3"${D.tol==3?' selected':''}>강하게</option></select></label></div></div>
 <div class="pgpv"><div class="pgst"><canvas class="pgbg" width="${PBW}" height="${PBH}"></canvas><span class="pgsp"></span></div>
 <div class="pgplays"><button type="button" data-pgplay="${PG_IDX}">▶ 기본 동작</button>${Array.from({length:N},(_,k)=>`<button type="button" data-pgplay="${k}">▶ ${esc((D.acts[k].n||'').trim()||'동작 '+(k+1))}</button>`).join('')}</div></div>
@@ -3601,7 +3643,7 @@ function pgPrevAct(k){const D=PG_ED;const sp=document.querySelector('#pego .pgsp
   clearInterval(PG_PV);sp.classList.remove('talk');sp.classList.add('pgpa');sp.style.setProperty('--act',`url(${u})`);sp.style.setProperty('--as',(fr.length*100)+'%');sp.style.setProperty('--ak',fr[0].width/D.F);let n=0;const stop=Math.max(fr.length*step*2.2,1500);const t0=performance.now();
   const tick=()=>{const i=n%fr.length;sp.style.setProperty('--ap',fr.length>1?(i/(fr.length-1)*100)+'%':'0%');n++;if(performance.now()-t0>stop){clearInterval(PG_PV);sp.classList.remove('pgpa');sp.classList.add('talk')}};tick();PG_PV=setInterval(tick,step)}
 async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];let Ht=0;
-  const NT=D.src.filter(Boolean).length+D.asrc.reduce((a,x)=>a+(x?x.length:0),0);const HF=D.HF=NT<=120?256:NT<=300?192:144;const hi=(m,s,kk,anc)=>pgFitS(m.cut,m.b,s*HF/F,Math.round(HF*(kk||1)),true,anc).img;/* 원본 그림은 배경만 */D.hconv=true;const auto=!D.src[0]&&(!D.fr[0]||D.fauto);const ms=c=>{const cut=D.gif&&c._gif&&pgIsBg(c)?pgKeepAll(c):pgCut(c,D.tol,!c._one);/* 낱장 사진은 떨어진 조각(칼 등)도 같이 */return {cut,b:pgMeasure(cut)}};
+  const NT=D.src.filter(Boolean).length+D.asrc.reduce((a,x)=>a+(x?x.length:0),0);const HF=D.HF=NT<=120?256:NT<=300?192:NT<=800?144:96;const hi=(m,s,kk,anc)=>pgFitS(m.cut,m.b,s*HF/F,Math.round(HF*(kk||1)),true,anc).img;/* 원본 그림은 배경만 */D.hconv=true;const auto=!D.src[0]&&(!D.fr[0]||D.fauto);const ms=c=>{const cut=D.gif&&c._gif&&pgIsBg(c)?pgKeepAll(c):pgCut(c,D.tol,!c._one);/* 낱장 사진은 떨어진 조각(칼 등)도 같이 */return {cut,b:pgMeasure(cut)}};
   D.busy='도트로 바꾸는 중…';renderPego(true);await pgTick();
   try{if(D.src[0]){const m=ms(D.src[0]);if(!m.b)throw '정면 그림에서 캐릭터를 찾지 못했어요. 배경 지우기를 "약하게"로 바꾸거나 초록 단색 배경 그림을 넣어 주세요.';const s=Math.min((F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',0,pgFitS(m.cut,m.b,s,F),0,hi(m,s)]);Ht=m.b.h*s;D.fauto=false;D.ffrac=m.b.h/m.cut.H}
     else if(D.fr[0]&&!auto){const b=pgBox(D.fr[0].data.filter((_,i)=>i%4===3),F,F);Ht=b?Math.max(8,b.h-2):F-3}
@@ -3616,7 +3658,8 @@ async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];l
     if(fit.length){const pal=pgPal(fit.map(x=>x[2].img),44);for(const x of fit){pgMap(x[2].img,pal);pgLine(x[2].img);if(x[0]==='f'){D.fr[x[1]]=x[2].img;D.hfr[x[1]]=x[4]}else{D.afr[x[1]][x[3]]=x[2].img;D.hafr[x[1]][x[3]]=x[4]}}}
     if(!D.src[3]&&(D.afr[PG_ROT]||[])[8]){D.fr[3]=D.afr[PG_ROT][8];D.hfr[3]=(D.hafr[PG_ROT]||[])[8]}if(!D.src[4]&&(D.afr[PG_ROT]||[])[16]){D.fr[4]=D.afr[PG_ROT][16];D.hfr[4]=(D.hafr[PG_ROT]||[])[16]}/* 옆·뒷모습은 회전 그림에서 */
     if(auto){const f0=(D.afr[PG_IDX]||[]).find(Boolean)||(D.afr.find(a=>a&&a.some(Boolean))||[]).find(Boolean);if(f0){D.fr[0]=pgCropBC(f0,F);D.fauto=true;const kk=(D.afr[PG_IDX]||[]).find(Boolean)?PG_IDX:D.afr.findIndex(a=>a&&a.some(Boolean));const jj=(D.afr[kk]||[]).findIndex(Boolean);D.hfr[0]=pgCropBC((D.hafr[kk]||[])[jj],HF)}}
-    if(D.bgsrc.length){D.bgfr=pgBgAll(D.bgsrc);D.bgpx=D.bgfr[0];D.hbg=D.bgsrc.map(pgBgHi)}D.err=''}catch(e){D.err=typeof e==='string'?e:'그림을 바꾸지 못했어요. 다른 그림으로 해 보세요.'}D.busy=''}
+    if(D.bgsrc.length){const fr=[],hb=[],many=D.bgsrc.length>48;for(let i=0;i<D.bgsrc.length;i++){const c=await pgUnpack(D.bgsrc[i]);fr.push(pgBgPx(c));const h=pgBgHi(c);hb.push(many?await pgCellPack(h):h);if(i%8===7){const pb=document.querySelector('#pego .pgbusy');if(pb)pb.textContent=`배경 바꾸는 중… ${i+1}/${D.bgsrc.length}`;await pgTick()}}
+      const pal=pgPal(fr,32);fr.forEach(f=>pgMap(f,pal));D.bgfr=fr;D.bgpx=fr[0];D.hbg=hb}D.err=''}catch(e){D.err=typeof e==='string'?e:'그림을 바꾸지 못했어요. 다른 그림으로 해 보세요.'}D.busy=''}
 /* ZIP 풀기(저장·deflate). ZIP 안의 ZIP도 2단계까지 */
 async function pgUnzip(f,depth=0){const b=new Uint8Array(await f.arrayBuffer()),dv=new DataView(b.buffer,b.byteOffset,b.byteLength);let e=-1;for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
   if(e<0)throw new Error('ZIP 파일이 아니에요');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out=[];const TY={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',bmp:'image/bmp'};
@@ -3646,14 +3689,14 @@ async function pgAddIn(files,U){const D=PG_ED;if(!D||!files.length)return;let L=
     D.busy='';if(!L.length){renderPego(true);toast('ZIP 안에서 그림을 찾지 못했어요');return}L.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))}else L=files.slice();
   /* ZIP 안이 폴더별(01_base/001.png, 04_hat_tip/001.png …)이면 폴더 = 한 칸, 폴더 안 그림 = 프레임 순서 */
   const dirs=[...new Set(L.filter(f=>f._z&&f._dir).map(f=>f._dir))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-  if(U==='multi'&&dirs.length>=2){const kw=d=>{const f=d.toLowerCase().split('/').pop();if(/rotat|turn|spin|회전/.test(f))return 'a'+PG_ROT;if(/background|(^|[^a-z])bg([^a-z]|$)|배경/.test(f))return 'bg';if(/idle|기본\s*동작|대기/.test(f))return 'a'+PG_IDX;if(/study[ _-]*(start|begin|ready)|자습\s*시작/.test(f))return 'a8';if(/study[ _-]*(loop|ing)?$|study[ _-]*loop|자습\s*(반복|중)/.test(f))return 'a9';
+  if(U==='multi'&&dirs.length>=2){const kw=d=>{const f=d.toLowerCase().split('/').pop();if(/rotat|turn|spin|회전/.test(f))return 'a'+PG_ROT;if(/background|(^|[^a-z])bg([^a-z]|$)|배경/.test(f))return 'bg';if(/idle|기본\s*동작|대기/.test(f))return 'a'+PG_IDX;if(/study[ _-]*(start|begin|ready)|자습\s*시작/.test(f))return 'a8';if(/study[ _-]*(end|finish|outro|done)|자습\s*(끝|마무리|종료)/.test(f))return 'a10';if(/study[ _-]*(loop|ing)?$|study[ _-]*loop|자습\s*(반복|중)/.test(f))return 'a9';
       const m=f.match(/(?:action|act|motion|동작)[ _\-]*0*(\d{1,2})/);if(m&&+m[1]>=1&&+m[1]<=PG_AMAX)return 'a'+(+m[1]-1);if(/base|pose|기본\s*자세/.test(f))return 0;return null};
     const map=new Map();dirs.forEach(d=>map.set(d,kw(d)));const used=new Set([...map.values()].filter(v=>v!=null));let nx=0;const nextA=()=>{while(nx<PG_AMAX&&used.has('a'+nx))nx++;const v=nx<PG_AMAX?'a'+nx:null;if(v){used.add(v);nx++}return v};
     dirs.forEach(d=>{if(map.get(d)==null)map.set(d,nextA())});
     const loose=L.filter(f=>!f._dir||map.get(f._dir)==null);let mx=0;const msgs=[];PG_FORCE1=true;
     try{for(const d of dirs){const t=map.get(d);if(t==null)continue;const fs=L.filter(f=>f._dir===d).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(t[0]==='a'&&t!=='a'+PG_ROT&&t!=='a'+PG_IDX)D.na=Math.max(+D.na||0,+t.slice(1)+1);if(t==='a'+PG_ROT)D.rot=true;if(typeof t==='string'&&t[0]==='a'&&t!=='a'+PG_ROT)mx=Math.max(mx,fs.length);
         await pgAddFiles(fs,t);if(D.msg)msgs.push(D.msg.replace(/^넣은 그림: /,''))}}finally{PG_FORCE1=false}
-    if(mx){const o=PG_FOPT.find(v=>v>=mx)||PG_FOPT[PG_FOPT.length-1];D.nf=o}if(loose.length){await pgAddFiles(loose,'multi');if(D.msg)msgs.push(D.msg.replace(/^넣은 그림: /,''))}
+    if(mx){const o=PG_FOPT.find(v=>v>=mx)||Math.min(mx,PG_FMAX);D.nf=o}if(loose.length){await pgAddFiles(loose,'multi');if(D.msg)msgs.push(D.msg.replace(/^넣은 그림: /,''))}
     D.msg=msgs.length?'넣은 그림: '+msgs.join(', '):'';renderPego(true);return}
   const NM=pgNoMap();const tag=U==='multi'?L.map(f=>pgSlotOf(f.name,f._z?NM:null)):[];/* 번호만으로 찾기는 ZIP에서 나온 그림만(사진첩 IMG_0003 같은 이름이 잘못 가지 않게) */
   if(!tag.some(x=>x!=null))return pgAddFiles(L,U);
@@ -3663,11 +3706,11 @@ async function pgAddIn(files,U){const D=PG_ED;if(!D||!files.length)return;let L=
 async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;const notes=[],warn=[];D.busy='그림을 나누는 중…';D.err='';renderPego(true);
   let reset=false,base=false;const NA0=pgNA();const slots=[PG_IDX,...Array.from({length:NA0},(_,k)=>k),...(D.rot?[PG_ROT]:[]),...Array.from({length:PG_AMAX-NA0},(_,k)=>NA0+k)];const firstEmpty=()=>slots.find(k=>!D.asrc[k].length&&!(D.afr[k]||[]).filter(Boolean).length);
   const nm=k=>k===PG_IDX?'기본 동작':k===PG_ROT?'회전':'동작 '+(k+1);const NF=pgNF(),NP=Math.ceil(NF/PG_KEY);const parts=k=>k===PG_ROT?Math.ceil(PG_RN/PG_KEY):NP;const have=k=>D.asrc[k].length||(D.afr[k]||[]).filter(Boolean).length;const cap=k=>k===PG_ROT?PG_RN:PG_FMAX,goal=k=>k===PG_ROT?PG_RN:NF;const chk=(k,n)=>{const want=k===PG_ROT?PG_KEY:Math.min(PG_KEY,NF);if(n>1&&n<want)warn.push(`${nm(k)}: 그림 한 장에서 ${n}장만 찾았어요(${want}장 필요)`)};const done=new Set(),tally=new Map();let bi=0,bgAcc=0,fi=0;
-  for(const f of files){fi++;if(files.length>3){const pb=document.querySelector('#pego .pgbusy');if(pb)pb.textContent=`그림 나누는 중… ${fi}/${files.length}`}try{if(pgIsGif(f)){/* GIF 한 개 = 한 칸(기본 동작·동작·자습·회전), 프레임·속도 그대로 */const G=await pgGifFrames(f);if(U==='bg'){D.bgsrc=G.frames.slice(0,32).map(x=>pgShrink(x,480));notes.push(`움직이는 배경 ${D.bgsrc.length}장(GIF)`);continue}
+  for(const f of files){fi++;if(files.length>3){const pb=document.querySelector('#pego .pgbusy');if(pb)pb.textContent=`그림 나누는 중… ${fi}/${files.length}`}try{if(pgIsGif(f)){/* GIF 한 개 = 한 칸(기본 동작·동작·자습·회전), 프레임·속도 그대로 */const G=await pgGifFrames(f);if(U==='bg'){D.bgsrc=[];for(const x of G.frames.slice(0,PG_FMAX))D.bgsrc.push(await pgCellPack(pgShrink(x,480)));notes.push(`움직이는 배경 ${D.bgsrc.length}장(GIF)`);continue}
         const k=typeof U==='string'&&U[0]==='a'?+U.slice(1):(U===0?PG_IDX:firstEmpty());if(k==null){warn.push(`${f.name}: 남는 GIF(칸이 다 찼어요)`);continue}
         const P=[];for(const x of G.frames){x._gif=1;const o=await pgCellPack(x);o._one=1;o._gif=1;P.push(o)}D.asrc[k]=P.slice(0,k===PG_ROT?PG_RN:PG_FMAX);D.afr[k]=[];D.apn[k]=99;D.alast[k]=1;if(k!==PG_ROT&&D.acts[k])D.acts[k].r=G.fps;if(k<PG_AMAX)D.na=Math.max(+D.na||0,k+1);tally.set(k,D.asrc[k].length);continue}
       const c=await pgLoadFile(f);await pgTick();
-      if(U==='bg'&&files.length>1){/* 배경 프레임을 한 장씩 여러 장 */if(!bgAcc){D.bgsrc=[];bgAcc=1}if(D.bgsrc.length<32)D.bgsrc.push(pgShrink(c,480));continue}
+      if(U==='bg'&&files.length>1){/* 배경 프레임을 한 장씩 여러 장 */if(!bgAcc){D.bgsrc=[];bgAcc=1}if(D.bgsrc.length<PG_FMAX)D.bgsrc.push(await pgCellPack(pgShrink(c,480)));continue}
       if(U==='bg'){const S0=pgIsBg(c)?{bg:1}:pgSheet(c,D.tol);D.bgsrc=S0.bgs||[c];notes.push(S0.bgs?`움직이는 배경 ${S0.bgs.length}장`:'배경');continue}
       if(typeof U==='number'&&U>0){D.src[U]=c;notes.push(PG_SLOTS[U]);continue}
       const explicit=typeof U==='string'&&U[0]==='a'?'act':U===0?'base':'';
@@ -3690,7 +3733,7 @@ async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;con
   D.msg=(notes.length?'넣은 그림: '+notes.join(', '):'')+(warn.length?(notes.length?' · ':'')+'⚠ '+warn.join(' / '):'');
   try{await pgConvAll()}catch(e){D.err='그림을 도트로 바꾸지 못했어요. 다른 그림으로 해 보세요.';D.busy=''}renderPego(true)}
 const pgFile=(()=>{let i=null;return ()=>{if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.hidden=true;document.body.appendChild(i);
-  i.addEventListener('change',()=>{const fs=[...i.files];i.value='';if(PG_ED&&fs.length)pgAddIn(fs,PG_UP==='zip'?'multi':PG_UP)})}i.multiple=PG_UP==='multi'||PG_UP==='zip'||String(PG_UP)[0]==='a';i.accept=PG_UP==='zip'?'.zip,application/zip,application/x-zip-compressed':'image/*';return i}})();
+  i.addEventListener('change',()=>{const fs=[...i.files];i.value='';if(PG_ED&&fs.length)pgAddIn(fs,PG_UP==='zip'?'multi':PG_UP)})}i.multiple=PG_UP==='multi'||PG_UP==='zip'||PG_UP==='bg'||String(PG_UP)[0]==='a';i.accept=PG_UP==='zip'?'.zip,application/zip,application/x-zip-compressed':'image/*';return i}})();
 const pgLines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>s.slice(0,60)).slice(0,6);
 async function pgSave(){const D=PG_ED;if(!D||D.busy)return;D.n=(D.n||'').trim()||'나의 EGO';const q=pgQ(D.qt);
   if(!D.fr[0]){D.err='캐릭터 그림이 없어요. 기본 동작(4×4) 그림이나 기본 자세(5자세 한 줄) 그림을 넣어 주세요.';renderPego(true);const e=document.querySelector('.pgerr');if(e)e.scrollIntoView({block:'center'});return}
@@ -3699,21 +3742,23 @@ async function pgSave(){const D=PG_ED;if(!D||D.busy)return;D.n=(D.n||'').trim()|
   const IF=(D.afr[PG_IDX]||[]).filter(Boolean).slice(0,PG_FMAX);const all=IF.concat(...AL.map(m=>m.f));
   /* 그림 띠: 16칸씩 가로로 놓고 줄을 바꿔 가며 [기본 동작 프레임들][동작1 프레임들]… 순서대로 (프레임이 많아도 캔버스가 너무 길어지지 않게) */
   /* 그림 띠(al:3): 동작마다 [16칸 × 줄] 덩어리를 위에서 아래로 쌓음. 덩어리마다 칸 크기가 다를 수 있음(넓힌 캔버스) */
-  const S=D.F;let act='';const BL=[IF,...AL.map(m=>m.f)].filter(f=>f.length);if(BL.length){const W=Math.max(...BL.map(f=>f[0].width))*PG_COLS;let H=0;BL.forEach(f=>H+=f[0].width*Math.ceil(f.length/PG_COLS));const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');let y=0;
-    BL.forEach(f=>{const z=f[0].width;f.forEach((im,j)=>x.putImageData(im,(j%PG_COLS)*z,y+Math.floor(j/PG_COLS)*z));y+=z*Math.ceil(f.length/PG_COLS)});act=c.toDataURL('image/png')}
+  const S=D.F;let act='';const BL=[IF,...AL.map(m=>m.f)].filter(f=>f.length);let AC=PG_COLS;if(BL.length){const ZM=Math.max(...BL.map(f=>f[0].width));const hOf=C=>BL.reduce((a,f)=>a+f[0].width*Math.ceil(f.length/C),0);while(hOf(AC)>PG_CVH&&(AC+PG_COLS)*ZM<=PG_CVH)AC+=PG_COLS;
+    if(hOf(AC)>PG_CVH){D.err=`프레임이 너무 많아서(모두 ${all.length}장) 그림 한 장에 담을 수 없어요. 캐릭터 칸 크기를 줄이거나 몇 동작의 프레임을 줄여 주세요.`;renderPego(true);return}
+    const W=ZM*AC;let H=hOf(AC);const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');let y=0;
+    BL.forEach(f=>{const z=f[0].width;f.forEach((im,j)=>x.putImageData(im,(j%AC)*z,y+Math.floor(j/AC)*z));y+=z*Math.ceil(f.length/AC)});act=c.toDataURL('image/png')}
   const RF=D.rot?(D.afr[PG_ROT]||[]).filter(Boolean).slice(0,PG_RN):[];let rot='';if(RF.length){const S2=D.F,c=document.createElement('canvas');c.width=S2*PG_COLS;c.height=S2*Math.ceil(RF.length/PG_COLS);const x=c.getContext('2d');RF.forEach((im,j)=>x.putImageData(im,(j%PG_COLS)*S2,Math.floor(j/PG_COLS)*S2));rot=c.toDataURL('image/png')}
   /* 원본 그림 묶음(설정에서 "원본 그림으로" 볼 때) — 새로 바꾼 칸은 새 그림, 안 바꾼 칸은 예전 원본을 그대로 */
   const O=D.hold,HF=D.HF||(O&&O.hfs)||0,io0=O&&O.idl&&O.idl.f>0?1:0;const wp=c=>{const u=c.toDataURL('image/webp',.88);return u.startsWith('data:image/webp')?u:c.toDataURL('image/png')};
-  const grid=(fr,C)=>{const z=fr[0].width;const c=document.createElement('canvas');c.width=z*C;c.height=z*Math.ceil(fr.length/C);const x=c.getContext('2d');fr.forEach((im,j)=>x.putImageData(im,(j%C)*z,Math.floor(j/C)*z));return wp(c)};
+  const grid=(fr,C)=>{const z=fr[0].width;while(z*Math.ceil(fr.length/C)>PG_CVH&&z*(C+1)<=PG_CVH)C++;const c=document.createElement('canvas');c.width=z*C;c.height=z*Math.ceil(fr.length/C);const x=c.getContext('2d');fr.forEach((im,j)=>x.putImageData(im,(j%C)*z,Math.floor(j/C)*z));return wp(c)};
   const hblk=k=>{const f=(D.hafr[k]||[]).filter(Boolean).slice(0,PG_FMAX);if(D.hre.has(k))return f.length&&f[0].width>=HF?grid(f,PG_HC8):'';if(!O||!O.hact||O.hfs!==HF)return '';return k===PG_IDX?(io0?O.hact[0]||'':''):(O.hact[io0+k]||'')};
   let hspr='',hact=[],hrot='',hbg='';
   if(HF){const H0=D.hfr[0];if(H0&&H0.width===HF){const H=[0,1,2,3,4].map(i=>D.hfr[i]&&D.hfr[i].width===HF?D.hfr[i]:H0);const c=document.createElement('canvas');c.width=HF;c.height=HF*5;const x=c.getContext('2d');H.forEach((f,i)=>x.putImageData(f,0,i*HF));hspr=wp(c)}else if(O&&O.hfs===HF)hspr=O.hspr||'';
     if(hspr){if(IF.length)hact.push(hblk(PG_IDX));for(let k=0;k<pgNA();k++)if((D.afr[k]||[]).filter(Boolean).length)hact.push(hblk(k));if(hact.some(x=>!x))hact=[];
       if(RF.length){const HR=(D.hafr[PG_ROT]||[]).filter(Boolean).slice(0,PG_RN);hrot=D.hre.has(PG_ROT)?(HR.length===RF.length&&HR[0].width===HF?grid(HR,PG_HC8):''):(O&&O.hfs===HF?O.hrot||'':'')}
 }}
-  if(D.hbg&&D.hbg.length){const c=document.createElement('canvas'),w=PBW*4,h=PBH*4;c.width=w;c.height=h*D.hbg.length;const x=c.getContext('2d');D.hbg.forEach((b,i)=>x.drawImage(b,0,i*h));hbg=wp(c)}else if(O&&D.bgfr&&O.bf===D.bgfr.length)hbg=O.hbg||'';
-  const spr=pgSprite(D);const th=pgCv(D.fr[0]).toDataURL('image/png');let bg='';if(D.bgfr.length){const c=document.createElement('canvas');c.width=PBW;c.height=PBH*D.bgfr.length;const x=c.getContext('2d');D.bgfr.forEach((f,i)=>x.putImageData(f,0,i*PBH));bg=c.toDataURL('image/png')}const tq={};PG_TQ.forEach(([k])=>tq[k.slice(1)]=pgLines(D[k]));
-  const e=cleanPego({list:[{id:old?old.id:'p'+Date.now().toString(36),n:D.n,r:(D.r||'').trim(),i:(D.i||'').trim(),bgn:(D.bgn||'').trim(),q:q.slice(0,24),spr,th,bg,act,acts:AL.map(m=>({n:m.n,q:m.q,f:m.f.length,r:m.r,k:m.k,st:m.st})),idl:{n:(D.acts[PG_IDX].n||'').trim(),f:IF.length,k:IF.length?IF[0].width/D.F:1,r:pgClamp(D.acts[PG_IDX].r,2,60,8)},as:PG_KEY,al:3,gif:!!D.gif,nf:pgNF(),rot,rf:RF.length,hspr,hact,hrot,hbg,hfs:hspr?HF:0,fs:S,ff:D.ffrac||0,bf:Math.max(1,D.bgfr.length),bgr:D.bgr,tq,bgc:pgColors(D),fx:D.fx,at:today(),v:(old?old.v:0)+1,pub:old?old.pub:'',src:old?old.src:''}]}).list[0];
+  if(D.hbg&&D.hbg.length){const w=PBW*4,h=PBH*4,L=pgBgL(D.hbg.length,h);const c=document.createElement('canvas');c.width=w*L.cols;c.height=h*L.rows;const x=c.getContext('2d');for(let i=0;i<D.hbg.length;i++){const b=D.hbg[i];const im=b&&b.blob?await createImageBitmap(b.blob):b;x.drawImage(im,Math.floor(i/L.rows)*w,(i%L.rows)*h);if(im!==b)try{im.close()}catch(e){}}hbg=wp(c)}else if(O&&D.bgfr&&O.bf===D.bgfr.length)hbg=O.hbg||'';
+  const spr=pgSprite(D);const th=pgCv(D.fr[0]).toDataURL('image/png');let bg='';if(D.bgfr.length){const L=pgBgL(D.bgfr.length,PBH);const c=document.createElement('canvas');c.width=PBW*L.cols;c.height=PBH*L.rows;const x=c.getContext('2d');D.bgfr.forEach((f,i)=>x.putImageData(f,Math.floor(i/L.rows)*PBW,(i%L.rows)*PBH));bg=c.toDataURL('image/png')}const tq={};PG_TQ.forEach(([k])=>tq[k.slice(1)]=pgLines(D[k]));
+  const e=cleanPego({list:[{id:old?old.id:'p'+Date.now().toString(36),n:D.n,r:(D.r||'').trim(),i:(D.i||'').trim(),bgn:(D.bgn||'').trim(),q:q.slice(0,24),spr,th,bg,act,acts:AL.map(m=>({n:m.n,q:m.q,f:m.f.length,r:m.r,k:m.k,st:m.st})),idl:{n:(D.acts[PG_IDX].n||'').trim(),f:IF.length,k:IF.length?IF[0].width/D.F:1,r:pgClamp(D.acts[PG_IDX].r,2,60,8)},as:PG_KEY,al:3,ac:AC,gif:!!D.gif,nf:pgNF(),rot,rf:RF.length,hspr,hact,hrot,hbg,hfs:hspr?HF:0,fs:S,ff:D.ffrac||0,bf:Math.max(1,D.bgfr.length),bgr:D.bgr,tq,bgc:pgColors(D),fx:D.fx,at:today(),v:(old?old.v:0)+1,pub:old?old.pub:'',src:old?old.src:''}]}).list[0];
   if(!e||!e.spr){D.err='EGO를 만들지 못했어요. 그림이 너무 크면 동작 수를 줄여 보세요.';renderPego(true);return}
   if(old)PEGO.list[PEGO.list.indexOf(old)]=e;else PEGO.list.push(e);PEGO.cur=e.id;PEGO.on=true;PG_ED=null;PG_HC={};applyPegoOpt();savePego();pgImgSave(e);
   try{const l=e.q.find(x=>x[0]!=='(');petBubble=l?`"${l}" -${e.n}-`:''}catch(x){}renderPet();renderPego(true);toast(`${e.n} EGO가 형성됐어요!`);setTimeout(pgWarm,300);
@@ -3733,7 +3778,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('#pego bu
   if(ds.pgcancel!=null){PG_ED=null;renderPego(true);return}
   if(ds.pgsave!=null){pgSave();return}
   if(ds.pgna!=null){PG_ED.na=+ds.pgna;renderPego(true);return}
-  if(ds.pgnf!=null){PG_ED.nf=+ds.pgnf;renderPego(true);return}
+  if(ds.pgnf!=null){PG_ED.nf=+ds.pgnf;renderPego(true);return}if(ds.pgnfc!=null)return;
   if(ds.pgpaste!=null){pgPasteNow();return}
   if(ds.pgup!=null){if(PG_ED.busy)return;const u=ds.pgup;PG_UP=u==='bg'||u==='multi'||u==='zip'||u[0]==='a'?u:+u;pgFile().click();return}
   if(ds.pgplay!=null){pgPrevAct(+ds.pgplay);return}
@@ -3753,34 +3798,38 @@ document.addEventListener('change',async ev=>{const t=ev.target;if(!t.dataset||!
 
 /* ---- 동작 재생: 동작마다 초당 프레임, 가만히 있을 땐 기본 동작 반복 ---- */
 let PG_A={k:null},PG_PN=0;
-function pgClear(){const el=hsEl();if(el){el.classList.remove('pgact','actm');el.style.removeProperty('--ak')}}
+function pgClear(){const el=hsEl();if(el){el._pgu='';el.classList.remove('pgact','actm');el.style.removeProperty('--ak')}}
 function pgStop(){clearInterval(PG_A.tm);PG_A={k:null};pgClear()}
 function pgStart(k,S,ms,force,eid,loop){clearInterval(PG_A.tm);PG_A={k,S,f:0,until:ms?Date.now()+ms:0,force,eid,loop:!!loop};
-  const step=()=>{const A=PG_A;if(A.until&&Date.now()>A.until){pgStop();return}const el=hsEl();
+  const step=()=>{const A=PG_A;if(A.k==null||A.S!==S)return;if(A.until&&Date.now()>A.until){pgStop();return}const el=hsEl();
     const busy=!el||HROT%360||(el.classList.contains('zz')&&!(typeof SRUN!=='undefined'&&SRUN))||(!A.force&&HTALK_U>Date.now())||document.hidden||!el.getClientRects().length;
     if(busy){if(A.k!==-1&&!A.loop){pgStop();return}pgClear();return}
-    el.classList.remove('talk','blink');el.classList.add('pgact');el.classList.toggle('actm',S.n<=1);el.style.setProperty('--act',`url(${S.url})`);el.style.setProperty('--as',(S.n*100)+'%');el.style.setProperty('--ak',S.k||1);
-    el.style.setProperty('--ap',(S.n>1?(A.f%S.n)/(S.n-1)*100:0)+'%');A.f++};
-  step();PG_A.tm=setInterval(step,S.n>1?1000/S.fps:420)}
+    el.classList.remove('talk','blink');el.classList.add('pgact');el.classList.toggle('actm',S.n<=1&&!pgStatic());const i=S.n>1?A.f%S.n:0,P=S.parts?S.parts[Math.floor(i/S.ch)]:S,li=S.parts?i%S.ch:i;if(el._pgu!==P.url){el._pgu=P.url;el.style.setProperty('--act',`url(${P.url})`);el.style.setProperty('--as',(P.n*100)+'%')}el.style.setProperty('--ak',S.k||1);
+    el.style.setProperty('--ap',(P.n>1?li/(P.n-1)*100:0)+'%');A.f++};
+  const me=PG_A;step();if(PG_A===me)PG_A.tm=setInterval(step,S.n>1?1000/S.fps:420)}
 function pgPlay(k,ms,force){const e=pegoCur();if(!e||!e.act||!e.acts[k]||HROT%360)return false;const my=++PG_PN;HACT_U=Date.now()+ms;if(!force)HTALK_U=0;
   pgActStrip(e,k).then(S=>{if(!S||my!==PG_PN)return;pgStart(k,S,Math.max(ms,S.n/S.fps*1000),force,e.id)});return true}
 const pgRandK=e=>{const L=e.acts.map((a,i)=>a.st?-1:i).filter(i=>i>=0);return L.length?L[Math.floor(Math.random()*L.length)]:-1};const pgStK=(e,st)=>e?e.acts.findIndex(a=>a.st===st):-1;
 function hsAct(ms){const e=pegoCur();const k=e&&e.act?pgRandK(e):-1;if(k>=0&&pgPlay(k,Math.max(1800,ms)))return;hsAct0(ms)}
-const pgLoopMs=(e,k)=>{const a=e.acts[k];return a?Math.max(2400,a.f/(a.r||12)*1000*2):2400};
+const pgLoopMs=(e,k)=>{const a=e.acts[k];return a?Math.max(a.f<=1?3000:2400,a.f/(a.r||12)*1000*2):2400};
+function pgStatic(){const e=pegoCur();return !!e&&e.nf===1}
+const pgOnceMs=a=>a.f<=1?2800:Math.max(1200,a.f/(a.r||12)*1000);
 setInterval(()=>{const e=pegoCur();if(!e||!e.acts.length||!e.act||document.hidden||Date.now()<HACT_U||Date.now()<HTALK_U||HROT%360||(PG_A.k!=null&&PG_A.k!==-1))return;const el=hsEl();if(!el||el.classList.contains('zz')||!el.getClientRects().length)return;
   if(typeof SRUN!=='undefined'&&SRUN)return;if(Math.random()<.3){const k=pgRandK(e);if(k>=0)pgPlay(k,pgLoopMs(e,k))}},9000);
 /* 기본 동작: 다른 동작이 없을 때 계속 */
-setInterval(()=>{const e=pegoCur();const study=typeof SRUN!=='undefined'&&!!SRUN;const sk=study?pgStK(e,2):-1;
+setInterval(()=>{const e=pegoCur();const study=typeof SRUN!=='undefined'&&!!SRUN&&!SRUN.end;const sk=study?pgStK(e,2):-1;
   if(PG_A.loop&&(!e||PG_A.eid!==e.id||PG_A.k!==sk)){pgStop();return}if(PG_A.k===-1&&(!e||PG_A.eid!==e.id||!e.idl.f||sk>=0)){pgStop();return}
   if(PG_A.k!=null||!e||!e.act)return;const el=hsEl();if(!el||!el.getClientRects().length)return;const my=PG_PN;
   if(sk>=0){if(Date.now()<HACT_U)return;pgActStrip(e,sk).then(S=>{if(S&&PG_A.k==null&&my===PG_PN)pgStart(sk,S,0,false,e.id,true)});return}
   if(!e.idl.f)return;pgActStrip(e,-1).then(S=>{if(S&&PG_A.k==null&&my===PG_PN)pgStart(-1,S,0,false,e.id)})},700);
-function pgStudyIntro(){const e=pegoCur();const k=pgStK(e,1);if(!e||k<0||!e.act)return;const a=e.acts[k];pgStop();pgPlay(k,Math.max(1200,a.f/(a.r||12)*1000),true)}
+function pgStudyIntro(){const e=pegoCur();const k=pgStK(e,1);if(!e||k<0||!e.act)return;const a=e.acts[k];pgStop();pgPlay(k,pgOnceMs(a),true)}
+/* 자습 끝내기: 11번(마무리) 동작을 한 번 보여 주고 나서 끝냄. 없으면 0 */
+function pgStudyOutro(){const e=pegoCur();const k=pgStK(e,3);if(!e||k<0||!e.act)return 0;const a=e.acts[k];const ms=pgOnceMs(a);pgStop();pgPlay(k,ms,true);if(a.q)pgSay(a.q,true);return ms}
 function pgSay(t,acting){const e=pegoCur();if(!e||!t)return;t=String(t).trim();petBubble=t[0]==='('?pgAct(t):`"${t.replace(/^["“]|["”]$/g,'')}" -${e.n}-`;HPB_LAST=petBubble;renderPet();
   clearTimeout(petTimer);petTimer=setTimeout(()=>{petBubble='';renderPet()},Math.min(7000,2200+petBubble.length*70));if(!acting&&petBubble[0]!=='(')hsTalk(Math.min(3000,500+petBubble.length*55))}
 let PG_ZY=.5;
 document.addEventListener('pointerdown',ev=>{const s=ev.target.closest&&ev.target.closest('#petpoke');if(!s)return;const el=s.querySelector('.hs')||s;const r=el.getBoundingClientRect();PG_ZY=r.height?Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height)):.5},true);
-function petTap(){const e=pegoCur();petTap0();if(!e)return;const c=PETD.cur,now=Date.now(),T=e.tq||{};let mood='';try{mood=petState().mood}catch(x){}
+function petTap(){const e=pegoCur();if(e&&typeof SRUN!=='undefined'&&SRUN){if(SRUN.end)return;const k=pgStK(e,2);const l=k>=0?(e.acts[k].q||'').trim():'';if(l)pgSay(l,true);return}petTap0();if(!e)return;const c=PETD.cur,now=Date.now(),T=e.tq||{};let mood='';try{mood=petState().mood}catch(x){}
   if((+c.su||0)>now){if(!tapTimes.length&&T.a&&T.a.length)pgSay(pick(T.a));return}
   if(!tapTimes.length||mood==='sleep')return;
   const z=PG_ZY<.34?'h':PG_ZY<.67?'b':'l';const pool=T[z]||[];const k=e.act?pgRandK(e):-1;const al=k>=0?e.acts[k].q:'';
@@ -3827,6 +3876,8 @@ function voxDraw(cv,m,deg){if(m.ver!==3)return;if(cv.width!==m.VW||cv.height!==m
       const edgeO=m.d[hit]<1.6&&Math.abs(s)>.22;const o=hit*9+(edgeO?6:f>.55?0:f<-.55?3:6);const p=(y*VWm+u)*4;
       const tint=!edgeO&&(f<-.55||f>.55)?1:.94;px[p]=Math.min(255,col[o]*sh*tint);px[p+1]=Math.min(255,col[o+1]*sh*tint);px[p+2]=Math.min(255,col[o+2]*sh*tint);px[p+3]=255}}
   ctx.putImageData(img,0,0)}
+
+document.addEventListener('change',ev=>{const t=ev.target;if(!t||t.dataset==null||t.dataset.pgnfc==null||!PG_ED)return;const v=Math.round(+t.value);if(!(v>=1)){renderPego(true);return}PG_ED.nf=Math.min(PG_FMAX,v);renderPego(true)});
 
 /* v3.49 */
 /* ---- 처음 열면 기본 화면: 진행 중 루틴도 접어서 시작(입력 내용은 그대로) ---- */
@@ -3888,7 +3939,7 @@ document.addEventListener('change',ev=>{if(!ev.target.classList||!ev.target.clas
 setTimeout(applyStDim,0);
 const STIC={prev:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg>',next:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M15.6 5H18v14h-2.4zM4 5v14l10.5-7z"/></svg>',play:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M7 5v14l12-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>'};
 function studyStart(name,R){if(SRUN)return;closeStudySheet();try{petFs(false)}catch(e){}
-  SRUN=R?{...R,hb:Date.now()}:{name,t0:Date.now(),date:today(),hb:Date.now()};try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}
+  SRUN=R?{...R,hb:Date.now(),end:0}:{name,t0:Date.now(),date:today(),hb:Date.now()};try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}
   let o=$('study');if(!o){o=document.createElement('div');o.id='study';o.className='study';document.body.appendChild(o)}
   o.innerHTML=`<div class="stin"><div class="sttop"><span class="stname">📖 ${esc(name)}</span></div><div class="sttime" id="st-time">0:00:00</div><div class="stsub" id="st-sub">0분째 · 오늘 합계 ${stFmt(stSum(STUDY.d[today()]))}</div>
 <div class="stpet" id="st-pet"></div>
@@ -3916,16 +3967,19 @@ function stMedia(){if(!SRUN)return;let info=null;try{const j=stCall('mediaInfo')
 function stRecord(r,endT){const m=Math.floor((endT-r.t0)/60000);if(m<1)return 0;const before=stSum(STUDY.d[r.date]);STUDY.d[r.date]=STUDY.d[r.date]||{};STUDY.d[r.date][r.name]=(STUDY.d[r.date][r.name]||0)+Math.min(1440,m);saveStudy();
   const after=stSum(STUDY.d[r.date]);const gx=stXPday(after)-stXPday(before);return {m,gx,after}}
 function studyEnd(why){if(!SRUN)return;const r=SRUN;SRUN=null;try{localStorage.removeItem('wk-srun')}catch(e){}clearInterval(STT);clearInterval(STMI);clearInterval(STSHIFT);clearTimeout(STDIM);
-  const res=stRecord(r,Date.now());stCall('keepOn',false);stCall('dim',-1);try{if(STWL)STWL.release()}catch(e){}STWL=null;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+  const res=stRecord(r,r.end||Date.now());stCall('keepOn',false);stCall('dim',-1);try{if(STWL)STWL.release()}catch(e){}STWL=null;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
   const o=$('study');const pet=$('pet');const fs=$('petfs');if(pet&&fs){const pg=$('pego');if(pg)fs.insertBefore(pet,pg);else fs.appendChild(pet)}if(o){o.hidden=true;o.innerHTML=''}document.body.classList.remove('study-on');
   try{renderPet();renderHeader()}catch(e){}
   const msg=res?`📖 ${r.name} ${stFmt(res.m)} 기록했어요${res.gx?` · 경험치 +${res.gx}`:''}`:`📖 1분이 안 돼서 기록하지 않았어요`;STLAST=msg;if(why!=='bg')toast(msg)}
 let STLAST='';
+/* v3.69: 끝내기 → 11번(자습 마무리) 동작을 한 번 보여 준 뒤 종료. 시간은 누른 순간까지만 기록 */
+function stEndReq(why){if(!SRUN||SRUN.end)return;let ms=0;try{ms=PEGO.on?pgStudyOutro():0}catch(e){ms=0}if(!ms){studyEnd(why);return}
+  SRUN.end=Date.now();const b=$('st-end');if(b){b.disabled=true;b.textContent='마무리하는 중…'}setTimeout(()=>{if(SRUN&&SRUN.end)studyEnd(why)},ms+250)}
 /* 자습은 앱을 나가도(백그라운드·화면 끄기) 계속: 시간은 시작 시각 기준이라 돌아오면 그대로 이어짐 */
 function stSaveHb(){if(!SRUN)return;SRUN.hb=Date.now();try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stSaveHb();return}if(SRUN){stCall('keepOn',true);stTick();stMedia();stDim()}else if(STLAST){toast(STLAST);STLAST=''}});
 window.addEventListener('pagehide',stSaveHb);
-document.addEventListener('click',ev=>{if(!SRUN)return;const t=ev.target;if(t.closest('#st-end')){studyEnd('btn');return}
+document.addEventListener('click',ev=>{if(!SRUN)return;const t=ev.target;if(t.closest('#st-end')){stEndReq('btn');return}
   const m=t.closest('[data-stm]');if(m){const c=+m.dataset.stm;const B=stBr();if(B&&B.mediaCmd)stCall('mediaCmd',c===85?'toggle':c===87?'next':'prev');else stCall('mediaKey',c);STMUS=true;setTimeout(stMedia,500);setTimeout(stMedia,1500);stWake();return}
   if(t.closest('#st-perm')){stCall('mediaPermOpen');toast('목록에서 "운동 기록"을 찾아 허용해 주세요');return}});
 document.addEventListener('pointerdown',ev=>{if(SRUN&&ev.target.closest&&ev.target.closest('#study'))stWake()},true);
@@ -3934,7 +3988,7 @@ document.addEventListener('pointerdown',ev=>{if(SRUN&&ev.target.closest&&ev.targ
 (function(){try{const r=JSON.parse(localStorage.getItem('wk-srun')||'null');if(r&&r.t0&&r.name){if(Date.now()-r.t0<864e5){setTimeout(()=>{if(!SRUN)studyStart(r.name,r)},1300);return}
   localStorage.removeItem('wk-srun');const res=stRecord(r,Math.min(Date.now(),r.hb||r.t0));if(res)setTimeout(()=>toast(`📖 지난 자습 ${r.name} ${stFmt(res.m)}을 기록했어요`),1500)}}catch(e){}})();
 const _wkB349=window.wkBack;
-window.wkBack=function(){if(SRUN){if(confirm('자습을 끝내고 기록할까요?'))studyEnd('btn');return true}const o=$('stsheet');if(o&&!o.hidden){closeStudySheet();return true}if(pgBoardOpen()){PG_TAB='me';renderPego(true);return true}return _wkB349?_wkB349.apply(this,arguments):false};
+window.wkBack=function(){if(SRUN){if(confirm('자습을 끝내고 기록할까요?'))stEndReq('btn');return true}const o=$('stsheet');if(o&&!o.hidden){closeStudySheet();return true}if(pgBoardOpen()){PG_TAB='me';renderPego(true);return true}return _wkB349?_wkB349.apply(this,arguments):false};
 
 /* ---- EGO 게시판: 올리기 · 코드로 가져오기 · 가져간 사람 수 = 하트 ---- */
 let PG_TAB='me',PG_BS='dl',PG_BL=null,PG_BERR='',PG_MYDL={},PG_MYT=0;
@@ -3991,6 +4045,15 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('#pego bu
 
 /* 운동 설명을 펼치면 설명 맨 위(그림)부터 보이게 */
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-info]');if(!b)return;setTimeout(()=>{const card=document.querySelector('.flc .info,.flfs .info');if(card&&b.getAttribute('aria-expanded')!=='true'){}const i=document.querySelector('.flfs .info')||document.querySelector('#lift .info');if(i){const r=i.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)i.scrollIntoView({block:'start',behavior:'smooth'})}},80)});
+
+/* v3.69: 날짜가 바뀌면(자정) 메인 "오늘" 기록을 바로 새 날로. 저장 안 한 입력이 있으면 저장 뒤에 넘어감 */
+let DAYK=today();
+function dayRoll(){const t=today();if(t===DAYK)return;if(S&&S.dirty)return;const prev=DAYK;DAYK=t;
+  if(S.date===prev){S=blankS();try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}try{renderAll()}catch(e){}}
+  try{renderHistory()}catch(e){}try{renderHeader()}catch(e){}try{if(!$('v-diet').hidden)renderDiet()}catch(e){}}
+setInterval(dayRoll,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(dayRoll,50)});
+(function(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2);setTimeout(function tk(){dayRoll();setTimeout(tk,864e5)},m-n)})();
 
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
