@@ -574,6 +574,13 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 .petfs .pet .bubble,.study .pet .bubble{max-width:calc(100% - 40px);align-self:flex-start}
 .pgnfc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13px}.pgnfc input{width:96px;min-height:36px}.pgnfc small{color:var(--mute);font-size:12px}
 .pgvid{display:block;width:100%;margin-top:6px;min-height:40px;font-weight:600}
+.study{overflow-y:auto;align-items:safe center}
+.study .stin{margin:auto 0;padding-top:8px;padding-bottom:8px}
+@media (max-height:700px){.study .stin{gap:3px;padding-bottom:70px}.sttime{font-size:64px}.study .pet .stage{transform:scale(1.15);margin:8px auto 30px}
+  .stend{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;z-index:2;background:#000}.stmus button{width:46px;height:46px}}
+@media (max-height:560px){.sttime{font-size:48px;letter-spacing:1px}.stname{font-size:14px}.stsub{font-size:12px}.study .pet .stage{transform:scale(.9);margin:4px auto -13px}.study .pet .bubble{font-size:13px;padding:6px 10px}.stmus{margin-top:0}.stmus button{width:40px;height:40px;font-size:16px}.study .stin{padding-bottom:58px}.stend{min-height:38px}}
+@media (max-height:440px){.sttime{font-size:40px}.study .pet .stage{transform:scale(.72);margin:2px auto -36px}.stpet{margin:2px 0 0}.study .pet .bubble{font-size:12px;padding:4px 8px;margin-bottom:2px}}
+@media (max-height:360px){.study .pet .stage{transform:scale(.6);margin:0 auto -52px}.stsub{display:none}}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
