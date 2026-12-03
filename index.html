@@ -595,7 +595,16 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 .sdm7d i{display:block;width:100%;max-width:26px;min-height:2px;border-radius:5px 5px 2px 2px;background:var(--line)}
 .sdm7d.td i{background:var(--acc,#4a7dff)}.sdm7d b{font-weight:600;font-size:10px;color:var(--ink);min-height:12px;white-space:nowrap}
 .sdmtab{width:100%;border-collapse:collapse;font-size:13px}.sdmtab th{font-weight:600;color:var(--mute);font-size:12px;text-align:right;padding:4px 2px;border-bottom:1px solid var(--line)}
+.stmus .stperm{width:100%!important;height:auto!important;min-height:38px;border-radius:10px;font-size:13px;padding:6px 12px;border-style:dashed!important}
+.stph{display:block;font-size:11.5px;line-height:1.5;color:#8b93a1;text-align:left;word-break:keep-all}.stph[hidden]{display:none}.stph b{color:#cfd3da}
+.stmus .stpa{width:auto!important;height:auto!important;min-height:30px;border-radius:8px;font-size:12px;padding:2px 10px;margin-left:4px}
 .sdmtab td{text-align:right;padding:6px 2px;border-bottom:1px solid var(--line);white-space:nowrap}.sdmtab th:first-child,.sdmtab td:first-child{text-align:left;white-space:normal;word-break:keep-all}
+.stmi .stmt{min-width:0;flex:1}.stmi .stmt b,.stmi .stmt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-height:700px){.stmus{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 10px;max-width:380px}.stmi{flex:1 1 0;min-width:0;gap:8px}.stmi img{width:36px;height:36px;border-radius:6px}
+  .stmi .stmt b{font-size:13px}.stmi .stmt small{font-size:11px}.stmb{gap:6px;flex:none}.stmus .stmb button{width:36px!important;height:36px!important;font-size:14px}
+  .stmus .stperm{flex:1 1 100%;min-height:30px!important;font-size:12px!important;padding:2px 10px!important}.stph{display:none!important}}
+.study .pet .stage{transform:scale(var(--stps,1.45))!important;margin:6px auto calc(130px * (var(--stps,1.45) - 1) + 6px)!important}
+.study .stend{position:static!important;transform:none!important;margin-top:10px!important}.study .stin{padding-bottom:10px!important}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -3856,11 +3865,11 @@ function pgClear(){const el=hsEl();if(el){el._pgu='';el.classList.remove('pgact'
 function pgStop(){clearInterval(PG_A.tm);PG_A={k:null};pgClear()}
 function pgStart(k,S,ms,force,eid,loop){clearInterval(PG_A.tm);PG_A={k,S,f:0,until:ms?Date.now()+ms:0,force,eid,loop:!!loop};
   const step=()=>{const A=PG_A;if(A.k==null||A.S!==S)return;if(A.until&&Date.now()>A.until){pgStop();return}const el=hsEl();
-    const busy=!el||HROT%360||(el.classList.contains('zz')&&!(typeof SRUN!=='undefined'&&SRUN))||(!A.force&&HTALK_U>Date.now())||document.hidden||!el.getClientRects().length;
+    const busy=!el||HROT%360||(el.classList.contains('zz')&&!(typeof SRUN!=='undefined'&&SRUN))||(!A.force&&!A.loop&&HTALK_U>Date.now())||document.hidden||!el.getClientRects().length;
     if(busy){if(A.k!==-1&&!A.loop){pgStop();return}pgClear();return}
     el.classList.remove('talk','blink');el.classList.add('pgact');el.classList.toggle('actm',S.n<=1&&!pgStatic());const i=S.n>1?A.f%S.n:0,P=S.parts?S.parts[Math.floor(i/S.ch)]:S,li=S.parts?i%S.ch:i;if(el._pgu!==P.url){el._pgu=P.url;el.style.setProperty('--act',`url(${P.url})`);el.style.setProperty('--as',(P.n*100)+'%')}el.style.setProperty('--ak',S.k||1);
     el.style.setProperty('--ap',(P.n>1?li/(P.n-1)*100:0)+'%');A.f++};
-  const me=PG_A;step();if(PG_A===me)PG_A.tm=setInterval(step,S.n>1?1000/S.fps:420)}
+  PG_A.step=step;const me=PG_A;step();if(PG_A===me)PG_A.tm=setInterval(step,S.n>1?1000/S.fps:420)}
 function pgPlay(k,ms,force){const e=pegoCur();if(!e||!e.act||!e.acts[k]||HROT%360)return false;const my=++PG_PN;HACT_U=Date.now()+ms;if(!force)HTALK_U=0;
   pgActStrip(e,k).then(S=>{if(!S||my!==PG_PN)return;pgStart(k,S,Math.max(ms,S.n/S.fps*1000),force,e.id)});return true}
 const pgRandK=e=>{const L=e.acts.map((a,i)=>a.st?-1:i).filter(i=>i>=0);return L.length?L[Math.floor(Math.random()*L.length)]:-1};const pgStK=(e,st)=>e?e.acts.findIndex(a=>a.st===st):-1;
@@ -4028,7 +4037,7 @@ function studyStart(name,R){if(SRUN)return;closeStudySheet();try{petFs(false)}ca
   let o=$('study');if(!o){o=document.createElement('div');o.id='study';o.className='study';document.body.appendChild(o)}
   o.innerHTML=`<div class="stin"><div class="sttop"><span class="stname">📖 ${esc(name)}</span></div><div class="sttime" id="st-time">0:00:00</div><div class="stsub" id="st-sub">0분째 · 오늘 합계 ${stFmt(stSum(STUDY.d[today()]))}</div>
 <div class="stpet" id="st-pet"></div>
-<div class="stmus" id="st-mus" hidden><div class="stmi"><img id="st-art" alt="" hidden><div class="stmt"><b id="st-mt">음악</b><small id="st-ma"></small></div></div><div class="stmb"><button type="button" data-stm="88" aria-label="이전 곡">${STIC.prev}</button><button type="button" data-stm="85" aria-label="재생·일시정지" id="st-pp">${STIC.pause}</button><button type="button" data-stm="87" aria-label="다음 곡">${STIC.next}</button></div><button type="button" class="stperm" id="st-perm" hidden>🎵 곡 제목·앨범 그림 보기 허용</button></div>
+<div class="stmus" id="st-mus" hidden><div class="stmi"><img id="st-art" alt="" hidden><div class="stmt"><b id="st-mt">음악</b><small id="st-ma"></small></div></div><div class="stmb"><button type="button" data-stm="88" aria-label="이전 곡">${STIC.prev}</button><button type="button" data-stm="85" aria-label="재생·일시정지" id="st-pp">${STIC.pause}</button><button type="button" data-stm="87" aria-label="다음 곡">${STIC.next}</button></div><button type="button" class="stperm" id="st-perm" hidden>🎵 곡 제목 보기·이전/다음 곡 허용</button><small class="stph" id="st-ph" hidden>목록에 "운동 기록"이 회색이거나 켜지지 않으면: 설정 → 애플리케이션 → 운동 기록 → 오른쪽 위 ⋮ → <b>제한된 설정 허용</b> 후 다시 켜 주세요(플레이스토어 밖에서 설치한 앱이라 안드로이드가 막아 둠). <button type="button" class="stpa" id="st-appinfo">앱 정보 열기</button></small></div>
 <button type="button" class="stend" id="st-end">자습 끝내기</button></div>`;
   o.hidden=false;document.body.classList.add('study-on');const pet=$('pet');if(pet)$('st-pet').appendChild(pet);try{renderPet()}catch(e){}
   stCall('keepOn',true);if(!stBr()&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>STWL=w).catch(()=>{});stDim();
@@ -4043,11 +4052,11 @@ function stTick(){if(!SRUN)return;const sec=Math.floor((Date.now()-SRUN.t0)/1000
   if(sec%15===0||!SRUN.hb||Date.now()-SRUN.hb>15000){SRUN.hb=Date.now();try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}}}
 /* 지금 나오는 음악: 제목·가수·앨범 그림 (알림 접근 허용 필요), 없으면 버튼만 */
 function stMedia(){if(!SRUN)return;let info=null;try{const j=stCall('mediaInfo');if(j)info=JSON.parse(j)}catch(e){}const act=!!stCall('musicActive');
-  if(act||(info&&info.title))STMUS=true;const mb=$('st-mus');if(!mb)return;mb.hidden=!STMUS;if(!STMUS)return;
-  const pm=$('st-perm');if(pm)pm.hidden=!(info&&info.perm===false);
+  STMUS=!!stBr();const mb=$('st-mus');if(!mb)return;mb.hidden=!STMUS;if(!STMUS)return;
+  const noP=!!(info&&info.perm===false);const pm=$('st-perm');if(pm)pm.hidden=!noP;const ph=$('st-ph');if(ph)ph.hidden=!noP;
   const t=$('st-mt'),a=$('st-ma'),im=$('st-art'),pp=$('st-pp');
   if(info&&info.title){if(t)t.textContent=info.title;if(a)a.textContent=[info.artist,info.app].filter(Boolean).join(' · ');if(im){if(info.art&&info.art!==START){START=info.art;im.src=info.art}im.hidden=!info.art}}
-  else{if(t)t.textContent=act?'음악 재생 중':'음악 멈춤';if(a)a.textContent='';if(im)im.hidden=true}
+  else{if(t)t.textContent=noP?(act?'음악 재생 중':'음악'):act?'음악 재생 중':'재생 중인 음악 없음';if(a)a.textContent='';if(im)im.hidden=true}
   if(pp){const k=(info&&info.title?info.playing:act)?'pause':'play';if(pp.dataset.ic!==k){pp.dataset.ic=k;pp.innerHTML=STIC[k]}}}
 function stRecord(r,endT){const m=Math.floor((endT-r.t0)/60000);if(m<1)return 0;const before=stSum(STUDY.d[r.date]);STUDY.d[r.date]=STUDY.d[r.date]||{};STUDY.d[r.date][r.name]=(STUDY.d[r.date][r.name]||0)+Math.min(1440,m);saveStudy();
   const after=stSum(STUDY.d[r.date]);const gx=stXPday(after)-stXPday(before);return {m,gx,after}}
@@ -4065,8 +4074,8 @@ function stSaveHb(){if(!SRUN)return;SRUN.hb=Date.now();try{localStorage.setItem(
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stSaveHb();return}if(SRUN){stCall('keepOn',true);stTick();stMedia();stDim()}else if(STLAST){toast(STLAST);STLAST=''}});
 window.addEventListener('pagehide',stSaveHb);
 document.addEventListener('click',ev=>{if(!SRUN)return;const t=ev.target;if(t.closest('#st-end')){stEndReq('btn');return}
-  const m=t.closest('[data-stm]');if(m){const c=+m.dataset.stm;const B=stBr();if(B&&B.mediaCmd)stCall('mediaCmd',c===85?'toggle':c===87?'next':'prev');else stCall('mediaKey',c);STMUS=true;setTimeout(stMedia,500);setTimeout(stMedia,1500);stWake();return}
-  if(t.closest('#st-perm')){stCall('mediaPermOpen');toast('목록에서 "운동 기록"을 찾아 허용해 주세요');return}});
+  const m=t.closest('[data-stm]');if(m&&m.closest('#st-mus')){const c=+m.dataset.stm;const B=stBr();if(B&&B.mediaCmd)stCall('mediaCmd',c===85?'toggle':c===87?'next':'prev');else stCall('mediaKey',c);STMUS=true;setTimeout(stMedia,500);setTimeout(stMedia,1500);stWake();return}
+  if(t.closest('#st-perm')){stCall('mediaPermOpen');toast('목록에서 "운동 기록"을 켜 주세요. 회색으로 막혀 있으면 앱 정보 → ⋮ → 제한된 설정 허용 후 다시 켜기');return}if(t.closest('#st-appinfo')){stCall('appInfoOpen');return}});
 document.addEventListener('pointerdown',ev=>{if(SRUN&&ev.target.closest&&ev.target.closest('#study'))stWake()},true);
 /* 앱이 강제로 꺼졌던 경우: 마지막으로 살아 있던 시각까지 기록 */
 /* 앱이 꺼졌다 다시 켜져도 자습 중이었으면 그대로 이어서(24시간 넘으면 마지막으로 살아 있던 시각까지만 기록) */
@@ -4149,15 +4158,25 @@ function renderStudyMain(){const el=$('stmain');if(!el)return;const D=(typeof ST
   const td=today(),wk=new Set(stWeekKeys());const sub={};let tT=0,tW=0,tA=0;
   for(const k of keys){const o=D[k]||{};for(const n in o){const m=+o[n]||0;const r=sub[n]||(sub[n]={t:0,w:0,a:0,last:''});r.a+=m;tA+=m;if(wk.has(k)){r.w+=m;tW+=m}if(k===td){r.t+=m;tT+=m}if(k>r.last)r.last=k}}
   const rows=Object.entries(sub).sort((a,b)=>b[1].a-a[1].a);const L7=stLast7(),v7=L7.map(k=>stSum(D[k])),mx=Math.max(60,...v7);const dn=['일','월','화','수','목','금','토'];
-  el.innerHTML=`<div class="sdm${STMOPEN?' open':''}"><button type="button" class="sdmh" data-stm aria-expanded="${STMOPEN}"><span class="sdmt">📖 자습</span><span class="sdms"><b>오늘 ${stFmt(tT)}</b> · 이번 주 ${stFmt(tW)} · 누적 ${stFmt(tA)}</span><span class="sdmc">${STMOPEN?'▴':'▾'}</span></button>
+  el.innerHTML=`<div class="sdm${STMOPEN?' open':''}"><button type="button" class="sdmh" data-sdm aria-expanded="${STMOPEN}"><span class="sdmt">📖 자습</span><span class="sdms"><b>오늘 ${stFmt(tT)}</b> · 이번 주 ${stFmt(tW)} · 누적 ${stFmt(tA)}</span><span class="sdmc">${STMOPEN?'▴':'▾'}</span></button>
   ${STMOPEN?`<div class="sdmb"><div class="sdm7">${L7.map((k,i)=>{const d=new Date(k+'T00:00:00');return `<div class="sdm7d${k===td?' td':''}"><i style="height:${Math.round(v7[i]/mx*100)}%"></i><b>${v7[i]?stFmt(v7[i]).replace('시간','h').replace('분','m').replace(' ',''):''}</b><span>${dn[d.getDay()]}</span></div>`}).join('')}</div>
   <table class="sdmtab"><thead><tr><th>과목</th><th>오늘</th><th>이번 주</th><th>누적</th></tr></thead><tbody>${rows.map(([n,r])=>`<tr><td>${esc(n)}</td><td>${r.t?stFmt(r.t):'–'}</td><td>${r.w?stFmt(r.w):'–'}</td><td><b>${stFmt(r.a)}</b></td></tr>`).join('')}</tbody></table>
   <p class="note" style="margin:6px 0 0">${keys.length}일 기록 · 과목 ${rows.length}개</p></div>`:''}</div>`}
-document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-stm]');if(!b)return;STMOPEN=!STMOPEN;renderStudyMain()});
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest("[data-sdm]");if(!b)return;STMOPEN=!STMOPEN;renderStudyMain()});
 {const _u=update;update=function(){const r=_u.apply(this,arguments);try{renderStudyMain()}catch(e){}return r}}
 {const _s=saveStudy;saveStudy=function(){const r=_s.apply(this,arguments);try{renderStudyMain()}catch(e){}return r}}
 {const _f=foldAll;foldAll=function(){STMOPEN=false;const r=_f.apply(this,arguments);try{renderStudyMain()}catch(e){}return r}}
 setTimeout(()=>{try{renderStudyMain()}catch(e){}},0);
+
+/* v3.75 자습 중 EGO: 잠든 상태(zz·어두운 배경)로 보이지 않게 + 다시 그린 직후 바로 지금 프레임 */
+{const _ps=petState;petState=function(){const r=_ps.apply(this,arguments);if(typeof SRUN!=='undefined'&&SRUN&&r&&r.mood==='sleep')return {...r,mood:'happy'};return r}}
+{const _rp=renderPet;renderPet=function(){const r=_rp.apply(this,arguments);try{if(PG_A&&PG_A.step&&PG_A.k!=null){PG_A.f=Math.max(0,(PG_A.f||0)-1);PG_A.step()}}catch(e){}return r}}
+/* 자습 화면 맞추기: 내용이 화면보다 길면 EGO 크기(--stps)를 줄여서 끝내기 버튼까지 한 화면에 */
+function stFit(){const o=$('study');if(!o||o.hidden)return;const i=o.querySelector('.stin');if(!i)return;let s=innerHeight>760?1.45:innerHeight>620?1.25:1;
+  const fits=()=>{o.style.setProperty('--stps',s.toFixed(2));return i.scrollHeight<=o.clientHeight-4};while(!fits()&&s>.3)s-=.06;o.style.setProperty("--stps",Math.max(.3,s).toFixed(2))}
+{const _ss=studyStart;studyStart=function(){const r=_ss.apply(this,arguments);setTimeout(stFit,30);setTimeout(stFit,400);return r}}
+{const _sm=stMedia;stMedia=function(){const m=$('st-mus'),b=m&&!m.hidden,p=$('st-perm'),pv=p&&!p.hidden;const r=_sm.apply(this,arguments);const m2=$('st-mus'),p2=$('st-perm');if(m2&&(b!==!m2.hidden||(p2&&pv!==!p2.hidden)))stFit();return r}}
+addEventListener('resize',()=>{if(typeof SRUN!=='undefined'&&SRUN)stFit()});
 
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
