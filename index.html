@@ -611,8 +611,10 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 .spr2 input[type=text]{flex:1;min-width:0}.spr2 input[type=range]{flex:1}.spr2 input[type=color]{width:52px;height:36px;padding:0;border-radius:8px}
 .spltry{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .25s}.spltry.out{opacity:0}
 .stbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.stbtns .stend{margin:0!important}
-.study .stpz{background:#1d2229!important;color:#cfd6df!important;border-color:#3a414b!important}
-.study.paused .sttime{opacity:.45}.study.paused .stpz{color:#7fb0ff!important;border-color:#4a7dff!important}
+.study .stpz,.study .stpz:focus,.study .stpz:active{color:#cfd6df!important}
+.stbtns{width:100%;align-items:center}.study .stend,.study .stend:focus,.study .stend:active,.study .stend:hover{background:#0d0f12!important;color:#9aa3b0!important;border:1px solid #2a2d33!important;outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+.study .stend{min-width:116px;min-height:42px;border-radius:12px;font-size:13.5px;padding:0 16px}
+.study.paused .sttime{opacity:.45}.study.paused .stpz,.study.paused .stpz:focus,.study.paused .stpz:active{color:#7fb0ff!important;border-color:#35507f!important}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
