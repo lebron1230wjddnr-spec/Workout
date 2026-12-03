@@ -616,6 +616,15 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 .study .stpz{display:inline-flex;align-items:center;justify-content:center;gap:6px}.study .stpz svg{flex:none}.stbk{vertical-align:-3px;opacity:.85}
 .study .stend{min-width:116px;min-height:42px;border-radius:12px;font-size:13.5px;padding:0 16px}
 .study.paused .sttime{opacity:.45}.study.paused .stpz,.study.paused .stpz:focus,.study.paused .stpz:active{color:#7fb0ff!important;border-color:#35507f!important}
+.stco{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px auto 0;font-size:13px;color:#9aa3b2;max-width:92vw}.stco[hidden]{display:none}
+.coln{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center}.coln small{color:#6b7280;margin-left:2px}.cot2{color:#e5e7eb}
+.cobtn{background:transparent;border:1px solid #2a2d33;color:#8b93a1;min-height:32px;padding:0 12px;font-size:12px;border-radius:999px}.cobtn.cogo{min-height:36px;font-size:13px}
+.coov{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}.coov[hidden]{display:none}
+.cobox{background:var(--card);color:var(--ink);width:100%;max-width:400px;max-height:85vh;overflow-y:auto;border-radius:18px;padding:18px}
+.cot{font-size:17px}.coh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.coh button{min-height:36px;width:36px;padding:0;flex:none}
+.cop{margin:10px 0 4px;font-size:15px}.cos{margin:0 0 8px;font-weight:700;font-size:16px}.cobt{display:flex;gap:8px}.cobt button{flex:1;min-height:46px}
+.colist{display:flex;flex-direction:column;gap:6px}.cofr{display:grid;grid-template-columns:1fr auto;column-gap:10px;text-align:left;padding:10px 12px;min-height:54px;align-items:center}
+.cofr b{grid-column:1}.cofr small{grid-column:1;color:var(--mute)}.cod{grid-column:2;grid-row:1/3;width:10px;height:10px;border-radius:50%;background:var(--line)}.cod.on{background:#22c55e}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -757,7 +766,7 @@ if(o.bg){s.style.background=o.bg;const n=parseInt(o.bg.slice(1),16),L=.299*(n>>1
 <p class="sst">화면 테마</p><div class="thm"><button type="button" data-th="light">☀️ 라이트 (기본)</button><button type="button" data-th="dark">🌙 다크 모드</button><button type="button" data-th="system">📱 시스템 설정 따르기</button></div>
 <p class="note">시스템 설정 따르기를 고르면 휴대폰의 다크 모드 설정에 맞춰 바뀌어요.</p>
 <p class="sst" style="margin-top:16px">탭 설정</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-diet"> 식단 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 식단 탭이 사라져요. 저장된 식단은 지워지지 않고, 다시 켜면 그대로 보여요.</p><label class="ckl" style="margin:10px 0 0"><input type="checkbox" id="opt-fr" checked> 친구 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 친구 탭이 사라져요. 친구 목록은 그대로 남아요. (로그인했을 때만 보여요)</p>
-<p class="sst" style="margin-top:16px">다마고치</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-pego"> 개인 다마고치 모드</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-pgimg"> 개인 EGO 배경을 도트 대신 원본 그림으로</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-pgcimg"> 개인 EGO 캐릭터를 도트 대신 원본 그림으로</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-flat"> EGO 회전을 납작한 2D로(입체 대신)</label><p class="note" style="margin:2px 0 0">내가 고른 사진·대사로 만든 EGO와 함께해요. 끄면 기본 EGO로 돌아가요. 등록 칸은 10단계마다 하나씩 늘어나요.</p><button type="button" id="pego-go" style="margin-top:8px">EGO 만들기 · 관리 열기</button>
+<p class="sst" style="margin-top:16px">다마고치</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-pego"> 개인 다마고치 모드</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-flat"> 기본 EGO 회전을 납작한 2D로(입체 대신)</label><p class="note" style="margin:2px 0 0">내가 고른 사진·대사로 만든 EGO와 함께해요. 끄면 기본 EGO로 돌아가요. 등록 칸은 10단계마다 하나씩 늘어나요.</p><button type="button" id="pego-go" style="margin-top:8px">EGO 만들기 · 관리 열기</button>
 <p class="sst" style="margin-top:16px">자습</p><label class="ckl" style="margin:0"><input type="checkbox" class="opt-stdim" checked> 자습 중 화면 밝기 자동으로 낮추기</label><p class="note" style="margin:2px 0 0">끄면 자습 화면이 평소 밝기 그대로예요. 켜 두면 화면을 만질 때만 10초 동안 밝아져요.</p>
 <p class="sst" style="margin-top:16px">로딩 화면</p><div id="splset" class="splset"></div><p class="note" style="margin:2px 0 0">앱을 켤 때 나오는 화면이에요. 이 기기에만 저장돼요.</p>
 <div id="hcbox" class="hcset"></div>
@@ -3135,7 +3144,7 @@ setTimeout(heroMfxInit,2500);setTimeout(heroMfxInit,9000);
   setTimeout(()=>{try{foldAll()}catch(e){}try{route()}catch(e){}scrollTo(0,0)},0)})();
 
 /* v3.46~v3.50 개인 다마고치 모드 (v3.50: 96칸 도트 · 동작 10개 · 동작마다 32프레임 · 한 번에 붙여넣기) */
-let PEGO={on:false,cur:'',list:[]};const PG_MAX=40,PG_IX=-7,PG_F=96,PG_AMAX=11,PG_KEY=16,PG_TW=32,PG_IDX=11,PG_FMAX=2000,PG_COLS=16,PG_ROT=12,PG_RN=32,PG_HC8=8;const PG_ST={8:1,9:2,10:3};/* 9번째 동작 = 자습 시작 때 한 번, 10번째 = 자습 중 계속 반복, 11번째 = 자습 끝낼 때 한 번 */const PG_FOPT=[1,8,16,32,48,64,96,128];const PG_FAUTO_MAX=64;
+let PEGO={on:false,cur:'',list:[]};const PG_MAX=40,PG_IX=-7,PG_F=96,PG_AMAX=20,PG_KEY=16,PG_TW=32,PG_IDX=20,PG_FMAX=2000,PG_COLS=16,PG_ROT=21,PG_RN=32,PG_HC8=8;const PG_ST={8:1,9:2,10:3};/* 9번째 동작 = 자습 시작 때 한 번, 10번째 = 자습 중 계속 반복, 11번째 = 자습 끝낼 때 한 번 */const PG_FOPT=[1,8,16,32,48,64,96,128];const PG_FAUTO_MAX=64;
 /* v3.69: 그림 한 장 세로 한계(안드로이드 웹뷰 안전값). 배경은 n장을 위→아래, 넘치면 다음 열로 */const PG_CVH=16000;
 const pgBgL=(n,h)=>{const cols=Math.max(1,Math.ceil(n*h/PG_CVH));return {cols,rows:Math.ceil(n/cols)}};
 const pgBgPos=(n,W,fw,H)=>{const cols=Math.max(1,Math.round(W/fw)),rows=Math.max(1,Math.ceil(n/cols)),w=W/cols,h=H/rows;return i=>({x:Math.floor(i/rows)*w,y:(i%rows)*h,w,h})};
@@ -3165,7 +3174,7 @@ function pgMeta(e){const o={...e};PG_BIG.forEach(k=>delete o[k]);return o}
 function savePego(){const M={on:PEGO.on,img:!!PEGO.img,cimg:!!PEGO.cimg,cur:PEGO.cur,list:PEGO.list.map(pgMeta)};try{localStorage.setItem('wk-pego',JSON.stringify(M))}catch(e){toast('기기 저장 공간이 부족해요')}
   clearTimeout(pgSaveT);pgSaveT=setTimeout(()=>{(async()=>{try{if(db)await db.doc('config/pego').set(M)}catch(e){toast('EGO 목록을 서버에 저장하지 못했어요')}})()},300)}
 async function pgImgSave(e){const I={v:e.v,spr:e.spr||'',act:e.act||'',bg:e.bg||'',rot:e.rot||'',hspr:e.hspr||'',hact:e.hact||[],hrot:e.hrot||'',hbg:e.hbg||''};PGI[e.id]=I;await pgIPut(e.id,I);
-  try{if(db){let J=I;if(JSON.stringify(J).length>1000000){J={...I,hspr:'',hact:[],hrot:'',hbg:''};/* 원본 그림은 커서 기기에만 */if(I.hspr)toast('원본 그림은 커서 이 기기에만 저장했어요(서버엔 도트만)')}if(JSON.stringify(J).length>1000000){toast('EGO 그림이 너무 커서 이 기기에만 저장했어요');return}await db.doc('pego/'+e.id).set(J)}}catch(x){toast('EGO 그림을 서버에 저장하지 못했어요')}}
+  try{if(db){let J=I;if(JSON.stringify(J).length>1000000){J={...I,hspr:'',hact:[],hrot:'',hbg:''};/* 원본 그림은 커서 기기에만 */if(I.hspr)toast('원본 그림은 커서 이 기기에만 저장했어요')}if(JSON.stringify(J).length>1000000){toast('EGO 그림이 너무 커서 이 기기에만 저장했어요');return}await db.doc('pego/'+e.id).set(J)}}catch(x){toast('EGO 그림을 서버에 저장하지 못했어요')}}
 function pgImgDel(id){delete PGI[id];pgIDel(id);(async()=>{try{if(db)await db.doc('pego/'+id).delete()}catch(e){}})()}
 function pgAttach(e){const I=PGI[e.id];if(I)PG_BIG.forEach(k=>{if(I[k]&&(!Array.isArray(I[k])||I[k].length))e[k]=I[k]});return e}
 async function pgImgLoad(e){if(PGI[e.id]&&PGI[e.id].v===e.v){pgAttach(e);return true}let I=await pgIGet(e.id);
@@ -3191,7 +3200,7 @@ function pegoSlots(){const now=Date.now();if(now-PG_SC.t<800)return PG_SC.v;let 
 function pegoCur(){if(!PEGO.on||!PEGO.list.length)return null;const L=PEGO.list.slice(0,pegoSlots());return pgV(L.find(e=>e.id===PEGO.cur&&e.spr)||L.find(e=>e.spr)||null)}
 /* 설정 "원본 그림으로": 도트 대신 원본 해상도 그림 묶음을 쓰는 보기 객체(캐시 키가 달라지도록 v에 h를 붙임) */
 const PG_VW={};
-function pgV(e){if(!e)return e;const bg=!!((PEGO.img||e.gif)&&e.hbg),ch=!!((PEGO.cimg||e.gif)&&e.hspr&&e.hfs);/* GIF 모드 EGO는 늘 원본 그대로 재생 */if(!bg&&!ch)return e;const k=e.id+':'+e.v+(bg?'b':'')+(ch?'c':'');const o=PG_VW[k];if(o&&o._src===e)return o;
+function pgV(e){if(!e)return e;const bg=!!e.hbg,ch=!!(e.hspr&&e.hfs);/* GIF 모드 EGO는 늘 원본 그대로 재생 */if(!bg&&!ch)return e;const k=e.id+':'+e.v+(bg?'b':'')+(ch?'c':'');const o=PG_VW[k];if(o&&o._src===e)return o;
   /* 배경·캐릭터를 각각 설정에 따라 원본 그림으로(캐시 키가 달라지도록 v에 표시를 붙임) */const v={...e,_src:e,v:e.v+(bg?'b':'')+(ch?'c':'')};if(bg){v.bg=e.hbg;v.hbgi=true}
   if(ch){v._hi=true;v.spr=e.hspr;v.act=e.hact&&e.hact.length?'h':'';v.fs=e.hfs;v.rot=e.hrot||'';v.rc=PG_HC8;if(!e.hrot)v.rf=0}return PG_VW[k]=v}
 let PG_HC={};
@@ -3242,7 +3251,7 @@ function pgListHtml0(n,cur){let D=1;try{D=petState().st+1}catch(e){}const nx=(Ma
 
 /* ---- 명령문 ---- */
 function pgCon(){const c=PG_ED&&PG_ED.con.trim();return c||'(캐릭터를 네가 자유롭게 새로 만들어 줘: 운동을 응원하는 개성 있는 오리지널 캐릭터)'}
-function pgNF(){if(PG_ED&&+PG_ED.nf===0)return PG_FAUTO_MAX;const v=PG_ED?Math.round(+PG_ED.nf):16;return v>=1&&v<=PG_FMAX?v:16}
+function pgNF(){return 1}
 const pgFps=(F,sec)=>Math.round(pgClamp(F/sec,2,60,12));
 function pgNA(){return PG_ED?Math.max(0,Math.min(PG_AMAX,+PG_ED.na||0)):4}
 const PG_TK=[['머리','th',3],['몸','tb',3],['다리','tl',3],['회전','ts',2],['두드림','ta',2]];
@@ -3256,19 +3265,20 @@ function pgTxtBody(){const N=pgNA(),FR=pgNF();const rg=(s1,s2)=>{const x=pgFps(F
 - 기존 작품의 캐릭터·대사를 쓰지 말고 모두 새로 지어. 말투는 이 캐릭터답게.
 - 이름 8자, 칭호 12자, 소개 60자, 배경 10자 이내.
 - 배경효과: 반짝임·눈·꽃잎·낙엽·비·불씨·별똥별·물방울·음표·새·없음 중 정확히 하나만.
-- 배경움직임=영어 한 문장|숫자  (배경에서 반복해서 움직일 것. 숫자는 초당 프레임 4~10)
+- 배경움직임=영어 한 문장|숫자  (배경은 정지 그림 한 장이라 쓰이지 않아요. 배경 분위기를 영어 한 문장으로, 숫자는 6)
 - 대사1~12: 각 40자 이내. 운동하는 사용자를 응원하거나 휴식·꾸준함·식단·기록 이야기.
-- 기본동작=이름|숫자|영어 한 문장  (가만히 있을 때 계속 반복하는 은은한 동작. 숫자는 초당 프레임 ${slow})
-${N?`- 동작1~${N}=이름|동작 대사|숫자|영어 한 문장  (꼭 ${N}개. 성격·직업·소지품·버릇에 어울리게 네가 정하고, 서로 겹치지 않게, 1개 이상은 운동·몸풀기 동작)
-`:''}${N>=9?`  · 동작9는 꼭 "책상과 의자를 꺼내 공부할 준비를 하는 동작"(자습을 시작할 때 한 번 나옴, 마지막 프레임에 책상 앞에 앉은 자세로 끝나게).
-`:''}${N>=10?`  · 동작10은 꼭 "책상에 앉아 공부하는 동작"(자습 중 계속 반복, 동작9가 끝난 자세에서 이어지고 마지막 프레임이 첫 프레임으로 자연스럽게 이어지게). 동작10의 동작 대사는 자습 중에 화면을 누르면 나오는 짧은 응원 한마디.
-`:''}${N>=11?`  · 동작11은 꼭 "공부를 마치고 책상과 의자를 정리하는 동작"(자습을 끝낼 때 한 번 나옴, 동작9와 반대로 동작10의 앉은 자세에서 시작해 책상·의자를 치우고 기본 서 있는 자세로 끝나게). 동작11의 동작 대사는 자습을 마칠 때 하는 한마디.
-`:''}  · 다마고치처럼 작고 귀여운 생활 동작(인사·기지개·하품·간식·운동·춤 등) 위주로, 한눈에 알아보는 몸짓 하나에 부드럽게 시작하고 끝나게. 영어 설명에 그 흐름(준비→동작→돌아오기)을 담아.
+- 이 캐릭터는 움직이지 않는 정적 그림 EGO야. 기본동작과 동작마다 그림 한 장(한 순간의 자세)만 나오니, 한 장만 봐도 무엇을 하는지 알 수 있는 동작으로 정해.
+- 기본동작=이름|숫자|영어 한 문장  (가만히 있을 때 보이는 편안한 기본 자세. 숫자는 8)
+${N?`- 동작1~${N}=이름|동작 대사|숫자|영어 한 문장  (꼭 ${N}개. 성격·직업·소지품·버릇에 어울리게 네가 정하고, 서로 겹치지 않게, 1개 이상은 운동·몸풀기 동작${N>=12?'. 감정(기쁨·놀람·뿌듯함·졸림 등)·생활(인사·간식·물 마시기·기지개 등)·운동(3개 이상)을 고루 섞어':''})
+`:''}${N>=9?`  · 동작9는 꼭 "책상 앞 의자에 앉아 책을 펴며 공부를 시작하는 자세"(자습을 시작할 때 나옴).
+`:''}${N>=10?`  · 동작10은 꼭 "책상에 앉아 집중해서 공부하는 자세"(자습 중 계속 보임, 동작9와 같은 책상·의자). 동작10의 동작 대사는 자습 중에 화면을 누르면 나오는 짧은 응원 한마디.
+`:''}${N>=11?`  · 동작11은 꼭 "공부를 마치고 책을 덮고 일어나 기지개를 켜는 자세"(자습을 끝낼 때 나옴). 동작11의 동작 대사는 자습을 마칠 때 하는 한마디.
+`:''}  · 다마고치처럼 작고 귀여운 생활 동작(인사·기지개·하품·간식·운동·춤 등) 위주로, 그 동작의 가장 알아보기 쉬운 한 순간(정점)의 자세를 영어 설명에 담아.
   · 이름 6자 이내, 동작 대사 25자 이내
-  · 숫자: ${pgNFv()==='auto'?'1초에 몇 프레임 넘길지(2~60). 동작마다 프레임 수는 그림 단계에서 정하니, 빠른 동작은 크게(약 30~48), 보통 16~30, 느긋한 동작 8~16':`${FR}장짜리 동작을 1초에 몇 장 넘길지(2~60). 빠른 동작 ${fast}, 보통 ${mid}, 느긋한 동작 ${slow}`}. 숫자만 써.
-  · 영어 한 문장: 그림 AI에게 줄 설명. 전신이 보이는 움직임, 배경·다른 사람 없이.
+  · 숫자: 정적 그림이라 쓰이지 않지만 형식을 위해 8을 써.
+  · 영어 한 문장: 그림 AI에게 줄 설명. 전신이 보이는 한 장면의 정지 자세(한 순간), 배경·다른 사람 없이.
 - 머리·몸·다리: 그 부위를 건드렸을 때 반응, 회전: 빠르게 빙글빙글 돌렸을 때, 두드림: 너무 많이 두드렸을 때. 각 25자 이내, 몸짓이면 (괄호)로.
-${N?`- 예) 동작1=하늘 베기|하앗! 한 번 더!|${pgFps(FR,.9)}|swings a long sword overhead in a wide arc
+${N?`- 예) 동작1=하늘 베기|하앗! 한 번 더!|8|holds a long sword high overhead at the top of a big swing, ready to strike
 `:''}
 [형식]
 @EGO
@@ -3288,7 +3298,7 @@ function pgTxtPrompt(){return `너는 운동 기록 앱 속 다마고치 캐릭�
 ${pgTxtBody()}`}
 /* ---- 그림 명령문(2단계): 전체 미리보기 승인 → 실제 리소스 → 자동 후처리·검증 → ZIP 하나 ---- */
 const pgPad=n=>String(n).padStart(2,'0');
-function pgNFv(){return PG_ED&&+PG_ED.nf===0?'auto':pgNF()}
+function pgNFv(){return 1}
 /* 동작 유형별 권장 프레임(자동일 때) */
 const PG_BGSZ='SIZE AND FRAMING (important): every background frame is exactly 15:13 landscape, 1200×1040 px recommended (at least 900×780), not 4:3 or 16:9 — the app shows exactly this 15:13 area on the EGO screen and crops anything else. The small round profile icon shows only the centre square (the middle 87% of the width), so keep the main scenery and focal point inside that centre square. The character is drawn on top, centred, covering about the middle 85% of the width and nearly the full height, with its feet near 90% of the image height: draw the floor or ground across the lowest 15–20% of the image, keep the area directly behind the character calm (no busy detail or strong contrast at body height), and put nothing important in the bottom 10% or the outer 7% on the left and right.';
 const PG_FAUTO='breathing / idle 16-32, blink or small expression 8-16, greeting or reaction 16-32, coffee / snack / small daily action 24-48, exercise or big action 48-64, study start (action 9) 32-64, study loop (action 10) 24-48, study end (action 11) 32-64';
@@ -3297,7 +3307,7 @@ function pgAnims(fromStep1){const N=pgNA();const I=PG_ED&&PG_ED.acts[PG_IDX]||{}
   const idl=fromStep1?'':((I.d||'').trim()||(I.n||'').trim());
   const A=[['IDLE',idl||(fromStep1?'the idle motion you wrote in STEP 1 (기본동작)':'a gentle idle motion such as breathing or slightly swaying')+', front view']];
   for(let k=0;k<N;k++){const B=fromStep1?{}:(PG_ED&&PG_ED.acts[k]||{});const nm=(B.n||'').trim(),ds=(B.d||'').trim();
-    const fx=k===8?' STUDY START: a one-time transition from standing to studying — the character brings out a desk and a chair and sits down; it must END seated at the desk.':k===9?' STUDY LOOP: begins in exactly the same seated pose as the last frame of action 9, with the same desk, chair, book and pencil, and loops seamlessly while studying.':k===10?' STUDY END: the reverse of action 9 — begins in exactly the same seated pose as action 10, the character closes the book, stands up and puts the desk and chair away; it must END in the neutral standing pose.':'';
+    const fx=k===8?' STUDY START: the character sits on a chair at a small desk and opens a book, ready to study.':k===9?' STUDY: the character sits at exactly the same desk and chair as action 9, focused on studying (reading or writing).':k===10?' STUDY END: the character has closed the book and stands up next to the desk, stretching happily.':'';
     const base0=ds||nm?`${ds||nm}${ds&&nm?` (${nm})`:''}`:fromStep1?`action ${k+1} exactly as you wrote it in STEP 1 (동작${k+1})`:(k===8||k===9||k===10)?'':'a natural action for this character that you choose, different from the others';
     A.push([`ACTION ${k+1}`,(base0+fx).trim()])}return A}
 function pgCats(fromStep1){const F=pgNFv();const A=pgAnims(fromStep1);const C=[{key:'base',n:5,label:'Base poses',what:'5 frames: (1) front view, eyes open, mouth closed, relaxed standing pose, arms slightly away from the body; (2) the same pose with the mouth open as if talking; (3) the same pose with both eyes closed; (4) full-body side view facing right; (5) back view'},
@@ -3328,7 +3338,7 @@ ${F==='auto'?`- FRAME COUNT: choose a suitable count for each motion (a multiple
 ${ST1?'[POSE QUALITY]\n- Clear, readable Tamagotchi-style key poses with the same scale, ground position and camera in every folder; the idle pose is the relaxed front standing pose.\n- Action 9 shows the character seated at the desk ready to study, action 10 studying at the desk, action 11 standing with the desk put away.\n':''}${ST1?'':`[ANIMATION QUALITY]\n- Natural, small, readable Tamagotchi-style motion: slow in and slow out, a little anticipation before a big move, follow-through on hair, clothes, ears or tail, light squash and stretch. Neighbouring frames change only a little — never a sudden jump.
 - Every ordinary action (idle and actions except 9, 10 and 11) begins and ends in the same neutral standing pose, so it loops cleanly. Timing guide: ${pgTiming(F)}. Adjust to suit each action.
 - Keep the camera fixed. Never change the character scale or ground position between frames; feet stay planted unless the motion is a jump or a step.
-`}${C.some(c=>c.st===1)?`- Action 9 is a one-time transition from standing to studying and must end seated at the desk.\n`:''}${C.some(c=>c.st===2)?`- Action 10 must begin in exactly the same seated pose as the final frame of action 9; desk, chair, book, pencil, body position and camera stay the same; it loops seamlessly.\n`:''}${C.some(c=>c.st===3)?`- Action 11 is the reverse of action 9: it begins in exactly the same seated pose as action 10 and must end in the neutral standing pose with the desk and chair put away.\n`:''}
+`}${C.some(c=>c.st===1)?`- Action 9 shows the character seated at the desk opening a book.\n`:''}${C.some(c=>c.st===2)?`- Action 10 uses exactly the same desk, chair, book and camera as action 9, with the character studying.\n`:''}${C.some(c=>c.st===3)?`- Action 11 shows the character standing next to the same desk after finishing, stretching.\n`:''}
 [IMAGE PROCESSING] For every character frame:
 - exactly ONE character, full body visible from head to feet, identical square canvas size;
 - pure flat green background (#00FF00), no floor, no shadow, no gradient; do not use bright green or magenta on the character;
@@ -3338,12 +3348,12 @@ ${ST1?'[POSE QUALITY]\n- Clear, readable Tamagotchi-style key poses with the sam
 ${(()=>{const B=C.find(c=>c.key==='background');return B?`[BACKGROUND] Folder ${B.dir}/: ${B.what}`:'Background frames: full color, same size, no characters.'})()}
 
 [FINAL VALIDATION] Before creating the ZIP, actually check:
-1. all ${C.length} folders exist; 2. each folder has the right number of PNG files; 3. file names are 001.png, 002.png … in order; 4. every character frame has exactly one complete character; 5. scale and alignment stay consistent; 6. every animation matches its description; 7. ordinary actions return to the neutral pose${C.some(c=>c.st)?'; 8. action 9 connects naturally into action 10'+(C.some(c=>c.st===3)?' and action 10 into action 11':''):''}; 9. no grid lines, text or neighbouring sprites; 10. the ZIP passes an integrity check.
+1. all ${C.length} folders exist; 2. each folder has the right number of PNG files; 3. file names are 001.png, 002.png … in order; 4. every character frame has exactly one complete character; 5. scale and alignment stay consistent; 6. every pose matches its description; 7. every pose is clearly different from the others and readable on its own${C.some(c=>c.st)?'; 8. actions 9'+(C.some(c=>c.st>=2)?', 10':'')+(C.some(c=>c.st===3)?' and 11':'')+' share the same desk and chair':''}; 9. no grid lines, text or neighbouring sprites; 10. the ZIP passes an integrity check.
 Do not claim a check was done unless you really did it.
 
 [DELIVERY]
 Deliver ONE real ZIP archive named ego_images.zip containing exactly these folders${tot?` (${C.length} folders, ${tot} PNG files)`:''}:
-${C.map(c=>`${c.dir}/ — ${cnt(c)} PNG files${c.key==='base'?' (front, talking, eyes closed, side facing right, back)':''}`).join('\n')}
+${C.map(c=>`${c.dir}/ — ${cnt(c)} PNG file${c.n===1?'':'s'}${c.key==='base'?' (front, talking, eyes closed, side facing right, back)':''}`).join('\n')}
 Name the frames inside each folder 001.png, 002.png, 003.png … Put no other files in the archive.
 Show only the master preview, any correction previews and the final ZIP — not every intermediate image.
 If everything cannot be finished in one response, keep the finished assets and continue in batches without changing the approved design (I will say "continue"). Never claim that missing assets were generated.
@@ -3355,7 +3365,7 @@ function pgImgPrompt(){return `I need the image assets for ONE original Tamagotc
 Character: ${pgCon()}
 
 ${pgStep2(false)}`}
-function pgAllPrompt(){return `운동 기록 앱의 도트 다마고치 캐릭터를 만들려고 해. 아래 1단계(글)와 2단계(그림)를 순서대로 해 줘.
+function pgAllPrompt(){return `운동 기록 앱의 다마고치 캐릭터(움직이지 않는 정적 그림, 상황마다 그림 한 장)를 만들려고 해. 아래 1단계(글)와 2단계(그림)를 순서대로 해 줘.
 캐릭터: ${pgCon()}
 
 [1단계 · 글] 먼저 아래 규칙대로 글만 답해 줘. 그림은 1단계 답을 보낸 다음에 시작해.
@@ -3416,7 +3426,7 @@ function pgApplyParse(o){const D=PG_ED;if(!D)return '';
   if(o.strict||o.m.length){for(let i=0;i<PG_AMAX;i++){const m=o.m[i];D.acts[i]=m?{...keep(i),n:m.n,q:m.q,d:m.d,r:m.r}:{...keep(i),n:'',q:'',d:''}}}
   if(o.idle)D.acts[PG_IDX]={...D.acts[PG_IDX],n:o.idle.n,d:o.idle.d,r:o.idle.r};if(o.m.length)D.na=Math.min(PG_AMAX,o.m.length);
   const tc=o.th.length+o.tb.length+o.tl.length+o.ts.length+o.ta.length;
-  return `${o.n?`이름 "${o.n}"`:'이름 없음'} · 대사 ${o.q.length}개 · 동작 ${o.m.length}개 · 터치 반응 ${tc}개${o.idle?` · 기본 동작 ${o.idle.r}fps`:''}${o.fx!=null?` · 배경 효과 ${(PG_FX.find(x=>x[0]===o.fx)||[0,'?'])[1]}`:''}`}
+  return `${o.n?`이름 "${o.n}"`:'이름 없음'} · 대사 ${o.q.length}개 · 동작 ${o.m.length}개 · 터치 반응 ${tc}개${o.fx!=null?` · 배경 효과 ${(PG_FX.find(x=>x[0]===o.fx)||[0,'?'])[1]}`:''}`}
 
 /* ---- 사진 → 도트 ---- */
 /* 사진 1장 = 프레임 1개(기본 켬): 격자선이 없는 그림은 나누지 않고 통째로 한 프레임 */
@@ -3652,50 +3662,48 @@ const PG_TQ=[['th','머리를 건드렸을 때'],['tb','몸을 건드렸을 때'
 const pgNewAct=k=>({n:'',q:'',d:'',r:k===PG_IDX?8:12});
 function pgEdOpen(id){const e=id?PEGO.list.find(x=>x.id===id):null;const T=e&&e.tq||{};
   PG_ED={k:Math.random().toString(36).slice(2,8),id:e?e.id:'',F:e?e.fs:PG_F,con:'',n:e?e.n:'',r:e?e.r:'',i:e?e.i:'',bgn:e?e.bgn:'',qt:e?e.q.join('\n'):'',raw:e?pgToRaw(e):'',pbad:[],fx:e?e.fx:'sparkle',tol:2,src:[],bgsrc:[],bgfr:[],bgr:e?e.bgr:6,bgm:'',fr:[],bgpx:null,err:'',busy:'',msg:'',pmsg:'',
-    nf:e?(e.nf||16):16,na:e?e.acts.length:4,ffrac:e?e.ff:0,acts:Array.from({length:PG_AMAX+1},(_,k)=>{if(k===PG_IDX)return e&&e.idl.f?{n:e.idl.n,q:'',d:'',r:e.idl.r}:pgNewAct(k);const a=e&&e.acts[k];return a?{n:a.n,q:a.q,d:'',r:a.r||Math.round(pgClamp(a.f/(a.s||1.2),2,60,12))}:pgNewAct(k)}),
-    alast:Array(PG_AMAX+2).fill(0),ak:Array.from({length:PG_AMAX+2},(_,k)=>e?(k===PG_IDX?e.idl.k||1:(e.acts[k]||{}).k||1):1),gif:e?!!e.gif:false,hfr:[],hafr:Array.from({length:PG_AMAX+2},()=>[]),hre:new Set(),hold:e||null,rot:e?e.rf>0:true,apn:Array(PG_AMAX+2).fill(0),asrc:Array.from({length:PG_AMAX+2},()=>[]),afr:Array.from({length:PG_AMAX+2},()=>[])};
+    nf:1,na:e?e.acts.length:4,ffrac:e?e.ff:0,acts:Array.from({length:PG_AMAX+1},(_,k)=>{if(k===PG_IDX)return e&&e.idl.f?{n:e.idl.n,q:'',d:'',r:e.idl.r}:pgNewAct(k);const a=e&&e.acts[k];return a?{n:a.n,q:a.q,d:'',r:a.r||Math.round(pgClamp(a.f/(a.s||1.2),2,60,12))}:pgNewAct(k)}),
+    alast:Array(PG_AMAX+2).fill(0),ak:Array.from({length:PG_AMAX+2},(_,k)=>e?(k===PG_IDX?e.idl.k||1:(e.acts[k]||{}).k||1):1),gif:false,hfr:[],hafr:Array.from({length:PG_AMAX+2},()=>[]),hre:new Set(),hold:e||null,rot:false,apn:Array(PG_AMAX+2).fill(0),asrc:Array.from({length:PG_AMAX+2},()=>[]),afr:Array.from({length:PG_AMAX+2},()=>[])};
   PG_TQ.forEach(([k])=>PG_ED[k]=(T[k.slice(1)]||[]).join('\n'));
   if(e){const D=PG_ED;const S=e.fs;const im=new Image();im.onload=()=>{if(PG_ED!==D)return;const c=document.createElement('canvas');c.width=S;c.height=S*5;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
       for(let i=0;i<5;i++)D.fr[i]=x.getImageData(0,i*S,S,S);pgPaint()};im.src=pgUrl(e.spr);
-    if(e.rot)pgRotFrames(e).then(R=>{if(PG_ED!==D||!R)return;D.afr[PG_ROT]=R.slice();pgPaint()});
+    
     if(e.act)pgKeys(e).then(K=>{if(PG_ED!==D||!K)return;K.acts.forEach((f,k)=>D.afr[k]=f.slice());D.afr[PG_IDX]=K.idle.slice();pgPaint()});
     if(e.bg){const ib=new Image();ib.onload=()=>{if(PG_ED!==D)return;const n=e.bf||1;const c=document.createElement('canvas');c.width=ib.naturalWidth;c.height=ib.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(ib,0,0);const P=pgBgPos(n,ib.naturalWidth,PBW,ib.naturalHeight);D.bgfr=Array.from({length:n},(_,i)=>{const q=P(i);return x.getImageData(q.x,q.y,PBW,PBH)});D.bgpx=D.bgfr[0];pgPaint()};ib.src=pgUrl(e.bg)}}}
-function pgRowsHtml(){const D=PG_ED,N=pgNA(),F=D.F,a=v=>esc(v||'');return `<p class="sst" style="margin:12px 0 4px">기본 동작 · 동작별 그림 <small>동작마다 ${pgNF()}프레임${pgNF()>PG_KEY?` = 그림 ${Math.ceil(pgNF()/PG_KEY)}장(순서대로 한 번에 골라 넣기)`:''} · 눌러서 따로 넣거나 바꾸기</small></p><div class="pgas">${[PG_IDX,...Array.from({length:N},(_,k)=>k)].map(k=>{const A=D.acts[k],idl=k===PG_IDX;return `<div class="pgar"><div class="pgarh"><b>${idl?'기본':k+1}</b>${PG_ST[k]?`<i class="pgstb">${PG_ST[k]===1?'자습 시작':PG_ST[k]===2?'자습 반복':'자습 마무리'}</i>`:''}<span class="pganm${(A.n||'').trim()?'':' no'}">${a((A.n||'').trim()||'AI 답으로 채워져요')}</span><label class="pgspd">🎞<input data-pga="${k}" data-pgf="r" type="number" min="2" max="60" step="1" value="${A.r}">fps</label><small class="pgfc">${(D.afr[k]||[]).filter(Boolean).length}/${pgNF()}장</small><button type="button" class="pgx" data-pgaclr="${k}">비우기</button></div>
-<div class="pgafr">${Array.from({length:Math.max(pgNF(),(D.afr[k]||[]).length,(D.asrc[k]||[]).length)},(_,j)=>`<canvas data-pgcv="a${k}_${j}" width="${F}" height="${F}"></canvas>`).join('')}</div>
-<div class="pgarb"><button type="button" class="pgadd" data-pgup="a${k}">＋ ${idl?'기본 동작':'이 동작'} 그림</button><button type="button" class="pgpl" data-pgplay="${k}">▶︎ 보기</button></div>
+function pgRowsHtml(){const D=PG_ED,N=pgNA(),F=D.F,a=v=>esc(v||'');return `<p class="sst" style="margin:12px 0 4px">기본 동작 · 동작별 그림 <small>동작마다 그림 1장 · 눌러서 따로 넣거나 바꾸기</small></p><div class="pgas">${[PG_IDX,...Array.from({length:N},(_,k)=>k)].map(k=>{const A=D.acts[k],idl=k===PG_IDX;return `<div class="pgar"><div class="pgarh"><b>${idl?'기본':k+1}</b>${PG_ST[k]?`<i class="pgstb">${PG_ST[k]===1?'자습 시작':PG_ST[k]===2?'자습 반복':'자습 마무리'}</i>`:''}<span class="pganm${(A.n||'').trim()?'':' no'}">${a((A.n||'').trim()||'AI 답으로 채워져요')}</span><small class="pgfc">${(D.afr[k]||[]).filter(Boolean).length?'✓':'–'}</small><button type="button" class="pgx" data-pgaclr="${k}">비우기</button></div>
+<div class="pgafr">${Array.from({length:Math.max(1,(D.afr[k]||[]).length,(D.asrc[k]||[]).length)},(_,j)=>`<canvas data-pgcv="a${k}_${j}" width="${F}" height="${F}"></canvas>`).join('')}</div>
+<div class="pgarb"><button type="button" class="pgadd" data-pgup="a${k}">＋ ${idl?'기본 동작':'이 동작'} 그림</button><button type="button" class="pgpl" data-pgplay="${k}">보기</button></div>
 ${idl?'':`<p class="pgaq${(A.q||'').trim()?'':' no'}">💬 ${a((A.q||'').trim()||'동작 대사는 AI 답으로만 넣을 수 있어요')}</p>`}</div>`}).join('')}${D.rot?`<div class="pgar"><div class="pgarh"><b>360°</b><span class="pganm">회전 (끌어서 돌릴 때)</span><small class="pgfc">${(D.afr[PG_ROT]||[]).filter(Boolean).length}/${PG_RN}장</small><button type="button" class="pgx" data-pgaclr="${PG_ROT}">비우기</button></div>
 <div class="pgafr">${Array.from({length:PG_RN},(_,j)=>`<canvas data-pgcv="a${PG_ROT}_${j}" width="${F}" height="${F}"></canvas>`).join('')}</div>
 <div class="pgarb"><button type="button" class="pgadd" data-pgup="a${PG_ROT}">＋ 회전 그림 (시트 2장 또는 사진 32장)</button><button type="button" class="pgpl" data-pgplay="${PG_ROT}">▶︎ 보기</button></div></div>`:''}</div>`}
 function pgStat(){const D=PG_ED;const nb=D.fr.filter(Boolean).length,N=pgNA();const c=k=>(D.afr[k]||[]).filter(Boolean).length;const na=Array.from({length:N},(_,k)=>k).filter(k=>c(k)).length;
-  return `기본 자세 ${D.fauto?'자동(기본 동작 1번)':nb+'/5'} · 배경 ${D.bgfr.length>1?D.bgfr.length+'장':D.bgpx?'✓':'–'} · 기본 동작 ${c(PG_IDX)}/${pgNF()}${N?` · 동작 ${na}/${N}`:''}${D.rot?` · 회전 ${c(PG_ROT)}/${PG_RN}`:''}`}
+  return `기본 자세 ${D.fauto?'자동(기본 동작 1번)':nb+'/5'} · 배경 ${D.bgfr.length>1?D.bgfr.length+'장':D.bgpx?'✓':'–'} · 기본 동작 ${c(PG_IDX)?'✓':'–'}${N?` · 동작 ${na}/${N}`:''}${D.rot?` · 회전 ${c(PG_ROT)}/${PG_RN}`:''}`}
 function pgEdHtml(){const D=PG_ED;const N=pgNA();const a=v=>esc(v||'');const F=D.F;
   const tile=(key,lab,w,h,cls)=>`<button type="button" class="pgu ${cls||''}" data-pgup="${key}"><canvas data-pgcv="${key}" width="${w}" height="${h}"></canvas><span>${lab}</span></button>`;
   return `<div class="pged"><h4>${D.id?'EGO 수정':'새 EGO 형성하기'}</h4>
 <p class="note pgflow">AI에게 명령문을 주고 → 받은 글을 붙여넣고 → 받은 그림을 넣으면 끝이에요. 이름·대사·동작·속도·터치 반응·배경 효과까지 자동으로 설정돼요.</p>
 <div class="pgf"><span>① 동작 개수</span><div class="pgna">${Array.from({length:PG_AMAX+1},(_,i)=>`<button type="button" data-pgna="${i}" class="${i===N?'on':''}">${i}</button>`).join('')}</div>
-<label class="pgchk"><input type="checkbox" data-pgrot${D.rot?' checked':''}> 360° 회전도 그림으로 (32프레임 · 그림 2장 추가)</label>
-<span style="margin-top:8px">동작당 프레임</span><div class="pgna">${PG_FOPT.map(v=>`<button type="button" data-pgnf="${v}" class="${v===pgNFv()?'on':''}">${v===1?'정적(1장)':v}</button>`).join('')}<button type="button" data-pgnf="0" class="${pgNFv()==='auto'?'on':''}">자동</button></div><label class="pgnfc"><span>직접 입력</span><input type="number" inputmode="numeric" min="1" max="${PG_FMAX}" step="1" data-pgnfc value="${pgNFv()==='auto'?'':pgNF()}" placeholder="예: 200"><small>프레임 수 제한 없음(기기 메모리만큼)</small></label>
-<p class="note" style="margin:4px 0 0">${pgNFv()==='auto'?'자동: AI가 동작의 복잡도에 맞춰 동작마다 8~64프레임을 정해요(숨쉬기 16~32, 간식 24~48, 운동 48~64 등). 더 길게 원하면 직접 입력하세요.':pgNF()===1?'정적 EGO: 기본 동작과 각 동작이 그림 한 장(1프레임)씩이에요. 움직이지 않고 상황마다 그림이 바뀌어요.':`기본 동작과 각 동작이 ${pgNF()}프레임으로 움직여요.`} AI는 먼저 전체 미리보기 한 장을 보여 주고, 승인하면 ZIP 하나(폴더별 프레임)로 줘요. 프레임이 많을수록 부드럽지만 만드는 시간이 늘어요. 동작을 9개 이상 고르면 9번째는 자습을 시작할 때 한 번(책상·의자 준비), 10번째는 자습 중 계속 반복(공부하기), 11번째는 자습을 끝낼 때 한 번(마무리)이에요. 빠르기(초당 프레임)는 AI가 동작마다 정해요.</p></div>
+<p class="note" style="margin:6px 0 0">정적 EGO: 기본 자세와 각 동작이 그림 한 장씩이에요. 움직이는 대신 상황마다 그림이 바뀌어요(끌어서 돌리면 지금 보이는 그림 그대로 돌아요). 동작을 9개 이상 고르면 9번째는 자습을 시작할 때(책상 앞에 앉기), 10번째는 자습 중(공부하기), 11번째는 자습을 끝낼 때(정리하기) 그림이에요.</p></div>
 <label class="pgf"><span>캐릭터 설명 <small>비워 두면 AI가 알아서 만들어요</small></span><textarea data-pgk="con" rows="2" placeholder="예) 새벽 공원을 달리는 은발의 기사. 차분하지만 지는 건 싫어함">${a(D.con)}</textarea></label>
 <div class="pgf"><span>② AI 명령문 복사</span><button type="button" class="pgbig pri" data-pgcp="all">📋 명령문 한 번에 복사 (글 + 그림)</button>
 <p class="note" style="margin:4px 0 0">ChatGPT·Gemini처럼 글과 그림을 함께 만드는 AI에 붙여넣으세요. 그림은 한 장씩(총 ${pgImgList(true).total}장) 나와요. 한 장이 나오면 "next"라고 보내 다음 장을 받으세요.</p>
-<details class="pgd" data-pgdk="sep"><summary>글·그림을 다른 AI로 따로 만들 때</summary><div class="pgrow2"><button type="button" data-pgcp="t">글 명령문 복사</button><button type="button" data-pgcp="img">그림 명령문 복사</button></div><button type="button" class="pgvid" data-pgcp="vid">🎬 동영상 명령문 복사 (영상 AI용 · 흔들림이 가장 적어요)</button>
+<details class="pgd" data-pgdk="sep"><summary>글·그림을 다른 AI로 따로 만들 때</summary><div class="pgrow2"><button type="button" data-pgcp="t">글 명령문 복사</button><button type="button" data-pgcp="img">그림 명령문 복사</button></div>
 <p class="note">그림 명령문은 ③에 글 답을 넣은 뒤 복사하면 동작 이름·설명이 자동으로 들어가요.</p></details></div>
 <div class="pgf"><span>③ AI가 쓴 글 넣기</span><button type="button" class="pgbig" data-pgpaste>📋 복사한 답 붙여넣기</button>
 <details class="pgd" data-pgdk="raw"><summary>직접 붙여넣기·고치기</summary><textarea data-pgk="raw" rows="5" placeholder="=== EGO === 로 시작하는 답">${a(D.raw)}</textarea></details>
 ${D.pmsg?`<p class="pgok">✓ ${esc(D.pmsg)}</p>`:''}${(D.pbad||[]).length?`<div class="pgbad"><b>⚠ 형식 문제 ${D.pbad.length}개</b><ul>${D.pbad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button type="button" data-pgcp="fix">📋 AI에게 고쳐 달라는 말 복사</button></div>`:''}
 <p class="note" style="margin:4px 0 0">이름·대사·동작 이름·동작 대사·터치 반응은 AI 답으로만 들어가요. 바꾸려면 AI에게 다시 받거나 "직접 붙여넣기·고치기"에서 답을 고치세요.</p></div>
 <div class="pgf"><span>④ AI가 만든 그림 넣기 <small>받은 순서대로 여러 장을 한 번에 골라도 돼요</small></span><div class="pgup2"><button type="button" class="pgbig" data-pgup="multi">🖼 그림 고르기</button><button type="button" class="pgbig" data-pgup="zip">📦 ZIP 넣기</button></div><p class="note" style="margin:2px 0 0">AI가 준 ZIP 파일을 여러 개 한 번에 골라도 돼요. 파일 이름(01_base, 03_idle_p1, 04_action01_p1…)을 보고 알아서 제자리에 넣어요.</p>
-<p class="pgok${D.fr[0]?'':' no'}">${esc(pgStat())}</p><label class="pgchk"><input type="checkbox" data-pggif${D.gif?' checked':''}> 🎞 GIF 모드: 상황별 GIF를 칸마다 넣으면 GIF 그대로 재생(도트로 바꾸지 않음)</label>${D.gif?`<p class="note" style="margin:0 0 6px">기본 동작·동작 1~11(9 자습 시작, 10 자습 반복, 11 자습 마무리)·회전 칸의 "＋" 버튼으로 GIF를 하나씩 넣으세요. "그림 고르기"로 여러 GIF를 한 번에 고르면 기본 동작 → 동작 순서로 들어가요. 재생 속도는 GIF 속도 그대로, 투명·초록 배경은 지우고 풍경 배경은 그대로 둬요. 글(이름·대사)은 AI 답이 없으면 기본값으로 저장돼요.</p>`:''}<label class="pgchk"><input type="checkbox" data-pgone${pgOne()?' checked':''}> 사진 1장 = 프레임 1개 (자홍 격자선이 있는 시트만 칸으로 나눔)</label><label class="pgchk"><input type="checkbox" data-pgstab${pgStabOn()?' checked':''}> 프레임 흔들림 잡기 (넣을 때 동작 전체의 위치·크기를 맞춤)</label>${(D.hold&&D.hold.act)||D.afr.some(a=>a&&a.filter(Boolean).length>1)?`<button type="button" class="pgx pgstb2" data-pgstabnow>지금 그림 흔들림 잡기</button>`:''}<p class="note" style="margin:2px 0 0">그림은 내용을 보고 알아서 나눠 넣어요: 4×4 캐릭터 → 기본 동작·동작 순서대로, 초록 줄로 나뉜 4×4 풍경 → 배경, 5자세 한 줄 → 기본 자세. 기본 자세 그림이 없으면 기본 동작 1번 그림을 써요(있으면 말하기·눈 깜빡임이 생겨요).</p>${D.msg?`<p class="note" style="margin:2px 0 0">${esc(D.msg)}</p>`:''}${D.busy?`<p class="note pgbusy">${esc(D.busy)}</p>`:''}
+<p class="pgok${D.fr[0]?'':' no'}">${esc(pgStat())}</p><p class="note" style="margin:2px 0 0">그림은 원본 그대로(도트로 바꾸지 않고) 들어가요. 초록 단색 배경은 지우고, 파일 이름(01_base, 03_idle, 04_action01…)을 보고 제자리에 넣어요. 기본 자세 그림이 없으면 기본 동작 그림을 써요.</p>${D.msg?`<p class="note" style="margin:2px 0 0">${esc(D.msg)}</p>`:''}${D.busy?`<p class="note pgbusy">${esc(D.busy)}</p>`:''}
 ${pgRowsHtml()}<div class="pgrow"><label>배경 지우기 <select data-pgk="tol"><option value="1"${D.tol==1?' selected':''}>약하게</option><option value="2"${D.tol==2?' selected':''}>보통</option><option value="3"${D.tol==3?' selected':''}>강하게</option></select></label></div></div>
 <div class="pgpv"><div class="pgst"><canvas class="pgbg" width="${PBW}" height="${PBH}"></canvas><span class="pgsp"></span></div>
-<div class="pgplays"><button type="button" data-pgplay="${PG_IDX}">▶︎ 기본 동작</button>${Array.from({length:N},(_,k)=>`<button type="button" data-pgplay="${k}">▶︎ ${esc((D.acts[k].n||'').trim()||'동작 '+(k+1))}</button>`).join('')}</div></div>
+<div class="pgplays"><button type="button" data-pgplay="${PG_IDX}">기본 동작</button>${Array.from({length:N},(_,k)=>`<button type="button" data-pgplay="${k}">${k+1}. ${esc((D.acts[k].n||'').trim()||'동작 '+(k+1))}</button>`).join('')}</div></div>
 <div class="pgsum"><b>${esc(D.n||'(이름)')}</b> <small>${esc(D.r||'')}</small><span>${esc(D.i||'')}</span><small>배경 효과: ${esc((PG_FX.find(x=>x[0]===D.fx)||[0,'반짝임'])[1])} · 대사 ${pgQ(D.qt).length}개</small></div>
 ${D.err?`<p class="msg err pgerr">${esc(D.err)}</p>`:''}
 <div class="pgact"><button type="button" data-pgcancel>취소</button><button type="button" class="pri" data-pgsave>${D.id?'수정 저장':'EGO 형성하기'}</button></div>
 <details class="pgd" data-pgdk="more"><summary>세부 확인 (글 내용·배경 속도·사진 칸별)</summary>
 <div class="pgfs"><div class="pgro w"><b>${a(D.n||'(이름)')}</b> <small>${a(D.r||'')}</small><span>${a(D.i||'')}</span><small>배경: ${a(D.bgn||'-')}</small></div>
-<label>배경 움직임 속도<span class="pgspd"><input data-pgk="bgr" type="number" min="1" max="12" step="1" value="${D.bgr}">fps</span></label><label>배경 효과<select data-pgk="fx">${PG_FX.map(([k,n])=>`<option value="${k}"${D.fx===k?' selected':''}>${n}</option>`).join('')}</select></label>
+<label>배경 효과<select data-pgk="fx">${PG_FX.map(([k,n])=>`<option value="${k}"${D.fx===k?' selected':''}>${n}</option>`).join('')}</select></label>
 <div class="pgro w"><small>대사 (AI 답으로만 바뀌어요)</small><ol>${pgQ(D.qt).map(x=>`<li>${a(x)}</li>`).join('')||'<li>–</li>'}</ol></div></div>
 <p class="sst" style="margin:10px 0 4px">기본 자세 · 배경 <small>칸을 눌러 한 장씩 바꾸기 · 정면 칸에 5자세 시트를 넣어도 돼요</small></p>
 <div class="pgup">${PG_SLOTS.map((s,i)=>tile(String(i),s,F,F,i===0?'req':'')).join('')}${tile('bg','배경',PBW,PBH,'bgu')}</div>
@@ -3716,7 +3724,7 @@ function pgPrevAct(k){const D=PG_ED;const sp=document.querySelector('#pego .pgsp
   const tick=()=>{const i=n%fr.length;sp.style.setProperty('--ap',fr.length>1?(i/(fr.length-1)*100)+'%':'0%');n++;if(performance.now()-t0>stop){clearInterval(PG_PV);sp.classList.remove('pgpa');sp.classList.add('talk')}};tick();PG_PV=setInterval(tick,step)}
 async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];let Ht=0;
   const NT=D.src.filter(Boolean).length+D.asrc.reduce((a,x)=>a+(x?x.length:0),0);const HF=D.HF=NT<=120?256:NT<=300?192:NT<=800?144:96;const hi=(m,s,kk,anc)=>pgFitS(m.cut,m.b,s*HF/F,Math.round(HF*(kk||1)),true,anc&&anc.px!=null?{...anc,px:anc.px*HF/F,py:anc.py*HF/F}:anc).img;/* 원본 그림은 배경만 */D.hconv=true;const auto=!D.src[0]&&(!D.fr[0]||D.fauto);const ms=c=>{const cut=D.gif&&c._gif&&pgIsBg(c)?pgKeepAll(c):pgCut(c,D.tol,!c._one);/* 낱장 사진은 떨어진 조각(칼 등)도 같이 */return {cut,b:pgMeasure(cut)}};
-  D.busy='도트로 바꾸는 중…';renderPego(true);await pgTick();
+  /* 정적 EGO: 칸마다 그림 1장 */for(let k=0;k<D.asrc.length;k++)if(D.asrc[k]&&D.asrc[k].length>1)D.asrc[k]=D.asrc[k].slice(0,1);if(D.bgsrc.length>1)D.bgsrc=D.bgsrc.slice(0,1);D.busy='그림 정리하는 중…';renderPego(true);await pgTick();
   try{if(D.src[0]){const m=ms(D.src[0]);if(!m.b)throw '정면 그림에서 캐릭터를 찾지 못했어요. 배경 지우기를 "약하게"로 바꾸거나 초록 단색 배경 그림을 넣어 주세요.';const s=Math.min((F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',0,pgFitS(m.cut,m.b,s,F),0,hi(m,s)]);Ht=m.b.h*s;D.fauto=false;D.ffrac=m.b.h/m.cut.H}
     else if(D.fr[0]&&!auto){const b=pgBox(D.fr[0].data.filter((_,i)=>i%4===3),F,F);Ht=b?Math.max(8,b.h-2):F-3}
     for(let i=1;i<5;i++){if(!D.src[i])continue;await pgTick();const m=ms(D.src[i]);if(m.b){const s1=Math.min(Ht/m.b.h,(F-3)/m.b.h,(F-3)/m.b.w);fit.push(['f',i,pgFitS(m.cut,m.b,s1,F),0,hi(m,s1)])}}
@@ -3732,11 +3740,11 @@ async function pgConvAll(){const D=PG_ED;if(!D)return;const F=D.F;const fit=[];l
       if(!Ht){/* 기본 자세 그림이 없으면 기본 동작 크기를 기준으로 */const hs=M.map(m=>m.b.h).sort((p,q)=>p-q);Ht=hs[hs.length-1]*s;const ch=M.map(m=>m.cut.H).sort((p,q)=>p-q);D.ffrac=hs[hs.length-1]/ch[ch.length>>1]}
       D.afr[k]=[];D.hafr[k]=[];D.hre.add(k);if(ST){const {R,T,K,sc,f}=ST;M.forEach((m,j)=>{const si=sc[j]*f,an={rx:R[j].x,ry:R[j].y1,px:AF/2+K*f*(T.Xs[j]-T.Xc),py:AF-2+K*f*(T.Ys[j]-T.Yg)};fit.push(['a',k,pgFitS(m.cut,m.b,si,AF,false,an),j,hi(m,si,kk,an)])})}
       else M.forEach((m,j)=>fit.push(['a',k,pgFitS(m.cut,m.b,s,AF,false,anc),j,hi(m,s,kk,anc)]))}
-    if(fit.length){const pal=pgPal(fit.map(x=>x[2].img),44);for(const x of fit){pgMap(x[2].img,pal);pgLine(x[2].img);if(x[0]==='f'){D.fr[x[1]]=x[2].img;D.hfr[x[1]]=x[4]}else{D.afr[x[1]][x[3]]=x[2].img;D.hafr[x[1]][x[3]]=x[4]}}}
+    if(fit.length){for(const x of fit){if(x[0]==='f'){D.fr[x[1]]=x[2].img;D.hfr[x[1]]=x[4]}else{D.afr[x[1]][x[3]]=x[2].img;D.hafr[x[1]][x[3]]=x[4]}}}
     if(!D.src[3]&&(D.afr[PG_ROT]||[])[8]){D.fr[3]=D.afr[PG_ROT][8];D.hfr[3]=(D.hafr[PG_ROT]||[])[8]}if(!D.src[4]&&(D.afr[PG_ROT]||[])[16]){D.fr[4]=D.afr[PG_ROT][16];D.hfr[4]=(D.hafr[PG_ROT]||[])[16]}/* 옆·뒷모습은 회전 그림에서 */
     if(auto){const f0=(D.afr[PG_IDX]||[]).find(Boolean)||(D.afr.find(a=>a&&a.some(Boolean))||[]).find(Boolean);if(f0){D.fr[0]=pgCropBC(f0,F);D.fauto=true;const kk=(D.afr[PG_IDX]||[]).find(Boolean)?PG_IDX:D.afr.findIndex(a=>a&&a.some(Boolean));const jj=(D.afr[kk]||[]).findIndex(Boolean);D.hfr[0]=pgCropBC((D.hafr[kk]||[])[jj],HF)}}
     if(D.bgsrc.length){const fr=[],hb=[],many=D.bgsrc.length>48;for(let i=0;i<D.bgsrc.length;i++){const c=await pgUnpack(D.bgsrc[i]);fr.push(pgBgPx(c));const h=pgBgHi(c);hb.push(many?await pgCellPack(h):h);if(i%8===7){const pb=document.querySelector('#pego .pgbusy');if(pb)pb.textContent=`배경 바꾸는 중… ${i+1}/${D.bgsrc.length}`;await pgTick()}}
-      const pal=pgPal(fr,32);fr.forEach(f=>pgMap(f,pal));D.bgfr=fr;D.bgpx=fr[0];D.hbg=hb}D.err=''}catch(e){D.err=typeof e==='string'?e:'그림을 바꾸지 못했어요. 다른 그림으로 해 보세요.'}D.busy=''}
+      D.bgfr=fr;D.bgpx=fr[0];D.hbg=hb}D.err=''}catch(e){D.err=typeof e==='string'?e:'그림을 바꾸지 못했어요. 다른 그림으로 해 보세요.'}D.busy=''}
 /* ZIP 풀기(저장·deflate). ZIP 안의 ZIP도 2단계까지 */
 async function pgUnzip(f,depth=0){const b=new Uint8Array(await f.arrayBuffer()),dv=new DataView(b.buffer,b.byteOffset,b.byteLength);let e=-1;for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
   if(e<0)throw new Error('ZIP 파일이 아니에요');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out=[];const TY={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',bmp:'image/bmp'};
@@ -3783,7 +3791,7 @@ async function pgAddIn(files,U){const D=PG_ED;if(!D||!files.length)return;let L=
 async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;const notes=[],warn=[];D.busy='그림을 나누는 중…';D.err='';renderPego(true);
   let reset=false,base=false;const NA0=pgNA();const slots=[PG_IDX,...Array.from({length:NA0},(_,k)=>k),...(D.rot?[PG_ROT]:[]),...Array.from({length:PG_AMAX-NA0},(_,k)=>NA0+k)];const firstEmpty=()=>slots.find(k=>!D.asrc[k].length&&!(D.afr[k]||[]).filter(Boolean).length);
   const nm=k=>k===PG_IDX?'기본 동작':k===PG_ROT?'회전':'동작 '+(k+1);const NF=pgNF(),NP=Math.ceil(NF/PG_KEY);const parts=k=>k===PG_ROT?Math.ceil(PG_RN/PG_KEY):NP;const have=k=>D.asrc[k].length||(D.afr[k]||[]).filter(Boolean).length;const cap=k=>k===PG_ROT?PG_RN:PG_FMAX,goal=k=>k===PG_ROT?PG_RN:NF;const chk=(k,n)=>{const want=k===PG_ROT?PG_KEY:Math.min(PG_KEY,NF);if(n>1&&n<want)warn.push(`${nm(k)}: 그림 한 장에서 ${n}장만 찾았어요(${want}장 필요)`)};const done=new Set(),tally=new Map();let bi=0,bgAcc=0,fi=0;
-  for(const f of files){fi++;if(files.length>3){const pb=document.querySelector('#pego .pgbusy');if(pb)pb.textContent=`그림 나누는 중… ${fi}/${files.length}`}try{if(pgIsGif(f)||pgIsVid(f)){/* GIF·동영상 한 개 = 한 칸(기본 동작·동작·자습·회전), 프레임·속도 그대로 */const isV=pgIsVid(f);const G=isV?await pgVidFrames(f):await pgGifFrames(f);if(isV&&!D.gif){D.gif=true;notes.push('동영상은 원본 그림으로 재생(GIF 모드 켬)')}if(U==='bg'){D.bgsrc=[];for(const x of G.frames.slice(0,PG_FMAX))D.bgsrc.push(await pgCellPack(pgShrink(x,480)));notes.push(`움직이는 배경 ${D.bgsrc.length}장(${isV?'동영상':'GIF'})`);continue}
+  for(const f of files){fi++;if(files.length>3){const pb=document.querySelector('#pego .pgbusy');if(pb)pb.textContent=`그림 나누는 중… ${fi}/${files.length}`}try{if(pgIsGif(f)||pgIsVid(f)){/* GIF·동영상 한 개 = 한 칸(기본 동작·동작·자습·회전), 프레임·속도 그대로 */const isV=pgIsVid(f);const G=isV?await pgVidFrames(f):await pgGifFrames(f);G.frames=G.frames.slice(0,1);notes.push(`${f.name}: 정적 EGO라 첫 장면 한 장만 넣었어요`);if(U==='bg'){D.bgsrc=[];for(const x of G.frames.slice(0,PG_FMAX))D.bgsrc.push(await pgCellPack(pgShrink(x,480)));notes.push(`움직이는 배경 ${D.bgsrc.length}장(${isV?'동영상':'GIF'})`);continue}
         const k=typeof U==='string'&&U[0]==='a'?+U.slice(1):(U===0?PG_IDX:firstEmpty());if(k==null){warn.push(`${f.name}: 남는 GIF(칸이 다 찼어요)`);continue}
         let GF=G.frames;if(k===PG_ROT&&GF.length>PG_RN)GF=Array.from({length:PG_RN},(_,i)=>GF[Math.floor(i*GF.length/PG_RN)]);/* 회전은 한 바퀴를 고르게 32장 */const P=[];for(const x of GF){x._gif=1;const o=await pgCellPack(x);o._one=1;o._gif=1;P.push(o)}D.asrc[k]=P.slice(0,k===PG_ROT?PG_RN:PG_FMAX);D.afr[k]=[];D.apn[k]=99;D.alast[k]=1;if(k!==PG_ROT&&D.acts[k])D.acts[k].r=G.fps;if(k<PG_AMAX)D.na=Math.max(+D.na||0,k+1);tally.set(k,D.asrc[k].length);continue}
       const c=await pgLoadFile(f);await pgTick();
@@ -3810,7 +3818,7 @@ async function pgAddFiles(files,U){const D=PG_ED;if(!D||!files.length)return;con
   D.msg=(notes.length?'넣은 그림: '+notes.join(', '):'')+(warn.length?(notes.length?' · ':'')+'⚠ '+warn.join(' / '):'');
   try{await pgConvAll()}catch(e){D.err='그림을 도트로 바꾸지 못했어요. 다른 그림으로 해 보세요.';D.busy=''}renderPego(true)}
 const pgFile=(()=>{let i=null;return ()=>{if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.hidden=true;document.body.appendChild(i);
-  i.addEventListener('change',()=>{const fs=[...i.files];i.value='';if(PG_ED&&fs.length)pgAddIn(fs,PG_UP==='zip'?'multi':PG_UP)})}i.multiple=PG_UP==='multi'||PG_UP==='zip'||PG_UP==='bg'||String(PG_UP)[0]==='a';i.accept=PG_UP==='zip'?'.zip,application/zip,application/x-zip-compressed':'image/*,video/*';return i}})();
+  i.addEventListener('change',()=>{const fs=[...i.files];i.value='';if(PG_ED&&fs.length)pgAddIn(fs,PG_UP==='zip'?'multi':PG_UP)})}i.multiple=PG_UP==='multi'||PG_UP==='zip'||PG_UP==='bg'||String(PG_UP)[0]==='a';i.accept=PG_UP==='zip'?'.zip,application/zip,application/x-zip-compressed':'image/*';return i}})();
 const pgLines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>s.slice(0,60)).slice(0,6);
 async function pgSave(){const D=PG_ED;if(!D||D.busy)return;D.n=(D.n||'').trim()||'나의 EGO';const q=pgQ(D.qt);
   if(!D.fr[0]){D.err='캐릭터 그림이 없어요. 기본 동작(4×4) 그림이나 기본 자세(5자세 한 줄) 그림을 넣어 주세요.';renderPego(true);const e=document.querySelector('.pgerr');if(e)e.scrollIntoView({block:'center'});return}
@@ -3879,7 +3887,7 @@ function pgClear(){const el=hsEl();if(el){el._pgu='';el.classList.remove('pgact'
 function pgStop(){clearInterval(PG_A.tm);PG_A={k:null};pgClear()}
 function pgStart(k,S,ms,force,eid,loop){clearInterval(PG_A.tm);PG_A={k,S,f:0,until:ms?Date.now()+ms:0,force,eid,loop:!!loop};
   const step=()=>{const A=PG_A;if(A.k==null||A.S!==S)return;if(A.until&&Date.now()>A.until){pgStop();return}const el=hsEl();
-    const busy=!el||HROT%360||(el.classList.contains('zz')&&!(typeof SRUN!=='undefined'&&SRUN))||(!A.force&&!A.loop&&HTALK_U>Date.now())||document.hidden||!el.getClientRects().length;
+    const busy=!el||(el.classList.contains('zz')&&!(typeof SRUN!=='undefined'&&SRUN))||(!A.force&&!A.loop&&HTALK_U>Date.now())||document.hidden||!el.getClientRects().length;
     if(busy){if(A.k!==-1&&!A.loop){pgStop();return}pgClear();return}
     el.classList.remove('talk','blink');el.classList.add('pgact');el.classList.toggle('actm',S.n<=1&&!pgStatic());const i=S.n>1?A.f%S.n:0,P=S.parts?S.parts[Math.floor(i/S.ch)]:S,li=S.parts?i%S.ch:i;if(el._pgu!==P.url){el._pgu=P.url;el.style.setProperty('--act',`url(${P.url})`);el.style.setProperty('--as',(P.n*100)+'%')}el.style.setProperty('--ak',S.k||1);
     el.style.setProperty('--ap',(P.n>1?li/(P.n-1)*100:0)+'%');A.f++};
@@ -3996,11 +4004,13 @@ let STUDY={d:{},fav:[]};let SRUN=null;let STDB=false;
 function cleanStudy(x){x=x||{};const d={};const ks=Object.keys(x.d||{}).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-400);
   for(const k of ks){const o={};for(const [n,m] of Object.entries(x.d[k]||{})){const nm=String(n).trim().slice(0,20);const v=Math.max(0,Math.min(1440,Math.round(+m||0)));if(nm&&v)o[nm]=(o[nm]||0)+v}if(Object.keys(o).length)d[k]=o}
   /* 즐겨찾기 과목(직접 등록·삭제). 최근 기록 목록은 남기지 않음 */
-  const fav=[];(Array.isArray(x.fav)?x.fav:[]).forEach(v=>{v=String(v).trim().slice(0,20);if(v&&!fav.includes(v))fav.push(v)});return {d,fav:fav.slice(0,30)}}
+  const fav=[];(Array.isArray(x.fav)?x.fav:[]).forEach(v=>{v=String(v).trim().slice(0,20);if(v&&!fav.includes(v))fav.push(v)});/* v3.82 함께 공부한 시간: tg[날짜][친구 닉네임] = 분 */
+  const tg={};for(const k of Object.keys(x.tg||{}).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-400)){const o={};for(const [n,m] of Object.entries(x.tg[k]||{})){const nm=String(n).trim().slice(0,20);const v=Math.max(0,Math.min(1440,Math.round(+m||0)));if(nm&&v)o[nm]=(o[nm]||0)+v}if(Object.keys(o).length)tg[k]=o}
+  return {d,fav:fav.slice(0,30),tg}}
 try{STUDY=cleanStudy(JSON.parse(localStorage.getItem('wk-study')||'null'))}catch(e){}
 function saveStudy(){try{localStorage.setItem('wk-study',JSON.stringify(STUDY))}catch(e){}(async()=>{try{if(db)await db.doc('config/study').set(STUDY)}catch(e){}})()}
 function studyListen(){try{db.doc('config/study').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d){const L=cleanStudy(d);/* 기기에만 있던 날짜는 합침 */
-    for(const k in STUDY.d)if(!L.d[k])L.d[k]=STUDY.d[k];STUDY=L;try{localStorage.setItem('wk-study',JSON.stringify(STUDY))}catch(e){}}else if(Object.keys(STUDY.d).length)saveStudy();
+    for(const k in STUDY.d)if(!L.d[k])L.d[k]=STUDY.d[k];for(const k in (STUDY.tg||{}))if(!L.tg[k])L.tg[k]=STUDY.tg[k];STUDY=L;try{localStorage.setItem('wk-study',JSON.stringify(STUDY))}catch(e){}}else if(Object.keys(STUDY.d).length)saveStudy();
     try{renderPet()}catch(e){}try{renderStudyMain()}catch(e){}if($('stsheet')&&!$('stsheet').hidden)renderStudySheet()},()=>{})}catch(e){}}
 const stSum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
 const stFmt=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?(r?`${h}시간 ${r}분`:`${h}시간`):`${r}분`};
@@ -4241,6 +4251,102 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
   if(k==='try'){const d=document.createElement('div');d.innerHTML=splView(o,'spltry');const n=d.firstChild;document.body.appendChild(n);setTimeout(()=>{n.classList.add('out');setTimeout(()=>n.remove(),300)},2000)}});
 document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||t.dataset.splk==null)return;const o=splGet(),k=t.dataset.splk;if(k==='sz'){o.sz=+t.value;const b=t.parentNode.querySelector('b');if(b)b.textContent=t.value}else o[k]=t.value.trim();try{localStorage.setItem('wk-spl',JSON.stringify(o))}catch(e){}const pv=document.querySelector('#splset .splpv');if(pv)pv.innerHTML=splView(o,'splmini');if(k==='bg'){const z=document.querySelector('#splset [data-spl="bg0"]');if(z)z.classList.remove('on')}});
 setTimeout(renderSplSet,0);
+
+/* v3.82 친구와 같이 공부하기: 초대 → 친구가 수락하면 둘 다 자습 중인 동안 "함께 공부한 시간"이 쌓임
+   users/{uid}/stco/live = {on,pz,name,nick,hb,mate,inv,iid,at,acc,dec} (내 문서는 나만 쓰고, 친구는 읽기만 — 기존 규칙 그대로) */
+const STCO={F:{},fl:[],un:{},fu:null,pub:0,ask:null,pick:false,sig:'',seen:(()=>{try{return JSON.parse(localStorage.getItem('wk-coseen')||'[]')}catch(e){return []}})()};
+const coFs=()=>!!(typeof FB!=='undefined'&&FB&&FB.on&&FB.fs&&FB.uid);
+const coOk=d=>!!d&&!!d.on&&Date.now()-(+d.hb||0)<150000;
+const coMs=ms=>{const m=Math.floor((ms||0)/60000);return m<1?'1분 미만':stFmt(m)};
+function coSeen(id){if(!id||STCO.seen.includes(id))return;STCO.seen.push(id);STCO.seen=STCO.seen.slice(-40);try{localStorage.setItem('wk-coseen',JSON.stringify(STCO.seen))}catch(e){}}
+function coSave(){if(!SRUN)return;try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}}
+function coPub(x){if(!coFs())return;STCO.pub=Date.now();const R=SRUN&&!SRUN.end?SRUN:null;
+  const o={on:!!R,pz:!!(R&&(R.ps||0)>0),name:R?String(R.name||''):'',nick:(FB.me&&FB.me.nick)||'친구',hb:Date.now(),mate:R&&R.mate||null,inv:R&&R.inv?R.inv.fid:null,iid:R&&R.inv?R.inv.iid:'',at:R&&R.inv?R.inv.at:0,...(x||{})};
+  try{if(o.on)localStorage.setItem('wk-coon','1');else localStorage.removeItem('wk-coon')}catch(e){}
+  try{FB.fs.doc('users/'+FB.uid+'/stco/live').set(o,{merge:true}).catch(()=>{})}catch(e){}}
+/* 친구 목록 → 친구마다 live 문서 지켜보기 */
+function coWatch(){if(!coFs()||STCO.fu)return;try{STCO.fu=FB.fs.collection('users/'+FB.uid+'/friends').onSnapshot(s=>{STCO.fl=s.docs.map(d=>({id:d.id,nick:(d.data()||{}).nick||'친구'}));const ids=new Set(STCO.fl.map(f=>f.id));
+    for(const id in STCO.un)if(!ids.has(id)){try{STCO.un[id]()}catch(e){}delete STCO.un[id];delete STCO.F[id]}
+    for(const f of STCO.fl)if(!STCO.un[f.id]){try{STCO.un[f.id]=FB.fs.doc('users/'+f.id+'/stco/live').onSnapshot(d=>{STCO.F[f.id]=d.exists?d.data():null;coEval()},()=>{})}catch(e){}}
+    if(STCO.pick)coPickRender()},()=>{})}catch(e){}
+  try{if(localStorage.getItem('wk-coon')&&!SRUN)coPub()}catch(e){}if(SRUN)coPub()}
+const coNick=id=>{const f=STCO.fl.find(x=>x.id===id);const d=STCO.F[id];return (d&&d.nick)||(f&&f.nick)||'친구'};
+function coEval(){const now=Date.now();
+  if(SRUN&&!SRUN.end&&SRUN.inv){const I=SRUN.inv,d=STCO.F[I.fid];
+    if(d&&d.acc===I.iid&&d.mate===FB.uid){SRUN.mate=I.fid;SRUN.mnick=I.nick||coNick(I.fid);SRUN.mok=1;SRUN.tgl=now;delete SRUN.inv;coSave();coPub();toast(`👥 ${SRUN.mnick}님이 수락했어요 · 같이 공부 시작!`)}
+    else if(d&&d.dec===I.iid){delete SRUN.inv;coSave();coPub();toast(`👥 ${I.nick}님이 이번엔 같이 못 한대요`)}
+    else if(now-(I.at||0)>600000){delete SRUN.inv;coSave();coPub();toast(`👥 ${I.nick}님이 10분 동안 답이 없어 초대를 취소했어요`)}}
+  if(!STCO.ask){for(const fid in STCO.F){const d=STCO.F[fid];if(!d||d.inv!==FB.uid||!d.iid||!coOk(d)||STCO.seen.includes(d.iid)||now-(+d.at||0)>600000)continue;if(SRUN&&SRUN.mate===fid)continue;coAsk(fid,d);break}}
+  else{const d=STCO.F[STCO.ask.fid];if(!d||d.inv!==FB.uid||d.iid!==STCO.ask.iid||!coOk(d))coAskClose()}
+  coUI()}
+/* 받은 초대 창 */
+function coAsk(fid,d){STCO.ask={fid,iid:d.iid};let o=$('coask');if(!o){o=document.createElement('div');o.id='coask';o.className='coov';document.body.appendChild(o)}
+  o.innerHTML=`<div class="cobox" role="dialog" aria-modal="true" aria-labelledby="coask-t"><b id="coask-t" class="cot">👥 같이 공부할래요?</b><p class="cop"><b>${esc(d.nick||'친구')}</b>님이 같이 공부하자고 해요.</p><p class="cos">📖 ${esc(d.name||'자습')}</p>
+<p class="note" style="margin:0 0 12px">수락하면 ${SRUN?'지금 하는 자습에서':'같은 과목으로 자습이 시작되고'}, 둘 다 자습 중인 동안 함께 공부한 시간이 쌓여요.</p><div class="cobt"><button type="button" data-coans="0">거절</button><button type="button" class="pri" data-coans="1">수락</button></div></div>`;o.hidden=false}
+function coAskClose(){STCO.ask=null;const o=$('coask');if(o){o.hidden=true;o.innerHTML=''}}
+function coAnswer(ok){const A=STCO.ask;if(!A)return;const d=STCO.F[A.fid]||{};coSeen(A.iid);coAskClose();
+  if(!ok){coPub({dec:A.iid});toast('초대를 거절했어요');return}
+  if(!coOk(d)||d.inv!==FB.uid){toast('친구가 자습을 끝내서 초대가 사라졌어요');return}
+  if(!SRUN)studyStart(String(d.name||'함께 공부').slice(0,20));if(!SRUN)return;
+  SRUN.mate=A.fid;SRUN.mnick=d.nick||coNick(A.fid);SRUN.mok=d.mate===FB.uid?1:0;SRUN.tgl=Date.now();delete SRUN.inv;coSave();coPub({acc:A.iid,dec:''});toast(`👥 ${SRUN.mnick}님과 같이 공부해요`);coUI()}
+/* 친구 고르기 창 */
+function coPickOpen(){if(!coFs()){toast('친구 기능은 로그인해야 쓸 수 있어요');return}STCO.pick=true;coWatch();coPickRender()}
+function coPickClose(){STCO.pick=false;const o=$('copick');if(o){o.hidden=true;o.innerHTML=''}}
+function coPickRender(){let o=$('copick');if(!o){o=document.createElement('div');o.id='copick';o.className='coov';document.body.appendChild(o)}
+  const L=STCO.fl.slice().sort((a,b)=>(coOk(STCO.F[b.id])?1:0)-(coOk(STCO.F[a.id])?1:0)||coNick(a.id).localeCompare(coNick(b.id)));
+  o.innerHTML=`<div class="cobox" role="dialog" aria-modal="true" aria-labelledby="copick-t"><div class="coh"><b id="copick-t" class="cot">👥 누구랑 같이 공부할까요?</b><button type="button" data-copx aria-label="닫기">✕</button></div>
+<p class="note" style="margin:0 0 8px">친구가 "수락"을 누르면 그때부터 둘 다 자습 중인 시간이 함께 공부한 시간으로 쌓여요. 친구 앱이 켜져 있어야 초대가 떠요.</p>
+${L.length?`<div class="colist">${L.map(f=>{const d=STCO.F[f.id],on=coOk(d);return `<button type="button" class="cofr" data-coinv="${esc(f.id)}"><b>${esc(coNick(f.id))}</b><small>${on?`${d.pz?'일시정지':'자습 중'} · ${esc(d.name||'')}`:'자습 안 하는 중'}</small><i class="cod${on?' on':''}"></i></button>`}).join('')}</div>`:'<p class="note">아직 친구가 없어요. 친구 탭에서 친구를 먼저 추가해 주세요.</p>'}</div>`;o.hidden=false}
+function coInvite(fid){if(!SRUN||SRUN.end)return;const nick=coNick(fid);SRUN.inv={fid,iid:Math.random().toString(36).slice(2,10),nick,at:Date.now()};if(SRUN.mate&&SRUN.mate!==fid){SRUN.mate=null;SRUN.mok=0}coSave();coPub();coPickClose();toast(`👥 ${nick}님에게 같이 공부하자고 보냈어요`);coUI()}
+function coLeave(why){if(!SRUN)return;const n=SRUN.mnick||'친구';SRUN.mate=null;SRUN.mok=0;coSave();coPub();if(why)toast(why);else toast(`👥 ${n}님과 따로 공부해요`);coUI()}
+/* 1초마다: 둘 다 자습 중(일시정지 아님)이면 함께 시간 더하기 */
+function coTick(){if(!SRUN||SRUN.end){if(STCO.ask)coEval();return}const now=Date.now();const d=SRUN.mate?STCO.F[SRUN.mate]:null;
+  if(d&&d.on&&d.mate===FB.uid&&!SRUN.mok){SRUN.mok=1;coSave()}
+  const both=!!SRUN.mate&&!!SRUN.mok&&coOk(d)&&d.mate===FB.uid&&!d.pz&&!((SRUN.ps||0)>0);const dt=now-(SRUN.tgl||now);SRUN.tgl=now;
+  if(both&&dt>0&&dt<180000){SRUN.tgm=SRUN.tgm||{};const k=SRUN.mnick||'친구';SRUN.tgm[k]=(SRUN.tgm[k]||0)+dt}
+  if(SRUN.mate&&SRUN.mok&&d&&(!d.on||d.mate!==FB.uid)){coLeave(`👥 ${SRUN.mnick||'친구'}님이 ${!d.on?'자습을 끝냈어요':'따로 공부하기로 했어요'}`);return}
+  if(coFs()&&now-STCO.pub>30000)coPub();if(SRUN.inv)coEval();else coUI()}
+setInterval(coTick,1000);
+/* 자습 화면의 함께 공부 줄 */
+function coUI(){const R=SRUN&&!SRUN.end?SRUN:null;let el=$('st-co');if(!R||!$('study')){return}
+  if(!el){const sub=$('st-sub');if(!sub)return;sub.insertAdjacentHTML('afterend','<div class="stco" id="st-co"></div>');el=$('st-co')}
+  if(!coFs()){if(!el.hidden){el.hidden=true;try{stFit()}catch(e){}}return}
+  let h;if(R.mate){const d=STCO.F[R.mate];const tg=(R.tgm||{})[R.mnick||'친구']||0;const st=!R.mok?'연결하는 중…':!coOk(d)?'친구 연결 확인 중':d.pz?'친구 일시정지':(R.ps||0)>0?'일시정지':'함께 공부 중';
+    h=`<span class="coln"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3 0-6 1.5-6 4v2h12v-2c0-2.5-3-4-6-4zm7 0c-.5 0-1 0-1.5.1 1.3.9 2.5 2.2 2.5 3.9v2h4v-2c0-2.4-2.6-4-5-4z"/></svg><b>${esc(R.mnick||'친구')}</b>님과 함께 <b class="cot2">${coMs(tg)}</b><small>${st}</small></span><button type="button" class="cobtn" data-coleave>따로 하기</button>`}
+  else if(R.inv)h=`<span class="coln"><b>${esc(R.inv.nick)}</b>님 수락 기다리는 중…</span><button type="button" class="cobtn" data-cocancel>취소</button>`;
+  else h=`<button type="button" class="cobtn cogo" data-copick>👥 친구와 같이 공부하기</button>`;
+  if(el.hidden)el.hidden=false;if(STCO.sig!==h){const first=!STCO.sig||STCO.sig.slice(0,20)!==h.slice(0,20);STCO.sig=h;el.innerHTML=h;if(first)try{stFit()}catch(e){}}}
+document.addEventListener('click',ev=>{const t=ev.target;if(!t.closest)return;
+  const a=t.closest('[data-coans]');if(a){coAnswer(a.dataset.coans==='1');return}
+  if(t.closest('[data-copick]')){coPickOpen();return}
+  if(t.closest('[data-copx]')||t.id==='copick'){coPickClose();return}
+  const i=t.closest('[data-coinv]');if(i){coInvite(i.dataset.coinv);return}
+  if(t.closest('[data-cocancel]')){if(SRUN&&SRUN.inv){delete SRUN.inv;coSave();coPub();toast('초대를 취소했어요');coUI()}return}
+  if(t.closest('[data-coleave]')){if(confirm(`${(SRUN&&SRUN.mnick)||'친구'}님과 따로 공부할까요? 지금까지 함께한 시간은 기록돼요.`))coLeave();return}});
+/* 자습 시작·멈춤·끝 → 내 상태 알리기, 끝나면 함께한 시간 기록 */
+{const _s=studyStart;studyStart=function(){const r=_s.apply(this,arguments);STCO.sig='';if(SRUN){SRUN.tgl=Date.now();coPub()}coUI();return r}}
+{const _y=stSync;stSync=function(){const r=_y.apply(this,arguments);coPub();coUI();return r}}
+{const _e=studyEnd;studyEnd=function(why){const r0=SRUN;const res=_e.apply(this,arguments);if(r0&&!SRUN){const msg=coRec(r0);coPub();if(msg&&why!=='bg')setTimeout(()=>toast(msg),1800)}STCO.sig='';return res}}
+function coRec(r){const T=r.tgm||{};const L=Object.entries(T).map(([n,ms])=>[n,Math.floor(ms/60000)]).filter(x=>x[1]>=1);if(!L.length)return '';
+  STUDY.tg=STUDY.tg||{};const D=STUDY.tg[r.date]=STUDY.tg[r.date]||{};for(const [n,m] of L)D[n]=Math.min(1440,(D[n]||0)+m);saveStudy();return `👥 ${L.map(([n,m])=>`${n}님과 함께 ${stFmt(m)}`).join(' · ')} 기록했어요`}
+/* 뒤로가기: 초대 창 먼저 닫기 */
+{const _b=window.wkBack;window.wkBack=function(){if(STCO.pick){coPickClose();return true}if(STCO.ask){coAnswer(false);return true}return _b?_b.apply(this,arguments):false}}
+/* 로그인되면 친구 지켜보기 시작 */
+{const t=setInterval(()=>{if(coFs()){clearInterval(t);coWatch()}},2000)}
+/* 메인 자습 카드에 함께 공부 */
+function coMainHtml(){const G=(STUDY&&STUDY.tg)||{};const ks=Object.keys(G);if(!ks.length)return '';const td=today(),wk=new Set(stWeekKeys());const P={};
+  for(const k of ks)for(const n in G[k]){const m=+G[k][n]||0;const r=P[n]||(P[n]={t:0,w:0,a:0});r.a+=m;if(wk.has(k))r.w+=m;if(k===td)r.t+=m}
+  const rows=Object.entries(P).sort((a,b)=>b[1].a-a[1].a);if(!rows.length)return '';
+  return `<p class="sst" style="margin:12px 0 4px">👥 함께 공부</p><table class="sdmtab"><thead><tr><th>친구</th><th>오늘</th><th>이번 주</th><th>누적</th></tr></thead><tbody>${rows.map(([n,r])=>`<tr><td>${esc(n)}</td><td>${r.t?stFmt(r.t):'–'}</td><td>${r.w?stFmt(r.w):'–'}</td><td><b>${stFmt(r.a)}</b></td></tr>`).join('')}</tbody></table>`}
+{const _r=renderStudyMain;renderStudyMain=function(){const r=_r.apply(this,arguments);const el=$('stmain');if(!el)return r;const b=el.querySelector('.sdmb');if(b){const h=coMainHtml();if(h){const p=b.querySelector('p.note:last-child');if(p)p.insertAdjacentHTML('beforebegin',h);else b.insertAdjacentHTML('beforeend',h)}}
+  const G=(STUDY&&STUDY.tg&&STUDY.tg[today()])||{};const tt=Object.values(G).reduce((a,v)=>a+(+v||0),0);const s=el.querySelector('.sdms');if(s&&tt)s.insertAdjacentHTML('beforeend',` · 👥 ${stFmt(tt)}`);return r}}
+setTimeout(()=>{try{renderStudyMain()}catch(e){}},0);
+/* 회전: 개인 EGO는 지금 보이는 그림(동작 중이면 그 동작 그림)을 그대로 납작하게 돌림 — 기본 자세·뒷모습·회전 그림으로 바꾸지 않음 */
+{const _h=hsApply;hsApply=function(){const el=hsEl();const e=PEGO.on?pegoCur():null;
+  if(el&&e&&el.classList.contains('pgo')){const a=((HROT%360)+360)%360,cs=Math.cos(a*Math.PI/180);const cv=el.parentNode&&el.parentNode.querySelector(':scope>.hs3d');if(cv)cv.style.display='none';el.style.visibility='';el.style.removeProperty('background-position');
+    if(a<.5||a>359.5){el.style.removeProperty('transform');return}
+    el.style.transform=`translateX(-50%)${el.classList.contains('pgact')?' scale(var(--ak,1))':''} scaleX(${(cs<0?-1:1)*Math.max(.06,Math.abs(cs))})`;return}
+  return _h.apply(this,arguments)}}
 
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
