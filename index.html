@@ -585,6 +585,17 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 .bubw .bubble{pointer-events:auto;margin-top:0}
 .petfs .pet .bubw .bubble,.study .pet .bubw .bubble{align-self:flex-end}
 @media (max-height:560px){.study .bubw{height:44px}}
+.spr,.pet.stress .spr{animation:none}
+.sdm{margin:10px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.sdmh{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:8px 12px;background:none;border:0;border-radius:0;text-align:left;color:inherit;font-size:14px}
+.sdmt{font-weight:700;flex:none}.sdms{flex:1;min-width:0;font-size:13px;color:var(--mute);word-break:keep-all}.sdms b{color:var(--ink)}.sdmc{flex:none;color:var(--mute)}
+.sdmb{padding:0 12px 12px}
+.sdm7{display:flex;gap:6px;align-items:flex-end;height:92px;margin:2px 0 10px}
+.sdm7d{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;font-size:11px;color:var(--mute)}
+.sdm7d i{display:block;width:100%;max-width:26px;min-height:2px;border-radius:5px 5px 2px 2px;background:var(--line)}
+.sdm7d.td i{background:var(--acc,#4a7dff)}.sdm7d b{font-weight:600;font-size:10px;color:var(--ink);min-height:12px;white-space:nowrap}
+.sdmtab{width:100%;border-collapse:collapse;font-size:13px}.sdmtab th{font-weight:600;color:var(--mute);font-size:12px;text-align:right;padding:4px 2px;border-bottom:1px solid var(--line)}
+.sdmtab td{text-align:right;padding:6px 2px;border-bottom:1px solid var(--line);white-space:nowrap}.sdmtab th:first-child,.sdmtab td:first-child{text-align:left;white-space:normal;word-break:keep-all}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -607,7 +618,7 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 <div class="lbl" id="h-day"></div>
 <div class="row" id="h-row"></div>
 </div>
-<div id="todone"></div>
+<div id="todone"></div><div id="stmain"></div>
 <p class="sst" id="rp-h" hidden>오늘 할 루틴 고르기 · 다시 누르면 닫혀요</p>
 <div class="chips" id="chips"></div>
 <div id="lift"></div>
@@ -3967,7 +3978,7 @@ try{STUDY=cleanStudy(JSON.parse(localStorage.getItem('wk-study')||'null'))}catch
 function saveStudy(){try{localStorage.setItem('wk-study',JSON.stringify(STUDY))}catch(e){}(async()=>{try{if(db)await db.doc('config/study').set(STUDY)}catch(e){}})()}
 function studyListen(){try{db.doc('config/study').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d){const L=cleanStudy(d);/* 기기에만 있던 날짜는 합침 */
     for(const k in STUDY.d)if(!L.d[k])L.d[k]=STUDY.d[k];STUDY=L;try{localStorage.setItem('wk-study',JSON.stringify(STUDY))}catch(e){}}else if(Object.keys(STUDY.d).length)saveStudy();
-    try{renderPet()}catch(e){}if($('stsheet')&&!$('stsheet').hidden)renderStudySheet()},()=>{})}catch(e){}}
+    try{renderPet()}catch(e){}try{renderStudyMain()}catch(e){}if($('stsheet')&&!$('stsheet').hidden)renderStudySheet()},()=>{})}catch(e){}}
 const stSum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
 const stFmt=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?(r?`${h}시간 ${r}분`:`${h}시간`):`${r}분`};
 /* 하루 합계 1시간 이상 → 30, 1시간 더할 때마다 +10, 최대 60 */
@@ -4128,6 +4139,25 @@ function dayRoll(){const t=today();if(t===DAYK)return;if(S&&S.dirty)return;const
 setInterval(dayRoll,20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(dayRoll,50)});
 (function(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2);setTimeout(function tk(){dayRoll();setTimeout(tk,864e5)},m-n)})();
+
+/* v3.74 메인(운동 탭)에 자습 기록: 오늘·이번 주(월~일)·누적 시간 + 과목별 누적 + 최근 7일 막대 */
+let STMOPEN=false;
+function stWeekKeys(){const d=new Date(today()+'T00:00:00');const w=(d.getDay()+6)%7;const o=[];for(let i=0;i<7;i++){const x=new Date(d);x.setDate(d.getDate()-w+i);o.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'))}return o}
+function stLast7(){const d=new Date(today()+'T00:00:00');const o=[];for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);o.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'))}return o}
+function renderStudyMain(){const el=$('stmain');if(!el)return;const D=(typeof STUDY!=='undefined'&&STUDY&&STUDY.d)||{};const keys=Object.keys(D);
+  if(!keys.length){el.innerHTML='';return}
+  const td=today(),wk=new Set(stWeekKeys());const sub={};let tT=0,tW=0,tA=0;
+  for(const k of keys){const o=D[k]||{};for(const n in o){const m=+o[n]||0;const r=sub[n]||(sub[n]={t:0,w:0,a:0,last:''});r.a+=m;tA+=m;if(wk.has(k)){r.w+=m;tW+=m}if(k===td){r.t+=m;tT+=m}if(k>r.last)r.last=k}}
+  const rows=Object.entries(sub).sort((a,b)=>b[1].a-a[1].a);const L7=stLast7(),v7=L7.map(k=>stSum(D[k])),mx=Math.max(60,...v7);const dn=['일','월','화','수','목','금','토'];
+  el.innerHTML=`<div class="sdm${STMOPEN?' open':''}"><button type="button" class="sdmh" data-stm aria-expanded="${STMOPEN}"><span class="sdmt">📖 자습</span><span class="sdms"><b>오늘 ${stFmt(tT)}</b> · 이번 주 ${stFmt(tW)} · 누적 ${stFmt(tA)}</span><span class="sdmc">${STMOPEN?'▴':'▾'}</span></button>
+  ${STMOPEN?`<div class="sdmb"><div class="sdm7">${L7.map((k,i)=>{const d=new Date(k+'T00:00:00');return `<div class="sdm7d${k===td?' td':''}"><i style="height:${Math.round(v7[i]/mx*100)}%"></i><b>${v7[i]?stFmt(v7[i]).replace('시간','h').replace('분','m').replace(' ',''):''}</b><span>${dn[d.getDay()]}</span></div>`}).join('')}</div>
+  <table class="sdmtab"><thead><tr><th>과목</th><th>오늘</th><th>이번 주</th><th>누적</th></tr></thead><tbody>${rows.map(([n,r])=>`<tr><td>${esc(n)}</td><td>${r.t?stFmt(r.t):'–'}</td><td>${r.w?stFmt(r.w):'–'}</td><td><b>${stFmt(r.a)}</b></td></tr>`).join('')}</tbody></table>
+  <p class="note" style="margin:6px 0 0">${keys.length}일 기록 · 과목 ${rows.length}개</p></div>`:''}</div>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-stm]');if(!b)return;STMOPEN=!STMOPEN;renderStudyMain()});
+{const _u=update;update=function(){const r=_u.apply(this,arguments);try{renderStudyMain()}catch(e){}return r}}
+{const _s=saveStudy;saveStudy=function(){const r=_s.apply(this,arguments);try{renderStudyMain()}catch(e){}return r}}
+{const _f=foldAll;foldAll=function(){STMOPEN=false;const r=_f.apply(this,arguments);try{renderStudyMain()}catch(e){}return r}}
+setTimeout(()=>{try{renderStudyMain()}catch(e){}},0);
 
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
