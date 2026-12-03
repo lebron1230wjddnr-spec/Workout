@@ -605,13 +605,20 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
   .stmus .stperm{flex:1 1 100%;min-height:30px!important;font-size:12px!important;padding:2px 10px!important}.stph{display:none!important}}
 .study .pet .stage{transform:scale(var(--stps,1.45))!important;margin:6px auto calc(130px * (var(--stps,1.45) - 1) + 6px)!important}
 .study .stend{position:static!important;transform:none!important;margin-top:10px!important}.study .stin{padding-bottom:10px!important}
+.splset{display:flex;flex-direction:column;gap:8px;margin-top:4px}.splpv{border:1px solid var(--line);border-radius:14px;overflow:hidden;height:220px}
+.splmini{height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg)}.splmini .spl{transform:scale(.8)}
+.spr2{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}.spr2>span{width:64px;flex:none;color:var(--mute)}.spr2 button{min-height:36px;padding:4px 10px;font-size:13px}.spr2 button.on{border-color:var(--acc,#4a7dff);font-weight:700}
+.spr2 input[type=text]{flex:1;min-width:0}.spr2 input[type=range]{flex:1}.spr2 input[type=color]{width:52px;height:36px;padding:0;border-radius:8px}
+.spltry{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .25s}.spltry.out{opacity:0}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="운동 기록"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </head>
 <body>
-<div id="splash" aria-live="polite"><div class="spl"><img src="icon-192.png" alt=""><b>운동 기록</b><i class="spin" aria-hidden="true"></i><small id="spl-t">불러오는 중…</small></div></div>
+<div id="splash" aria-live="polite"><div class="spl"><img src="icon-192.png" alt=""><b>운동 기록</b><i class="spin" aria-hidden="true"></i><small id="spl-t">불러오는 중…</small></div></div><script>try{(function(){const o=JSON.parse(localStorage.getItem('wk-spl')||'null');if(!o)return;const s=document.getElementById('splash'),i=s.querySelector('img'),b=s.querySelector('b'),m=document.getElementById('spl-t');
+if(o.img){i.src=o.img;i.style.objectFit='contain';i.style.borderRadius='18px';if(o.pix)i.style.imageRendering='pixelated'}if(o.sz){i.style.width=i.style.height=o.sz+'px'}if(o.t)b.textContent=o.t;if(o.sub)m.textContent=o.sub;
+if(o.bg){s.style.background=o.bg;const n=parseInt(o.bg.slice(1),16),L=.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255),fg=L<140?'#f2f4f7':'#1d2125';s.style.color=fg;m.style.color=fg;m.style.opacity=.7}})()}catch(e){}</script>
 <div class="app">
 <header class="top"><button type="button" class="hav" id="hav" aria-label="EGO 크게 보기"></button><button type="button" class="hbub" id="hbub" aria-live="polite"></button><button type="button" class="stbtn" id="stbtn" aria-label="자습 모드"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 6.2C10.3 4.9 7.9 4.3 4.5 4.3H3v13.5h1.5c3 0 5.2.5 6.7 1.6l.8.6.8-.6c1.5-1.1 3.7-1.6 6.7-1.6H21V4.3h-1.5c-3.4 0-5.8.6-7.5 1.9zM5 6.3c2.6.1 4.5.6 6 1.6v9.4c-1.6-.8-3.6-1.3-6-1.4zm14 9.6c-2.4.1-4.4.6-6 1.4V7.9c1.5-1 3.4-1.5 6-1.6z"/></svg></button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></header>
 <div class="dtrow"><h1>운동 기록</h1><input type="date" id="dt" aria-label="날짜" style="width:auto"></div>
@@ -746,6 +753,7 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 <p class="sst" style="margin-top:16px">탭 설정</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-diet"> 식단 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 식단 탭이 사라져요. 저장된 식단은 지워지지 않고, 다시 켜면 그대로 보여요.</p><label class="ckl" style="margin:10px 0 0"><input type="checkbox" id="opt-fr" checked> 친구 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 친구 탭이 사라져요. 친구 목록은 그대로 남아요. (로그인했을 때만 보여요)</p>
 <p class="sst" style="margin-top:16px">다마고치</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-pego"> 개인 다마고치 모드</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-pgimg"> 개인 EGO 배경을 도트 대신 원본 그림으로</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-pgcimg"> 개인 EGO 캐릭터를 도트 대신 원본 그림으로</label><label class="ckl" style="margin:6px 0 0"><input type="checkbox" id="opt-flat"> EGO 회전을 납작한 2D로(입체 대신)</label><p class="note" style="margin:2px 0 0">내가 고른 사진·대사로 만든 EGO와 함께해요. 끄면 기본 EGO로 돌아가요. 등록 칸은 10단계마다 하나씩 늘어나요.</p><button type="button" id="pego-go" style="margin-top:8px">EGO 만들기 · 관리 열기</button>
 <p class="sst" style="margin-top:16px">자습</p><label class="ckl" style="margin:0"><input type="checkbox" class="opt-stdim" checked> 자습 중 화면 밝기 자동으로 낮추기</label><p class="note" style="margin:2px 0 0">끄면 자습 화면이 평소 밝기 그대로예요. 켜 두면 화면을 만질 때만 10초 동안 밝아져요.</p>
+<p class="sst" style="margin-top:16px">로딩 화면</p><div id="splset" class="splset"></div><p class="note" style="margin:2px 0 0">앱을 켤 때 나오는 화면이에요. 이 기기에만 저장돼요.</p>
 <div id="hcbox" class="hcset"></div>
 <p class="sst" style="margin-top:16px">앱 정보</p><p class="note" id="sh-ver" style="margin:0"></p><p class="note" style="margin:4px 0 0"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
 <div id="exitdlg" class="sheet" hidden><div class="shbox dlg" role="alertdialog" aria-modal="true" aria-labelledby="ex-t"><b id="ex-t" style="font-size:18px">앱을 종료하시겠습니까?</b><div class="dlgb"><button type="button" id="exit-no">아니오</button><button type="button" id="exit-yes" class="pri">예</button></div></div></div>
@@ -4177,6 +4185,46 @@ function stFit(){const o=$('study');if(!o||o.hidden)return;const i=o.querySelect
 {const _ss=studyStart;studyStart=function(){const r=_ss.apply(this,arguments);setTimeout(stFit,30);setTimeout(stFit,400);return r}}
 {const _sm=stMedia;stMedia=function(){const m=$('st-mus'),b=m&&!m.hidden,p=$('st-perm'),pv=p&&!p.hidden;const r=_sm.apply(this,arguments);const m2=$('st-mus'),p2=$('st-perm');if(m2&&(b!==!m2.hidden||(p2&&pv!==!p2.hidden)))stFit();return r}}
 addEventListener('resize',()=>{if(typeof SRUN!=='undefined'&&SRUN)stFit()});
+
+/* v3.76 (1) 자습 중 알림  (2) 접은 화면 ↔ 편 화면: 웹뷰 밀도가 안 맞으면 다시 맞춤  (3) 로딩 화면 꾸미기 */
+{const _ss=studyStart;studyStart=function(){const r=_ss.apply(this,arguments);try{if(SRUN){stCall('studyNotify',SRUN.name||'자습',+SRUN.t0||Date.now());setTimeout(()=>stNotiInfo(true),600)}}catch(e){}return r}}
+/* 알림 그림(지금 EGO 정면)과 아랫줄(오늘 합계) — 1분마다 갱신 */
+let STNP='';async function stNotiInfo(pic){if(typeof SRUN==='undefined'||!SRUN||!stBr()||!stBr().studyNotifyInfo)return;try{if(pic||!STNP)STNP=(await egoPic(192))||STNP}catch(e){}
+  const m=Math.floor((Date.now()-SRUN.t0)/60000),td=stSum((STUDY.d||{})[today()]);stCall('studyNotifyInfo',pic?STNP:'',`이번 ${m}분째 · 오늘 합계 ${stFmt(td+m)}`)}
+setInterval(()=>{if(typeof SRUN!=='undefined'&&SRUN&&!SRUN.end)stNotiInfo(false)},60000);
+{const _se=studyEnd;studyEnd=function(){try{stCall('studyNotifyOff')}catch(e){}return _se.apply(this,arguments)}}
+let WKDISP_T=0;
+window.wkDisp=function(d){setTimeout(()=>{try{if(typeof SRUN!=='undefined'&&SRUN)stFit()}catch(e){}
+  if(Math.abs((window.devicePixelRatio||1)-d)>.05&&Date.now()-WKDISP_T>8000){WKDISP_T=Date.now();try{sessionStorage.setItem('wk-reflow',location.hash||'#log');localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}location.reload()}},450)};
+(function(){let h='';try{h=sessionStorage.getItem('wk-reflow')||'';sessionStorage.removeItem('wk-reflow')}catch(e){}if(h&&h!=='#log')setTimeout(()=>{location.hash=h},1600)})();
+/* 로딩 화면: localStorage wk-spl {img, pix, sz, t, sub, bg} — 화면 맨 앞 스크립트가 바로 적용 */
+function splGet(){try{return JSON.parse(localStorage.getItem('wk-spl')||'null')||{}}catch(e){return {}}}
+function splSet(o){try{localStorage.setItem('wk-spl',JSON.stringify(o))}catch(e){toast('그림이 너무 커서 저장하지 못했어요');return false}renderSplSet();return true}
+const splFg=bg=>{const m=/^#?([0-9a-f]{6})$/i.exec(bg||'');if(!m)return '';const n=parseInt(m[1],16),L=(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255));return L<140?'#f2f4f7':'#1d2125'};
+function splView(o,cls){const fg=splFg(o.bg);return `<div class="${cls}" style="${o.bg?`background:${o.bg};color:${fg};`:''}"><div class="spl"><img src="${o.img||'icon-192.png'}" alt="" style="width:${o.sz||88}px;height:${o.sz||88}px;${o.pix?'image-rendering:pixelated;':''}${o.img?'border-radius:18px;object-fit:contain':''}"><b>${esc(o.t!=null&&o.t!==''?o.t:'운동 기록')}</b><i class="spin" aria-hidden="true"></i><small style="${fg?`color:${fg};opacity:.7`:''}">${esc(o.sub!=null&&o.sub!==''?o.sub:'불러오는 중…')}</small></div></div>`}
+function renderSplSet(){const el=$('splset');if(!el)return;const o=splGet();
+  el.innerHTML=`<div class="splpv">${splView(o,'splmini')}</div>
+  <div class="spr2"><span>그림</span><button type="button" data-spl="def" class="${!o.img?'on':''}">기본 아이콘</button><button type="button" data-spl="ego" class="${o.src==='ego'?'on':''}">지금 EGO</button><button type="button" data-spl="pic" class="${o.src==='pic'?'on':''}">사진 고르기</button></div>
+  <label class="spr2"><span>크기</span><input type="range" min="56" max="220" step="4" value="${o.sz||88}" data-splk="sz"><b>${o.sz||88}</b></label>
+  <label class="spr2"><span>제목</span><input type="text" maxlength="20" placeholder="운동 기록" value="${esc(o.t||'')}" data-splk="t"></label>
+  <label class="spr2"><span>아래 문구</span><input type="text" maxlength="30" placeholder="불러오는 중…" value="${esc(o.sub||'')}" data-splk="sub"></label>
+  <div class="spr2"><span>배경색</span><button type="button" data-spl="bg0" class="${!o.bg?'on':''}">기본(테마)</button><input type="color" value="${o.bg||'#14161a'}" data-splk="bg"></div>
+  <div class="spr2"><button type="button" data-spl="try">▶ 미리 보기(2초)</button><button type="button" data-spl="reset">기본으로 되돌리기</button></div>`}
+/* 지금 EGO 정면 그림(스프라이트 띠 맨 위 칸) → data URL. 도트는 정수 배로 키움 */
+async function egoPic(want){const h=document.querySelector('#hav .hs')||document.querySelector('.pet .hs');if(!h)return '';
+  const v=getComputedStyle(h).getPropertyValue('--spr');const m=/url\((["']?)(.*?)\1\)/.exec(v);if(!m)return '';
+  const im=new Image();im.crossOrigin='anonymous';await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=m[2]}).catch(()=>{});if(!im.naturalWidth)return '';
+  const W=im.naturalWidth,S=Math.max(W,Math.min(256,W*Math.ceil((want||192)/W)));const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.imageSmoothingEnabled=W>=160;x.drawImage(im,0,0,W,W,0,0,S,S);egoPic.pix=W<160;return c.toDataURL('image/png')}
+async function splEgo(){const u=await egoPic(192);if(!u){toast('EGO 그림을 찾지 못했어요');return}
+  const o=splGet();o.img=u;o.pix=!!egoPic.pix;o.src='ego';if(!o.sz)o.sz=120;splSet(o);toast('지금 EGO를 로딩 화면 그림으로 정했어요')}
+function splPic(){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const c=await pgLoadFile(f);const sc=Math.min(1,320/Math.max(c.width,c.height));const d=document.createElement('canvas');d.width=Math.round(c.width*sc);d.height=Math.round(c.height*sc);d.getContext('2d').drawImage(c,0,0,d.width,d.height);
+  const o=splGet();o.img=/png|gif|webp/.test(f.type)?d.toDataURL('image/png'):d.toDataURL('image/jpeg',.88);o.pix=false;o.src='pic';if(!o.sz)o.sz=120;splSet(o)}catch(e){toast('사진을 열지 못했어요')}};i.click()}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-spl]');if(!b)return;const k=b.dataset.spl,o=splGet();
+  if(k==='def'){delete o.img;delete o.pix;delete o.src;splSet(o);return}if(k==='ego'){splEgo();return}if(k==='pic'){splPic();return}
+  if(k==='bg0'){delete o.bg;splSet(o);return}if(k==='reset'){try{localStorage.removeItem('wk-spl')}catch(e){}renderSplSet();return}
+  if(k==='try'){const d=document.createElement('div');d.innerHTML=splView(o,'spltry');const n=d.firstChild;document.body.appendChild(n);setTimeout(()=>{n.classList.add('out');setTimeout(()=>n.remove(),300)},2000)}});
+document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||t.dataset.splk==null)return;const o=splGet(),k=t.dataset.splk;if(k==='sz'){o.sz=+t.value;const b=t.parentNode.querySelector('b');if(b)b.textContent=t.value}else o[k]=t.value.trim();try{localStorage.setItem('wk-spl',JSON.stringify(o))}catch(e){}const pv=document.querySelector('#splset .splpv');if(pv)pv.innerHTML=splView(o,'splmini');if(k==='bg'){const z=document.querySelector('#splset [data-spl="bg0"]');if(z)z.classList.remove('on')}});
+setTimeout(renderSplSet,0);
 
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))||((h==='friends'||h==='profile')&&FB.on)?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
