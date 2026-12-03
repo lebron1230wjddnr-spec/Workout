@@ -613,6 +613,7 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 .stbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.stbtns .stend{margin:0!important}
 .study .stpz,.study .stpz:focus,.study .stpz:active{color:#cfd6df!important}
 .stbtns{width:100%;align-items:center}.study .stend,.study .stend:focus,.study .stend:active,.study .stend:hover{background:#0d0f12!important;color:#9aa3b0!important;border:1px solid #2a2d33!important;outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+.study .stpz{display:inline-flex;align-items:center;justify-content:center;gap:6px}.study .stpz svg{flex:none}.stbk{vertical-align:-3px;opacity:.85}
 .study .stend{min-width:116px;min-height:42px;border-radius:12px;font-size:13.5px;padding:0 16px}
 .study.paused .sttime{opacity:.45}.study.paused .stpz,.study.paused .stpz:focus,.study.paused .stpz:active{color:#7fb0ff!important;border-color:#35507f!important}
 </style>
@@ -4048,10 +4049,10 @@ const STIC={prev:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="t
 function studyStart(name,R){if(SRUN)return;closeStudySheet();try{petFs(false)}catch(e){}
   SRUN=R?{...R,hb:Date.now(),end:0}:{name,t0:Date.now(),date:today(),hb:Date.now(),pa:0,ps:0};try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}
   let o=$('study');if(!o){o=document.createElement('div');o.id='study';o.className='study';document.body.appendChild(o)}
-  o.innerHTML=`<div class="stin"><div class="sttop"><span class="stname">📖 ${esc(name)}</span></div><div class="sttime" id="st-time">0:00:00</div><div class="stsub" id="st-sub">0분째 · 오늘 합계 ${stFmt(stSum(STUDY.d[today()]))}</div>
+  o.innerHTML=`<div class="stin"><div class="sttop"><span class="stname"><svg class="stbk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 6.2C10.3 4.9 7.9 4.3 4.5 4.3H3v13.5h1.5c3 0 5.2.5 6.7 1.6l.8.6.8-.6c1.5-1.1 3.7-1.6 6.7-1.6H21V4.3h-1.5c-3.4 0-5.8.6-7.5 1.9zM5 6.3c2.6.1 4.5.6 6 1.6v9.4c-1.6-.8-3.6-1.3-6-1.4zm14 9.6c-2.4.1-4.4.6-6 1.4V7.9c1.5-1 3.4-1.5 6-1.6z"/></svg> ${esc(name)}</span></div><div class="sttime" id="st-time">0:00:00</div><div class="stsub" id="st-sub">0분째 · 오늘 합계 ${stFmt(stSum(STUDY.d[today()]))}</div>
 <div class="stpet" id="st-pet"></div>
 <div class="stmus" id="st-mus" hidden><div class="stmi"><img id="st-art" alt="" hidden><div class="stmt"><b id="st-mt">음악</b><small id="st-ma"></small></div></div><div class="stmb"><button type="button" data-stm="88" aria-label="이전 곡">${STIC.prev}</button><button type="button" data-stm="85" aria-label="재생·일시정지" id="st-pp">${STIC.pause}</button><button type="button" data-stm="87" aria-label="다음 곡">${STIC.next}</button></div><button type="button" class="stperm" id="st-perm" hidden>🎵 곡 제목 보기·이전/다음 곡 허용</button><small class="stph" id="st-ph" hidden>목록에 "운동 기록"이 회색이거나 켜지지 않으면: 설정 → 애플리케이션 → 운동 기록 → 오른쪽 위 ⋮ → <b>제한된 설정 허용</b> 후 다시 켜 주세요(플레이스토어 밖에서 설치한 앱이라 안드로이드가 막아 둠). <button type="button" class="stpa" id="st-appinfo">앱 정보 열기</button></small></div>
-<div class="stbtns"><button type="button" class="stend stpz" id="st-pause">⏸ 일시정지</button><button type="button" class="stend" id="st-end">자습 끝내기</button></div></div>`;
+<div class="stbtns"><button type="button" class="stend stpz" id="st-pause">일시정지</button><button type="button" class="stend" id="st-end">자습 끝내기</button></div></div>`;
   o.hidden=false;document.body.classList.add('study-on');const pet=$('pet');if(pet)$('st-pet').appendChild(pet);try{renderPet()}catch(e){}
   stCall('keepOn',true);if(!stBr()&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>STWL=w).catch(()=>{});stDim();
   STMUS=false;START='';stTick();stMedia();clearInterval(STT);STT=setInterval(stTick,1000);clearInterval(STMI);STMI=setInterval(stMedia,2000);clearInterval(STSHIFT);STSHIFT=setInterval(stShift,60000);
@@ -4062,7 +4063,7 @@ function stWake(){if(!STDIMON)return;stCall('dim',-1);const o=$('study');if(o)o.
 function stShift(){const i=document.querySelector('#study .stin');if(i)i.style.transform=`translate(${Math.round(Math.random()*24-12)}px,${Math.round(Math.random()*24-12)}px)`}
 /* v3.77 일시정지: pa = 멈춰 있던 시간 합(ms), ps = 지금 멈춘 시각(0이면 진행 중) */
 const stEl=(r,now)=>Math.max(0,((r.ps||0)>0?r.ps:now)-r.t0-(r.pa||0));
-function stTick(){if(!SRUN)return;const sec=Math.floor(stEl(SRUN,Date.now())/1000),m=Math.floor(sec/60);const pz=(SRUN.ps||0)>0;const o=$('study');if(o)o.classList.toggle('paused',pz);const pb=$('st-pause');if(pb)pb.textContent=pz?'▶ 계속':'⏸ 일시정지';const e=$('st-time');if(e)e.textContent=`${Math.floor(sec/3600)}:${String(m%60).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+function stTick(){if(!SRUN)return;const sec=Math.floor(stEl(SRUN,Date.now())/1000),m=Math.floor(sec/60);const pz=(SRUN.ps||0)>0;const o=$('study');if(o)o.classList.toggle('paused',pz);const pb=$('st-pause');if(pb&&pb.dataset.pz!==String(pz)){pb.dataset.pz=String(pz);pb.innerHTML=(pz?STIC.play:STIC.pause).replace(/width="26" height="26"/,'width="16" height="16"')+(pz?'계속':'일시정지')}const e=$('st-time');if(e)e.textContent=`${Math.floor(sec/3600)}:${String(m%60).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
   const s=$('st-sub');if(s)s.textContent=`${pz?'⏸ 일시정지 · ':''}${stFmt(m)}째 · 오늘 합계 ${stFmt(stSum(STUDY.d[SRUN.date])+m)}`;
   if(sec%15===0||!SRUN.hb||Date.now()-SRUN.hb>15000){SRUN.hb=Date.now();try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}}}
 /* 지금 나오는 음악: 제목·가수·앨범 그림 (알림 접근 허용 필요), 없으면 버튼만 */
@@ -4082,7 +4083,7 @@ function studyEnd(why){if(!SRUN)return;const r=SRUN;SRUN=null;try{localStorage.r
   const msg=res?`📖 ${r.name} ${stFmt(res.m)} 기록했어요${res.gx?` · 경험치 +${res.gx}`:''}`:`📖 1분이 안 돼서 기록하지 않았어요`;STLAST=msg;if(why!=='bg')toast(msg)}
 let STLAST='';
 function stSync(){if(!SRUN)return;try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}stCall('studySync',JSON.stringify({name:SRUN.name||'자습',t0:+SRUN.t0,pa:+SRUN.pa||0,ps:+SRUN.ps||0}))}
-function stPauseToggle(at){if(!SRUN||SRUN.end)return;const now=at||Date.now();if((SRUN.ps||0)>0){SRUN.pa=(SRUN.pa||0)+Math.max(0,now-SRUN.ps);SRUN.ps=0;toast('📖 자습을 이어서 기록해요')}else{SRUN.ps=now;toast('⏸ 자습을 잠시 멈췄어요')}stSync();stTick()}
+function stPauseToggle(at){if(!SRUN||SRUN.end)return;const now=at||Date.now();if((SRUN.ps||0)>0){SRUN.pa=(SRUN.pa||0)+Math.max(0,now-SRUN.ps);SRUN.ps=0;toast('📖 자습을 이어서 기록해요')}else{SRUN.ps=now;toast('자습을 잠시 멈췄어요')}stSync();stTick()}
 /* 알림 버튼(앱 밖)에서 한 일 받아 맞추기: p 멈춤 · r 계속 · e 끝내기(그 시각까지 기록) */
 function stApplyQ(r,q){let end=0;for(const x of q){if(!r)break;if(x.a==='p'&&!((r.ps||0)>0))r.ps=x.t;else if(x.a==='r'&&(r.ps||0)>0){r.pa=(r.pa||0)+Math.max(0,x.t-r.ps);r.ps=0}else if(x.a==='e'){end=x.t;break}}return end}
 window.wkStudyNative=function(){let q=[];try{q=JSON.parse(stCall('studyTake')||'[]')}catch(e){}if(!q.length||!SRUN)return;const end=stApplyQ(SRUN,q);if(end){SRUN.end=end;studyEnd('notif')}else{try{localStorage.setItem('wk-srun',JSON.stringify(SRUN))}catch(e){}stTick()}};
