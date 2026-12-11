@@ -677,7 +677,7 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 .shdel{width:100%;margin-top:12px;min-height:42px;border:1px solid var(--red);color:var(--red);background:none;border-radius:10px;font-size:14px}.shdel.on{background:var(--red);color:#fff}
 .shfigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}.shfo{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-height:0;border:1px solid var(--line);border-radius:10px;background:var(--card)}.shfo img{height:56px;width:auto;max-width:100%;object-fit:contain}.shfo small{font-size:11px;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shfo.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .shhid{display:flex;flex-direction:column;gap:4px;margin:6px 0}.shhr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:6px 0;border-top:1px solid var(--line)}.shhr small{color:var(--mute)}.shhr button{min-height:36px;font-size:13px}
-.shtool{padding:4px 2px 8px}.shtool input{width:100%}.shtool .wide{width:100%;min-height:44px}.shpv{margin-top:6px}.shpv summary{font-size:12px;color:var(--mute);cursor:pointer}.shpv pre{white-space:pre-wrap;font-size:12px;line-height:1.5;background:var(--soft);border-radius:8px;padding:8px;margin:6px 0 0;font-family:inherit}
+.shtool{padding:4px 2px 8px}.shcnt{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:6px}.shcnt input{width:72px!important;min-height:36px}.shtool #sh-dname,.shtool #sh-fname{margin-bottom:2px}.shtool input{width:100%}.shtool .wide{width:100%;min-height:44px}.shpv{margin-top:6px}.shpv summary{font-size:12px;color:var(--mute);cursor:pointer}.shpv pre{white-space:pre-wrap;font-size:12px;line-height:1.5;background:var(--soft);border-radius:8px;padding:8px;margin:6px 0 0;font-family:inherit}
 .shfile{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid var(--ink);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
 .shmine{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:8px}.shmi{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}.shmi img{height:56px;width:auto;max-width:100%;object-fit:contain}.shmi .bkop{width:22px;height:56px;min-height:56px;border:0}.shmi small{color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shmi button{min-height:30px;font-size:11px;padding:0 8px}
 #v-log .hero{padding:10px 14px 8px;margin-bottom:10px;border-radius:14px}#v-log .hero .big{font-size:40px;line-height:1}#v-log .hero .unit{font-size:15px}#v-log .hero .lbl{font-size:12px}
@@ -4660,8 +4660,9 @@ setTimeout(renderSndSet,0);
 /* 이미지(직접 만든 책 디자인·피규어)는 자습 기록과 따로: localStorage wk-shimg + config/shelfimg */
 let SHIMG=(()=>{try{const o=JSON.parse(localStorage.getItem('wk-shimg')||'null');return shImgClean(o)}catch(e){return {cd:[],cf:[]}}})();
 function shImgClean(o){o=o||{};const f=(a,max)=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.id==='string'&&/^[a-z0-9]{1,12}$/.test(x.id)&&typeof x.img==='string'&&/^data:image\/(webp|png|jpeg);base64,/.test(x.img)&&x.img.length<120000).map(x=>({id:x.id,n:String(x.n||'').slice(0,20),img:x.img,w:+x.w||0,h:+x.h||0})).slice(0,max);return {cd:f(o.cd,24),cf:f(o.cf,40)}}
-function shImgSave(){try{localStorage.setItem('wk-shimg',JSON.stringify(SHIMG))}catch(e){}(async()=>{try{if(db)await db.doc('config/shelfimg').set(SHIMG)}catch(e){}})()}
-{const _sl=studyListen;studyListen=function(){const r=_sl.apply(this,arguments);try{db.doc('config/shelfimg').onSnapshot(snap=>{const d=snap.exists?snap.data():null;if(d){const L=shImgClean(d);/* 기기에만 있던 것은 합침 */for(const k of ['cd','cf'])for(const x of SHIMG[k])if(!L[k].some(y=>y.id===x.id))L[k].push(x);SHIMG=L;try{localStorage.setItem('wk-shimg',JSON.stringify(SHIMG))}catch(e){}}else if(SHIMG.cd.length||SHIMG.cf.length)shImgSave();shRender()},()=>{})}catch(e){}return r}}
+function shImgSave(){try{localStorage.setItem('wk-shimg',JSON.stringify(SHIMG))}catch(e){}(async()=>{try{if(db){await db.doc('config/shelfimg').set({cd:SHIMG.cd});const n=JSON.stringify(SHIMG.cf).length;if(n<1000000)await db.doc('config/shelffig').set({cf:SHIMG.cf});else toast('피규어가 많아서 서버에는 다 못 올렸어요(이 기기에는 저장됨)')}}catch(e){}})()}
+{const _sl=studyListen;studyListen=function(){const r=_sl.apply(this,arguments);try{const got={};const on=(doc,keys)=>db.doc(doc).onSnapshot(snap=>{const d=snap.exists?snap.data():null;got[doc]=1;if(d){const L=shImgClean(d);/* 기기에만 있던 것은 합침 */for(const k of keys){const M=L[k];for(const x of SHIMG[k])if(!M.some(y=>y.id===x.id))M.push(x);SHIMG[k]=M.slice(0,k==='cd'?24:40)}try{localStorage.setItem('wk-shimg',JSON.stringify(SHIMG))}catch(e){}}else if(got['config/shelfimg']&&got['config/shelffig']&&(SHIMG.cd.length||SHIMG.cf.length))shImgSave();shRender()},()=>{});
+  on('config/shelfimg',['cd','cf']);on('config/shelffig',['cf'])}catch(e){}return r}}
 /* 자습 기록의 책장 칸: x[번호]=뺀 책, o=[번호 순서], f[번호]=피규어 id, b[번호]=디자인(0~9 또는 'c:id') */
 const SHID=/^c:[a-z0-9]{1,12}$/;
 {const _c=cleanStudy;cleanStudy=function(x){const r=_c.apply(this,arguments);try{if(x&&x.bk&&typeof x.bk==='object'&&r.bk){const k4=k=>/^\d{1,4}$/.test(k);
@@ -4681,7 +4682,7 @@ function shItems(){const B=bkData();const {books,left}=bkList();const by={};for(
   return {items:out,hidden:books.filter(b=>B.x[b.n]),all:books,left}}
 function shSetOrder(list){const B=bkData();B.o=list.map(b=>b.n)}
 const shFig=id=>SHIMG.cf.find(x=>x.id===id);const shDes=v=>typeof v==='string'&&SHID.test(v)?SHIMG.cd.find(x=>'c:'+x.id===v):null;
-let SH={sel:null,open:null,del:0,fmsg:'',dmsg:'',dth:'',fth:'',busy:false};
+let SH={sel:null,open:null,del:0,fmsg:'',dmsg:'',dth:'',fth:'',dn:1,fn:1,busy:false};
 function shItem(b,B,live){const fig=B.f[b.n]&&shFig(B.f[b.n]);const tag=live?'button type="button"':'span';const end=live?'button':'span';const at=live?` data-shb="${b.n}"`:'';const sel=live&&SH.sel===b.n?' sel':'';
   if(fig){const h=Math.min(96,Math.max(60,fig.h||88));return `<${tag} class="shfig${sel}"${at} title="${b.n} · ${esc(fig.n||'피규어')}" aria-label="${b.n}번째 칸, 피규어 ${esc(fig.n||'')}"><img src="${fig.img}" alt="" style="height:${h}px"></${end}>`}
   const h=78+((b.n*37)%5)*5,w=20+((b.n*13)%3)*3;const v=B.b[b.n]!=null?B.b[b.n]:B.d;const cd=shDes(v);
@@ -4719,19 +4720,20 @@ function shFsHtml(){const B=bkData();const {items,hidden,left}=shItems();const s
   <button type="button" class="dhd bkt" data-shopenp="d" aria-expanded="${SH.open==='d'}">새 책 기본 디자인 · ${esc(dName(B.d))}<span>${SH.open==='d'?'닫기 ✕':'바꾸기 ▾'}</span></button>
   ${SH.open==='d'?`${desOpts(B.d,'data-shd')}<p class="note" style="margin:4px 0 0">새로 생기는 책은 이 디자인으로 저장돼요.</p>`:''}
   <button type="button" class="dhd bkt" data-shopenp="md" aria-expanded="${SH.open==='md'}">🎨 책 디자인 만들기 · ${SHIMG.cd.length}개<span>${SH.open==='md'?'닫기 ✕':'열기 ▾'}</span></button>
-  ${SH.open==='md'?`<div class="shtool"><p class="shl">① 원하는 느낌</p><input id="sh-dth" maxlength="80" placeholder="예: 파란 가죽 표지에 금색 별자리" value="${esc(thDes)}">
-    <p class="shl">② 명령문 복사 → ChatGPT·Gemini 같은 그림 AI에 붙여넣기</p><button type="button" class="wide" data-shcopy="d">📋 책 디자인 명령문 복사</button><details class="shpv"><summary>명령문 보기</summary><pre>${esc(shPromptD(thDes))}</pre></details>
-    <p class="shl">③ 받은 그림 넣기</p><div class="shrow"><input id="sh-dname" maxlength="20" placeholder="디자인 이름 (선택)"><label class="shfile">그림 고르기<input type="file" accept="image/*" data-shup="d" hidden></label></div><p class="msg">${esc(SH.dmsg||'')}</p>
+  ${SH.open==='md'?`<div class="shtool"><p class="shl">① 원하는 느낌</p><input id="sh-dth" maxlength="80" placeholder="예: 파란 가죽 표지에 금색 별자리" value="${esc(thDes)}"><label class="shcnt">한 번에 만들 개수 <input id="sh-dn" type="number" min="1" max="24" value="${SH.dn}"> 개</label>
+    <p class="shl">② 명령문 복사 → ChatGPT·Gemini 같은 그림 AI에 붙여넣기</p><button type="button" class="wide" data-shcopy="d">📋 책 디자인 명령문 복사</button><details class="shpv"><summary>명령문 보기</summary><pre>${esc(shPromptD(thDes,SH.dn))}</pre></details>
+    <p class="shl">③ 받은 그림 넣기 · 여러 장 또는 ZIP 하나로 한 번에</p><input id="sh-dname" maxlength="20" placeholder="이름 (비우면 파일 이름으로)"><div class="shrow"><label class="shfile">🖼 그림 고르기<input type="file" accept="image/*" multiple data-shup="d" hidden></label><label class="shfile">📦 ZIP 넣기<input type="file" accept=".zip,application/zip,application/x-zip-compressed" multiple data-shup="d" hidden></label></div><p class="msg">${esc(SH.dmsg||'')}</p>
     ${SHIMG.cd.length?`<div class="shmine">${SHIMG.cd.map(c=>`<div class="shmi"><span class="bkop bkc" style="background-image:url(${c.img})"></span><small>${esc(c.n||'내 디자인')}</small><button type="button" data-shrm="cd,${c.id}" aria-label="${esc(c.n||'디자인')} 지우기">지우기</button></div>`).join('')}</div>`:''}</div>`:''}
   <button type="button" class="dhd bkt" data-shopenp="mf" aria-expanded="${SH.open==='mf'}">🧸 피규어 만들기 · ${SHIMG.cf.length}개<span>${SH.open==='mf'?'닫기 ✕':'열기 ▾'}</span></button>
-  ${SH.open==='mf'?`<div class="shtool"><p class="shl">① 만들고 싶은 피규어</p><input id="sh-fth" maxlength="80" placeholder="예: 청진기를 든 고양이 의사" value="${esc(thFig)}">
-    <p class="shl">② 명령문 복사 → 그림 AI에 붙여넣기</p><button type="button" class="wide" data-shcopy="f">📋 피규어 명령문 복사</button><details class="shpv"><summary>명령문 보기</summary><pre>${esc(shPromptF(thFig))}</pre></details>
-    <p class="shl">③ 받은 그림 넣기 (초록·단색 배경은 자동으로 지워요)</p><div class="shrow"><input id="sh-fname" maxlength="20" placeholder="피규어 이름 (선택)"><label class="shfile">그림 고르기<input type="file" accept="image/*" data-shup="f" hidden></label></div><p class="msg">${esc(SH.fmsg||'')}</p>
+  ${SH.open==='mf'?`<div class="shtool"><p class="shl">① 만들고 싶은 피규어</p><input id="sh-fth" maxlength="80" placeholder="예: 청진기를 든 고양이 의사" value="${esc(thFig)}"><label class="shcnt">한 번에 만들 개수 <input id="sh-fn" type="number" min="1" max="40" value="${SH.fn}"> 개</label>
+    <p class="shl">② 명령문 복사 → 그림 AI에 붙여넣기</p><button type="button" class="wide" data-shcopy="f">📋 피규어 명령문 복사</button><details class="shpv"><summary>명령문 보기</summary><pre>${esc(shPromptF(thFig,SH.fn))}</pre></details>
+    <p class="shl">③ 받은 그림 넣기 · 여러 장 또는 ZIP 하나로 한 번에 (초록·단색 배경은 자동으로 지워요)</p><input id="sh-fname" maxlength="20" placeholder="이름 (비우면 파일 이름으로)"><div class="shrow"><label class="shfile">🖼 그림 고르기<input type="file" accept="image/*" multiple data-shup="f" hidden></label><label class="shfile">📦 ZIP 넣기<input type="file" accept=".zip,application/zip,application/x-zip-compressed" multiple data-shup="f" hidden></label></div><p class="msg">${esc(SH.fmsg||'')}</p>
     ${SHIMG.cf.length?`<div class="shmine">${SHIMG.cf.map(c=>`<div class="shmi"><img src="${c.img}" alt=""><small>${esc(c.n||'피규어')}</small><button type="button" data-shrm="cf,${c.id}" aria-label="${esc(c.n||'피규어')} 지우기">지우기</button></div>`).join('')}</div>`:''}
     <p class="note" style="margin:6px 0 0">만든 피규어는 책장의 칸을 누르고 "🧸 피규어"를 골라 그 자리에 세워요.</p></div>`:''}`}
-function shPromptD(th){return `책장에 꽂을 "책등(spine)" 디자인 그림 1장을 만들어 주세요.
+function shPromptD(th,n){n=Math.max(1,Math.min(24,+n||1));return `책장에 꽂을 "책등(spine)" 디자인 그림 ${n}장을 만들어 주세요.
 
-[원하는 느낌] ${th||'(자유롭게: 색·재질·무늬·분위기)'}
+[원하는 느낌] ${th||'(자유롭게: 색·재질·무늬·분위기)'}${n>1?`
+[개수] 서로 다른 디자인 ${n}개 (색·무늬를 겹치지 않게, 같은 느낌 안에서 다양하게)`:''}
 
 [규칙]
 - 세로로 긴 책등 하나만, 가로:세로 = 1:4 (예: 256×1024px)
@@ -4741,10 +4743,11 @@ function shPromptD(th){return `책장에 꽂을 "책등(spine)" 디자인 그림
 - 위·아래 끝 15% 안에는 장식 띠를 넣어도 됨
 - 가운데 세로 20~80% 부분은 제목 글씨가 잘 보이게 무늬를 단순하고 고르게
 - 아주 작게(폭 약 24px) 보여도 알아볼 수 있는 굵은 색 대비
-- PNG로 주세요`}
-function shPromptF(th){return `책장 선반에 올려 둘 작은 "피규어" 그림 1장을 만들어 주세요.
+${shDeliv(n,'책등')}`}
+function shPromptF(th,n){n=Math.max(1,Math.min(40,+n||1));return `책장 선반에 올려 둘 작은 "피규어" 그림 ${n}장을 만들어 주세요.
 
-[만들고 싶은 피규어] ${th||'(자유롭게)'}
+[만들고 싶은 피규어] ${th||'(자유롭게)'}${n>1?`
+[개수] 서로 다른 피규어 ${n}개 (자세·표정·소품을 다르게, 크기·받침대·배경 규칙은 모두 같게)`:''}
 
 [규칙]
 - 피규어 하나만, 전신이 다 보이게, 정면 또는 살짝 비스듬히(3/4)
@@ -4754,7 +4757,11 @@ function shPromptF(th){return `책장 선반에 올려 둘 작은 "피규어" �
 - 피규어가 그림 높이의 약 85%, 가운데에, 받침대 아래가 그림 아래 끝 가까이
 - 글자·숫자·워터마크 없음
 - 아주 작게(높이 약 90px) 보여도 알아볼 수 있게 또렷한 실루엣과 색
-- PNG로 주세요`}
+${shDeliv(n,'피규어')}`}
+function shDeliv(n,w){return n>1?`- 그림마다 PNG 파일 하나씩(한 장에 여러 개를 그리지 않기)
+- 파일 이름은 "01_이름.png", "02_이름.png"처럼 번호_이름 (이름은 짧은 한글, 앱에서 ${w} 이름으로 보여요)
+- ${n}개를 모두 ZIP 파일 하나(${w==='책등'?'book_designs':'figures'}.zip)로 묶어서 내려받기 링크로 주세요
+- 한 번에 못 만들면 같은 규칙으로 이어서 만들고, 마지막에 전부 ZIP 하나로 주세요`:'- PNG로 주세요'}
 /* 그림 처리 */
 function shLoad(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('그림을 열 수 없어요'));im.src=u})}
 function shOut(cv){let u='';try{u=cv.toDataURL('image/webp',.86)}catch(e){}if(!/^data:image\/webp/.test(u))u=cv.toDataURL('image/png');return u}
@@ -4772,7 +4779,7 @@ function shFigCut(im){const M=360;const k=Math.min(1,M/Math.max(im.width,im.heig
     c.putImageData(D,0,0)}
   let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(p[(y*w+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   if(x1<0)throw new Error('피규어를 찾지 못했어요. 배경이 단색인 그림을 넣어 주세요');
-  const bw=x1-x0+1,bh=y1-y0+1;const H=200;const s=Math.min(1,H/bh,160/bw);const ow=Math.max(1,Math.round(bw*s)),oh=Math.max(1,Math.round(bh*s));const o=document.createElement('canvas');o.width=ow;o.height=oh;const oc=o.getContext('2d');oc.imageSmoothingQuality='high';oc.drawImage(cv,x0,y0,bw,bh,0,0,ow,oh);return {img:shOut(o),w:Math.round(ow*96/oh),h:96}}
+  const bw=x1-x0+1,bh=y1-y0+1;const H=180;const s=Math.min(1,H/bh,160/bw);const ow=Math.max(1,Math.round(bw*s)),oh=Math.max(1,Math.round(bh*s));const o=document.createElement('canvas');o.width=ow;o.height=oh;const oc=o.getContext('2d');oc.imageSmoothingQuality='high';oc.drawImage(cv,x0,y0,bw,bh,0,0,ow,oh);return {img:shOut(o),w:Math.round(ow*96/oh),h:96}}
 const shId=()=>Math.random().toString(36).slice(2,10);
 /* 그리기 */
 function shRender(){try{const m=$('shelfmain');if(m)m.innerHTML=shMainHtml()}catch(e){}try{const b=$('shbox');if(b&&!$('shelffs').hidden){const fo=document.activeElement&&document.activeElement.id;const fv=fo&&$(fo)&&$(fo).value;b.innerHTML=shFsHtml();if(fo&&$(fo)){$(fo).value=fv;try{$(fo).focus()}catch(e){}}}}catch(e){}}
@@ -4802,20 +4809,27 @@ document.addEventListener('click',ev=>{
   else if(ds.shopenp){SH.open=SH.open===ds.shopenp?null:ds.shopenp}
   else if(ds.shs!=null){B.s=+ds.shs;save=true}
   else if(ds.shd!=null){B.d=SHID.test(ds.shd)?ds.shd:+ds.shd;save=true}
-  else if(ds.shcopy){const t=ds.shcopy==='d'?shPromptD(SH.dth):shPromptF(SH.fth);copyText(t).then(ok=>toast(ok?'명령문을 복사했어요':'복사하지 못했어요. "명령문 보기"에서 직접 복사해 주세요'));return}
+  else if(ds.shcopy){const t=ds.shcopy==='d'?shPromptD(SH.dth,SH.dn):shPromptF(SH.fth,SH.fn);copyText(t).then(ok=>toast(ok?'명령문을 복사했어요':'복사하지 못했어요. "명령문 보기"에서 직접 복사해 주세요'));return}
   else if(ds.shrm){const [k,id]=ds.shrm.split(',');SHIMG[k]=SHIMG[k].filter(x=>x.id!==id);if(k==='cf'){for(const n of Object.keys(B.f))if(B.f[n]===id)delete B.f[n]}else{for(const n of Object.keys(B.b))if(B.b[n]==='c:'+id)B.b[n]=0;if(B.d==='c:'+id)B.d=0}shImgSave();save=true}
   if(save)saveStudy();shRender()});
-document.addEventListener('input',ev=>{if(ev.target.id==='sh-dth')SH.dth=ev.target.value;else if(ev.target.id==='sh-fth')SH.fth=ev.target.value;else return;const pre=ev.target.closest('.shtool')&&ev.target.closest('.shtool').querySelector('.shpv pre');if(pre)pre.textContent=ev.target.id==='sh-dth'?shPromptD(SH.dth):shPromptF(SH.fth)});
-document.addEventListener('change',async ev=>{const t=ev.target;if(!t.dataset||!t.dataset.shup)return;const f=t.files&&t.files[0];t.value='';if(!f)return;const k=t.dataset.shup;
-  const nameEl=$(k==='d'?'sh-dname':'sh-fname');const nm=(nameEl&&nameEl.value||'').trim().slice(0,20);
-  try{if(k==='d'&&SHIMG.cd.length>=24)throw new Error('디자인은 24개까지 만들 수 있어요. 안 쓰는 것을 지워 주세요');if(k==='f'&&SHIMG.cf.length>=40)throw new Error('피규어는 40개까지 만들 수 있어요. 안 쓰는 것을 지워 주세요');
-    const im=await shLoad(f);const r=k==='d'?shSpine(im):shFigCut(im);const it={id:shId(),n:nm||(k==='d'?'내 디자인 ':'피규어 ')+(SHIMG[k==='d'?'cd':'cf'].length+1),...r};
-    SHIMG[k==='d'?'cd':'cf'].push(it);shImgSave();
-    /* 선택한 칸이 있으면 바로 적용 */
-    const B=bkData();let ap='';if(SH.sel!=null){if(k==='d'){B.b[SH.sel]='c:'+it.id;delete B.f[SH.sel];ap=` · ${SH.sel}번째 칸에 적용`}else{B.f[SH.sel]=it.id;ap=` · ${SH.sel}번째 칸에 세움`}saveStudy()}
-    if(k==='d')SH.dmsg=`"${it.n}" 디자인을 만들었어요${ap}`;else SH.fmsg=`"${it.n}" 피규어를 만들었어요${ap}`;toast(k==='d'?'책 디자인을 만들었어요':'피규어를 만들었어요')}
-  catch(e){if(k==='d')SH.dmsg=e.message||'그림을 넣지 못했어요';else SH.fmsg=e.message||'그림을 넣지 못했어요'}
-  shRender()});
+document.addEventListener('input',ev=>{if(ev.target.id==='sh-dth')SH.dth=ev.target.value;else if(ev.target.id==='sh-fth')SH.fth=ev.target.value;else return;const pre=ev.target.closest('.shtool')&&ev.target.closest('.shtool').querySelector('.shpv pre');if(pre)pre.textContent=ev.target.id==='sh-dth'?shPromptD(SH.dth,SH.dn):shPromptF(SH.fth,SH.fn)});
+document.addEventListener('change',async ev=>{const t=ev.target;if(!t.dataset||!t.dataset.shup)return;const fl=[...(t.files||[])];t.value='';if(!fl.length||SH.busy)return;const k=t.dataset.shup,K=k==='d'?'cd':'cf',MAX=k==='d'?24:40,W=k==='d'?'디자인':'피규어';
+  const nameEl=$(k==='d'?'sh-dname':'sh-fname');const nm=(nameEl&&nameEl.value||'').trim().slice(0,20);const msg=v=>{if(k==='d')SH.dmsg=v;else SH.fmsg=v;const el=document.querySelector('#shbox .shtool .msg');if(el)el.textContent=v};
+  SH.busy=true;let added=[],bad=0,full=0;
+  try{/* ZIP을 풀어서 그림만 모음(파일 이름 순서) */const imgs=[];for(const f of fl){if(await pgSniffZip(f)){msg('ZIP 푸는 중…');const L=(await pgUnzip(f)).filter(x=>/^image\//.test(x.type||'')).sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}));imgs.push(...L)}else imgs.push(f)}
+    if(!imgs.length)throw new Error('넣을 그림이 없어요(PNG·JPG·WebP)');
+    for(let i=0;i<imgs.length;i++){if(SHIMG[K].length>=MAX){full=imgs.length-i;break}const f=imgs[i];msg(`${W} 만드는 중… ${i+1}/${imgs.length}`);await new Promise(r=>setTimeout(r,0));
+      try{const im=await shLoad(f);const r=k==='d'?shSpine(im):shFigCut(im);let base=String(f.name||'');if(f._dir)base=base.slice(f._dir.length+1)||base;base=base.replace(/\.[a-z0-9]+$/i,'').replace(/^\d+[_\-. ]*/,'').replace(/[_]+/g,' ').trim().slice(0,20);
+        const n0=nm?(imgs.length>1?`${nm} ${added.length+1}`.slice(0,20):nm):(base&&!/^(image|img|figure|design|spine|book)?\s*\d*$/i.test(base)?base:`${k==='d'?'내 디자인':'피규어'} ${SHIMG[K].length+1}`);
+        const it={id:shId(),n:n0,...r};SHIMG[K].push(it);added.push(it)}catch(e){bad++}}
+    if(!added.length)throw new Error(full?`${k==='d'?'디자인은':'피규어는'} ${MAX}개까지 만들 수 있어요. 안 쓰는 것을 지워 주세요`:'그림을 읽지 못했어요. 배경이 단색인 PNG로 넣어 주세요');
+    shImgSave();let ap='';
+    /* 한 개만 넣었고 칸을 골라 둔 상태면 바로 적용 */
+    if(added.length===1&&SH.sel!=null){const B=bkData(),it=added[0];if(k==='d'){B.b[SH.sel]='c:'+it.id;delete B.f[SH.sel];ap=` · ${SH.sel}번째 칸에 적용`}else{B.f[SH.sel]=it.id;ap=` · ${SH.sel}번째 칸에 세움`}saveStudy()}
+    msg((added.length===1?`"${added[0].n}" ${k==='d'?'디자인을':'피규어를'} 만들었어요${ap}`:`${W} ${added.length}개를 만들었어요`)+(bad?` · 못 읽은 그림 ${bad}개`:'')+(full?` · ${MAX}개가 넘어서 ${full}개는 빠졌어요`:''));toast(`${W} ${added.length}개를 저장했어요`)}
+  catch(e){msg(e.message||'그림을 넣지 못했어요')}
+  SH.busy=false;shRender()});
+document.addEventListener('input',ev=>{const id=ev.target.id;if(id!=='sh-dn'&&id!=='sh-fn')return;const v=Math.max(1,Math.min(id==='sh-dn'?24:40,Math.round(+ev.target.value||1)));if(id==='sh-dn')SH.dn=v;else SH.fn=v;const pre=ev.target.closest('.shtool')&&ev.target.closest('.shtool').querySelector('.shpv pre');if(pre)pre.textContent=id==='sh-dn'?shPromptD(SH.dth,SH.dn):shPromptF(SH.fth,SH.fn)});
 setTimeout(()=>{const _b=window.wkBack;window.wkBack=function(){if(shelfFsOpen()){if(SH.sel!=null){SH.sel=null;shRender();return true}shelfFs(false);return true}return _b?_b.apply(this,arguments):false}},0);
 {const _f=window.foldAll;if(typeof _f==='function')window.foldAll=function(){const r=_f.apply(this,arguments);try{if(shelfFsOpen())shelfFs(false)}catch(e){}return r}}
 setTimeout(()=>{try{bkSync();shRender()}catch(e){}},0);
