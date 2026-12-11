@@ -655,6 +655,12 @@ header.top{grid-template-columns:52px minmax(0,1fr) 44px 44px}
 .bksw.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.bksw>span{display:block;width:36px;height:30px;border-radius:4px}.bksw>.bkop{width:18px;height:34px;min-height:34px;border:0}
 .ccsh{margin:12px 0 4px}
 .bksubs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.bksub{display:flex;flex-direction:column;align-items:flex-start;min-height:40px;padding:6px 10px;font-size:13px;line-height:1.25;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left}.bksub small{font-size:11px;color:var(--mute);margin:0}.bksub.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.drphint,[data-ddrop],[data-ddadd],[data-fldrop],[data-flrt],.fldrop{display:none!important}
+.sndb{display:flex;flex-wrap:wrap;gap:6px}.sndb button,.sndf{min-height:40px;padding:8px 12px;font-size:13px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;display:inline-flex;align-items:center}
+.flwork{text-align:center;padding:8px 0 12px}.flwork .fll{display:block;color:var(--red);font-weight:700;font-size:13px}.flwork #fl-work{display:block;font-size:52px;line-height:1.1;font-weight:800;color:var(--red)}
+.flend{background:var(--red)!important;border-color:var(--red)!important}
+.ph-ring{border:2px solid var(--red)}.flring{text-align:center;padding:10px 0 4px}.flring>b{font-size:22px;display:block}.flringoff{width:100%;min-height:64px;font-size:20px;background:var(--red)!important;border-color:var(--red)!important;animation:flpulse 1s ease-in-out infinite}
+@keyframes flpulse{50%{transform:scale(1.03)}}.flfs .flwork #fl-work{font-size:88px}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="단련"><meta name="theme-color" content="#ffffff"><script>try{var t=localStorage.getItem("wk-theme")||"light";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}#login{padding-top:calc(40px + env(safe-area-inset-top))}</style>
@@ -798,6 +804,7 @@ if(o.bg){s.style.background=o.bg;const n=parseInt(o.bg.slice(1),16),L=.299*(n>>1
 <p class="sst" style="margin-top:16px">탭 설정</p><label class="ckl" style="margin:0"><input type="checkbox" id="opt-diet"> 식단 탭 쓰기</label><p class="note" style="margin:2px 0 0">끄면 식단 탭이 사라져요. 저장된 식단은 지워지지 않고, 다시 켜면 그대로 보여요.</p>
 <p class="sst" style="margin-top:16px">다마고치</p><p class="note" style="margin:0">직접 만든 EGO와 함께해요. 처음 5칸, 10단계마다 5칸씩 늘어나요. EGO 화면에서 자습 책장 디자인도 바꿀 수 있어요.</p><button type="button" id="pego-go" style="margin-top:8px">EGO 만들기 · 관리 열기</button>
 <p class="sst" style="margin-top:16px">자습</p><label class="ckl" style="margin:0"><input type="checkbox" class="opt-stdim" checked> 자습 중 화면 밝기 자동으로 낮추기</label><p class="note" style="margin:2px 0 0">끄면 자습 화면이 평소 밝기 그대로예요. 켜 두면 화면을 만질 때만 10초 동안 밝아져요.</p>
+<p class="sst" style="margin-top:16px">⏰ 쉬는 시간 알람 소리</p><div id="sndset"></div>
 <p class="sst" style="margin-top:16px">배너 색</p><div id="bnset" class="bnset"></div><p class="note" style="margin:2px 0 0">운동·식단·누적기록·정보 탭 맨 위 색 띠 색깔이에요.</p>
 <p class="sst" style="margin-top:16px">로딩 화면</p><div id="splset" class="splset"></div><p class="note" style="margin:2px 0 0">앱을 켤 때 나오는 화면이에요. 이 기기에만 저장돼요.</p>
 <div id="hcbox" class="hcset"></div>
@@ -3005,7 +3012,7 @@ $('lift').addEventListener('click',ev=>{const b=ev.target.closest('[data-fl],[da
   flAct(b.dataset.fl)},true);
 setInterval(()=>{const F=S.fl;if(!F||F.ph!=='rest')return;const L=$('lift');const vis=L&&L.offsetParent!==null&&FLV!=='list'&&!S.hide;
   const left=(F.rEnd-Date.now())/1000;
-  if(left<=0){if(flNat()){if(left<-3)window.wkRestRang();return}F.ph='ready';F.rt=F.rEnd;flWake(false);flBeep(1);if(vis){renderToday();update()}else try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}return}
+  if(left<=0){if(flNat()){if(left<-3)window.wkRestRang();return}flRingStart();if(vis){renderToday();update()}else try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}return}
   if(!flNat()&&left<=3.05&&F.warn!==Math.ceil(left)){F.warn=Math.ceil(left);flBeep(2)}
   if(vis){const c=$('fl-clock');if(c)c.textContent=fmS(left);const br=$('fl-bar');if(br)br.style.width=Math.max(0,Math.min(100,left/F.rDur*100))+'%'}},250);
 setTimeout(()=>{try{flAlarm()}catch(e){}},1500);
@@ -4557,6 +4564,76 @@ pgImgPrompt=function(){return `단련 앱 EGO 캐릭터의 이미지를 만들�
 ${pgStep2(false)}`};
 /* 루틴 운동 추가: 구기 분류 없음 */
 setTimeout(()=>{try{if(RED.cat==='ball')RED.cat='chest'}catch(e){}},0);
+
+/* ===== v3.85 ===== */
+/* 1) 드롭 세트 없앰: 루틴·오늘 기록의 드롭 표시를 일반 세트로 */
+{const _c=cleanRoutines;cleanRoutines=function(){const L=_c.apply(this,arguments);for(const r of L)for(const it of (r.items||[]))if(Array.isArray(it.d))it.d=it.d.map(s=>Array.isArray(s)?s.slice(0,2):s);return L}}
+function noDropS(){let ch=false;for(const it of ((typeof S!=='undefined'&&S&&S.items)||[]))if(Array.isArray(it.sets))it.sets=it.sets.map(s=>{if(Array.isArray(s)&&s.length>2){if(s[2])ch=true;return s.slice(0,2)}return s});return ch}
+setTimeout(()=>{try{const had=ROUTINES.some(r=>(r.items||[]).some(it=>Array.isArray(it.d)&&it.d.some(s=>Array.isArray(s)&&s[2])));ROUTINES=cleanRoutines(ROUTINES);if(had){const k=RED.id;RED.id=null;persistRoutines();RED.id=k}noDropS();renderAll()}catch(e){}},800);
+{const _r=renderToday;renderToday=function(){noDropS();return _r.apply(this,arguments)}}
+
+/* 2) 한 세트씩: ▶ 시작 → ■ 끝 → 쉬는 시간 → 알람(끌 때까지 울림, 끄면 다음 세트) */
+let flSndA=null,flSndT=null;
+function flSndDB(){return new Promise((ok,no)=>{try{const r=indexedDB.open('wk-snd',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+async function flSndGet(){try{const d=await flSndDB();return await new Promise(ok=>{const q=d.transaction('f').objectStore('f').get('rest');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function flSndPut(b){const d=await flSndDB();await new Promise((ok,no)=>{const t=d.transaction('f','readwrite');b?t.objectStore('f').put(b,'rest'):t.objectStore('f').delete('rest');t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+async function flWebRing(ms){flWebStop();const b=await flSndGet();
+  if(b){try{const a=new Audio(URL.createObjectURL(b));a.loop=true;await a.play();flSndA=a}catch(e){flSndA=null}}
+  if(!flSndA){flBeep(1);flSndT=setInterval(()=>flBeep(1),1600)}
+  try{navigator.vibrate&&navigator.vibrate([600,400,600,400,900])}catch(e){}
+  if(ms)setTimeout(flWebStop,ms)}
+function flWebStop(){try{if(flSndA){flSndA.pause();URL.revokeObjectURL(flSndA.src)}}catch(e){}flSndA=null;if(flSndT){clearInterval(flSndT);flSndT=null}try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function flRingStart(){const F=S.fl;if(!F)return;F.ph='ring';F.ringAt=Date.now();F.rt=F.rEnd||Date.now();if(!flNat())flWebRing(10*60*1000);try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}}
+function flRingOff(fromNative){const F=S.fl;if(!F||F.ph!=='ring')return;if(!fromNative&&flNat())try{AndroidBridge.restStop()}catch(e){}flWebStop();F.ph='ready';F.rt=Date.now();S.dirty=true;flWake(false);flRedraw()}
+function flRedraw(){const L=$('lift');if(L&&L.offsetParent!==null){renderToday();update()}else try{localStorage.setItem('wk-draft3',JSON.stringify(S))}catch(e){}}
+window.wkRestRang=()=>{const F=S.fl;if(F&&F.ph==='rest'){flRingStart();flRedraw()}};
+window.wkRestOffN=()=>flRingOff(true);
+/* 울리는 동안 카드를 눌러도 소리는 안 꺼짐: "알람 끄기"로만 */
+flQuiet=function(){const F=S.fl;if(F&&F.ph==='ring')return;if(flNat())try{AndroidBridge.restStop()}catch(e){}};
+{const _a=flAct;flAct=function(a,arg){const F=flFl();const now=Date.now();
+  if(a==='ringoff'){flRingOff(false);return}
+  if(F.ph==='ring'&&a!=='add')return;
+  if(a==='start'){S.dirty=true;F.ph='work';F.ws=now;flWake(true);renderToday();update();return}
+  if(a==='end'||a==='check'){const i=F.i,j=F.j;const it=S.items[i];if(!it)return;S.dirty=true;const L=flLog(i);const ws=F.ph==='work'?F.ws:null;
+    const l={b:now,st:'done'};if(ws&&now-ws>=1000&&now-ws<=3*3600e3)l.a=ws;L[j]=l;const e=LX[it.ex];if(ws&&!isSet(e))flFillTime(it,e,(now-ws)/1000);
+    delete F.ws;F.ph='ready';flGo({i,j},true);renderToday();update();return}
+  if(a==='workx'){F.ph='ready';delete F.ws;renderToday();update();return}
+  if(a==='skip'&&F.ph==='work'){delete F.ws}
+  return _a.apply(this,arguments)}}
+flKeep=function(){const F=S.fl;const on=!!(FLV!=='list'&&!S.hide&&S.items.length&&F&&(flUsed()||['rest','work','ring'].includes(F.ph))&&!F.fin);if(on===flKeepV)return;flKeepV=on;try{if(typeof AndroidBridge!=='undefined'&&AndroidBridge.keepOn)AndroidBridge.keepOn(on)}catch(e){}};
+function flSndLabel(){try{if(flNat()&&AndroidBridge.restSndName)return AndroidBridge.restSndName()||'휴대폰 기본 알람음'}catch(e){}try{return localStorage.getItem('wk-sndn')||'기본 알림음'}catch(e){return '기본 알림음'}}
+flCard=function(){const F=flFl();const st=flSteps();if(!st.length)return '';
+  const done=st.filter(x=>flStat(x.i,x.j)==='done').length;const gs=[...new Set(S.items.map(x=>x.g))];
+  if(F.fin&&F.ph!=='ring'){const bs=S.items.flatMap(it=>(it.log||[]).filter(l=>l&&l.b).map(l=>l.b));const as=S.items.flatMap(it=>(it.log||[]).filter(l=>l&&(l.a||l.b)).map(l=>l.a||l.b));
+    return `<div class="ss flc fin"><p class="flbig">🎉</p><p style="margin:0 0 4px"><b>오늘 루틴을 다 했어요</b></p><p class="note" style="margin:0 0 8px">완료 ${done}세트${st.length-done?` · 넘어감 ${st.length-done}세트`:''}${bs.length>1?` · 총 ${fmS((Math.max(...bs)-Math.min(...as))/1000)}`:''}</p><p class="note" style="margin:0">아래 <b>저장하기</b>를 누르면 기록돼요.</p><div class="flb sub"><button type="button" data-fl="add">+ 세트 추가</button></div></div>`}
+  const i=F.i,j=F.j;const it=S.items[i];const e=LX[it.ex];const gi=gs.indexOf(it.g);const ss=S.items.filter(x=>x.g===it.g).length>1;
+  const hd=`<div class="flh"><span>${ss?'슈퍼세트':'운동'} ${gi+1}/${gs.length}</span><span class="flt">${done}/${st.length} 완료</span></div>`;
+  if(F.ph==='ring')return `<div class="ss flc ph-ring">${hd}<div class="flring"><p class="flbig" aria-hidden="true">⏰</p><b>쉬는 시간 끝</b><p class="note" style="margin:4px 0 0">${F.fin?'마지막 세트까지 끝났어요':`다음: ${esc(flWhat(i,j))}`}</p><p class="note" style="margin:2px 0 12px">🎵 ${esc(flSndLabel())}</p><button type="button" class="pri wide go flringoff" data-fl="ringoff">알람 끄기</button><p class="note" style="margin:8px 0 0">알람을 꺼야 다음 세트로 넘어가요.</p></div></div>`;
+  if(F.ph==='rest'){const pv=F.pi!=null&&S.items[F.pi]?S.items[F.pi]:null;const addB=pv&&isSet(LX[pv.ex])?`<button type="button" data-fl="add">+ ${esc(LX[pv.ex].k)} 세트 추가</button>`:'';
+    return `<div class="ss flc ph-rest">${hd}<div class="flclk"><span class="fll">쉬는 시간</span><b class="num" id="fl-clock">${fmS((F.rEnd-Date.now())/1000)}</b><div class="flbar"><i id="fl-bar" style="width:${Math.max(0,Math.min(100,(F.rEnd-Date.now())/(F.rDur*10)))}%"></i></div><div class="flb rb"><button type="button" data-fl="rest-">−15초</button><button type="button" data-fl="rest+">+15초</button><button type="button" data-fl="restx">쉬기 끝</button></div><p class="note" style="margin:8px 0 0">끝나면 🎵 ${esc(flSndLabel())} 알람이 울려요.</p></div>${addB?`<div class="flb sub">${addB}</div>`:''}</div>`}
+  const head=isSet(e)?`<div class="fle"><div class="flen"><b>${esc(e.k)}</b><small>${esc(e.n)}</small></div><button type="button" class="flinfo" data-info="${i}" aria-expanded="${open[it.ex]?'true':'false'}">${open[it.ex]?'설명 접기 ▴':'설명 ▾'}</button></div>${open[it.ex]?infoBox(e):''}`:'';
+  const body=isSet(e)?`<div class="set flset">${stepper(i,j,0,it.sets[j][0],e.st,e.x2?'kg/손':'kg')}${stepper(i,j,1,it.sets[j][1],1,'회')}</div>`:todayItem(it,i).replace(/^<div class="ex">/,'<div class="ex flx">');
+  const work=F.ph==='work';
+  const btn=work?`<div class="flwork"><span class="fll">운동 중</span><b class="num" id="fl-work">${fmS((Date.now()-(F.ws||Date.now()))/1000)}</b></div><div class="flb"><button type="button" class="pri wide go flend" data-fl="end">■ 끝</button><button type="button" data-fl="workx">취소</button></div>`
+    :`<div class="flb"><button type="button" class="pri wide go" data-fl="start">▶︎ 시작</button><button type="button" data-fl="skip">넘어가기</button></div>`;
+  return `<div class="ss flc ph-${work?'work':'ready'}">${hd}<p class="flsn">${isSet(e)?`<b class="num">${j+1}</b> / ${it.sets.length} 세트`:esc(e.k)}</p>${head}${body}${btn}${!work&&isSet(e)?'<div class="flb sub"><button type="button" data-fl="add">+ 세트 추가</button></div>':''}</div>`};
+setInterval(()=>{const F=S&&S.fl;if(!F)return;
+  if(F.ph==='work'){const w=$('fl-work');if(w)w.textContent=fmS((Date.now()-(F.ws||Date.now()))/1000)}
+  if(F.ph==='ring'&&flNat()){try{if(AndroidBridge.restRinging&&!AndroidBridge.restRinging()&&Date.now()-(F.ringAt||0)>2500)flRingOff(true)}catch(e){}}},1000);
+setTimeout(()=>{try{const F=S.fl;if(F&&F.ph==='ring'&&!flNat())flWebRing(10*60*1000)}catch(e){}},1500);
+
+/* 3) 설정: 쉬는 시간 알람 소리 */
+function renderSndSet(){const el=$('sndset');if(!el)return;const nat=flNat()&&typeof AndroidBridge!=='undefined'&&!!AndroidBridge.restSndPick;
+  el.innerHTML=`<p class="note" style="margin:0 0 8px">지금: <b>🎵 ${esc(flSndLabel())}</b></p><div class="sndb">${nat?`<button type="button" data-snd="file">노래 파일 고르기</button><button type="button" data-snd="ring">휴대폰 알람음 고르기</button>`:`<label class="sndf">노래 파일 고르기<input type="file" accept="audio/*" data-sndf hidden></label>`}<button type="button" data-snd="test">미리 듣기</button><button type="button" data-snd="clear">기본으로</button></div><p class="note" style="margin:6px 0 0">쉬는 시간이 끝나면 이 소리가 반복해서 울려요. "알람 끄기"를 눌러야 멈추고 다음 세트로 넘어가요(10분 지나면 자동으로 멈춤).${nat?' 화면이 꺼져 있으면 알림의 "알람 끄기"로도 끌 수 있어요.':''}</p>`}
+window.wkRestSnd=()=>{renderSndSet();toast('알람 소리를 바꿨어요')};
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-snd]');if(!b)return;const k=b.dataset.snd;const nat=flNat()&&!!AndroidBridge.restSndPick;
+  if(k==='file'||k==='ring'){try{AndroidBridge.restSndPick(k)}catch(e){}return}
+  if(k==='test'){if(nat){try{AndroidBridge.restSndTest()}catch(e){}}else flWebRing(4000);return}
+  if(k==='clear'){if(nat){try{AndroidBridge.restSndClear()}catch(e){}}else{try{await flSndPut(null)}catch(e){}try{localStorage.removeItem('wk-sndn')}catch(e){}}renderSndSet();toast('기본 알람음으로 돌렸어요')}});
+document.addEventListener('change',async ev=>{const t=ev.target;if(!t.dataset||t.dataset.sndf===undefined)return;const f=t.files&&t.files[0];if(!f)return;
+  if(f.size>30*1024*1024){toast('30MB보다 작은 파일을 골라 주세요');return}
+  try{await flSndPut(f);localStorage.setItem('wk-sndn',f.name.replace(/\.[a-z0-9]{2,4}$/i,''));renderSndSet();toast('알람 소리를 바꿨어요')}catch(e){toast('소리를 저장하지 못했어요')}});
+setTimeout(renderSndSet,0);
 
 function route(){const h=location.hash.replace('#','')||'log';if(LASTV!==null&&LASTV!==h){foldAll();if(h==='log'){renderChips();renderToday();update();try{renderPet()}catch(e){}}}LASTV=h;const v=(['history','body','diet','routine'].includes(h)&&!(h==='diet'&&NODIET))?h:'log';['log','routine','diet','history','body','friends','profile'].forEach(k=>{$('v-'+k).hidden=v!==k});['log','diet','history','body','friends','profile'].forEach(k=>$('t-'+k).classList.toggle('on',v===k||(k==='log'&&v==='routine')));if(v==='routine')renderRoutine();if(v==='friends')renderFriends();if(v==='profile')renderProfile();if(v==='body')renderBody();if(v==='diet'){renderDiet();renderRecipe();renderMy();renderFS();renderCC()}if(v==='history')setHV(HV)}
 addEventListener('hashchange',route);
